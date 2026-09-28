@@ -1,0 +1,161 @@
+schema_version: BRD_QUALITY_REPORT_V1
+report_id: BRD-2026-Q3-001-quality-20260928T205500Z
+generated_at: "2026-09-28T20:55:00Z"
+brd:
+  id: BRD-2026-Q3-001
+  version: "1.0.0"
+  phase: Govern
+  artifact_path: docs/project-planning/skwad-brd.md
+overall_status: NEEDS_REVIEW
+decision_thresholds:
+  iso_29148_core_min_score: 2
+  fr_to_ac_min_pct: 80.0
+  fr_to_bg_target_pct: 100.0
+gate_decisions:
+  define_exit: APPROVED_WITH_COMMENTS
+  govern_exit: APPROVED_WITH_COMMENTS
+summary_counts:
+  RISK: 0
+  CAUTION: 6
+  COVERED: 22
+  NOT_APPLICABLE: 1
+severity_breakdown:
+  CRITICAL: 0
+  HIGH: 0
+  MEDIUM: 0
+  LOW: 6
+standards_assessed:
+  - skill_name: requirements-quality
+    skill_version: "1.1"
+    overall_status: CAUTION
+    findings_count: 29
+category_summaries:
+  iso_29148:
+    average_score: 2.33
+    weakest_attribute: necessary
+    weakest_attribute_score: 2
+  iso_25010:
+    covered_categories: 8
+    missing_categories: []
+  smart:
+    goals_total: 6
+    goals_passing: 6
+    pass_rate_pct: 100.0
+  fr_ac_coverage:
+    fr_total: 105
+    fr_with_ac: 102
+    coverage_pct: 97.1
+    threshold_pct: 80.0
+  fr_bg_coverage:
+    fr_total: 105
+    fr_with_bg: 105
+    bg_total: 6
+    coverage_pct: 100.0
+    target_pct: 100.0
+    waiver_required: false
+top_findings:
+  - finding_id: req-qual-001
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Exigences fonctionnelles (Functional Requirements) ; Décisions de conception ; Registre des risques"
+      line_range: L338-L338
+    finding: "71 FR sur 105 sont MUST (67,6 %), et 32 NFR sur 48 (66,7 %), au-dessus du repère d'environ 60 %. Cet écart est accepté par DD-028, et le critère de déclenchement DD-047 figure dans R-005."
+    recommendation: "Conserver DD-028 et DD-047, établir la liste OQ-024 au plus tard le 2026-11-15 et appliquer DD-047 à la revue du 2026-12-15."
+  - finding_id: req-qual-002
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Objectifs métier (Business Goals) — BG-004 ; Mesure des indicateurs clés"
+      line_range: L219-L228
+    finding: "Aucune FR ne calcule le KPI (1) de BG-004, le nombre de requêtes émises après l'atteinte du budget : FR-079 publie une autre mesure, et FR-058 empêche ces requêtes par construction."
+    recommendation: "Compléter FR-079 par « … ainsi que le nombre de requêtes vers un modèle émises après l'atteinte d'un budget applicable », ou désigner la source de mesure du KPI (1) dans BG-004 (FR-049, FR-070, AC-062)."
+  - finding_id: req-qual-003
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Supervision de la flotte ; Glossaire (Glossary)"
+      line_range: L1052-L1060
+    finding: "Le risque d'une décision (FR-104) dérive d'une « priorité déclarée de l'intention » qu'aucune FR ne permet de déclarer et que le glossaire ne définit pas : le tri par risque reste sans effet."
+    recommendation: "Définir « Priorité déclarée » au glossaire et ajouter « FR-106 : Skwad doit enregistrer la priorité déclarée d'une intention lorsque le porteur la fournit depuis GitHub, Slack ou l'interface web » (SHOULD), avec son AC, ou reporter ce point au PRD."
+  - finding_id: req-qual-004
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Mesure des indicateurs clés ; Critères d'acceptation (Acceptance Criteria)"
+      line_range: L1220-L1228
+    finding: "AC-084 ne vérifie que le premier des deux indicateurs de FR-079 ; la part des livraisons au coût entièrement mesuré, source du KPI (2) de BG-004, n'a pas d'AC. AC-124 vérifie une obligation de consignation absente de FR-029."
+    recommendation: "Ajouter « AC-136 : … Alors Skwad affiche 90 % de livraisons au coût entièrement mesuré » (Couvre : FR-079), puis compléter FR-029 par la consignation des tentatives refusées ou rattacher AC-124 à FR-050."
+  - finding_id: req-qual-005
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Résumé exécutif (Executive Summary)"
+      line_range: L43-L43
+    finding: "« Le BRD est en revue de gouvernance (Govern) » contredit le statut approved, la version 1.0.0 et DD-048 ; le frontmatter, qui fait autorité, est correct."
+    recommendation: "Remplacer par « Le BRD est approuvé en version 1.0.0 (DD-048) ; … », puis recalculer l'empreinte SHA-256 avant le transfert, ou signaler ce texte comme historique dans prd_consumer_notes."
+  - finding_id: req-qual-006
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Exigences non fonctionnelles ; Préparation du transfert (Handoff Readiness)"
+      line_range: L1306-L1313
+    finding: "NFR-002, NFR-006, NFR-008, NFR-010, NFR-011, NFR-032 et NFR-046 gardent des seuils provisoires ou dépendants de la configuration de référence (DD-041). Ce report est gouverné et listé dans la préparation du transfert, mais ces NFR ne sont pas encore vérifiables."
+    recommendation: "Reporter ces sept NFR dans les known_open_items (PRD, échéance 2026-10-31) et qualifier NFR-006 et NFR-032 de « provisoires » lors de la prochaine révision."
+recommendations:
+  - id: REC-1
+    priority: P2
+    target_section: "Objectifs métier — BG-004 ; Mesure des indicateurs clés ; Critères d'acceptation ; Isolation des exécutions"
+    action: "Rendre mesurables les deux KPI de BG-004. Compléter FR-079 par « … ainsi que le nombre de requêtes vers un modèle émises après l'atteinte d'un budget applicable » (ou désigner FR-049, FR-070 et AC-062 comme source du KPI (1)). Ajouter « AC-136 : Étant donné 10 livraisons d'une équipe dans le mois, dont 9 produites avec un environnement d'exécution d'agents qui reporte les coûts, Quand le responsable d'équipe consulte l'indicateur BG-004 dans la page Indicateurs de l'équipe, Alors Skwad affiche 90 % de livraisons au coût entièrement mesuré » (Couvre : FR-079). Compléter le résultat attendu de FR-029 par « toute tentative d'accès refusée est consignée dans le journal de l'exécution », ou rattacher AC-124 à FR-050. À traiter dans le PRD si le BRD 1.0.0 n'est pas révisé."
+    related_finding_ids:
+      - req-qual-002
+      - req-qual-004
+  - id: REC-2
+    priority: P2
+    target_section: "Exigences non fonctionnelles ; Préparation du transfert"
+    action: "Inscrire NFR-002 (OQ-008), NFR-006 (OQ-011), NFR-008, NFR-010, NFR-011 et NFR-046 (OQ-018) ainsi que NFR-032 (OQ-014) dans les known_open_items du transfert (phase cible PRD, échéance 2026-10-31). Faire fixer ces seuils par le PRD avant la planification du MVP. Lors d'une prochaine révision du BRD, qualifier les seuils de NFR-006 et NFR-032 de « provisoires (OQ-011 / OQ-014, DD-041) »."
+    related_finding_ids:
+      - req-qual-006
+  - id: REC-3
+    priority: P3
+    target_section: "Glossaire (Glossary) ; Soumission et suivi des intentions ; Supervision de la flotte"
+    action: "Ajouter au glossaire « Priorité déclarée : niveau (faible, moyen, élevé) fourni par le porteur à la soumission de l'intention, par un libellé GitHub, une option du message Slack ou un champ du formulaire web ». Ajouter « FR-106 : Skwad doit enregistrer la priorité déclarée d'une intention lorsque le porteur la fournit depuis GitHub, Slack ou l'interface web » (SHOULD, 1.0, BG-001), avec un AC du type « Étant donné une issue GitHub portant le libellé de priorité « élevée », Quand Skwad enregistre l'intention, Alors la décision de validation associée a un risque élevé dans la file ». À défaut, reporter ce point au PRD."
+    related_finding_ids:
+      - req-qual-003
+  - id: REC-4
+    priority: P3
+    target_section: "Résumé exécutif (Executive Summary)"
+    action: "Remplacer « Le BRD est en revue de gouvernance (Govern) ; » par « Le BRD est approuvé en version 1.0.0 (DD-048) ; ». Si le texte est modifié, faire reconfirmer l'approbation par le sponsor et calculer l'empreinte SHA-256 du transfert sur les octets finaux. Sinon, signaler la phrase comme historique dans prd_consumer_notes."
+    related_finding_ids:
+      - req-qual-005
+  - id: REC-5
+    priority: P3
+    target_section: "Registre des risques ; Questions ouvertes"
+    action: "Conserver l'arbitrage DD-028. Établir la liste ordonnée OQ-024 avec la planification des lots du MVP, au plus tard le 2026-11-15, et appliquer le déclencheur DD-047 à la revue hebdomadaire du 2026-12-15."
+    related_finding_ids:
+      - req-qual-001
+warnings:
+  - id: WARN-001
+    severity: ADVISORY
+    message: "Le taux de MUST de 67,6 % (FR) et de 66,7 % (NFR) est accepté par le sponsor (DD-028), avec un critère de déclenchement opérationnel (DD-047, R-005). Le risque de calendrier reste porté par R-005, R-011 (profils TypeScript et Java) et R-016 (mainteneur unique)."
+    related_finding_ids:
+      - req-qual-001
+  - id: WARN-002
+    severity: INFO
+    message: "Le sponsor est l'unique relecteur et approbateur jusqu'à la 1.0 (OQ-001 Deferred, Future-Release). Les besoins des adoptants (SH-02, SH-03, SH-06, SH-11) ne sont étayés que par la recherche discover-01, SH-06 reste « Consulté (à confirmer) » et A-003, A-004 et A-006 à A-014 ne sont pas testées. A-014 conditionne la mesure de BG-001, BG-003 et BG-006 au niveau du produit."
+  - id: WARN-003
+    severity: INFO
+    message: "Neuf questions Deferred sont destinées aux known_open_items : OQ-005 et OQ-019 (PRD, 2027-03-26), OQ-008, OQ-011, OQ-014 et OQ-018 (PRD, 2026-10-31), OQ-024 (Implementation, 2026-11-15), OQ-006 (Operations, 2027-02-26) et OQ-001 (Future-Release, 2027-04-26). Aucune n'est Open."
+    related_finding_ids:
+      - req-qual-025
+      - req-qual-006
+  - id: WARN-004
+    severity: INFO
+    message: "Critère « artefacts de transfert publiés » de la sortie Govern : il incombe au BRD Builder, qui doit écrire .copilot-tracking/brd-sessions/skwad.handoff.yml avec l'empreinte 55cdff6c7fab0a58b58d1bf4ccd6a574925ccd58586bfb89c2dbf892c543afdd (à recalculer si REC-4 est appliquée), les comptes (105 FR, 48 NFR, 10 BR, 9 CON, 135 AC, 6 BG), les couvertures (97,1 % et 100,0 %), signoff.status SIGNED_OFF sans dérogation, et une copie de ce rapport dans l'espace de travail pour renseigner report_ref."
+notes: "Rapport émis dans la même invocation que BRD_STANDARD_FINDINGS_V1 (assessment_id requirements-quality-BRD-2026-Q3-001-20260928T205000Z). Les deux payloads sont sauvegardés hors du dépôt, dans le dossier de session (brd-standard-findings-v1.govern-v1.0.0.yml et brd-quality-report-v1.govern-v1.0.0.yml), d'où l'absence de findings_ref : le BRD Builder peut les copier dans .copilot-tracking/brd-sessions/skwad/quality/. Aucun fichier du dépôt skwad n'a été modifié. Verdict NEEDS_REVIEW : aucun constat RISK, aucun attribut essentiel ISO 29148 sous 2 (necessary, unambiguous, singular et verifiable à 2 ; moyenne 2,33), FR → AC à 97,1 % pour un seuil de 80,0 %, FR → BG à 100,0 % pour une cible de 100,0 % sans dérogation, 6 BG sur 6 SMART et 8 catégories ISO/IEC 25010 sur 8. Six constats CAUTION de sévérité LOW, aucun bloquant, subsistent. define_exit vaut donc APPROVED_WITH_COMMENTS (règle 5), et govern_exit APPROVED_WITH_COMMENTS (règle 9 : aucune condition bloquante, avertissements et résidus non bloquants). Critères de sortie Govern : approbation enregistrée (DD-048, sponsor unique relecteur documenté par OQ-001) ; version 1.0.0 et lignée valides pour un BRD initial ; le présent rapport autorise la sortie ; la publication du transfert incombe au BRD Builder (WARN-004). Suivi de la revue Define v0.5.0 : REC-1, REC-3, REC-4, REC-6 et REC-7 levés ; REC-2, REC-5 et REC-8 levés avec un résidu mineur (req-qual-002, req-qual-004, req-qual-006, req-qual-003) ; REC-9 : action réalisée (DD-047), écart de MUST accepté (req-qual-001). WARN-004 de la v0.5.0 (dispositions de recherche) est levé. DD-002 est respectée, et le français (DD-001) n'a pas été pénalisé."

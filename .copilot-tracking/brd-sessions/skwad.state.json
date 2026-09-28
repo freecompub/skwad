@@ -1,0 +1,1260 @@
+{
+  "brdFile": "docs/project-planning/skwad-brd.md",
+  "lastAccessed": "2026-09-28T23:12:00+02:00",
+  "currentPhase": "Govern",
+  "disclaimerShownAt": "2026-09-27T22:36:06+02:00",
+  "phaseSkillsLoaded": [
+    "brd-author#discover",
+    "brd-author#define",
+    "brd-author#govern"
+  ],
+  "language": "fr",
+  "questionsAsked": [
+    "brd-language",
+    "initiative-name",
+    "positioning-distribution",
+    "business-driver",
+    "autonomy-level",
+    "owner-sponsor",
+    "primary-users",
+    "ai-provider-constraint",
+    "timeline",
+    "license",
+    "delivery-boundary",
+    "primary-kpi-target",
+    "secondary-goals",
+    "quality-first-pass-target",
+    "agent-runtimes",
+    "observability",
+    "code-quality-benchmark",
+    "intake-channels",
+    "learning-loop",
+    "cost-target",
+    "adoption-target",
+    "learning-loop-kpi",
+    "bg-001-smart",
+    "liked-inspiration",
+    "timeline-fixed",
+    "software-type",
+    "multi-team",
+    "regulated-domains",
+    "reviewers",
+    "target-ecosystems",
+    "moscow-milestones",
+    "mvp-lightening",
+    "mvp-reference-processes",
+    "architecture-decisions",
+    "learning-loop-mvp",
+    "inherited-failures",
+    "merge-policy",
+    "adoption-signal",
+    "nfr-thresholds",
+    "ui-languages",
+    "demo-environments",
+    "lead-time-proxy",
+    "schedule-shift",
+    "inherited-cvss",
+    "bg-005-target",
+    "team-lead-role",
+    "oq-021-bg001-measure",
+    "oq-022-bg004-target",
+    "oq-023-bg006-attribution",
+    "oq-026-ghes",
+    "technical-thresholds-deferral",
+    "regulatory-oq-deferral",
+    "rec-1-population",
+    "rec-2-9",
+    "govern-editorial-fix"
+  ],
+  "answeredQuestions": {
+    "brd-language": "Français",
+    "initiative-name": "Skwad (nom du dépôt)",
+    "positioning-distribution": "Produit open source auto-hébergé, utilisé par des équipes de développement tierces",
+    "business-driver": "Délai de mise sur le marché : réduire le temps entre l'intention et la mise en production",
+    "autonomy-level": "Dark factory complète : l'humain écrit l'intention et valide les résultats, jamais le code",
+    "owner-sponsor": "Sébastien DEGODEZ",
+    "primary-users": "Porteur d'intention et concepteur d'usine, avec un opérateur plateforme qui installe et administre l'instance auto-hébergée",
+    "ai-provider-constraint": "Agnostique : l'équipe apporte ses propres fournisseurs et clés d'IA (cloud et modèles locaux)",
+    "timeline": "MVP utilisable sous 3 mois, version 1.0 sous 6 mois",
+    "license": "AGPL-3.0",
+    "delivery-boundary": "Changements dans le dépôt Git de l'équipe + environnement de démonstration pour la validation humaine",
+    "primary-kpi-target": "Réduire de 50 % le délai médian intention → production par rapport au processus actuel de l'équipe adoptante",
+    "secondary-goals": "Toutes : autonomie (0 % code humain), qualité (validation 1er essai), coûts d'IA par livraison, adoption open source",
+    "quality-first-pass-target": ">= 70 % au MVP, >= 85 % à la 1.0",
+    "agent-runtimes": "GitHub Copilot SDK et Claude Agent SDK disponibles au lancement",
+    "observability": "Couche d'observabilité demandée",
+    "code-quality-benchmark": "Qualité comparable à sebastiendegodez/skraft-plugin ; citable dans le BRD (projet du sponsor)",
+    "intake-channels": "GitHub et Slack",
+    "learning-loop": "L'usine doit avoir une boucle d'apprentissage pour progresser",
+    "cost-target": "100 % des exécutions respectent le budget d'IA fixé par l'équipe ; coût de chaque livraison visible",
+    "adoption-target": "Mesurer l'adoption sans cible chiffrée ; cible à fixer après le MVP",
+    "learning-loop-kpi": "Taux de validation au 1er essai +10 points entre le 1er et le 3e mois d'usage",
+    "bg-001-smart": "Échéance 3 mois après adoption ; mesure Skwad + historique Git/déploiements ; définition mainteneur, mesure responsable équipe adoptante",
+    "liked-inspiration": "Une solution de supervision de flotte d'agents étudiée plaît beaucoup au sponsor (tableaux de bord, page d'exécution, file de décisions) ; traitée comme inspiration non citée",
+    "timeline-fixed": "Dates fixes ; le périmètre s'ajuste",
+    "software-type": "Nouveaux projets et bases de code existantes",
+    "multi-team": "Plusieurs équipes et projets par instance, avec rôles et séparation des responsabilités",
+    "regulated-domains": "Pas d'exclusion ; l'usine signale que les domaines réglementés demandent une qualification par l'adoptant",
+    "reviewers": "Sébastien DEGODEZ relit seul ; relecteurs à désigner avant la 1.0",
+    "target-ecosystems": ".NET (backend) et TypeScript (frontend) au MVP ; Java à la 1.0 ; Python plus tard",
+    "moscow-milestones": "DD-015 validé : MUST = MVP, SHOULD = 1.0, COULD = après 1.0",
+    "mvp-lightening": "FR-052 et la partie non indispensable de FR-075..079 en SHOULD ; mesure minimale BG-001..004 gardée MUST",
+    "mvp-reference-processes": "Évolution d'une base existante + correction au MVP ; nouveau projet à la 1.0",
+    "architecture-decisions": "Prises et ratifiées par un agent relecteur indépendant, tracées ; aucune ratification humaine",
+    "learning-loop-mvp": "Propositions d'amélioration issues des rejets au MVP, approuvées par le concepteur ; mesure de l'effet à la 1.0",
+    "inherited-failures": "Classés hérités, signalés, non bloquants ; seules les régressions introduites bloquent",
+    "merge-policy": "Configurable par projet ; par défaut l'usine fusionne après acceptation",
+    "adoption-signal": "Signal minimal opt-in et anonyme dès le MVP",
+    "nfr-thresholds": "ASVS L1 MVP → L2 1.0 ; aucune vulnérabilité CVSS ≥ 7 ; WCAG 2.2 AA ; 2 s p95 ; installation ≤ 60 min",
+    "ui-languages": "Français et anglais dès le MVP",
+    "demo-environments": "Infrastructure déclarée par l'équipe (hôte Skwad par défaut) ; destruction après décision ou 7 jours",
+    "lead-time-proxy": "Fusion = approximation par défaut, remplacée par l'événement de déploiement si disponible, approximation signalée",
+    "schedule-shift": "MVP décalé de 30 jours (2027-01-26) et 1.0 décalée de 30 jours (2027-04-26) ; 55 MUST conservés (DD-028)",
+    "inherited-cvss": "Vulnérabilité CVSS ≥ 7 héritée : non bloquante, signalée, intention de correction automatique (FR-084, DD-029)",
+    "bg-005-target": "≥ 5 organisations adoptantes actives au 2027-04-26, cible révisée au plus tard le 2027-02-26",
+    "team-lead-role": "Ajout du rôle « responsable d'équipe » (référence de délai, indicateurs d'équipe)",
+    "oq-021-bg001-measure": "Référence 90 j avant adoption ; médiane du 3e mois, ≥ 10 intentions sinon report d'un mois ; 50 % à confirmer par le MVP",
+    "oq-022-bg004-target": "Aucune requête après atteinte du budget (FR-058) ; coût entièrement mesuré pour 100 % des livraisons (FR-079)",
+    "oq-023-bg006-attribution": "≥ 10 livraisons décidées/mois ; attribution si amélioration approuvée appliquée entre mois 1 et 3, comparaison par version de processus",
+    "oq-026-ghes": "GitHub Enterprise Server pris en charge à la 1.0",
+    "technical-thresholds-deferral": "OQ-008/011/014/018 reportées au PRD ; OQ-024 à l'implémentation ; OQ-025 résolue (SH-## conservé)",
+    "regulatory-oq-deferral": "OQ-005 et OQ-019 reportées au PRD : qualification juridique (AI Act, CRA, RGPD) avant la 1.0 auprès d'un conseil ; CRA principal au 2027-12-11",
+    "rec-1-population": "Mesure sur instances pilotes (sponsor + adoptants volontaires), ≥ 30 livraisons par fenêtre, cible atteinte si ≥ 60 % des équipes pilotes ; conformité qualité BG-003 par contrôle indépendant sur échantillon",
+    "rec-2-9": "Appliquer REC-2 à REC-9 telles que proposées",
+    "govern-editorial-fix": "Correction de la ligne 43 du résumé exécutif, approbation reconfirmée ; résidus FR-079, FR-104 et AC-124 transmis au PRD"
+  },
+  "referencesProcessed": [],
+  "rpiInvocations": [
+    {
+      "invocationId": "discover-01",
+      "phase": "discover",
+      "capability": "rpi-research",
+      "taskSlug": "skwad-brd-discover-01",
+      "dependsOnInvocationId": null,
+      "gapId": "GAP-D01-comparable-solutions",
+      "questionIds": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7"
+      ],
+      "evidenceIds": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50",
+        "C51",
+        "C52",
+        "C53",
+        "C54",
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C64",
+        "C65",
+        "C66",
+        "C67",
+        "C68",
+        "C69",
+        "C70",
+        "C71",
+        "C72",
+        "C73",
+        "C74",
+        "C75",
+        "C76",
+        "C77",
+        "C78"
+      ],
+      "artifactPaths": {
+        "research": ".copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md",
+        "plan": "",
+        "critique": "",
+        "changes": ""
+      },
+      "segmentStatus": "completed",
+      "userDisposition": "accepted",
+      "gateEffect": "supports",
+      "outcome": "Recherche comparative sur quatre solutions comparables et le référentiel skraft-plugin ; 78 preuves consolidées (C01–C78) et 59 constats (F01–F59), dispositions projetées dans le BRD. Sources détaillées conservées hors dépôt.",
+      "notEstablished": "Ne valide ni le besoin utilisateur réel des équipes adoptantes, ni la conformité réglementaire, ni l'approbation des exigences.",
+      "findingDispositions": [
+        {
+          "findingId": "F01",
+          "evidenceIds": [
+            "C01",
+            "C02"
+          ],
+          "affectedTargets": [
+            "Contexte métier",
+            "DD-003",
+            "BR-001"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Le modèle « harnais déterministe autour d'agents, humain sur l'intention et le résultat » est la norme du domaine. Conforte le positionnement décidé.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F02",
+          "evidenceIds": [
+            "C02",
+            "C30"
+          ],
+          "affectedTargets": [
+            "FR-010",
+            "DD-016"
+          ],
+          "disposition": "revised",
+          "rationale": "Les solutions placent souvent une approbation humaine du plan ou de la fusion. Le sponsor a écarté l'autonomie encadrée ; l'approbation de spécification ou de plan devient une option COULD désactivée par défaut.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F03",
+          "evidenceIds": [
+            "C03"
+          ],
+          "affectedTargets": [
+            "FR-042",
+            "FR-044",
+            "BR-002"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Aucun cycle ne va jusqu'à la mise en production. Différenciation : changement prêt à fusionner, puis mise en production par le pipeline de l'équipe après acceptation.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F04",
+          "evidenceIds": [
+            "C04",
+            "C45"
+          ],
+          "affectedTargets": [
+            "FR-043",
+            "NFR-011",
+            "NFR-012",
+            "A-006",
+            "DD-026"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Aucun environnement de démonstration par livraison. Condition de la validation humaine sur le résultat (DD-006) ; infrastructure déclarée par l'équipe, hôte Skwad par défaut, destruction automatique (DD-026).",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F05",
+          "evidenceIds": [
+            "C05"
+          ],
+          "affectedTargets": [
+            "FR-006",
+            "FR-007",
+            "FR-038"
+          ],
+          "disposition": "incorporated",
+          "rationale": "L'intention et la spécification ne sont pas des objets de premier rang. Nécessaire à la traçabilité critère → scénario → preuve.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F06",
+          "evidenceIds": [
+            "C06",
+            "C77"
+          ],
+          "affectedTargets": [
+            "FR-005",
+            "FR-009"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Clarification guidée et décomposition bornée existent. La clarification fait partie de la formulation de l'intention.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F07",
+          "evidenceIds": [
+            "C07",
+            "C11"
+          ],
+          "affectedTargets": [
+            "FR-008"
+          ],
+          "disposition": "incorporated",
+          "rationale": "La qualification contre l'état courant évite des dépenses inutiles. SHOULD 1.0 : gain de coût, non indispensable au MVP.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F08",
+          "evidenceIds": [
+            "C08",
+            "C09"
+          ],
+          "affectedTargets": [
+            "FR-011",
+            "FR-012",
+            "FR-014"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Processus en graphes typés, versionnés et figés par exécution. Socle de la conception d'usine et de la boucle d'apprentissage.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F09",
+          "evidenceIds": [
+            "C10",
+            "C46"
+          ],
+          "affectedTargets": [
+            "FR-015",
+            "FR-016",
+            "FR-017",
+            "DD-018"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Des processus de référence donnent une valeur immédiate. Évolution de l'existant et correction d'anomalie au MVP, nouveau projet à la 1.0 (DD-018).",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F10",
+          "evidenceIds": [
+            "C11"
+          ],
+          "affectedTargets": [
+            "FR-013",
+            "FR-018"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Validation statique et simulation sans coût sont pratiquées. SHOULD 1.0.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F11",
+          "evidenceIds": [
+            "C12"
+          ],
+          "affectedTargets": [
+            "FR-019",
+            "FR-067"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les éditeurs visuels restent expérimentaux ; la définition textuelle fait autorité. Attente forte du sponsor ; livré à la 1.0 en restant synchronisé avec la définition versionnée.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F12",
+          "evidenceIds": [
+            "C13"
+          ],
+          "affectedTargets": [
+            "FR-021",
+            "BR-009"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Cycle de vie explicite, statut d'exécution distinct du verdict. Évite les faux « terminé ».",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F13",
+          "evidenceIds": [
+            "C14",
+            "C15"
+          ],
+          "affectedTargets": [
+            "FR-022 à FR-026",
+            "NFR-021"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Reprise, pause, arrêt, relance et pilotage sont attendus. Arrêt et reprise au MVP, pause, relance et pilotage à la 1.0.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F14",
+          "evidenceIds": [
+            "C16"
+          ],
+          "affectedTargets": [
+            "NFR-022",
+            "FR-028",
+            "FR-073"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Fiabilité en couches. Seuils chiffrés proposés.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F15",
+          "evidenceIds": [
+            "C17",
+            "C18"
+          ],
+          "affectedTargets": [
+            "FR-027"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Le parallélisme exige des espaces isolés ; l'espace partagé est une régression. Levier direct de BG-001.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F16",
+          "evidenceIds": [
+            "C20",
+            "C23"
+          ],
+          "affectedTargets": [
+            "FR-029",
+            "NFR-027"
+          ],
+          "disposition": "incorporated",
+          "rationale": "L'espace Git n'est pas une frontière de sécurité et des modes non sûrs existent. Bac à sable obligatoire, sécurisé par défaut.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F17",
+          "evidenceIds": [
+            "C21"
+          ],
+          "affectedTargets": [
+            "FR-030",
+            "NFR-026"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Gestion des secrets résolus au plus tard et masqués. Répond à R-003.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F18",
+          "evidenceIds": [
+            "C22",
+            "C31"
+          ],
+          "affectedTargets": [
+            "NFR-027",
+            "FR-037"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Moindre privilège sur la forge ; interdiction de modifier la CI. Les écritures vers la forge sont réservées à l'usine, jamais aux agents.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F19",
+          "evidenceIds": [
+            "C24"
+          ],
+          "affectedTargets": [
+            "NFR-030",
+            "R-008"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les intentions publiques exposent à l'injection d'instructions. Risque majeur d'une usine sans relecture.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F20",
+          "evidenceIds": [
+            "C25"
+          ],
+          "affectedTargets": [
+            "BR-004",
+            "FR-045",
+            "FR-047",
+            "FR-048"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Décisions fail-closed ; répondre n'est pas autoriser. Protège BR-002.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F21",
+          "evidenceIds": [
+            "C26"
+          ],
+          "affectedTargets": [
+            "FR-046"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Un rejet motivé relance la production avec contexte. Alimente aussi BG-006.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F22",
+          "evidenceIds": [
+            "C27",
+            "C28"
+          ],
+          "affectedTargets": [
+            "FR-004",
+            "FR-045"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Décider depuis le canal d'origine est inégalement couvert. Exigence du sponsor (CON-005) et différenciation.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F23",
+          "evidenceIds": [
+            "C29"
+          ],
+          "affectedTargets": [
+            "FR-064",
+            "FR-065"
+          ],
+          "disposition": "incorporated",
+          "rationale": "File de décisions priorisée. File simple au MVP, priorisation à la 1.0.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F24",
+          "evidenceIds": [
+            "C03",
+            "C30"
+          ],
+          "affectedTargets": [
+            "BR-002"
+          ],
+          "disposition": "rejected",
+          "rationale": "Fusion ou déploiement automatiques sous politique de risque. Incompatible avec BR-002 : aucune mise en production sans validation humaine explicite.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F25",
+          "evidenceIds": [
+            "C32",
+            "C33"
+          ],
+          "affectedTargets": [
+            "FR-031",
+            "FR-034",
+            "FR-040",
+            "BR-005",
+            "BR-009",
+            "DD-021"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Verdict déterministe, critères obligatoires, boucles bornées, échec véridique. Cœur de la confiance sans revue humaine ; seules les régressions introduites bloquent, les échecs hérités sont signalés (DD-021).",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F26",
+          "evidenceIds": [
+            "C34"
+          ],
+          "affectedTargets": [
+            "BR-003",
+            "FR-007",
+            "FR-033",
+            "R-012"
+          ],
+          "disposition": "incorporated",
+          "rationale": "L'indépendance des scénarios de validation n'est démontrée nulle part. Différenciation forte ; répond à R-001.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F27",
+          "evidenceIds": [
+            "C35",
+            "C36"
+          ],
+          "affectedTargets": [
+            "BR-006",
+            "FR-036",
+            "FR-037"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les agents peuvent affaiblir les tests ou modifier leurs critères. Répond à R-001.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F28",
+          "evidenceIds": [
+            "C37",
+            "C42"
+          ],
+          "affectedTargets": [
+            "FR-035",
+            "FR-041",
+            "R-009"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Revues multi-perspectives ; erreurs corrélées possibles. Revue indépendante MUST ; hétérogénéité des fournisseurs COULD.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F29",
+          "evidenceIds": [
+            "C39",
+            "C40"
+          ],
+          "affectedTargets": [
+            "NFR-001",
+            "NFR-002",
+            "NFR-003",
+            "NFR-033"
+          ],
+          "disposition": "incorporated",
+          "rationale": "La barre skraft-plugin fixe des seuils chiffrés. Traduction mesurable de DD-007.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F30",
+          "evidenceIds": [
+            "C41"
+          ],
+          "affectedTargets": [
+            "FR-038",
+            "NFR-004",
+            "BR-005"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Contrat de preuve ; « non vérifiable » n'est pas « conforme ». Rend BG-003 vérifiable.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F31",
+          "evidenceIds": [
+            "C43"
+          ],
+          "affectedTargets": [
+            "NFR-002",
+            "NFR-003",
+            "A-008",
+            "R-011",
+            "OQ-008"
+          ],
+          "disposition": "revised",
+          "rationale": "TypeScript et Java n'ont pas d'adaptateur dans le référentiel. Skwad doit construire ses profils TypeScript (MVP) et Java (1.0) ; seuils TypeScript à arbitrer.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F32",
+          "evidenceIds": [
+            "C44"
+          ],
+          "affectedTargets": [
+            "NFR-005",
+            "NFR-006",
+            "NFR-007",
+            "OQ-011",
+            "DD-024"
+          ],
+          "disposition": "revised",
+          "rationale": "Sécurité, accessibilité et performance du code livré ne sont pas couvertes. Extensions retenues : seuils de vulnérabilités des dépendances et d'accessibilité fixés (DD-024) ; profil d'analyse statique de sécurité à définir (OQ-011).",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F33",
+          "evidenceIds": [
+            "C46"
+          ],
+          "affectedTargets": [
+            "FR-039"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Caractérisation de l'existant avant modification. SHOULD 1.0 ; renforce DD-010.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F34",
+          "evidenceIds": [
+            "C47"
+          ],
+          "affectedTargets": [
+            "FR-083",
+            "DD-019"
+          ],
+          "disposition": "revised",
+          "rationale": "Les décisions d'architecture sont ratifiées par un humain dans le référentiel. Elles sont prises et ratifiées par un agent relecteur indépendant du producteur, tracées dans le dossier de preuves ; aucun humain ne les ratifie (DD-019).",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F35",
+          "evidenceIds": [
+            "C49",
+            "C50"
+          ],
+          "affectedTargets": [
+            "FR-049",
+            "FR-050",
+            "FR-054",
+            "NFR-008"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Flux d'événements temps réel et export OpenTelemetry. Couche d'observabilité DD-008.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F36",
+          "evidenceIds": [
+            "C51",
+            "C64"
+          ],
+          "affectedTargets": [
+            "FR-051",
+            "A-007",
+            "R-010"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Coûts inégalement reportés selon l'environnement d'exécution d'agents. Coût « non mesuré » explicite plutôt que nul.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F37",
+          "evidenceIds": [
+            "C52"
+          ],
+          "affectedTargets": [
+            "FR-056",
+            "FR-057",
+            "FR-058",
+            "BR-007"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Aucun budget bloquant fiable en auto-hébergement. Condition de BG-004 ; différenciation.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F38",
+          "evidenceIds": [
+            "C53",
+            "C54",
+            "C55",
+            "C56"
+          ],
+          "affectedTargets": [
+            "FR-049",
+            "FR-052",
+            "FR-053",
+            "FR-055",
+            "FR-066"
+          ],
+          "disposition": "incorporated",
+          "rationale": "La supervision riche est l'attrait principal d'une solution. Page d'exécution et tableau de bord opérateur au MVP ; vue direction et flotte à la 1.0 ; rejeu COULD.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F39",
+          "evidenceIds": [
+            "C57",
+            "C70"
+          ],
+          "affectedTargets": [
+            "NFR-032",
+            "OQ-014",
+            "R-015"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les journaux contiennent prompts et code source ; rétention faible. Protection des données.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F40",
+          "evidenceIds": [
+            "C58",
+            "C59",
+            "C60"
+          ],
+          "affectedTargets": [
+            "FR-059 à FR-063",
+            "BR-008",
+            "DD-020"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Aucune boucle d'apprentissage fermée et mesurée. Propositions issues des motifs de rejet dès le MVP, appliquées après approbation obligatoire du concepteur d'usine ; mesure de l'effet à la 1.0 (DD-020).",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F41",
+          "evidenceIds": [
+            "C61",
+            "C62"
+          ],
+          "affectedTargets": [
+            "FR-068",
+            "FR-069",
+            "FR-070",
+            "NFR-025"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Multi-équipes absent ou payant. DD-011 dans l'édition libre.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F42",
+          "evidenceIds": [
+            "C63",
+            "C65"
+          ],
+          "affectedTargets": [
+            "FR-071",
+            "FR-072",
+            "FR-073",
+            "NFR-015"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Multi-fournisseurs, affectation par étape, repli et modèles locaux. CON-003 et CON-006.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F43",
+          "evidenceIds": [
+            "C64"
+          ],
+          "affectedTargets": [
+            "FR-074",
+            "NFR-014"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Capacités inégales des environnements d'exécution d'agents. Évite l'échec silencieux d'une capacité.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F44",
+          "evidenceIds": [
+            "C66",
+            "C67"
+          ],
+          "affectedTargets": [
+            "FR-075 à FR-079",
+            "A-003",
+            "A-005"
+          ],
+          "disposition": "retained-assumption",
+          "rationale": "Aucun KPI publié ; aucun gain universel démontré. A-005 reste à démontrer par la mesure ; la mesure est intégrée au produit.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F45",
+          "evidenceIds": [
+            "C68",
+            "C69",
+            "C70"
+          ],
+          "affectedTargets": [
+            "FR-080",
+            "FR-081",
+            "OQ-005",
+            "OQ-019"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Obligations européennes à qualifier par cas. Avertissement et SBOM retenus ; qualification juridique reportée.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F46",
+          "evidenceIds": [
+            "C71"
+          ],
+          "affectedTargets": [
+            "OQ-005"
+          ],
+          "disposition": "deferred",
+          "rationale": "Propriété intellectuelle des sorties générées incertaine. Relève de la qualification juridique de l'adoptant.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F47",
+          "evidenceIds": [
+            "C48",
+            "C72"
+          ],
+          "affectedTargets": [
+            "CON-007",
+            "CON-008"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Licences hétérogènes ; skraft-plugin combinable avec l'AGPL. Inspiration sans copie ; conservation des notices GPL.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F48",
+          "evidenceIds": [
+            "C73"
+          ],
+          "affectedTargets": [
+            "NFR-036",
+            "NFR-037",
+            "NFR-038"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Distribution auto-hébergée ; instance unique sans haute disponibilité ailleurs. CON-002.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F49",
+          "evidenceIds": [
+            "C70"
+          ],
+          "affectedTargets": [
+            "FR-082",
+            "BG-005",
+            "DD-023"
+          ],
+          "disposition": "revised",
+          "rationale": "Télémétrie activée par défaut observée. Signal d'adoption uniquement sur consentement explicite, disponible dès le MVP et source de mesure de BG-005 (DD-023).",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F50",
+          "evidenceIds": [
+            "C74"
+          ],
+          "affectedTargets": [
+            "NFR-033",
+            "NFR-035",
+            "R-016"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Solutions jeunes, dérive documentaire, contributeur unique ; auto-construction revendiquée. Skwad au niveau de qualité skraft-plugin, documentation vérifiée.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F51",
+          "evidenceIds": [
+            "C75"
+          ],
+          "affectedTargets": [
+            "Hors périmètre 1.0"
+          ],
+          "disposition": "deferred",
+          "rationale": "Parité UI, API et protocole d'outils pour agents externes. API publique documentée après la 1.0.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F52",
+          "evidenceIds": [
+            "C19"
+          ],
+          "affectedTargets": [
+            "Hors périmètre 1.0"
+          ],
+          "disposition": "deferred",
+          "rationale": "Déclencheurs planifiés ou événementiels sans intention humaine. Les intentions restent humaines jusqu'à la 1.0.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F53",
+          "evidenceIds": [
+            "C38"
+          ],
+          "affectedTargets": [
+            "Hors périmètre 1.0"
+          ],
+          "disposition": "deferred",
+          "rationale": "Sélection déterministe parmi N candidats. Coût multiplié ; à réévaluer avec les données de coût.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F54",
+          "evidenceIds": [
+            "C04"
+          ],
+          "affectedTargets": [
+            "BR-001"
+          ],
+          "disposition": "rejected",
+          "rationale": "Accès humain au bac à sable (terminal, éditeur, bureau). Permettrait à un humain de modifier le code.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F55",
+          "evidenceIds": [
+            "C34"
+          ],
+          "affectedTargets": [
+            "Hors périmètre 1.0"
+          ],
+          "disposition": "deferred",
+          "rationale": "Jumeaux comportementaux des dépendances. Fidélité non démontrée ; coût élevé.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F56",
+          "evidenceIds": [
+            "C77"
+          ],
+          "affectedTargets": [
+            "FR-021",
+            "BR-009",
+            "Glossaire"
+          ],
+          "disposition": "incorporated",
+          "rationale": "États produit, vérifié, accepté, intégré et mis à disposition à distinguer. Empêche les faux « livré ».",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F57",
+          "evidenceIds": [
+            "C78"
+          ],
+          "affectedTargets": [
+            "FR-004",
+            "NFR-023"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Notifications sur le canal d'origine ; échec de notification sans effet sur l'exécution. Retours au porteur sur le même canal.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F58",
+          "evidenceIds": [
+            "C76"
+          ],
+          "affectedTargets": [
+            "Contexte métier",
+            "FR-053"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Profils utilisateurs observés (opérateur, direction, approbateur, responsable des scénarios). Conforte SH-02 à SH-07 ; la responsabilité des scénarios revient à l'usine.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        },
+        {
+          "findingId": "F59",
+          "evidenceIds": [
+            "C59"
+          ],
+          "affectedTargets": [
+            "Hors périmètre 1.0"
+          ],
+          "disposition": "deferred",
+          "rationale": "Mémoire de projet gouvernée. À réévaluer avec la boucle d'apprentissage.",
+          "confirmedBy": "BRD Builder",
+          "confirmedAt": "2026-09-28"
+        }
+      ],
+      "unresolvedItems": [
+        "OQ-005",
+        "OQ-008",
+        "OQ-011",
+        "OQ-014",
+        "OQ-018",
+        "OQ-019"
+      ]
+    }
+  ],
+  "nextActions": [
+    "Démarrer le PRD Builder à partir de .copilot-tracking/brd-sessions/skwad.handoff.yml",
+    "Fixer les seuils provisoires (RES-004) avant le 2026-10-31",
+    "Qualification juridique OQ-005/OQ-019 avant le 2027-03-26"
+  ],
+  "qualityChecks": [
+    "bg-targets-quantified",
+    "business-driver-defined",
+    "business-goals-defined",
+    "owner-identified",
+    "scope-positioning-clarified"
+  ],
+  "userPreferences": {
+    "detail-level": "comprehensive",
+    "question-style": "structured",
+    "subagent-models": [
+      "claude-opus-5.5",
+      "gpt-6-astra"
+    ],
+    "subagent-reasoning-effort": "xhigh",
+    "no-third-party-product-citations-in-brd": true
+  },
+  "qualityReferenceCitable": "https://github.com/sebastiendegodez/skraft-plugin",
+  "discoverGate": {
+    "decision": "passed",
+    "date": "2026-09-27",
+    "evidence": "Périmètre borné (DD-001..DD-014, CON-001..CON-006), propriété explicite (SH-01..SH-10, sponsor owner et relecteur unique), hypothèses et contraintes consignées, amorce FR/NFR/BR et traçabilité produite depuis discover-01."
+  },
+  "brdVersion": "1.0.0",
+  "qualityReviews": [
+    {
+      "phase": "Define",
+      "brdVersion": "0.3.0",
+      "brdSha256": "bd174c4e7b2c3238e9a43aa9f2bc0163ee4021c77aa5afbfc74056878f21bf01",
+      "attempt": 1,
+      "status": "failed",
+      "reason": "Coupure réseau (ECONNRESET) côté modèle ; aucun payload produit"
+    },
+    {
+      "phase": "Define",
+      "brdVersion": "0.3.0",
+      "brdSha256": "bd174c4e7b2c3238e9a43aa9f2bc0163ee4021c77aa5afbfc74056878f21bf01",
+      "attempt": 2,
+      "status": "completed",
+      "overallStatus": "FAIL",
+      "defineExit": "BLOCKED",
+      "governExit": "NOT_EVALUATED",
+      "findingsPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.define-v0.3.0.yml (non versionné)",
+      "reportPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v0.3.0.yml (non versionné)",
+      "blockers": [
+        "BG-005 sans cible (SMART M)",
+        "BG-003 sans fenêtre de mesure ni indicateur qualité",
+        "17 exigences composées (ISO 29148 singular = 1)"
+      ]
+    },
+    {
+      "phase": "Define",
+      "brdVersion": "0.5.0",
+      "brdSha256": "130d606c8d2635cc5571058ddb7755b14455ad663c50f0c422725a90ecbf66b3",
+      "attempt": 3,
+      "status": "failed",
+      "reason": "Erreur DNS (ENOTFOUND) côté modèle ; aucun payload produit"
+    },
+    {
+      "phase": "Define",
+      "brdVersion": "0.5.0",
+      "brdSha256": "130d606c8d2635cc5571058ddb7755b14455ad663c50f0c422725a90ecbf66b3",
+      "attempt": 4,
+      "status": "completed",
+      "overallStatus": "NEEDS_REVIEW",
+      "defineExit": "APPROVED_WITH_COMMENTS",
+      "governExit": "NOT_EVALUATED",
+      "findingsPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.define-v0.5.0.yml (non versionné)",
+      "reportPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v0.5.0.yml (non versionné)",
+      "summary": "0 RISK, 10 CAUTION, 17 COVERED, 2 N/A"
+    },
+    {
+      "phase": "Govern",
+      "brdVersion": "1.0.0",
+      "brdSha256": "55cdff6c7fab0a58b58d1bf4ccd6a574925ccd58586bfb89c2dbf892c543afdd",
+      "attempt": 1,
+      "status": "completed",
+      "overallStatus": "NEEDS_REVIEW",
+      "defineExit": "APPROVED_WITH_COMMENTS",
+      "governExit": "APPROVED_WITH_COMMENTS",
+      "findingsPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.govern-v1.0.0.yml",
+      "reportPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.0.0.yml",
+      "summary": "0 RISK, 6 CAUTION LOW ; résidus FR-079, FR-104, AC-124 transmis au PRD",
+      "note": "Revue sur SHA 55cdff… ; artefact final ee668f… après correction éditoriale reconfirmée par le sponsor"
+    }
+  ],
+  "defineGate": {
+    "decision": "APPROVED_WITH_COMMENTS",
+    "date": "2026-09-28",
+    "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v0.5.0.yml"
+  },
+  "signoff": {
+    "status": "SIGNED_OFF",
+    "approvers": [
+      {
+        "name": "Sébastien DEGODEZ",
+        "role": "Business Sponsor (unique relecteur jusqu'à la 1.0)",
+        "decision": "APPROVED",
+        "decided_at": "2026-09-28T21:03:03Z",
+        "comments": "Approbation initiale 2026-09-28T20:37:38Z, reconfirmée sur la version finale"
+      }
+    ],
+    "waivers": []
+  },
+  "lifecycleStatus": "approved",
+  "brdSha256": "ee668f79e901d383557312978e3ee6334b8e8c69704038b43fa2d1eb101316bb",
+  "governGate": {
+    "decision": "APPROVED_WITH_COMMENTS",
+    "date": "2026-09-28",
+    "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.0.0.yml"
+  },
+  "brdToPrdHandoff": ".copilot-tracking/brd-sessions/skwad.handoff.yml",
+  "inspirationSourcesNote": "Sources d'inspiration non citées ; liste conservée hors dépôt par le sponsor (DD-002)."
+}

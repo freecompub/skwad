@@ -1,0 +1,132 @@
+schema_version: BRD_TO_PRD_HANDOFF_V1
+handoff_id: BRD-2026-Q3-001-handoff-20260928T211000Z
+handoff_at: '2026-09-28T21:10:00Z'
+brd:
+  id: BRD-2026-Q3-001
+  version: 1.0.0
+  title: Skwad – Usine logicielle autonome (dark factory)
+  artifact_path: docs/project-planning/skwad-brd.md
+  artifact_sha256: ee668f79e901d383557312978e3ee6334b8e8c69704038b43fa2d1eb101316bb
+signoff:
+  status: SIGNED_OFF
+  approvers:
+  - name: Sébastien DEGODEZ
+    role: Business Sponsor (unique relecteur jusqu'à la 1.0, OQ-001)
+    decision: APPROVED
+    decided_at: '2026-09-28T21:03:03Z'
+    comments: Approbation initiale le 2026-09-28T20:37:38Z, reconfirmée sur la version finale après correction éditoriale du résumé exécutif (DD-048).
+  waivers: []
+quality_report:
+  report_ref: .copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.0.0.yml
+  overall_status: NEEDS_REVIEW
+  govern_exit_decision: APPROVED_WITH_COMMENTS
+counts:
+  functional_requirements: 105
+  non_functional_requirements: 48
+  business_rules: 10
+  constraints: 9
+  acceptance_criteria: 135
+  business_goals: 6
+traceability:
+  matrix_ref: docs/project-planning/skwad-brd.md#matrice-de-traçabilité-traceability-matrix
+  fr_to_ac_coverage_pct: 97.1
+  fr_to_bg_coverage_pct: 100.0
+business_goals:
+- id: BG-001
+  statement: Réduire de 50 % le délai médian entre l'expression d'une intention et la mise en production, par rapport au processus actuel de chaque équipe adoptante.
+  priority: MUST
+  kpi: 'Délai médian (en heures) entre la soumission d''une intention et la mise en production des changements validés. Cible : Délai médian réduit d''au moins 50 % par rapport à la référence de l''équipe ; cible fixée par le sponsor, à confirmer par les données du MVP (DD-039).'
+  smart_status: PASS
+- id: BG-002
+  statement: Garantir que 100 % du code livré par l'usine est produit par des agents, sans ligne écrite ni modifiée par un humain.
+  priority: MUST
+  kpi: 'Part des changements livrés (lignes de code) dont l''auteur est un agent de l''usine. Cible : 100 % ; 0 % de code écrit ou modifié par un humain.'
+  smart_status: PASS
+- id: BG-003
+  statement: Atteindre un taux de validation au premier essai d'au moins 70 % sur les livraisons des 30 jours qui suivent le MVP, puis d'au moins 85 % sur les livraisons des 30 jours qui suivent la 1.0, avec 100 % d'un échantillon de livraisons conformes au référentiel skraft-plugin lors d'un contrôle indépendant.
+  priority: MUST
+  kpi: '(1) Part des livraisons acceptées par le porteur d''intention sans renvoi à l''usine, parmi les livraisons ayant reçu une décision de validation dans la fenêtre ; (2) part des livraisons d''un échantillon de 10 livraisons acceptées, tirées au hasard sur les instances pilotes dans la fenêtre, qui satisfont les profils du référentiel skraft-plugin (NFR-001 pour .NET, NFR-002 pour TypeScript et, à partir de la 1.0, NFR-003 pour Java) lors d''un contrôle indépendant réalisé hors de l''usine. Cible : (1) ≥ 70 % sur la fenêtre du 2027-01-26 au 2027-02-24, puis ≥ 85 % sur la fenêtre du 2027-04-26 au 2027-05-25 ; (2) 100 % de l''échantillon de chacune de ces fenêtres.'
+  smart_status: PASS
+- id: BG-004
+  statement: Maîtriser le coût d'IA de chaque livraison.
+  priority: MUST
+  kpi: '(1) Nombre de requêtes vers un modèle émises après l''atteinte d''un budget applicable (FR-058) ; (2) part des livraisons dont le coût est entièrement mesuré (FR-079). Cible : (1) zéro requête ; (2) 100 % des livraisons produites avec un environnement d''exécution d''agents qui reporte les coûts ; toute livraison au coût non mesuré est signalée (FR-051, A-007, DD-044).'
+  smart_status: PASS
+- id: BG-005
+  statement: Atteindre au moins 5 organisations adoptantes actives au 2027-04-26 (1.0), cible provisoire révisée au plus tard le 2027-02-26 à partir des données du MVP.
+  priority: SHOULD
+  kpi: 'Nombre d''organisations adoptantes actives (au moins une intention validée dans le mois), chaque instance qui transmet le signal d''adoption (FR-082) étant comptée comme une organisation (A-012). Cible : ≥ 5 organisations adoptantes actives au 2027-04-26 (cible provisoire, DD-030) ; cible révisée au plus tard le 2027-02-26 (OQ-006).'
+  smart_status: PASS
+- id: BG-006
+  statement: Faire progresser l'usine grâce à sa boucle d'apprentissage.
+  priority: MUST
+  kpi: 'Évolution du taux de validation au premier essai (BG-003) d''une équipe entre son 1er et son 3e mois d''usage, calculée sur au moins 10 livraisons validées ou rejetées par mois ; la progression est attribuée à la boucle d''apprentissage lorsqu''au moins une amélioration approuvée a été appliquée entre le 1er et le 3e mois, la comparaison avant/après par version de processus (FR-063) étant utilisée dès sa disponibilité à la 1.0 et, avant, la date d''application de l''amélioration (FR-062). Cible : Progression d''au moins 10 points de pourcentage au 3e mois.'
+  smart_status: PASS
+partitions:
+- id: mvp
+  title: MVP (2027-01-26)
+  summary: 'Exigences MUST : flux intention (GitHub, Slack, web) → clarification → production par agents isolés → quality gates skraft-plugin (.NET, TypeScript) → démonstration → validation humaine → livraison, avec observabilité, budgets bloquants, première boucle d''apprentissage et multi-équipes.'
+- id: v1
+  title: Version 1.0 (2027-04-26)
+  summary: 'Exigences SHOULD : processus nouveau projet, Java, GitHub Enterprise Server, ASVS niveau 2, tableau de bord opérateur, mesure de l''effet des améliorations, tri par risque et avertissement sur la protection de branche.'
+- id: later
+  title: Après la 1.0
+  summary: Exigences COULD (FR-020, FR-041, FR-055) et éléments hors périmètre 1.0 (WON'T this time), dont Python.
+known_open_items:
+- id: OQ-001
+  summary: Qui sont les relecteurs du BRD ?
+  rationale_for_deferral: Le sponsor relit seul ; d'autres relecteurs seront désignés avant la 1.0.
+  target_phase: Future-Release
+- id: OQ-005
+  summary: Quelles obligations réglementaires ou de gouvernance les adoptants européens attendent-ils ?
+  rationale_for_deferral: Qualification juridique (AI Act, CRA, RGPD) à obtenir auprès d'un conseil avant la 1.0, les obligations principales du CRA ne s'appliquant qu'à partir du 2027-12-11 (DD-042).
+  target_phase: PRD
+- id: OQ-006
+  summary: Quelle cible définitive retenir pour BG-005, et faut-il ajuster la méthode de comptage des organisations (A-012) ?
+  rationale_for_deferral: Révision de la cible provisoire à partir des données du MVP.
+  target_phase: Operations
+- id: OQ-008
+  summary: Quel profil de qualité TypeScript retenir (cartographie cœur et frontières, seuils de mutation et de couverture, contrôles de typage et de lint) ?
+  rationale_for_deferral: Seuil technique relevant de la conception produit (DD-041).
+  target_phase: PRD
+- id: OQ-011
+  summary: Quel profil d'analyse statique de sécurité appliquer au code livré (catégories et seuils de sévérité) ? Les seuils de vulnérabilités des dépendances et d'accessibilité sont fixés par DD-024.
+  rationale_for_deferral: Seuil technique relevant de la conception produit (DD-041).
+  target_phase: PRD
+- id: OQ-014
+  summary: Quelles durées de conservation par défaut pour les journaux détaillés, les prompts, les dossiers de preuves et l'audit ?
+  rationale_for_deferral: Seuil technique relevant de la conception produit (DD-041).
+  target_phase: PRD
+- id: OQ-018
+  summary: Quelle configuration de référence (processeurs, mémoire, stockage, taille de l'application de référence) retenir pour mesurer NFR-008, NFR-010, NFR-011 et NFR-046 ?
+  rationale_for_deferral: Seuil technique relevant de la conception produit (DD-041).
+  target_phase: PRD
+- id: OQ-019
+  summary: Skwad et ses livraisons sont-ils mis à disposition sur le marché au sens du CRA, et quel rôle y joue le projet open source ?
+  rationale_for_deferral: Qualification juridique (AI Act, CRA, RGPD) à obtenir auprès d'un conseil avant la 1.0, les obligations principales du CRA ne s'appliquant qu'à partir du 2027-12-11 (DD-042).
+  target_phase: PRD
+- id: OQ-024
+  summary: Quelle liste ordonnée de MUST rétrograder en SHOULD, et sur quel critère de déclenchement, si le jalon du 2027-01-26 est menacé ?
+  rationale_for_deferral: Liste de repli établie avec la planification des lots du MVP (DD-041).
+  target_phase: Implementation
+- id: RES-001
+  summary: 'FR-079 : ajouter le calcul du nombre de requêtes émises vers un modèle après l''atteinte d''un budget applicable, et un critère d''acceptation pour la part des livraisons au coût entièrement mesuré (constat Govern req-qual-002 et req-qual-004).'
+  rationale_for_deferral: Résidu non bloquant de la revue Govern ; précision de mesure relevant de la conception produit.
+  target_phase: PRD
+- id: RES-002
+  summary: 'FR-104 : définir et enregistrer la « priorité déclarée » d''une intention qui alimente le tri par risque (constat Govern req-qual-003).'
+  rationale_for_deferral: Résidu non bloquant de la revue Govern ; attribut produit à spécifier.
+  target_phase: PRD
+- id: RES-003
+  summary: 'AC-124 (consignation d''une tentative de lecture refusée) va au-delà de FR-029 : compléter le résultat attendu de FR-029 par « toute tentative d''accès refusée est consignée dans le journal de l''exécution », ou rattacher AC-124 à FR-050 (constat Govern req-qual-004).'
+  rationale_for_deferral: Résidu non bloquant de la revue Govern.
+  target_phase: PRD
+- id: RES-004
+  summary: Seuils provisoires de NFR-002, NFR-006, NFR-008, NFR-010, NFR-011, NFR-032 et NFR-046 à fixer avant la planification du MVP (échéance 2026-10-31).
+  rationale_for_deferral: Seuils techniques relevant de la conception produit (DD-041).
+  target_phase: PRD
+- id: RES-005
+  summary: Hypothèses A-003, A-004 et A-006 à A-014 à tester pendant le MVP, dont le recrutement d'adoptants pilotes volontaires avant le MVP (A-014) et la protection de branche en mode fusion par l'équipe (A-013).
+  rationale_for_deferral: Hypothèses validables uniquement par l'usage réel.
+  target_phase: Implementation
+prd_consumer_notes: 'Invariants à préserver : BR-001 à BR-010 (aucun code écrit par un humain, validation humaine avant mise en production, validation indépendante et inaccessible aux agents, échec fermé, budgets bornés), CON-001 à CON-009 et DD-002 (aucun produit d''inspiration cité). Taux de MUST de 67,6 % accepté (DD-028) ; la liste de repli OQ-024 est attendue le 2026-11-15 et le critère de déclenchement DD-047 s''applique. Fixer d''abord les seuils provisoires (RES-004) avant la planification du MVP, puis obtenir la qualification juridique (OQ-005, OQ-019) avant la 1.0. BG-001, BG-003 et BG-006 sont mesurés sur des instances pilotes volontaires (DD-043, A-014) : prévoir leur recrutement avant le MVP. Au MVP, BR-002 en mode fusion par l''équipe repose sur A-013 et FR-089, FR-105 n''arrivant qu''à la 1.0. Le rapport qualité Govern a été produit sur la révision SHA-256 55cdff6c7fab0a58b58d1bf4ccd6a574925ccd58586bfb89c2dbf892c543afdd ; la seule différence avec l''artefact signé est une correction éditoriale du résumé exécutif et de la ligne d''approbation, sans effet sur les exigences. Artefact de recherche interne (non cité dans le BRD) : .copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md.'
