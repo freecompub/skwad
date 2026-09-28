@@ -1,0 +1,372 @@
+schema_version: BRD_STANDARD_FINDINGS_V1
+assessment_id: requirements-quality-BRD-2026-Q3-001-20260928T205000Z
+assessed_at: "2026-09-28T20:50:00Z"
+brd:
+  id: BRD-2026-Q3-001
+  version: "1.0.0"
+  phase: Govern
+  artifact_path: docs/project-planning/skwad-brd.md
+standard:
+  skill_name: requirements-quality
+  skill_version: "1.1"
+mode: plan
+assessment_outcome: plan
+overall_status: CAUTION
+summary_counts:
+  RISK: 0
+  CAUTION: 6
+  COVERED: 22
+  NOT_APPLICABLE: 1
+findings:
+  - finding_id: req-qual-001
+    checklist_item: moscow-must-inflation
+    requirement_id: DD-028
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Exigences fonctionnelles (Functional Requirements) ; Décisions de conception ; Registre des risques"
+      line_range: L338-L338
+    finding: "71 FR sur 105 sont MUST (67,6 %), et 32 NFR sur 48 (66,7 %), au-dessus du repère indicatif d'environ 60 %. L'écart est accepté en connaissance de cause par DD-028. Le critère de déclenchement de la rétrogradation est désormais fixé par DD-047 et repris dans l'atténuation de R-005 (L2632), et la liste ordonnée (OQ-024) est reportée à l'implémentation avec une échéance au 2026-11-15. Constat v0.5.0 req-qual-001 : action REC-9 réalisée, écart toujours présent mais accepté."
+    recommendation: "Conserver DD-028 et DD-047. Faire établir la liste OQ-024 au plus tard le 2026-11-15 avec la planification des lots du MVP, puis appliquer DD-047 à la revue hebdomadaire du 2026-12-15 (moins de 60 % des MUST terminés : rétrogradation dans l'ordre fixé, sur décision DD du sponsor)."
+  - finding_id: req-qual-002
+    checklist_item: smart-business-goal-kpi-measurement-source
+    requirement_id: BG-004
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Objectifs métier (Business Goals) — BG-004 ; Mesure des indicateurs clés"
+      line_range: L219-L228
+    finding: "Le KPI de BG-004 est aligné sur sa cible (DD-044), ce qui lève req-qual-003 de la v0.5.0. En revanche, aucune FR ne calcule le KPI (1), « nombre de requêtes vers un modèle émises après l'atteinte d'un budget applicable » : FR-079 publie la « part des exécutions restées dans leur budget », une autre mesure, et FR-058 empêche ces requêtes par construction, si bien que l'indicateur n'est ni produit ni observable en cas de défaut. Le KPI (2) dépend du 2e indicateur de FR-079, qu'aucun AC ne vérifie (voir req-qual-004)."
+    recommendation: "Préciser la source du KPI (1), par exemple en complétant FR-079 : « … ainsi que le nombre de requêtes vers un modèle émises après l'atteinte d'un budget applicable », ou en indiquant dans BG-004 : « Source de mesure du KPI (1) : chronologie des exécutions (FR-049) et journal d'audit (FR-070), contrôlés par la campagne de tests de suspension (AC-062) ». À défaut, confier ce point au PRD."
+  - finding_id: req-qual-003
+    checklist_item: iso-29148-complete
+    requirement_id: FR-104
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Supervision de la flotte ; Glossaire (Glossary)"
+      line_range: L1052-L1060
+    finding: "Le glossaire (L2743) déduit le « risque d'une décision » de la « priorité déclarée de l'intention », mais aucune FR ni aucun AC ne permet au porteur de déclarer cette priorité depuis GitHub, Slack ou l'interface web (FR-001 à FR-003), et le terme n'est pas défini. Sans cette donnée d'entrée, toutes les décisions valent « moyen », si bien que le tri de FR-104 est sans effet et que la situation initiale d'AC-134 ne peut pas être construite. Il s'agit d'un résidu de REC-8 ; FR-104 est SHOULD (1.0)."
+    recommendation: "Ajouter au glossaire : « Priorité déclarée : niveau (faible, moyen, élevé) fourni par le porteur à la soumission de l'intention, par un libellé GitHub, une option du message Slack ou un champ du formulaire web ». Ajouter aussi une FR SHOULD, par exemple « FR-106 : Skwad doit enregistrer la priorité déclarée d'une intention lorsque le porteur la fournit depuis GitHub, Slack ou l'interface web », avec son AC. À défaut, reporter explicitement ce point au PRD."
+  - finding_id: req-qual-004
+    checklist_item: ac-fr-obligation-alignment
+    requirement_id: FR-079
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Mesure des indicateurs clés ; Critères d'acceptation (Acceptance Criteria)"
+      line_range: L1220-L1228
+    finding: "FR-079 porte deux indicateurs (part des exécutions restées dans leur budget ; part des livraisons dont le coût est entièrement mesuré), mais AC-084 (L2265) ne vérifie que le premier, alors que le second est la source du KPI (2) de BG-004 (MUST). À l'inverse, AC-124 (L1965), rattaché à FR-029, vérifie la consignation d'une tentative d'accès refusée, obligation qui n'apparaît pas dans FR-029 : l'AC va au-delà de son exigence."
+    recommendation: "Ajouter « AC-136 : Étant donné 10 livraisons d'une équipe dans le mois, dont 9 produites avec un environnement d'exécution d'agents qui reporte les coûts, Quand le responsable d'équipe consulte l'indicateur BG-004 dans la page Indicateurs de l'équipe, Alors Skwad affiche 90 % de livraisons au coût entièrement mesuré » (Couvre : FR-079). Compléter le résultat attendu de FR-029 par « toute tentative d'accès refusée est consignée dans le journal de l'exécution », ou rattacher AC-124 à FR-050."
+  - finding_id: req-qual-005
+    checklist_item: govern-status-consistency
+    requirement_id: DD-048
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Résumé exécutif (Executive Summary)"
+      line_range: L43-L43
+    finding: "Le résumé exécutif indique « Le BRD est en revue de gouvernance (Govern) », ce qui contredit le frontmatter (status approved, version 1.0.0), la bannière (L27) et DD-048. Le frontmatter, qui fait autorité, est correct : ce texte descriptif obsolète ne rend pas les métadonnées invalides."
+    recommendation: "Remplacer par « Le BRD est approuvé en version 1.0.0 (DD-048) ; ses exigences sont fondées sur la recherche comparative discover-01. » Toute modification change l'empreinte SHA-256 : la recalculer sur les octets finaux avant d'émettre le transfert et faire reconfirmer l'approbation par le sponsor. Sinon, conserver le texte et le signaler comme historique dans prd_consumer_notes."
+  - finding_id: req-qual-006
+    checklist_item: iso-29148-verifiable
+    requirement_id: NFR-002
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Exigences non fonctionnelles ; Préparation du transfert (Handoff Readiness)"
+      line_range: L1306-L1313
+    finding: "L'action REC-5 est réalisée : NFR-002 porte « Seuil provisoire (OQ-008, DD-041) » et la section Préparation du transfert (L2764 et suivantes) liste NFR-002, NFR-006, NFR-008, NFR-010, NFR-011, NFR-046 et NFR-032, à fixer par le PRD au plus tard le 2026-10-31. Ces sept NFR, dont cinq MUST, ne sont toutefois pas encore vérifiables de bout en bout (profil TypeScript, profil d'analyse statique, configuration de référence, durées de conservation). Ce report est gouverné par DD-041 et ne bloque pas Govern."
+    recommendation: "Inscrire ces sept NFR dans les known_open_items du transfert (phase cible PRD, échéance 2026-10-31). Par cohérence avec NFR-002, qualifier les seuils de NFR-006 et NFR-032 de « provisoires (OQ-011 / OQ-014, DD-041) » lors de la prochaine révision."
+  - finding_id: req-qual-007
+    checklist_item: smart-business-goal-overall
+    requirement_id: BG-001
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Objectifs métier (Business Goals)"
+      line_range: L181-L271
+    finding: "Les six BG passent les cinq attributs SMART : indicateur, référence, cible chiffrée, échéance (absolue ou relative), source de mesure et responsable. Le frontmatter indique pass, la liste SMART est cochée et les remarques du tableau SMART renvoient aux décisions en vigueur (DD-030, DD-032, DD-039, DD-043, DD-044)."
+    recommendation: null
+  - finding_id: req-qual-008
+    checklist_item: smart-business-goal-measurement-population
+    requirement_id: BG-003
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Objectifs métier (Business Goals) ; Hypothèses clés ; Glossaire"
+      line_range: L184-L252
+    finding: "BG-001, BG-003 et BG-006 précisent désormais la population et la collecte (instances pilotes, au moins 30 livraisons par fenêtre, cible atteinte si au moins 60 % des équipes pilotes mesurées l'atteignent), avec DD-043, A-014 et les entrées « Instance pilote » et « Contrôle indépendant sur échantillon » du glossaire. Le KPI (2) de BG-003 devient un contrôle indépendant, hors usine, d'un échantillon de 10 livraisons, et l'attribution de BG-006 utilise FR-063 dès la 1.0. Constat v0.5.0 req-qual-002 levé (REC-1)."
+    recommendation: null
+  - finding_id: req-qual-009
+    checklist_item: threshold-and-reference-consistency
+    requirement_id: A-011
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Objectifs métier — Évaluation SMART ; Hypothèses clés ; Questions ouvertes ; Critères d'acceptation ; Modèles de processus"
+    finding: "Les références obsolètes relevées en v0.5.0 sont corrigées. Les remarques SMART renvoient à DD-039, DD-043 et DD-044. A-011 cite FR-090, OQ-014 cite NFR-032 et NFR-045, et BG-005 décrit un signal « anonyme, limité au contenu de FR-099 ». AC-071 exige 2 s au 95e centile sur 100 démarrages, et le diagramme d'états comporte « En pause » et « Acceptée, en attente de fusion par l'équipe ». Le script de contrôle ne trouve aucun identifiant pendant. Constat v0.5.0 req-qual-004 levé (REC-3) ; le seul résidu textuel figure dans req-qual-005."
+    recommendation: null
+  - finding_id: req-qual-010
+    checklist_item: br-enforcement-consistency
+    requirement_id: BR-002
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Règles métier ; Livraison ; Hypothèses clés"
+      line_range: L286-L290
+    finding: "La condition de configuration dont dépend BR-002 en mode fusion par l'équipe est explicitée : A-013 en fait un prérequis d'adoption, FR-105 (SHOULD, AC-135) avertit le concepteur d'usine, et FR-089 consigne les fusions sans acceptation (DD-046). FR-105 figure dans la liste d'application de BR-002 et dans la matrice BR → FR. Constat v0.5.0 req-qual-005 levé (REC-4)."
+    recommendation: null
+  - finding_id: req-qual-011
+    checklist_item: iso-29148-singular
+    requirement_id: NFR-013
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Exigences non fonctionnelles ; Supervision de la flotte"
+      line_range: L1407-L1422
+    finding: "Les exigences à double jalon sont scindées par DD-045 : NFR-013 (GitHub.com et Slack, MUST) et NFR-047 (GitHub Enterprise Server, SHOULD) ; NFR-029 (ASVS niveau 1, MUST) et NFR-048 (niveau 2, SHOULD) ; NFR-038 limitée à l'orchestrateur, l'hôte unique relevant de NFR-036 ; FR-065 (tri par échéance) et FR-104 (tri par risque). Chaque exigence ne porte plus qu'une priorité et un jalon. Les obligations doubles restantes (FR-028, FR-046) sont vérifiées par des AC distincts ; FR-079 est traitée dans req-qual-004. Constat v0.5.0 req-qual-007 levé (REC-6)."
+    recommendation: null
+  - finding_id: req-qual-012
+    checklist_item: ac-obligation-coverage
+    requirement_id: FR-046
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Critères d'acceptation (Acceptance Criteria)"
+      line_range: L1830-L2290
+    finding: "Les obligations sans condition de réussite relevées en v0.5.0 ont désormais leur AC : AC-121 (rejet sans motif, FR-046), AC-128 (transition conditionnelle, FR-012), AC-129 et AC-130 (transition vers une étape inexistante et modèle indisponible, FR-013), AC-122 (statut et verdict distincts, FR-021), AC-131 et AC-132 (décision depuis GitHub et depuis le web, FR-045), AC-133 (journal consultable après la fin de l'exécution, FR-050), AC-134 (tri par risque, FR-104) et AC-135 (FR-105). Constat v0.5.0 req-qual-008 levé (REC-7)."
+    recommendation: null
+  - finding_id: req-qual-013
+    checklist_item: ac-atomicity
+    requirement_id: AC-029
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Critères d'acceptation (Acceptance Criteria)"
+      line_range: L1879-L1971
+    finding: "Les AC qui enchaînaient deux effets indépendants sont scindés : AC-029 et AC-123 (arrêt, puis notification), AC-030 et AC-124 (lecture refusée, puis consignation), AC-035 et AC-125 (accès refusé, puis entrée d'audit rattachée à FR-070), AC-062, AC-116 et AC-126 (suspension, puis notification de l'opérateur et du porteur), AC-013 et AC-127 (version, puis affichage des types). Constat v0.5.0 req-qual-009 levé (REC-7)."
+    recommendation: null
+  - finding_id: req-qual-014
+    checklist_item: glossary-defined-terms
+    requirement_id: FR-048
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Glossaire (Glossary) ; Exigences non fonctionnelles"
+      line_range: L2683-L2746
+    finding: "Le glossaire définit désormais « Délégué désigné », « Suppléant », « Échéance d'escalade », « Risque d'une décision » et « Motif de rejet » (catégorie configurable complétée d'un texte libre, même motif = même catégorie). FR-048, FR-061, FR-094 et FR-104 y renvoient, et AC-065 emploie « même catégorie de motif de rejet ». NFR-008, NFR-009 et NFR-011 ne contiennent plus « rapidement ». Constat v0.5.0 req-qual-010 levé (REC-8) ; le résidu sur la priorité déclarée fait l'objet de req-qual-003."
+    recommendation: null
+  - finding_id: req-qual-015
+    checklist_item: process-model-consistency
+    requirement_id: FR-023
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Modèles de processus (Process Models)"
+      line_range: L1730-L1828
+    finding: "Le diagramme de flux et le diagramme d'états concordent avec les FR et le glossaire (Statut d'exécution) : l'atteinte du budget mène à « Suspendue », la borne des boucles de correction à « En échec », et l'absence de progrès ou un arrêt à « Arrêtée ». Les états « En pause » (FR-023) et « Acceptée, en attente de fusion par l'équipe » (AC-089) sont présents, et la décision sans réponse boucle sur une relance sans jamais valoir acceptation (BR-004)."
+    recommendation: null
+  - finding_id: req-qual-016
+    checklist_item: con-imposing-source-and-separation
+    requirement_id: CON-006
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Contraintes (Constraints)"
+      line_range: L1671-L1728
+    finding: "Les neuf CON nomment leur source imposante (DD-005, DD-033, DD-034, DD-035, calendrier du sponsor, licences AGPL-3.0 et GPL-3.0-or-later, DD-002, conditions des fournisseurs tiers), leur frontière affectée, leur non-négociabilité et leur catégorie. CON-005 et CON-006 renvoient leurs seuils mesurables à NFR-013 et NFR-014. Aucune CON n'est une FR, une NFR ou une BR déguisée."
+    recommendation: null
+  - finding_id: req-qual-017
+    checklist_item: iso-25010-category-presence
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Exigences non fonctionnelles (Non-Functional Requirements)"
+      line_range: L1291-L1669
+    finding: "Les huit caractéristiques ISO/IEC 25010 comptent chacune au moins une NFR dotée d'une mesure, d'un seuil, d'une condition et d'une méthode de vérification, soit 48 NFR (NFR-001 à NFR-048). Une note distingue les NFR du code livré (NFR-001 à NFR-007 et NFR-039) de celles de Skwad."
+    recommendation: null
+  - finding_id: req-qual-018
+    checklist_item: traceability-fr-ac-coverage
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Matrice de traçabilité — Couverture FR → AC"
+      line_range: L2294-L2404
+    finding: "102 FR sur 105 sont reliées à au moins un AC, soit 97,1 % pour un seuil de 80,0 %. Les trois FR sans AC (FR-020, FR-041, FR-055) sont COULD, marquées « à définir avant planification ». Recalculée, la matrice concorde avec les champs des 105 FR et les champs « Couvre » des 135 AC, dans les deux sens, sans lien pendant."
+    recommendation: null
+  - finding_id: req-qual-019
+    checklist_item: traceability-fr-bg-coverage
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Matrice de traçabilité — Alignement FR → BG"
+      line_range: L2406-L2516
+    finding: "Les 105 FR sont reliées à au moins un BG valide (BG-001 à BG-006), soit 100,0 % pour une cible de 100,0 %, sans dérogation nécessaire. La matrice concorde avec les champs « Objectifs métier » des FR. Les liens isolés vers BG-005 sont justifiés (SH-03, SH-06, A-004, DD-011)."
+    recommendation: null
+  - finding_id: req-qual-020
+    checklist_item: traceability-br-fr
+    requirement_id: BR-001
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Règles métier ; Application BR → FR"
+      line_range: L2518-L2531
+    finding: "Les dix BR portent une catégorie, une justification, une applicabilité et au moins une FR d'application. Les liens concordent dans les deux sens, entre le champ « Règles appliquées » des FR, le champ « FR d'application » des BR et la matrice BR → FR, y compris pour FR-103, FR-104 et FR-105."
+    recommendation: null
+  - finding_id: req-qual-021
+    checklist_item: id-schema-requirement-namespaces
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Ensemble du BRD"
+    finding: "Les identifiants FR-001 à FR-105, AC-001 à AC-135, NFR-001 à NFR-048, CON-001 à CON-009, BR-001 à BR-010 et BG-001 à BG-006 respectent le format PREFIX-### : aucun doublon, aucune lacune, aucune référence pendante. Les familles adjacentes sont cohérentes (DD-001 à DD-048, OQ-001 à OQ-026, A-001 à A-014, R-001 à R-019), et business_goal_ids concorde avec les BG. SH-## est conservé par DD-041 ; les mentions SH-001 et SH-011 n'apparaissent que dans le libellé d'OQ-025, question résolue."
+    recommendation: null
+  - finding_id: req-qual-022
+    checklist_item: dd-002-no-third-party-product
+    requirement_id: DD-002
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Ensemble du BRD"
+    finding: "Aucun produit concurrent ni aucun produit d'inspiration n'est cité : l'analyse de tous les termes à majuscule ne relève aucun nom de produit tiers. N'apparaissent que les intégrations et référentiels autorisés (GitHub, GitHub.com, GitHub Enterprise Server, Slack, GitHub Copilot SDK, Claude Agent SDK, Git, skraft-plugin), des langages et plateformes (.NET, TypeScript, Java, Python, Linux), des standards et réglementations (ISO/IEC, OWASP ASVS, WCAG 2.2, CVSS, OpenTelemetry/OTLP, SPDX, CycloneDX, OIDC, JSON Lines, AI Act, CRA, RGPD), des méthodes (MoSCoW, Mendelow, Gherkin) et l'attribution du modèle (Microsoft HVE-Core)."
+    recommendation: null
+  - finding_id: req-qual-023
+    checklist_item: moscow-timebox-and-wont
+    requirement_id: DD-015
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Décisions de conception ; Hors périmètre de la 1.0"
+      line_range: L1275-L1289
+    finding: "DD-015 rapporte chaque niveau MoSCoW aux jalons de CON-004. La liste WON'T indique l'instance de réexamen (revue de feuille de route qui suit la 1.0, avril 2027) et motive les deux rejets par BR-001 et BR-002."
+    recommendation: null
+  - finding_id: req-qual-024
+    checklist_item: iso-29148-appropriate
+    requirement_id: NFR-028
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Exigences fonctionnelles ; Exigences non fonctionnelles ; Critères d'acceptation"
+    finding: "Les exigences restent au niveau du besoin : les résultats sont exprimés sans mécanisme d'implémentation (« sans action de l'utilisateur », journal non modifiable via l'application, altérations détectées). Les mécanismes cités (OIDC, signature des événements, interface HTTP de complétion, formats d'export) sont des standards d'interopérabilité ou de sécurité recevables dans un BRD."
+    recommendation: null
+  - finding_id: req-qual-025
+    checklist_item: open-questions-governance
+    requirement_id: OQ-001
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Questions ouvertes (Open Questions)"
+      line_range: L2650-L2681
+    finding: "Aucune question n'est au statut Open. Dix-sept sont Resolved et neuf Deferred, chacune avec une justification, un responsable, une date et une phase cible : OQ-005, OQ-008, OQ-011, OQ-014, OQ-018 et OQ-019 (PRD), OQ-024 (Implementation), OQ-006 (Operations) et OQ-001 (Future-Release). Ces questions alimentent les known_open_items du transfert et ne bloquent pas Govern."
+    recommendation: null
+  - finding_id: req-qual-026
+    checklist_item: govern-signoff-recorded
+    requirement_id: DD-048
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Validation (Sign-Off)"
+      line_range: L2748-L2762
+    finding: "L'approbation est enregistrée. Le sponsor Sébastien DEGODEZ a émis la décision APPROVED le 2026-09-28T20:37:38Z (DD-048), en tant qu'unique relecteur jusqu'à la 1.0 (OQ-001 Deferred, Future-Release ; SH-10). Les rôles product owner, responsable technique, responsable qualité et juridique ne sont pas désignés, et cette gouvernance est documentée. Aucune dérogation n'est accordée, ni requise (FR → AC à 97,1 %, FR → BG à 100,0 %, 6 BG sur 6 SMART). L'avertissement du modèle est présent."
+    recommendation: null
+  - finding_id: req-qual-027
+    checklist_item: govern-version-lineage
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Frontmatter ; bannière"
+      line_range: L1-L27
+    finding: "Les métadonnées de version et de lignée sont valides : version 1.0.0 (au moins 1.0.0, éligible au transfert), status approved, last_updated 2026-09-28. lineage.supersedes et lineage.superseded_by sont vides, ce qui est valide pour un BRD initial, et last_brd_id vaut null. Le préfixe des exigences et le seuil fr_to_ac_coverage_threshold_pct (80.0) sont déclarés. Le texte obsolète du résumé exécutif est traité dans req-qual-005."
+    recommendation: null
+  - finding_id: req-qual-028
+    checklist_item: govern-handoff-readiness
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Préparation du transfert (Handoff Readiness) ; Dispositions des constats de recherche"
+      line_range: L2764-L2783
+    finding: "La section de préparation du transfert liste les seuils provisoires à fixer par le PRD, les questions reportées par phase cible, les hypothèses non testées et l'état de l'approbation. Elle renvoie l'empreinte SHA-256, les comptes, les couvertures et la référence du rapport Govern au fichier .copilot-tracking/brd-sessions/skwad.handoff.yml, pour éviter une empreinte autoréférente. Les 59 dispositions de recherche sont confirmées au 2026-09-28 (L2560), soit 45 Incorporated, 5 Revised, 6 Deferred, 2 Rejected et 1 Retained-assumption, décompte vérifié. Avertissement v0.5.0 WARN-004 levé."
+    recommendation: null
+  - finding_id: req-qual-029
+    checklist_item: outcome-hypothesis-provenance
+    status: NOT_APPLICABLE
+    severity: N/A
+    location:
+      section: "Provenance de l'hypothèse de résultat (Outcome Hypothesis Provenance)"
+      line_range: L273-L275
+    finding: "Aucun transfert OUTCOME_HYPOTHESIS_TO_BRD_HANDOFF_V1 n'a été fourni ; le BRD le déclare explicitement."
+    recommendation: null
+iso_29148_attributes:
+  necessary: 2
+  appropriate: 3
+  unambiguous: 2
+  complete: 2
+  singular: 2
+  feasible: 3
+  verifiable: 2
+  correct: 3
+  conforming: 2
+iso_25010_categories:
+  functional_suitability: true
+  performance_efficiency: true
+  compatibility: true
+  usability: true
+  reliability: true
+  security: true
+  maintainability: true
+  portability: true
+smart_business_goals:
+  - goal_id: BG-001
+    statement: "Réduire de 50 % le délai médian entre l'expression d'une intention et la mise en production, par rapport au processus actuel de chaque équipe adoptante."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: BG-002
+    statement: "Garantir que 100 % du code livré par l'usine est produit par des agents, sans ligne écrite ni modifiée par un humain."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: BG-003
+    statement: "Atteindre un taux de validation au premier essai d'au moins 70 % sur les livraisons des 30 jours qui suivent le MVP, puis d'au moins 85 % sur les livraisons des 30 jours qui suivent la 1.0, avec 100 % d'un échantillon de livraisons conformes au référentiel skraft-plugin lors d'un contrôle indépendant."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: BG-004
+    statement: "Maîtriser le coût d'IA de chaque livraison."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: BG-005
+    statement: "Atteindre au moins 5 organisations adoptantes actives au 2027-04-26 (1.0), cible provisoire révisée au plus tard le 2027-02-26 à partir des données du MVP."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: BG-006
+    statement: "Faire progresser l'usine grâce à sa boucle d'apprentissage."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+fr_ac_coverage:
+  fr_total: 105
+  fr_with_ac: 102
+  coverage_pct: 97.1
+notes: "Revue Govern en lecture seule de BRD-2026-Q3-001 v1.0.0 (SHA-256 55cdff6c7fab0a58b58d1bf4ccd6a574925ccd58586bfb89c2dbf892c543afdd, vérifié ; 2 803 lignes lues intégralement). Le BRD est rédigé en français (DD-001) et le fond a été évalué sans pénalité de langue. Rubrique appliquée : rubrique consolidée brd-author du skill requirements-author (spec_version 1.1), sous le nom requirements-quality comme lors des revues précédentes. Inventaire recalculé par script : 105 FR (71 MUST, 30 SHOULD, 4 COULD), 135 AC, 48 NFR (32 MUST, 16 SHOULD), 9 CON, 10 BR, 6 BG, 48 DD, 26 OQ (0 Open, 9 Deferred, 17 Resolved), 14 A, 19 R et 11 SH, sans doublon ni lacune ni référence pendante. Les valeurs déclarées par le BRD sont confirmées : 97,1 % FR → AC, 100,0 % FR → BG et 67,6 % de MUST. Les notes ISO 29148 sont des notes représentatives au niveau du BRD. Par rapport à la v0.5.0, feasible passe à 3 (compromis DD-028 documenté, risque résiduel R-005 doté du déclencheur DD-047 et d'un responsable) et correct passe à 3 (confirmation du sponsor par DD-048). Necessary reste à 2, car les besoins des adoptants ne sont étayés que par discover-01. Unambiguous et verifiable restent à 2 à cause des seuils provisoires DD-041 et des résidus req-qual-002 à req-qual-004. Les quatre attributs essentiels sont au moins à 2. Suivi de la revue Define v0.5.0 : les constats CAUTION REC-1 à REC-9 sont levés, REC-2, REC-5 et REC-8 avec un résidu mineur (req-qual-002, req-qual-004, req-qual-006, req-qual-003), et REC-9 avec un écart de MUST accepté (req-qual-001). Aucun constat RISK. Aucun fichier du dépôt skwad n'a été modifié."
