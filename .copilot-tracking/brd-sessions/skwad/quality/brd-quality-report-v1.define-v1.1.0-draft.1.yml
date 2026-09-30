@@ -1,0 +1,258 @@
+schema_version: BRD_QUALITY_REPORT_V1
+report_id: BRD-2026-Q3-001-quality-20260929T205513Z
+generated_at: "2026-09-29T20:55:13Z"
+brd:
+  id: BRD-2026-Q3-001
+  version: "1.1.0-draft.1"
+  phase: Define
+  artifact_path: docs/project-planning/skwad-brd.md
+overall_status: FAIL
+decision_thresholds:
+  iso_29148_core_min_score: 2
+  fr_to_ac_min_pct: 80.0
+  fr_to_bg_target_pct: 100.0
+gate_decisions:
+  define_exit: BLOCKED
+  govern_exit: NOT_EVALUATED
+summary_counts:
+  RISK: 1
+  CAUTION: 18
+  COVERED: 16
+  NOT_APPLICABLE: 1
+severity_breakdown:
+  CRITICAL: 0
+  HIGH: 1
+  MEDIUM: 5
+  LOW: 13
+standards_assessed:
+  - skill_name: requirements-quality
+    skill_version: "1.1"
+    overall_status: RISK
+    findings_ref: .copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.define-v1.1.0-draft.1.yml
+    findings_count: 36
+category_summaries:
+  iso_29148:
+    average_score: 1.89
+    weakest_attribute: unambiguous
+    weakest_attribute_score: 1
+  iso_25010:
+    covered_categories: 8
+    missing_categories: []
+  smart:
+    goals_total: 6
+    goals_passing: 6
+    pass_rate_pct: 100.0
+  fr_ac_coverage:
+    fr_total: 135
+    fr_with_ac: 132
+    coverage_pct: 97.8
+    threshold_pct: 80.0
+  fr_bg_coverage:
+    fr_total: 135
+    fr_with_bg: 135
+    bg_total: 6
+    coverage_pct: 100.0
+    target_pct: 100.0
+    waiver_required: false
+top_findings:
+  - finding_id: req-qual-001
+    standard: requirements-quality
+    severity: HIGH
+    status: RISK
+    location:
+      section: "Exigences fonctionnelles — Processus enchaînés et livrables non-code ; Livraison ; Décisions de conception (DD-037, DD-046, DD-051)"
+      line_range: L1120-L1128
+    finding: "FR-120 (fusion par le porteur = acceptation) contredit FR-089 (MUST), AC-097 et DD-037, qui consignent comme « fusion sans acceptation » toute fusion antérieure à l'acceptation enregistrée, et n'est opérable que si la protection de branche n'exige pas le statut FR-103, configuration que DD-046 et FR-105 déclarent incompatible avec BR-002. FR-120 n'impose aucune condition sur la révision fusionnée et ne cite pas BR-013 : une révision non vérifiée pourrait être enregistrée comme acceptée."
+    recommendation: "Réconcilier par une DD : de préférence, acceptation par l'approbation de la demande de fusion par le porteur ou un délégué (symétrique de FR-119), qui fait passer le statut FR-103 en succès ; sinon, limiter FR-120 à la révision prête à valider sur une branche cible inchangée, ajouter BR-013, et amender FR-089, AC-097 et DD-037."
+  - finding_id: req-qual-002
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Exigences fonctionnelles — Livraison ; Processus enchaînés et livrables non-code"
+      line_range: L969-L977
+    finding: "FR-109 et FR-116 regroupent des comportements testables indépendamment (singular = 1, attribut essentiel), vérifiés par un AC composé (AC-139) ou partiel (AC-147) ; FR-111, FR-122 et FR-130 logent une obligation supplémentaire dans leur seul résultat attendu."
+    recommendation: "Scinder FR-109 (intégration de l'évolution ; nouveau cycle de vérification et nouvelle validation) et FR-116 (contrôles déterministes ; revue par un agent distinct avec rapport), chacune avec son AC, et remonter les obligations de FR-111, FR-122 et FR-130 dans leur énoncé ou dans des FR séparées."
+  - finding_id: req-qual-003
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Critères d'acceptation — Observabilité ; Livraison ; Exigences fonctionnelles — Observabilité"
+      line_range: L2573-L2575
+    finding: "AC-056 (« non mesuré » dès que l'environnement ne reporte pas le coût) contredit AC-141 (« estimé » avec tokens et barème) et FR-051 révisée, dont le résultat attendu n'a pas été mis à jour ; AC-047 (fusion de toute livraison acceptée) contredit AC-138."
+    recommendation: "Restreindre AC-056 au cas où ni volume ni barème ne sont disponibles, compléter le résultat attendu de FR-051 par le coût « estimé », et ajouter à AC-047 la condition « révision et branche cible inchangées »."
+  - finding_id: req-qual-004
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Processus enchaînés et livrables non-code ; Livraison ; Résumé exécutif ; Éléments établis ; Décisions de conception ; Modèles de processus"
+      line_range: L1062-L1074
+    finding: "L'exception « sans démonstration » des livrables documentaires n'est énoncée que dans FR-114 : FR-043, FR-087 (MUST), FR-035, DD-006, le résumé exécutif, l'élément établi « Périmètre de livraison » et le diagramme d'états imposent toujours une démonstration, ce qui, à la lettre, empêche de valider un livrable documentaire. BR-001 ne dit pas si un humain peut modifier un livrable documentaire."
+    recommendation: "Restreindre FR-043, FR-087 et FR-035 aux livraisons de code, mettre à jour DD-006, le résumé exécutif, l'élément établi et le diagramme d'états, et trancher dans BR-001 ou DD-050 la modification humaine d'un livrable documentaire."
+  - finding_id: req-qual-005
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Règles métier ; Livraison ; Processus enchaînés et livrables non-code"
+      line_range: L350-L354
+    finding: "BR-013 s'applique « toujours », mais FR-108 et FR-109 ne valent qu'en mode fusion par l'usine et FR-110 ne couvre que les nouvelles révisions poussées : en mode fusion par l'équipe, l'évolution de la branche cible après l'acceptation n'est ni détectée ni invalidante. FR-115 démarre le processus suivant dès l'acceptation, que FR-109 peut ensuite invalider."
+    recommendation: "Ajouter une FR MUST qui repasse le statut FR-103 en échec lorsque la branche cible évolue après l'acceptation (ou exiger une branche à jour dans A-013), et faire démarrer le processus suivant de FR-115 à l'intégration du livrable accepté."
+  - finding_id: req-qual-006
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Exigences non fonctionnelles — Sécurité"
+      line_range: L1837-L1843
+    finding: "NFR-050 réserve l'accès aux démonstrations aux personnes habilitées, mais admet un lien « de durée limitée » (non quantifiée) utilisable par quiconque le détient et une exception d'exposition publique : le seuil « zéro accès non habilité » n'est pas vérifiable (unambiguous = 1, attribut essentiel), et FR-043 parle toujours d'un accès « par un lien »."
+    recommendation: "Scinder NFR-050 en deux cas mesurables (authentification nominative sur l'hôte Skwad ; lien nominatif ou signé d'au plus N heures, révoqué à la destruction, sur l'infrastructure de l'équipe), porter l'exposition publique par une FR explicite et aligner FR-043."
+  - finding_id: req-qual-007
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Règles métier ; Validation automatisée ; Boucle d'apprentissage ; Hors périmètre de la 1.0"
+      line_range: L355-L359
+    finding: "BR-014 et la ligne WON'T F52 excluent toute exécution planifiée sans intention humaine, alors que FR-125 (contrôles négatifs périodiques) et FR-126 (corpus rejoué) s'exécutent sans intention et hors budget ; FR-021 ne cite pas BR-014."
+    recommendation: "Préciser que FR-125 et FR-126 ne sont pas des exécutions de production, les borner par un budget (BR-007) et ajouter BR-014 aux règles appliquées de FR-021."
+  - finding_id: req-qual-008
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Décisions de conception (DD-003, DD-016, DD-050) ; Processus enchaînés et livrables non-code ; Modèles de processus"
+      line_range: L146-L180
+    finding: "FR-115 permet d'enchaîner une spécification validée et une production de code, soit en SHOULD (1.0) l'approbation de spécification que DD-016 et FR-010 réservent à une option COULD après la 1.0, alors que DD-050 déclare DD-016 inchangée."
+    recommendation: "Trancher par une DD : interdire qu'un processus enchaîné démarre une production de code (nouvelle intention requise, BR-014), ou réviser DD-016 et FR-010 ; compléter le texte du processus cible sur les validations par livrable."
+  - finding_id: req-qual-009
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Processus enchaînés et livrables non-code ; Règles métier ; Glossaire ; Critères d'acceptation"
+      line_range: L1093-L1110
+    finding: "« L'outil de suivi du projet » n'est ni défini ni rattaché au projet (FR-068, CON-005), « personne habilitée » (BR-011, FR-133) n'est pas défini, et AC-156 admet plusieurs lectures."
+    recommendation: "Définir l'outil de suivi au glossaire (issues du dépôt GitHub rattaché) ou par une CON, remplacer « personne habilitée » par « porteur ou délégué désigné (FR-048) » et réécrire AC-156."
+  - finding_id: req-qual-010
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Exigences fonctionnelles — Livraison ; Questions ouvertes ; Hypothèses clés"
+      line_range: L924-L941
+    finding: "FR-106 ne traite ni l'absence de vérification d'intégration continue de l'équipe (A-015) ni le délai maximal d'attente (OQ-029) ; FR-107 suppose un résultat sur la révision d'origine et FR-109 ne borne pas les nouvelles validations (R-021, OQ-028)."
+    recommendation: "Compléter FR-106 (absence de vérification signalée, dépassement du délai OQ-029 signalé au concepteur d'usine), préciser la source du résultat de référence de FR-107 et plafonner les nouvelles validations de FR-109."
+recommendations:
+  - id: REC-1
+    priority: P1
+    target_section: "Processus enchaînés et livrables non-code (FR-120) ; Livraison (FR-089, FR-103, FR-105) ; Décisions de conception (DD-037, DD-046, DD-051) ; Critères d'acceptation (AC-097, AC-151, AC-152)"
+    action: "Prendre une décision DD qui réconcilie l'acceptation par fusion avec BR-002, BR-005 et BR-013. Option recommandée : « FR-120 : En mode fusion par l'équipe, Skwad doit enregistrer comme acceptation d'un livrable l'approbation de sa demande de fusion par le porteur ou un délégué désigné, portant sur la révision déclarée prête à valider ; le statut de validation humaine (FR-103) passe alors en succès et la fusion suit », avec BR-013 dans ses règles appliquées et AC-151 réécrit en conséquence. Si la fusion reste l'acte d'acceptation : limiter FR-120 à la révision prête à valider sur une branche cible inchangée, amender FR-089 (« … réalisée avant l'enregistrement de l'acceptation, hors fusion enregistrée comme acceptation par FR-120 »), AC-097 (« un membre de l'équipe qui n'est ni le porteur ni un délégué désigné ») et DD-037, et documenter l'articulation avec la protection de branche (FR-103, FR-105, A-013)."
+    related_finding_ids:
+      - req-qual-001
+  - id: REC-2
+    priority: P2
+    target_section: "Exigences fonctionnelles — Livraison ; Processus enchaînés et livrables non-code ; Gouvernance des coûts ; Fournisseurs ; Validation automatisée ; Critères d'acceptation"
+    action: "Scinder FR-109 en « intégrer l'évolution de la branche cible à la livraison sans intervention humaine sur le code » et « soumettre la révision mise à jour au cycle complet de vérification (FR-031, FR-106, FR-087, FR-043) puis à une nouvelle validation, l'acceptation précédente étant invalidée (BR-013) » ; scinder FR-116 en « contrôles déterministes déclarés » et « revue par un agent distinct de l'agent rédacteur (FR-035), rapport joint ». Remonter les obligations de FR-111 (budgets appliqués au coût estimé), FR-122 (restriction d'un processus actif) et FR-130 (transmission des contraintes). Ajouter un AC par obligation non couverte (FR-111, FR-112, FR-113, FR-116, FR-120 pour un délégué, FR-122, FR-130, valeur attendue pour FR-131), scinder AC-139, AC-145, AC-150, AC-152, AC-153, AC-165 et AC-166, et régler le résidu AC-124 / FR-029."
+    related_finding_ids:
+      - req-qual-002
+      - req-qual-011
+      - req-qual-012
+  - id: REC-3
+    priority: P2
+    target_section: "Critères d'acceptation — Observabilité ; Livraison ; Exigences fonctionnelles — Observabilité"
+    action: "Réécrire AC-056 : « Étant donné une étape dont l'environnement d'exécution d'agents ne reporte pas le coût et pour laquelle ni volume consommé ni barème ne sont disponibles, Quand un utilisateur consulte cette étape, Alors son coût est affiché « non mesuré » et non comme nul ». Mettre à jour le résultat attendu de FR-051 (« coûts estimés signalés « estimé », coûts ni reportés ni estimables signalés « non mesuré » »). Ajouter à la situation initiale d'AC-047 « dont la révision et la branche cible sont inchangées depuis la validation automatisée »."
+    related_finding_ids:
+      - req-qual-003
+  - id: REC-4
+    priority: P2
+    target_section: "Livraison (FR-035, FR-043, FR-087) ; Décisions de conception (DD-006, DD-050) ; Règles métier (BR-001) ; Résumé exécutif ; Éléments établis ; Modèles de processus"
+    action: "Ajouter aux énoncés de FR-043, FR-087 et FR-035 « … pour chaque livraison de code ; les livrables documentaires relèvent de FR-114 et FR-116 », mettre à jour DD-006, le résumé exécutif et l'élément établi « Périmètre de livraison » (livrables non-code, DD-050). Trancher dans BR-001 ou DD-050 la modification humaine d'un livrable documentaire. Dans le diagramme d'états, ajouter « AttenteFusion → EnVerification : nouvelle révision poussée (FR-110) », « EnVerification → Suspendue : budget atteint ou coût non mesurable », « Suspendue → EnProduction : budget relevé ou barème configuré », adapter la transition vers « Prête à valider » aux livrables documentaires, puis ajouter la transition issue de REC-1."
+    related_finding_ids:
+      - req-qual-004
+      - req-qual-017
+  - id: REC-5
+    priority: P2
+    target_section: "Règles métier (BR-013) ; Livraison ; Processus enchaînés et livrables non-code (FR-115) ; Hypothèses clés (A-013)"
+    action: "Ajouter une FR MUST : « En mode fusion par l'équipe, l'usine doit repasser en échec le statut de validation humaine (FR-103) lorsque la branche cible évolue après l'acceptation, jusqu'à une nouvelle validation de la révision mise à jour », ou inscrire dans A-013 une protection de branche exigeant une branche à jour, contrôlée par FR-105. Modifier le déclencheur de FR-115 : « Intégration, dans la branche cible, du livrable accepté d'un processus enchaîné »."
+    related_finding_ids:
+      - req-qual-005
+  - id: REC-6
+    priority: P2
+    target_section: "Exigences non fonctionnelles — Sécurité (NFR-050) ; Livraison (FR-043)"
+    action: "Réécrire NFR-050 : Seuil « zéro accès réussi sans authentification nominative du porteur, d'un délégué désigné ou d'un membre habilité du projet » (hôte Skwad) et « lien nominatif, ou lien signé valable au plus N heures, révoqué à la destruction de la démonstration (NFR-012) » (infrastructure de l'équipe, FR-086), N étant fixé ou reporté au PRD par une nouvelle OQ. Porter l'exposition publique par une FR distincte (décision attribuée et consignée du concepteur d'usine) et remplacer dans FR-043 « accessible au porteur par un lien » par « accessible selon NFR-050 »."
+    related_finding_ids:
+      - req-qual-006
+  - id: REC-7
+    priority: P3
+    target_section: "Règles métier (BR-014) ; Validation automatisée (FR-125) ; Boucle d'apprentissage (FR-126) ; Décisions de conception (DD-016, DD-050) ; Modèles de processus"
+    action: "Préciser dans BR-014 ou au glossaire que les contrôles négatifs et les évaluations sur corpus rejoué ne sont pas des exécutions de production et qu'ils sont bornés par un budget du processus (BR-007 ajoutée à FR-125 et FR-126) ; ajouter BR-014 aux règles de FR-021. Trancher par une DD si un processus enchaîné peut démarrer une production de code ; sinon réviser DD-016 et FR-010. Compléter le texte du processus cible : « dans un processus enchaîné, le porteur valide chaque livrable (DD-050) »."
+    related_finding_ids:
+      - req-qual-007
+      - req-qual-008
+  - id: REC-8
+    priority: P3
+    target_section: "Glossaire ; Processus enchaînés et livrables non-code ; Livraison (FR-106, FR-107, FR-109) ; Critères d'acceptation (AC-156)"
+    action: "Définir « Outil de suivi du projet » (issues du dépôt GitHub rattaché, FR-068) ou déclarer l'intégration par une CON ; remplacer « personne habilitée » par « porteur de l'intention ou délégué désigné (FR-048) » ; réécrire AC-156. Compléter FR-106 par le cas sans vérification de l'équipe et le signalement au-delà du délai OQ-029, préciser dans FR-107 la source du résultat sur la révision d'origine et plafonner les nouvelles validations de FR-109."
+    related_finding_ids:
+      - req-qual-009
+      - req-qual-010
+  - id: REC-9
+    priority: P3
+    target_section: "Décisions de conception (DD-055) ; Registre des risques (R-005) ; Questions ouvertes (OQ-024)"
+    action: "Compléter DD-055 par les 2 NFR MUST ajoutées (NFR-050, NFR-051 ; 34 NFR MUST sur 52, 65,4 %), réévaluer la probabilité de R-005 et préciser dans OQ-024 l'éligibilité des nouvelles MUST à la rétrogradation DD-047."
+    related_finding_ids:
+      - req-qual-013
+  - id: REC-10
+    priority: P3
+    target_section: "Objectifs métier (BG-004) ; Mesure des indicateurs clés (FR-079) ; Supervision de la flotte (FR-104) ; Glossaire ; Exigences non fonctionnelles (NFR-006, NFR-032)"
+    action: "Solder les résidus v1.0.0 sous de nouveaux identifiants : préciser que le coût estimé n'est pas « entièrement mesuré » et ajouter l'AC du 2e indicateur de FR-079 (AC-169) ainsi que la source du KPI (1) de BG-004 ; définir « Priorité déclarée » et ajouter FR-136 avec son AC, ou reporter au PRD ; qualifier NFR-006 et NFR-032 de provisoires et inscrire les sept NFR provisoires dans les known_open_items du transfert 1.1.0."
+    related_finding_ids:
+      - req-qual-014
+      - req-qual-015
+      - req-qual-016
+  - id: REC-11
+    priority: P3
+    target_section: "Artefact de recherche discover-01 (Correctifs) ; Décisions de conception (DD-049, DD-056) ; Dispositions (F61) ; Frontmatter"
+    action: "Corriger C32 dans discover-01 (« dans une solution … ; pas une pratique commune (C82) ») et l'ajouter aux listes de DD-056 et F61. Consigner dans DD-049 la convention de pré-version (-draft.N jusqu'à l'approbation, aucun transfert sur une pré-version) et passer en 1.1.0 (ou 2.0.0) sans suffixe, au statut approved, à la sortie Govern."
+    related_finding_ids:
+      - req-qual-018
+      - req-qual-019
+warnings:
+  - id: WARN-001
+    severity: WARNING
+    message: "govern_exit vaut NOT_EVALUATED en application de la règle 7 du contrat (phase Define). Évaluée à titre indicatif, la préparation Govern serait BLOQUÉE : constat RISK req-qual-001 ; attributs essentiels unambiguous (NFR-050) et singular (FR-109, FR-116) sous 2 ; approbation du sponsor de la révision 1.1.0 non enregistrée ; version 1.1.0-draft.1 non éligible au transfert (1.0.0 ou plus, sans pré-version). Les couvertures (97,8 % et 100,0 %), les 6 BG SMART et les 8 catégories ISO/IEC 25010 ne requièrent aucune dérogation."
+    related_finding_ids:
+      - req-qual-001
+      - req-qual-002
+      - req-qual-006
+      - req-qual-019
+      - req-qual-035
+  - id: WARN-002
+    severity: ADVISORY
+    message: "Charge du MVP : 82 FR MUST (60,7 %) et 34 NFR MUST (65,4 %), soit 11 FR et 2 NFR MUST de plus qu'en 1.0.0 pour un calendrier inchangé (CON-004, DD-013). Le risque reste porté par R-005 (probabilité non réévaluée), R-011, R-016 et désormais R-020 ; le déclencheur DD-047 et la liste OQ-024 (2026-11-15) s'appliquent."
+    related_finding_ids:
+      - req-qual-013
+  - id: WARN-003
+    severity: INFO
+    message: "Les résidus de la revue Govern v1.0.0 (req-qual-002, req-qual-003, req-qual-004 et req-qual-006 de la v1.0.0) ne sont pas traités par la révision, et les identifiants FR-106 et AC-136 alors proposés sont désormais attribués à d'autres exigences : les nouvelles exigences correspondantes doivent recevoir de nouveaux identifiants (par exemple FR-136, AC-169)."
+    related_finding_ids:
+      - req-qual-011
+      - req-qual-014
+      - req-qual-015
+      - req-qual-016
+  - id: WARN-004
+    severity: INFO
+    message: "Le sponsor reste l'unique relecteur jusqu'à la 1.0 (OQ-001). FR-106 à FR-110 (MUST) reposent sur A-015 (partiellement étayée) et A-013 ; FR-121 et FR-122 sur A-016 (non testée) ; FR-111 sur l'exactitude du barème (R-023). Les nouvelles exigences s'appuient sur verify-01 (C79 à C96), dont C95 est une inférence d'analyste."
+    related_finding_ids:
+      - req-qual-010
+      - req-qual-033
+  - id: WARN-005
+    severity: INFO
+    message: "Pour le futur transfert 1.1.0, le BRD Builder devra recalculer l'empreinte SHA-256 sur les octets approuvés (révision relue : ee03fda4d1d345cdac473864f703ab2a93d26f1d2053b23a871a96cdd7ea8f96), reporter les comptes (135 FR, 52 NFR, 14 BR, 9 CON, 168 AC, 6 BG), les couvertures, et les 12 questions Deferred dans les known_open_items : OQ-005 et OQ-019 (PRD, 2027-03-26), OQ-008, OQ-011, OQ-014, OQ-018, OQ-027 et OQ-029 (PRD, 2026-10-31), OQ-024 (Implementation, 2026-11-15), OQ-006 et OQ-028 (Operations, 2027-02-26), OQ-001 (Future-Release, 2027-04-26)."
+    related_finding_ids:
+      - req-qual-032
+      - req-qual-035
+notes: "Rapport émis dans la même invocation que BRD_STANDARD_FINDINGS_V1 (assessment_id requirements-quality-BRD-2026-Q3-001-20260929T205513Z), persisté dans .copilot-tracking/brd-sessions/skwad/quality/. Révision relue : SHA-256 ee03fda4d1d345cdac473864f703ab2a93d26f1d2053b23a871a96cdd7ea8f96, identique à l'empreinte transmise. Verdict FAIL pour trois motifs indépendants, tous corrigibles en une passe de rédaction : un constat RISK (req-qual-001, FR-120 contre FR-089, FR-103, DD-037, DD-046 et BR-013) ; l'attribut essentiel unambiguous à 1 (NFR-050) ; l'attribut essentiel singular à 1 (FR-109, FR-116). define_exit vaut donc BLOCKED (règle 4) et govern_exit NOT_EVALUATED (règle 7, phase Define), la préparation Govern étant évaluée à titre indicatif dans WARN-001. Les autres seuils sont respectés : FR → AC 97,8 % pour 80,0 %, FR → BG 100,0 % pour 100,0 % sans dérogation, 6 BG sur 6 SMART, 8 catégories ISO/IEC 25010 sur 8. Les chiffres déclarés par le BRD (135 FR, 97,8 %, 100,0 %, 82 MUST, 48 SHOULD, 5 COULD, 60,7 %) sont exacts ; DD-055 et R-005 concordent. Le contexte métier réécrit concorde avec C79 à C89 et respecte DD-002 ; seule la preuve C32 de discover-01 reste à corriger. Le frontmatter (1.1.0-draft.1, draft) est valide pour une révision, sous réserve de la convention à consigner (req-qual-019). Aucun autre fichier du dépôt n'a été modifié."

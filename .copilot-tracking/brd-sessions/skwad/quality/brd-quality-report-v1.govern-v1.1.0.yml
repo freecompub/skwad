@@ -1,0 +1,147 @@
+schema_version: BRD_QUALITY_REPORT_V1
+report_id: BRD-2026-Q3-001-quality-20260930T112026Z
+generated_at: "2026-09-30T11:20:26Z"
+brd:
+  id: BRD-2026-Q3-001
+  version: "1.1.0-draft.3"
+  phase: Govern
+  artifact_path: docs/project-planning/skwad-brd.md
+overall_status: NEEDS_REVIEW
+decision_thresholds:
+  iso_29148_core_min_score: 2
+  fr_to_ac_min_pct: 80.0
+  fr_to_bg_target_pct: 100.0
+gate_decisions:
+  define_exit: APPROVED_WITH_COMMENTS
+  govern_exit: APPROVED_WITH_COMMENTS
+summary_counts:
+  RISK: 0
+  CAUTION: 4
+  COVERED: 40
+  NOT_APPLICABLE: 1
+severity_breakdown:
+  CRITICAL: 0
+  HIGH: 0
+  MEDIUM: 0
+  LOW: 4
+standards_assessed:
+  - skill_name: requirements-quality
+    skill_version: "1.1"
+    overall_status: CAUTION
+    findings_ref: .copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.govern-v1.1.0.yml
+    findings_count: 45
+category_summaries:
+  iso_29148:
+    average_score: 2.11
+    weakest_attribute: necessary
+    weakest_attribute_score: 2
+  iso_25010:
+    covered_categories: 8
+    missing_categories: []
+  smart:
+    goals_total: 6
+    goals_passing: 6
+    pass_rate_pct: 100.0
+  fr_ac_coverage:
+    fr_total: 142
+    fr_with_ac: 139
+    coverage_pct: 97.9
+    threshold_pct: 80.0
+  fr_bg_coverage:
+    fr_total: 142
+    fr_with_bg: 142
+    bg_total: 6
+    coverage_pct: 100.0
+    target_pct: 100.0
+    waiver_required: false
+top_findings:
+  - finding_id: req-qual-019
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Frontmatter ; bannière ; Décisions de conception (DD-049, DD-058) ; Métadonnées du document"
+      line_range: L1-L27
+    finding: "Les métadonnées n'ont pas suivi la draft.3 du 2026-09-30 : last_updated et la bannière restent au 2026-09-29, DD-058 est datée et titrée du 2026-09-29 sans citer FR-117, FR-118, FR-119 ni FR-141 dans ses IDs liés, et DD-049 annonce le statut « draft » jusqu'à l'approbation alors que le frontmatter porte « in-review »."
+    recommendation: "À la signature : dates actualisées, DD-058 titrée « revues Define des 2026-09-29 et 2026-09-30 » avec IDs liés complétés, DD-049 mentionnant l'étape « in-review », entrée draft.3 datée dans l'historique."
+  - finding_id: req-qual-043
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Livraison (FR-103, FR-109, FR-141) ; Critères : livraison (AC-089, AC-119, AC-139)"
+      line_range: L1007-L1015
+    finding: "Introduit par la draft.3 : le résultat de FR-103, AC-089 et AC-119 n'intègrent pas la condition de FR-141 à l'acceptation (branche cible inchangée depuis la validation automatisée) et contredisent AC-189 si la branche a évolué ; AC-139 ne couvre la mise à jour de FR-109 que pour une livraison acceptée."
+    recommendation: "Compléter FR-103 (« puis en succès, sous réserve de FR-141 »), ajouter la précondition de branche cible inchangée au « Étant donné » d'AC-089 et d'AC-119, élargir AC-139 à une livraison prête à valider ou acceptée."
+  - finding_id: req-qual-044
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Processus enchaînés (FR-117, FR-118) ; Critères : processus enchaînés ; Glossaire"
+      line_range: L1158-L1175
+    finding: "Aucun AC ne vérifie qu'un plan accepté mais non intégré, ou fusionné sans acceptation, ne crée aucun élément (nouveau déclencheur de FR-118) ; AC-196 a un « Quand » d'état, et le glossaire « Plan d'éléments de suivi » dit encore « avant son acceptation »."
+    recommendation: "Ajouter deux AC pour FR-118 (plan accepté non intégré ; plan fusionné sans acceptation), reformuler le « Quand » d'AC-196 et aligner la définition du glossaire sur « acceptation et intégration »."
+  - finding_id: req-qual-045
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Dispositions des constats de recherche (F64)"
+      line_range: L3336-L3336
+    finding: "F64 décrit encore des processus « enchaînés sur l'acceptation » avec « BR-001 et DD-016 inchangés », contrairement à FR-115 (intégration du livrable accepté, DD-051) et à BR-001 étendue par DD-057 ; résidu préexistant non relevé en draft.2."
+    recommendation: "Reformuler la cible de F64 : « enchaînés sur l'intégration du livrable accepté ; BR-001 étendue aux livrables documentaires (DD-057), DD-016 inchangée »."
+recommendations:
+  - id: REC-1
+    priority: P3
+    target_section: "Livraison (FR-103) ; Critères : livraison (AC-089, AC-119, AC-139)"
+    action: "Propager FR-141 : compléter le résultat de FR-103 par « puis en succès, sous réserve de FR-141 » ; ajouter au « Étant donné » d'AC-089 et d'AC-119 « dont la branche cible est inchangée depuis la validation automatisée » ; élargir le « Étant donné » d'AC-139 à « une livraison prête à valider ou acceptée », ou ajouter AC-199 : « Étant donné un projet en mode fusion par l'équipe et une livraison prête à valider dont la branche cible a reçu un commit après la validation automatisée, Quand l'usine traite cette évolution, Alors elle produit une nouvelle révision de la livraison qui intègre ce commit » (Couvre : FR-109)."
+    related_finding_ids:
+      - req-qual-043
+  - id: REC-2
+    priority: P3
+    target_section: "Critères : processus enchaînés et livrables non-code ; Glossaire ; Dispositions des constats de recherche"
+    action: "Vérifier le déclencheur de FR-118 : ajouter « Étant donné un plan d'éléments de suivi accepté dont la demande de fusion n'est pas encore intégrée à la branche cible, Quand l'usine évalue la création des éléments, Alors aucun élément correspondant n'existe dans l'outil de suivi » et « Étant donné la demande de fusion d'un plan fusionnée sans acceptation enregistrée, Quand la fusion est constatée, Alors aucun élément de suivi n'est créé » (Couvre : FR-118) ; remplacer le « Quand » d'AC-196 par « Quand la validation du porteur est sollicitée » ; écrire au glossaire « aucun élément n'est créé avant son acceptation et son intégration à la branche cible (FR-117, FR-118) » ; reformuler la cible de F64 (« enchaînés sur l'intégration du livrable accepté ; BR-001 étendue aux livrables documentaires (DD-057), DD-016 inchangée »)."
+    related_finding_ids:
+      - req-qual-044
+      - req-qual-045
+  - id: REC-3
+    priority: P3
+    target_section: "Frontmatter ; bannière ; Décisions de conception (DD-049, DD-058) ; Métadonnées du document"
+    action: "Avec les modifications de signature : porter last_updated et la bannière à la date d'approbation ; titrer DD-058 « Corrections des revues qualité Define des 2026-09-29 et 2026-09-30 » et ajouter FR-117, FR-118, FR-119 et FR-141 à ses IDs liés ; écrire dans DD-049 « statut « draft », puis « in-review » pendant les revues, jusqu'à une nouvelle approbation » ; dater l'entrée 1.1.0-draft.3 (2026-09-30) et ajouter l'entrée 1.1.0 à l'historique des versions."
+    related_finding_ids:
+      - req-qual-019
+  - id: REC-4
+    priority: P2
+    target_section: "Validation (Sign-Off) ; Préparation du transfert ; frontmatter ; .copilot-tracking/brd-sessions/skwad.handoff.yml"
+    action: "Actions de Govern en attente, dans cet ordre : (1) traiter les quatre CAUTION LOW (REC-1 à REC-3), ou les accepter explicitement et les reporter en known_open_items (PRD) ; (2) enregistrer la réapprobation du sponsor de la 1.1.0 (décision datée dans une DD, liste d'approbation, date d'approbation, ligne « Approbation » de la préparation du transfert, signoff du fichier d'état) ; (3) passer le frontmatter et la bannière en version « 1.1.0 », statut « approved », sans suffixe (DD-049) ; (4) calculer le SHA-256 des octets finaux et émettre BRD_TO_PRD_HANDOFF_V1 dans .copilot-tracking/brd-sessions/skwad.handoff.yml avec report_ref vers ce rapport, overall_status NEEDS_REVIEW, govern_exit_decision APPROVED_WITH_COMMENTS, comptes 142 FR, 53 NFR, 14 BR, 9 CON, 198 AC et 6 BG, couvertures 97,9 % et 100,0 %, signoff SIGNED_OFF sans dérogation, 6 BG à smart_status PASS, known_open_items pour les 13 questions reportées (9 PRD, 1 Implementation, 2 Operations, 1 Future-Release) et les sept seuils provisoires, partitions actualisées (COULD : FR-010, FR-020, FR-041, FR-055, FR-126) ; (5) enregistrer le chemin dans state.brdToPrdHandoff et la décision Govern dans state.governGate."
+    related_finding_ids:
+      - req-qual-035
+      - req-qual-016
+      - req-qual-019
+warnings:
+  - id: WARN-001
+    severity: WARNING
+    message: "govern_exit vaut APPROVED_WITH_COMMENTS par la règle 9 du contrat : phase Govern, aucune condition bloquante (0 RISK, attributs essentiels ISO 29148 à 2, FR → AC 97,9 % ≥ 80,0 %, FR → BG 100,0 % sans dérogation), quatre CAUTION LOW et des avertissements. Le contrat BRD_QUALITY_REPORT_V1 ne subordonne pas govern_exit à la signature ; en revanche, la barrière de sortie Govern du skill requirements-author exige en plus l'approbation enregistrée, une version et une lignée valides et la publication du transfert, et BRD_TO_PRD_HANDOFF_V1 exige au moins un approbateur APPROVED ou APPROVED_WITH_COMMENTS (règle 5). Avec DD-049, qui interdit tout transfert sur une pré-version, la phase Govern ne peut donc se clore qu'après la réapprobation du sponsor, le passage en 1.1.0 au statut approved et l'émission du transfert (REC-4)."
+    related_finding_ids:
+      - req-qual-035
+      - req-qual-019
+  - id: WARN-002
+    severity: WARNING
+    message: "Ce rapport porte sur le SHA-256 686b97d5db7b584e68852bb2daa407fe6be866f04f310e89895040d431e3d169. Les modifications de signature changeront l'empreinte consignée dans le transfert. Si elles se limitent au frontmatter, à la bannière, aux DD de décision, à la validation, à la préparation du transfert et à l'historique, ce rapport reste la référence (le signaler dans prd_consumer_notes avec l'empreinte relue). Si REC-1 ou REC-2 modifient des FR ou des AC, relancer une revue Govern courte (contrôle de dérive) sur l'empreinte finale avant d'émettre le transfert."
+    related_finding_ids:
+      - req-qual-043
+      - req-qual-044
+  - id: WARN-003
+    severity: ADVISORY
+    message: "L'alignement de FR-141 sur FR-108 étend la nouvelle validation à toute la fenêtre de validation humaine en mode fusion par l'équipe. Sur un dépôt actif, la branche cible évolue souvent pendant ce délai (relance après un délai configuré, 2 jours ouvrés dans l'exemple d'AC-051) : une livraison peut enchaîner mises à jour et nouvelles validations sans jamais être fusionnée, au détriment de BG-001. R-021 reste en probabilité Moyenne et le plafond de nouvelles validations est reporté aux opérations (OQ-028, 2027-02-26). Envisager de réévaluer R-021 et de mesurer ce plafond dès le MVP ; la charge reste de 85 FR MUST (59,9 %) et 35 NFR MUST (66,0 %), avec R-005 en probabilité Élevée et le déclencheur DD-047 au 2026-12-15."
+    related_finding_ids:
+      - req-qual-037
+      - req-qual-033
+      - req-qual-013
+  - id: WARN-004
+    severity: INFO
+    message: "Lignée : révision sous le même identifiant (DD-049), lineage.supersedes et superseded_by vides, ce qui est cohérent pour une nouvelle version d'un même BRD ; l'empreinte de la 1.0.0 (ee668f79…) concorde avec HEAD et avec le transfert archivé .copilot-tracking/brd-sessions/skwad/archive/skwad.handoff.v1.0.0.yml. Le déplacement de ce transfert est indexé dans Git mais pas encore validé par un commit ; le prévoir avec le nouveau transfert."
+    related_finding_ids:
+      - req-qual-019
+notes: "Rapport émis dans la même invocation que BRD_STANDARD_FINDINGS_V1 (assessment_id requirements-quality-BRD-2026-Q3-001-20260930T112026Z), persisté dans .copilot-tracking/brd-sessions/skwad/quality/. Révision relue : 1.1.0-draft.3, statut in-review, SHA-256 686b97d5db7b584e68852bb2daa407fe6be866f04f310e89895040d431e3d169, identique à l'empreinte transmise. Verdict NEEDS_REVIEW : aucun RISK, aucun attribut essentiel ISO 29148 sous 2 (moyenne 2,11 ; weakest_attribute necessary par départage, huit attributs à 2 et appropriate à 3), FR → AC 97,9 % pour un seuil de 80,0 %, FR → BG 100,0 % sans dérogation, 6 BG sur 6 SMART, 8 catégories ISO/IEC 25010 sur 8. define_exit vaut APPROVED_WITH_COMMENTS (règle 5) et govern_exit APPROVED_WITH_COMMENTS (règle 9) ; les conditions de clôture de la phase Govern figurent dans WARN-001 et REC-4. Suivi de la revue Define de la draft.2 (NEEDS_REVIEW, 6 CAUTION) : req-qual-037 (MEDIUM), 038, 039, 040, 041 et 042 sont tous LEVÉS. Constats restants, tous LOW : req-qual-043, introduit par l'extension de FR-141 à l'acceptation ; req-qual-044, déclencheur de FR-118 sans AC discriminant ; req-qual-019, métadonnées non actualisées par la draft.3 ; req-qual-045, résidu préexistant de F64. Les chiffres déclarés (142 FR, 139/142 soit 97,9 %, 100,0 %, 85/52/5, 59,9 %, 35 NFR MUST sur 53 soit 66,0 %, ajouts 14/22/1 et 3/2, dispositions 45/5/6/2/1 et 17/1/1, 13 questions reportées) sont exacts, et DD-002 est respectée. Aucun autre fichier du dépôt n'a été modifié et aucun commit n'a été créé."

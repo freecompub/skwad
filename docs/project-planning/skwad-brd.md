@@ -2,11 +2,11 @@
 brd_id: "BRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome (dark factory)"
 status: "approved"
-version: "1.0.0"
+version: "1.1.0"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs avant la 1.0)"]
 created_date: "2026-09-27"
-last_updated: "2026-09-28"
+last_updated: "2026-09-30"
 business_goal_ids: ["BG-001", "BG-002", "BG-003", "BG-004", "BG-005", "BG-006"]
 business_goal_smart_status: "pass"
 fr_to_ac_coverage_threshold_pct: 80.0
@@ -24,7 +24,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **BRD-2026-Q3-001** | Statut : approved | Version : 1.0.0 | Dernière mise à jour : 2026-09-28
+> **BRD-2026-Q3-001** | Statut : approved | Version : 1.1.0 | Dernière mise à jour : 2026-09-30
 
 ## Résumé exécutif (Executive Summary)
 
@@ -32,7 +32,7 @@ Skwad est un produit open source, auto-hébergé, qui permet à des équipes de 
 
 Le moteur principal de l'initiative est la réduction du délai de mise sur le marché. L'objectif principal (BG-001) est de réduire de 50 % le délai médian entre l'expression d'une intention et la mise en production, comparé au processus actuel de chaque équipe adoptante.
 
-Dans Skwad, l'humain intervient à deux moments seulement : il formule l'intention, puis il valide le résultat à partir des changements livrés dans le dépôt Git de l'équipe et d'un environnement de démonstration. Les intentions arrivent par les canaux que l'équipe utilise déjà, d'abord GitHub et Slack.
+Dans Skwad, l'humain intervient à deux moments seulement : il formule l'intention, puis il valide le résultat à partir des changements livrés dans le dépôt Git de l'équipe et d'un environnement de démonstration, ou des documents livrés lorsque le processus produit un livrable documentaire. Les intentions arrivent par les canaux que l'équipe utilise déjà, d'abord GitHub et Slack.
 Skwad couvre trois profils d'utilisateurs principaux : le porteur d'intention, le concepteur d'usine et l'opérateur plateforme ; un responsable d'équipe suit en outre les indicateurs de son équipe. Chaque équipe apporte ses propres fournisseurs et modèles d'IA, dans le cloud ou en local.
 Au lancement, deux environnements d'exécution d'agents sont pris en charge : GitHub Copilot SDK et Claude Agent SDK.
 
@@ -40,41 +40,42 @@ Comme aucun humain ne relit le code, la confiance repose sur trois piliers. Le p
 Le troisième est une boucle d'apprentissage qui exploite les validations, les rejets et les incidents pour améliorer l'usine au fil du temps.
 Les objectifs secondaires portent sur l'autonomie (BG-002), la qualité (BG-003), la maîtrise des coûts d'IA (BG-004), l'adoption open source (BG-005) et l'amélioration continue (BG-006).
 
-Le BRD est approuvé en version 1.0.0 (DD-048) ; ses exigences sont fondées sur la recherche comparative `discover-01`. Le calendrier est fixe : MVP le 2027-01-26 et version 1.0 le 2027-04-26 (CON-004) ; le périmètre s'ajuste selon la priorisation de DD-015.
+Le BRD est approuvé en version 1.1.0 (DD-059), révision de la 1.0.0 (DD-048) issue de la vérification de couverture `verify-01` (DD-049) ; ses exigences sont fondées sur la recherche comparative `discover-01` et sur cette vérification. Le calendrier est fixe : MVP le 2027-01-26 et version 1.0 le 2027-04-26 (CON-004) ; le périmètre s'ajuste selon la priorisation de DD-015.
 
 ---
 
 ## Contexte métier (Business Context)
 
-Les identifiants `Cxx` renvoient aux preuves consolidées de l'artefact de recherche `discover-01` (voir Dispositions des constats de recherche).
+Les identifiants `Cxx` renvoient aux preuves consolidées des artefacts de recherche `discover-01` (C01 à C78) et `verify-01` (C79 à C96) (voir Dispositions des constats de recherche). Les constats décrivent le corpus étudié à la date de consultation (2026-09-27 à 2026-09-29).
 
 ### Marché et pratiques observées
 
-Le développement assisté par l'IA passe d'une assistance au poste du développeur à des usines où des agents enchaînent de longues séquences de travail sans supervision pas à pas. Les solutions open source étudiées partagent un principe : un harnais déterministe, fait de processus déclaratifs et versionnés, encadre des agents d'IA dont le comportement reste non déterministe ; l'humain supervise spécifications, garde-fous et résultats plutôt que chaque ligne de code (C01).
+Le développement assisté par l'IA passe d'une assistance au poste du développeur à des usines où des agents enchaînent de longues séquences de travail sans supervision pas à pas. Les solutions open source étudiées reposent sur une même idée : des processus déclaratifs et versionnés, exécutés de façon reproductible, encadrent des agents d'IA au comportement non déterministe ; l'humain fixe l'objectif et les règles de contrôle, puis juge le résultat, sans intervenir dans l'écriture du code (C01).
 
-L'autonomie y est décrite comme un continuum adopté par étapes. La transition la plus difficile consiste à remplacer la revue humaine du code par une vérification structurée digne de confiance, et une responsabilité humaine identifiable subsiste (C02). La plupart des solutions conservent un humain au moment de la fusion ; une seule approche documentée retire la revue du code et déplace la confiance vers des scénarios de comportement observable (C03, C34).
+Les solutions présentent l'autonomie comme une progression par paliers. Le palier le plus délicat consiste à se passer de la relecture humaine du code sans perdre confiance dans le résultat, une personne identifiable restant responsable (C02). Par défaut, la plupart des solutions laissent la fusion à un humain ; deux proposent une fusion automatique optionnelle après réussite des contrôles d'intégration continue, sans validation humaine du résultat (C03, C79). Plusieurs revendiquent de remplacer la relecture humaine par des vérifications automatisées, dont des revues confiées à des agents. À la date de l'étude, une seule approche documentée déplace la confiance vers des scénarios de comportement tenus hors du code, et une autre la conçoit (C34, C80).
 
 Pratiques convergentes observées :
 
 * Processus versionnés composés d'étapes typées (agent, commande déterministe, décision humaine), avec version figée par exécution (C08, C09)
-* Exécution dans des bacs à sable isolés, secrets résolus au plus tard et masqués (C20, C21)
-* Verdict fondé uniquement sur des contrôles déterministes, boucles de correction bornées et échec véridique (C32, C33)
+* Espace de travail isolé par exécution et secrets masqués ; l'isolation de l'exécution dans un bac à sable progresse sans être encore active par défaut partout (C18, C20, C21, C81)
+* Verdict appuyé sur des vérifications automatisées, parfois complétées par des évaluations par modèle ou des revues d'agents, boucles de correction bornées et échec véridique (C32, C33, C82)
 * Décisions humaines typées qui échouent fermées en l'absence de réponse (C25)
-* Reprise après chaque étape, pilotage et arrêt d'une exécution en cours (C14, C15)
+* Reprise après chaque étape et arrêt d'une exécution en cours ; la pause à la demande et le pilotage d'un agent en cours restent rares (C14, C15, C83)
 * Flux d'événements en temps réel et mesure des coûts par étape et par modèle (C49, C51)
 
 ### Lacunes du marché et différenciation
 
-* Le cycle outillé s'arrête à la demande de fusion : ni la mise en production ni un environnement de démonstration par livraison ne sont couverts (C03, C04).
-* L'intention et la spécification ne sont pas des objets de premier rang, et l'indépendance des scénarios de validation vis-à-vis des agents producteurs n'est démontrée nulle part (C05, C34).
-* Aucun budget d'IA bloquant fiable n'est disponible en auto-hébergement (C52).
-* Le multi-équipes avec rôles est absent ou réservé à des offres payantes (C61).
-* Aucune boucle d'apprentissage ne mesure l'effet de ses propres améliorations (C60).
-* Plusieurs garde-fous existent mais sont désactivés par défaut (C23).
+* Le cycle outillé s'arrête à la demande de fusion ou, au mieux, à une fusion automatique après les contrôles d'intégration continue, sans validation humaine du résultat observable. Aucun environnement de démonstration par livraison n'est fourni, et les cycles allant jusqu'au déploiement ne sont qu'en conception (C03, C04, C79).
+* L'intention et la spécification restent portées par des fichiers ou des tickets, sans traçabilité modélisée jusqu'aux vérifications et à la livraison. Aucune capacité livrée ne garantit l'indépendance des scénarios de validation vis-à-vis des agents producteurs, même si des jeux de validation tenus hors du code sont en conception (C05, C34, C80).
+* Aucune solution ne réserve le verdict de conformité aux seuls contrôles déterministes (C82).
+* Aucun budget d'IA bloquant au niveau de l'exécution, du projet ou de l'équipe n'a été identifié en auto-hébergement ; seul existe un plafond par étape, pour un seul environnement d'exécution d'agents (C52, C84).
+* Une instance partagée par plusieurs équipes avec des rôles distincts est absente ou réservée à des offres payantes ; la collaboration d'équipe observée repose sur des conventions et des verrous, sans rôles applicatifs (C61, C85).
+* Aucune boucle d'apprentissage automatisée ne mesure l'effet de ses propres améliorations ; l'ajustement manuel guidé par les mesures existe et des boucles évaluées sont en conception (C58, C60, C86).
+* Des garde-fous restent optionnels ou permissifs par défaut (réseau sortant ouvert, approbation automatique des outils des agents, API sans authentification dans une solution), même si l'isolation de l'exécution est désormais active par défaut dans deux solutions (C23, C81).
 
 ### Valeur et mesure
 
-Aucune solution ne publie d'indicateur chiffré de gain (C66). Les études empiriques disponibles ne démontrent pas de gain universel de productivité et soulignent la difficulté de mesurer l'effet réel du travail avec plusieurs agents (C67). Skwad mesure donc localement, pour chaque équipe, le délai, la qualité, le coût et la provenance du code, échecs et reprises compris (BG-001 à BG-006).
+Des métriques opérationnelles chiffrées sont publiées (taux de réussite, coût par succès, durées), mais aucune solution ne publie de gain mesuré par rapport à une référence (C66, C87). Les études empiriques disponibles ne démontrent pas de gain universel de productivité et soulignent la difficulté de mesurer l'effet réel du travail avec plusieurs agents (C67). Skwad mesure donc localement, pour chaque équipe, le délai, la qualité, le coût et la provenance du code, échecs et reprises compris (BG-001 à BG-006).
 
 ### Qualité du code livré
 
@@ -94,7 +95,7 @@ Il couvre entièrement .NET, mais ne propose pas encore de profil TypeScript ni 
 * Positionnement : produit open source sous licence AGPL-3.0, auto-hébergé par les organisations adoptantes (voir CON-001, CON-002).
 * Moteur métier : délai de mise sur le marché (voir BG-001).
 * Niveau d'autonomie cible : dark factory complète, où l'humain écrit l'intention et valide les résultats, sans jamais écrire le code (voir DD-003, BR-001).
-* Périmètre de livraison : changements prêts à fusionner dans le dépôt Git existant de l'équipe, plus un environnement de démonstration pour la validation humaine (voir DD-006).
+* Périmètre de livraison : changements prêts à fusionner dans le dépôt Git existant de l'équipe, plus un environnement de démonstration pour la validation humaine (voir DD-006) ; les processus enchaînés livrent des documents ou des éléments de suivi, sans démonstration (voir DD-050, DD-057).
 * Fournisseurs d'IA : agnosticisme complet, l'équipe apporte ses fournisseurs, ses clés et ses modèles locaux (voir CON-003). Environnements d'exécution d'agents disponibles au lancement : GitHub Copilot SDK et Claude Agent SDK (voir CON-006).
 * Canaux d'entrée des intentions : GitHub et Slack (voir CON-005).
 * Qualité du code livré : comparable au référentiel de craft du sponsor (voir DD-007, BG-003).
@@ -132,7 +133,7 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-003      | Le niveau d'autonomie cible est la dark factory complète : l'humain écrit l'intention et valide les résultats, jamais le code.       | Choix de positionnement produit du sponsor.                                    | Sébastien DEGODEZ | 2026-09-27 | BR-001, BG-001  |
 | DD-004      | Les exigences sont priorisées avec MoSCoW.                                                                                            | Schéma requis par le modèle de BRD et le transfert vers le PRD.                | Sébastien DEGODEZ | 2026-09-27 | –               |
 | DD-005      | Le produit est distribué en open source, auto-hébergé, pour des équipes de développement tierces.                                    | Choix de positionnement produit du sponsor.                                    | Sébastien DEGODEZ | 2026-09-27 | CON-001, CON-002 |
-| DD-006      | La livraison inclut des changements prêts à fusionner dans le dépôt Git de l'équipe et un environnement de démonstration.            | La validation humaine porte sur le résultat observable, pas sur le code.       | Sébastien DEGODEZ | 2026-09-27 | BR-002          |
+| DD-006      | La livraison inclut des changements prêts à fusionner dans le dépôt Git de l'équipe et un environnement de démonstration (précisée par DD-057 pour les livrables documentaires, livrés sans démonstration).            | La validation humaine porte sur le résultat observable, pas sur le code.       | Sébastien DEGODEZ | 2026-09-27 | BR-002          |
 | DD-007      | Le code livré doit atteindre une qualité comparable à celle que produit le référentiel de craft du sponsor, skraft-plugin (dépôt `sebastiendegodez/skraft-plugin`), traduit en critères mesurables. | Sans revue humaine du code, la qualité doit être prouvée par des critères vérifiables. | Sébastien DEGODEZ | 2026-09-27 | BG-003          |
 | DD-008      | Une couche d'observabilité transverse fait partie du périmètre produit.                                                              | Condition de confiance, de maîtrise des coûts et d'auditabilité.               | Sébastien DEGODEZ | 2026-09-27 | BG-004          |
 | DD-009      | L'usine intègre une boucle d'apprentissage qui exploite ses résultats pour progresser.                                               | L'autonomie complète exige une amélioration continue sans intervention sur le code. | Sébastien DEGODEZ | 2026-09-27 | BG-006          |
@@ -175,6 +176,17 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-046      | En mode fusion par l'équipe, Skwad avertit le concepteur d'usine lorsque la protection de la branche cible n'exige pas le statut de validation humaine de Skwad (FR-105, SHOULD) ; l'exigence de ce statut par la protection de branche est un prérequis d'adoption (A-013). | BR-002 ne tient dans ce mode que si la protection de branche exige le statut publié par FR-103. | Sébastien DEGODEZ | 2026-09-28 | FR-103, FR-105, BR-002, A-013, DD-037 |
 | DD-047      | Critère de déclenchement de la rétrogradation : si, à la revue hebdomadaire, moins de 60 % des MUST sont terminés au 2026-12-15, les MUST de la liste OQ-024 passent en SHOULD dans l'ordre fixé, sur décision DD du sponsor. DD-028 est conservée. | Rendre opérationnelle l'atténuation de R-005 sans attendre la liste de repli (OQ-024). | Sébastien DEGODEZ | 2026-09-28 | DD-013, DD-028, R-005, OQ-024 |
 | DD-048      | Le BRD est approuvé par le sponsor, unique relecteur jusqu'à la 1.0, et passe en version 1.0.0 au statut « approved ». Le transfert vers le PRD est émis après la revue qualité Govern. | Clôture de la phase Govern (revue Define APPROVED_WITH_COMMENTS du 2026-09-28, constats résiduels acceptés ou reportés). | Sébastien DEGODEZ | 2026-09-28 | OQ-001, DD-028, DD-041, DD-042 |
+| DD-049      | Le BRD approuvé en 1.0.0 est rouvert en révision sous le même identifiant, à la suite de la vérification de couverture `verify-01` (trois solutions comparables et l'artefact de conception du sponsor). Il repasse au statut « draft » (version 1.1.0-draft.N), puis « in-review » pendant les revues, jusqu'à une nouvelle approbation, en 1.1.0 ou en 2.0.0 si le périmètre change. Le transfert vers le PRD de la 1.0.0, non consommé, est archivé ; la 1.0.0 reste dans l'historique Git. Une révision d'un BRD approuvé porte le suffixe « -draft.N » jusqu'à son approbation ; aucun transfert n'est émis sur une pré-version, et la version approuvée ne porte pas de suffixe. | Le PRD n'a pas commencé : corriger le BRD maintenant évite de propager des lacunes (fusion d'une révision non validée, budgets inapplicables) et des affirmations de marché inexactes. | Sébastien DEGODEZ | 2026-09-29 | DD-048, F60 à F78 |
+| DD-050      | Un processus peut produire un livrable non-code : documents versionnés ou plan d'éléments de suivi. Ce livrable est le résultat validé par le porteur au sens de BR-001, et l'intégration à la branche cible du livrable accepté peut démarrer le processus suivant déclaré, rattaché à la même intention d'origine. Chaque étape d'une chaîne de spécification (cadrage, exigences métier, exigences produit, découpage, création d'éléments de suivi) peut ainsi être un processus à part entière. DD-016 est inchangée ; BR-001 est étendue aux livrables documentaires par DD-057 (précisions du 2026-09-29 : DD-051, DD-057). Priorité SHOULD (1.0) ; le MVP reste centré sur les livraisons de code (DD-018). | L'artefact de conception du sponsor décrit une chaîne de spécification que le concepteur d'usine doit pouvoir définir et exécuter ; la traiter comme une suite de résultats validés préserve le principe des deux interventions humaines. | Sébastien DEGODEZ | 2026-09-29 | FR-114 à FR-119, BR-001, BR-014, DD-016, DD-018 |
+| DD-051      | La relecture « Approuver » de la demande de fusion d'une livraison vaut acceptation lorsqu'elle émane du porteur de l'intention ou d'un délégué désigné et porte sur la révision prête à valider (FR-120). En mode fusion par l'équipe, le statut FR-103 passe alors en succès, puis la fusion suit selon le mode du projet. La fusion elle-même ne vaut jamais acceptation : une fusion antérieure à l'acceptation reste une « fusion sans acceptation » (FR-089) et ne démarre pas le processus suivant (FR-115). | L'approbation de la demande de fusion prévue par l'artefact de conception doit rester compatible avec BR-004, FR-048, FR-089, DD-037 et DD-046, où la protection de branche exige le statut de Skwad avant toute fusion (constat req-qual-001 de la revue Define du 2026-09-29). | Sébastien DEGODEZ | 2026-09-29 | FR-120, FR-048, FR-089, FR-103, FR-115, BR-004, BR-013, DD-022, DD-037, DD-046 |
+| DD-052      | Skwad permet de restreindre les modèles utilisables selon leur zone d'hébergement déclarée, par équipe ou par projet (SHOULD, 1.0). La qualification juridique des obligations de résidence des données reste reportée (OQ-005, DD-042). | Les adoptants européens peuvent exiger que le code et les prompts restent dans une zone donnée (R-015) ; l'artefact de conception affecte ses étapes à des modèles hébergés dans l'Union européenne. | Sébastien DEGODEZ | 2026-09-29 | FR-121, FR-122, OQ-005, R-015, DD-042 |
+| DD-053      | Intégrité de la fusion (MUST, MVP) : l'usine ne sollicite la validation humaine qu'après la réussite des vérifications d'intégration continue de l'équipe, et ne fusionne que la révision acceptée. Si la branche cible a évolué, la livraison est mise à jour, vérifiée de nouveau et soumise à une nouvelle validation (BR-013), en mode fusion par l'usine comme en mode fusion par l'équipe, où toute évolution de la branche cible après la validation automatisée maintient le statut FR-103 en échec (FR-141). | Sans cette règle, FR-088 (MUST) peut fusionner une révision différente de celle validée, ce qui contredit BR-002 ; lacune relevée indépendamment pour les trois solutions comparées (C90). | Sébastien DEGODEZ | 2026-09-29 | FR-106 à FR-110, FR-136, FR-141, FR-088, BR-002, BR-013, R-020 |
+| DD-054      | Priorités des autres lacunes de `verify-01`. MUST (MVP) : coût estimé et échec fermé des budgets (FR-111, FR-112), agents juges sans droit d'écriture (FR-123, FR-124), accès restreint aux démonstrations (NFR-050, NFR-053), prise en charge unique d'une demande (FR-127), fin de vie des environnements d'exécution (FR-128, NFR-051). SHOULD (1.0) : dépendances exécutoires (FR-113), contrôles négatifs (FR-125), politique de signalement des vulnérabilités (NFR-049), contraintes du projet (FR-129, FR-130), taux de réussite automatisée au premier passage (FR-131), plan d'effets et dérive (FR-132, FR-133, NFR-052), contrôle des entrées (FR-134, FR-135). COULD : évaluation des améliorations sur un corpus rejoué (FR-126). WON'T : livraison couvrant plusieurs dépôts. | Aligner chaque priorité sur celle des exigences voisines (DD-015) et préserver le jalon du MVP (DD-013). | Sébastien DEGODEZ | 2026-09-29 | DD-013, DD-015, F62 à F77 |
+| DD-055      | La révision ajoute 37 FR (14 MUST, 22 SHOULD, 1 COULD) et 5 NFR (3 MUST, 2 SHOULD) : le MVP compte 85 MUST sur 142 FR (59,9 %) et 35 NFR MUST sur 53 (66,0 %). La charge du MVP augmente de 14 FR et 3 NFR MUST, dont six garantissent BR-013 (FR-106, FR-108, FR-109, FR-110, FR-136, FR-141) ; R-005 passe en probabilité élevée ; DD-028 et le critère de rétrogradation DD-047 restent applicables, et les MUST ajoutées entrent dans le périmètre de la liste de repli OQ-024. | Rendre visible l'effet de la révision sur le calendrier fixe (CON-004, R-005). | Sébastien DEGODEZ | 2026-09-29 | DD-028, DD-047, R-005, OQ-024, CON-004 |
+| DD-056      | Le contexte métier et les preuves C03, C21, C23, C31, C32, C58, C66 et C77 de `discover-01` sont corrigés d'après `verify-01` : formulations bornées à la date et au corpus étudiés, sans exclusivité non vérifiable ; les passages proches du texte d'une source sont reformulés (CON-008). | Trois affirmations étaient contredites (fusion outillée, revue humaine retirée par une seule approche, verdict uniquement déterministe) et plusieurs trop absolues ; DD-002 est respectée. | Sébastien DEGODEZ | 2026-09-29 | DD-002, CON-008, F61 |
+| DD-057      | Un processus enchaîné ne produit jamais de changement de code : ses livrables sont des documents versionnés ou des éléments de suivi, et toute production de code exige une nouvelle intention humaine (FR-142, BR-014). Aucun humain ne modifie un livrable de l'usine, code ou document : les demandes de changement passent par une relecture demandant des changements (FR-119) ou un rejet motivé (FR-046), et un commit humain bloque la sollicitation (FR-097) ; BR-001 est étendue aux livrables documentaires. Les livrables documentaires sont livrés sans environnement de démonstration : FR-035, FR-043 et FR-087 visent les livraisons de code. | Préserver DD-016 et FR-010 (approbation de la spécification avant la production, COULD après la 1.0) et le principe d'un résultat validé sans intervention humaine sur son contenu (constats req-qual-004 et req-qual-008 de la revue Define du 2026-09-29). | Sébastien DEGODEZ | 2026-09-29 | DD-016, DD-050, FR-010, FR-035, FR-043, FR-087, FR-097, FR-114, FR-115, FR-142, BR-001, BR-014 |
+| DD-058      | Corrections des revues qualité Define des 2026-09-29 et 2026-09-30 et de la revue Govern du 2026-09-30 : exigences composées scindées selon DD-036 en conservant la priorité d'origine (FR-109 et FR-136, FR-116 et FR-137, FR-111 et FR-138, FR-122 et FR-139, FR-130 et FR-140, NFR-050 et NFR-053) ; critères composés scindés et critères manquants ajoutés (AC-169 à AC-200) ; AC-047, AC-056, AC-139, AC-145, AC-146, AC-148, AC-149, AC-150, AC-153, AC-156, AC-160, AC-165, AC-166 et AC-168 réécrits, AC-089, AC-119 et AC-196 précisés, AC-150, AC-151, AC-152 et AC-184 déplacés ; FR-141 alignée sur FR-108, FR-119 étendue à toute livraison et déplacée, FR-118 déclenchée à l'intégration du plan accepté ; FR-079 et BG-004 précisent qu'un coût estimé n'est pas un coût mesuré ; la déclaration de la priorité d'une intention (FR-104) est reportée au PRD (OQ-030). | Satisfaire les attributs singulier, non ambigu et vérifiable d'ISO/IEC/IEEE 29148 sans renumérotation (constats req-qual-002, 003, 006, 011, 012, 014 et 015 de la revue de la draft.1, req-qual-037 à 042 de la revue de la draft.2, req-qual-019 et 043 à 045 de la revue Govern). | Sébastien DEGODEZ | 2026-09-29 | DD-036, FR-079, FR-103, FR-104, FR-109 à FR-111, FR-116 à FR-119, FR-122, FR-130, FR-136 à FR-141, NFR-050, NFR-053, BG-004, OQ-030 |
+| DD-059      | Le BRD est approuvé par le sponsor, unique relecteur jusqu'à la 1.0, et passe en version 1.1.0 au statut « approved ». Le transfert vers le PRD de la 1.1.0 remplace celui de la 1.0.0, archivé. | Clôture de la phase Govern de la révision (revues Define du 2026-09-29 et du 2026-09-30, revue Govern du 2026-09-30 APPROVED_WITH_COMMENTS ; constats résiduels corrigés avant la signature). | Sébastien DEGODEZ | 2026-09-30 | DD-048, DD-049, DD-055, DD-058 |
 
 ---
 
@@ -218,11 +230,11 @@ Responsable : Mainteneur produit Skwad.
 ```text
 BG-004 : Maîtriser le coût d'IA de chaque livraison.
 Priorité : MUST
-KPI : (1) Nombre de requêtes vers un modèle émises après l'atteinte d'un budget applicable (FR-058) ; (2) part des livraisons dont le coût est entièrement mesuré (FR-079).
+KPI : (1) Nombre de requêtes vers un modèle émises après l'atteinte d'un budget applicable (FR-058) ; (2) part des livraisons dont le coût est entièrement mesuré, un coût estimé n'étant pas un coût mesuré (FR-079, FR-111).
 Référence (baseline) : Non applicable (nouveau produit).
 Cible : (1) zéro requête ; (2) 100 % des livraisons produites avec un environnement d'exécution d'agents qui reporte les coûts ; toute livraison au coût non mesuré est signalée (FR-051, A-007, DD-044).
 Échéance : Dès le MVP (2027-01-26) et en continu.
-Source de mesure : Couche d'observabilité de Skwad.
+Source de mesure : Couche d'observabilité de Skwad ; KPI (1) : chronologie des exécutions (FR-049) et journal d'audit (FR-070), contrôlés par la campagne de tests de suspension (AC-062) ; KPI (2) : FR-079.
 Responsable : Mainteneur produit Skwad pour la capacité ; opérateur plateforme de l'équipe adoptante pour les budgets.
 ```
 
@@ -278,16 +290,16 @@ Non applicable : aucun transfert `OUTCOME_HYPOTHESIS_TO_BRD_HANDOFF_V1` n'a ét�
 
 ## Règles métier (Business Rules)
 
-* `BR-001` : Aucun humain n'écrit ni ne modifie le code produit par l'usine ; les interventions humaines se limitent à la formulation de l'intention et à la validation du résultat.
+* `BR-001` : Aucun humain n'écrit ni ne modifie le code ou les livrables documentaires produits par l'usine ; les interventions humaines se limitent à la formulation de l'intention et à la validation du résultat.
   * Catégorie : Politique (policy).
-  * Justification : principe fondateur de la dark factory (DD-003).
+  * Justification : principe fondateur de la dark factory (DD-003), étendu aux livrables documentaires des processus enchaînés (DD-057).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-005, FR-026, FR-035, FR-077, FR-083, FR-097.
+  * FR d'application : FR-005, FR-026, FR-035, FR-077, FR-083, FR-097, FR-109, FR-114.
 * `BR-002` : Aucun changement produit par l'usine n'est mis en production sans validation humaine explicite du résultat.
   * Catégorie : Politique (policy).
   * Justification : la validation du résultat remplace la revue de code humaine (DD-006).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-043, FR-044, FR-045, FR-047, FR-084, FR-088, FR-089, FR-103, FR-105.
+  * FR d'application : FR-043, FR-044, FR-045, FR-047, FR-084, FR-088, FR-089, FR-103, FR-105, FR-106, FR-108, FR-110, FR-114, FR-120, FR-136, FR-141.
 * `BR-003` : Les scénarios et critères de validation qui jugent une livraison sont produits et exécutés indépendamment des agents qui la produisent et restent inaccessibles à ces agents.
   * Catégorie : Politique (policy).
   * Justification : sans revue humaine du code, un agent qui connaît ses critères d'évaluation peut optimiser les tests plutôt que le besoin (R-001, C34, C35).
@@ -297,12 +309,12 @@ Non applicable : aucun transfert `OUTCOME_HYPOTHESIS_TO_BRD_HANDOFF_V1` n'a ét�
   * Catégorie : Politique (policy).
   * Justification : protège BR-002 contre les validations implicites (C25).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-045, FR-047, FR-048, FR-090, FR-093, FR-094.
+  * FR d'application : FR-045, FR-047, FR-048, FR-090, FR-093, FR-094, FR-119, FR-120, FR-133.
 * `BR-005` : Aucune livraison n'est proposée à la validation humaine ni livrée tant qu'un quality gate obligatoire présente un échec introduit par le changement ou que son dossier de preuves est incomplet ; les échecs déjà présents avant le changement sont classés « hérités », signalés dans le dossier de preuves et ne bloquent pas ; un résultat « non vérifiable » ne vaut jamais « conforme ».
   * Catégorie : Opérationnelle (operational).
   * Justification : la qualité doit être prouvée par des critères vérifiables (DD-007, C32, C41) sans pénaliser une livraison pour des défauts antérieurs au changement (DD-021).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-031, FR-032, FR-038, FR-040, FR-042, FR-084, FR-085, FR-087, FR-100.
+  * FR d'application : FR-031, FR-032, FR-038, FR-040, FR-042, FR-084, FR-085, FR-087, FR-100, FR-107, FR-116, FR-130, FR-137.
 * `BR-006` : Un agent ne modifie ni les tests, scénarios et critères qui jugent son travail, ni les définitions de pipeline de l'équipe, et n'affaiblit aucun test existant, sauf demande explicite de la spécification.
   * Catégorie : Politique (policy).
   * Justification : empêche le contournement de la validation automatisée (R-001, C35, C36).
@@ -312,22 +324,42 @@ Non applicable : aucun transfert `OUTCOME_HYPOTHESIS_TO_BRD_HANDOFF_V1` n'a ét�
   * Catégorie : Opérationnelle (operational).
   * Justification : maîtrise des coûts (BG-004, R-002, C52).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-012, FR-056, FR-058, FR-091, FR-092.
+  * FR d'application : FR-012, FR-056, FR-058, FR-091, FR-092, FR-111, FR-112, FR-125, FR-126, FR-138.
 * `BR-008` : Toute modification de l'usine (processus, instructions, affectation des modèles), notamment issue de la boucle d'apprentissage, est versionnée, attribuée, traçable et réversible, et n'est appliquée qu'après approbation du concepteur d'usine.
   * Catégorie : Opérationnelle (operational).
   * Justification : l'amélioration continue ne doit ni dégrader silencieusement l'usine ni empêcher la mesure de son effet (DD-009, DD-020, C59, C60).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-014, FR-062.
+  * FR d'application : FR-014, FR-062, FR-126, FR-129.
 * `BR-009` : L'usine ne présente jamais comme livré, conforme ou validé un résultat qui ne l'est pas ; le statut d'une exécution et le verdict de sa livraison sont distincts.
   * Catégorie : Politique (policy).
   * Justification : la confiance sans revue humaine repose sur des états véridiques (C13, C33, C77).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-021, FR-034.
+  * FR d'application : FR-021, FR-034, FR-113, FR-135.
 * `BR-010` : Toute action humaine et toute décision automatique de l'usine sont attribuées à un auteur identifié et enregistrées.
   * Catégorie : Opérationnelle (operational).
   * Justification : auditabilité exigée par l'absence de revue humaine du code et par les organisations adoptantes (A-004, SH-06, C62).
   * Applicabilité : Obligatoire.
-  * FR d'application : FR-048, FR-069, FR-070, FR-089, FR-095, FR-101.
+  * FR d'application : FR-048, FR-069, FR-070, FR-089, FR-095, FR-101, FR-120.
+* `BR-011` : Toute action de l'usine à effet externe irréversible est précédée d'un plan de ses effets, validé avec le livrable qui le produit ; si le plan recalculé au moment de l'application diffère du plan validé, l'action n'a lieu qu'après une décision explicite du porteur de l'intention ou d'un délégué désigné, et une absence de réponse l'annule.
+  * Catégorie : Politique (policy).
+  * Justification : une action irréversible (création d'éléments de suivi, publication) ne peut pas être corrigée par un rejet ; la validation doit porter sur ses effets réels (BR-004, C96).
+  * Applicabilité : Obligatoire.
+  * FR d'application : FR-117, FR-118, FR-132, FR-133.
+* `BR-012` : Un agent qui juge une livraison (revue, validation) ne la modifie pas ; toute modification constatée pendant le jugement invalide le verdict.
+  * Catégorie : Politique (policy).
+  * Justification : un juge qui peut corriger ce qu'il juge perd son indépendance (BR-003, R-009, C92).
+  * Applicabilité : Obligatoire.
+  * FR d'application : FR-123, FR-124, FR-137.
+* `BR-013` : La révision intégrée à la branche cible est toujours celle qui est couverte par le dossier de preuves et par l'acceptation humaine enregistrée ; toute différence invalide l'acceptation.
+  * Catégorie : Politique (policy).
+  * Justification : sans cette règle, BR-002 peut être contournée par une évolution de la branche cible ou une résolution de conflit entre validation et fusion (C90, DD-053).
+  * Applicabilité : Obligatoire.
+  * FR d'application : FR-106, FR-108, FR-109, FR-110, FR-120, FR-136, FR-141.
+* `BR-014` : Toute exécution de production est rattachée à une intention formulée par un humain ; un événement qui ne peut être rattaché à aucune intention ne déclenche aucune exécution. Les contrôles négatifs (FR-125) et les évaluations sur corpus rejoué (FR-126) ne sont pas des exécutions de production : ils ne produisent aucune livraison et restent bornés par un budget (BR-007).
+  * Catégorie : Politique (policy).
+  * Justification : l'enchaînement de processus (DD-050) et la création d'éléments de suivi par l'usine ne doivent pas ouvrir de déclenchement sans intention humaine, exclu de la 1.0 (F52, C19, C96).
+  * Applicabilité : Obligatoire.
+  * FR d'application : FR-021, FR-115, FR-118, FR-142.
 
 ---
 
@@ -335,7 +367,7 @@ Non applicable : aucun transfert `OUTCOME_HYPOTHESIS_TO_BRD_HANDOFF_V1` n'a ét�
 
 Les exigences sont regroupées par domaine de capacité. La priorité suit DD-015 : MUST = requis au MVP (2027-01-26), SHOULD = requis à la 1.0 (2027-04-26), COULD = après la 1.0 selon la capacité.
 
-Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux de MUST dépasse le repère d'environ 60 % à la suite des arbitrages DD-017 à DD-029 et du découpage des exigences composées (DD-036), qui conserve la priorité d'origine ; écart accepté par DD-028. Les preuves `Cxx` renvoient à l'artefact de recherche `discover-01`.
+Répartition : 85 MUST (59,9 %), 52 SHOULD, 5 COULD sur 142 exigences. La révision 1.1.0 ajoute FR-106 à FR-142 (14 MUST, 22 SHOULD, 1 COULD ; DD-053 à DD-055, DD-057, DD-058) ; le taux de MUST, qui dépassait le repère d'environ 60 % à la suite des arbitrages DD-017 à DD-029 et du découpage des exigences composées (DD-036), passe sous ce repère, mais la charge du MVP augmente de 14 MUST (DD-055). Les preuves `Cxx` renvoient aux artefacts de recherche `discover-01` (C01 à C78) et `verify-01` (C79 à C96).
 
 ### Soumission et suivi des intentions
 
@@ -371,6 +403,14 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-004, AC-005, AC-112.
   * Objectifs métier : BG-001, BG-003.
   * Preuves : C27, C28, C78.
+* `FR-127` : L'usine doit ouvrir une seule intention active par demande source (issue, message ou formulaire), y compris lorsque l'événement correspondant est reçu plusieurs fois, simultanément ou après une reprise.
+  * Acteur : Usine.
+  * Déclencheur : Réception d'un événement de canal portant sur une demande source déjà prise en charge.
+  * Résultat attendu : Aucune intention ni exécution en double ; l'événement répété est rattaché à l'intention existante et consigné.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-156.
+  * Objectifs métier : BG-001, BG-004.
+  * Preuves : C91.
 
 ### Clarification de l'intention et dérivation de la spécification
 
@@ -509,6 +549,32 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : aucun à ce stade (COULD, à définir avant planification).
   * Objectifs métier : BG-001.
   * Preuves : C08.
+* `FR-129` : Skwad doit permettre au concepteur d'usine de déclarer, pour chaque projet, les contraintes d'architecture, les conventions et les vérifications obligatoires propres au projet, versionnées avec les processus du projet.
+  * Acteur : Concepteur d'usine.
+  * Déclencheur : Configuration d'un projet ou modification de ses contraintes.
+  * Résultat attendu : Contraintes du projet enregistrées dans une nouvelle version, figée pour chaque exécution comme la version du processus (FR-014) ; toute modification suit BR-008.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-158.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-008.
+  * Preuves : C93.
+* `FR-132` : Skwad doit permettre au concepteur d'usine de déclarer une étape à effet externe irréversible, dont le processus inclut le plan des effets dans le livrable soumis à la validation du porteur.
+  * Acteur : Concepteur d'usine.
+  * Déclencheur : Conception d'un processus comportant une action irréversible (glossaire).
+  * Résultat attendu : Étape marquée irréversible ; activation refusée si aucun plan des effets n'est produit avant elle dans le processus.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-161.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-011.
+  * Preuves : C96.
+* `FR-134` : Skwad doit permettre au concepteur d'usine de déclarer, pour un processus, ses entrées attendues et ses livrables.
+  * Acteur : Concepteur d'usine.
+  * Déclencheur : Conception d'un processus.
+  * Résultat attendu : Entrées et livrables affichés avec la version du processus ; un processus enchaîné (FR-115) reçoit en entrée le livrable accepté du processus précédent.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-163.
+  * Objectifs métier : BG-004.
+  * Preuves : C96.
 
 ### Exécution et orchestration
 
@@ -519,7 +585,7 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-022, AC-122.
   * Objectifs métier : BG-001.
-  * Règles appliquées : BR-009.
+  * Règles appliquées : BR-009, BR-014.
   * Preuves : C13, C77.
 * `FR-022` : Skwad doit permettre à un utilisateur habilité de reprendre une exécution interrompue ou échouée à partir de la dernière étape terminée, sans réexécuter les étapes terminées.
   * Acteur : Opérateur plateforme ou concepteur d'usine.
@@ -570,6 +636,15 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-028.
   * Objectifs métier : BG-001.
   * Preuves : C17, C18.
+* `FR-113` : L'usine doit ne démarrer une unité de travail dépendante (FR-009) que lorsque les changements de toutes les unités dont elle dépend sont intégrés à la branche cible.
+  * Acteur : Usine.
+  * Déclencheur : Découpage d'une spécification en unités de travail reliées par des dépendances.
+  * Résultat attendu : Unités dépendantes en attente jusqu'à l'intégration effective de leurs prérequis ; une clôture administrative ne vaut pas intégration ; une dépendance cyclique ou vers une unité inexistante laisse les unités concernées en attente, avec un motif publié.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-143, AC-144, AC-187.
+  * Objectifs métier : BG-001, BG-003.
+  * Règles appliquées : BR-009.
+  * Preuves : C77, C89.
 * `FR-028` : L'usine doit interrompre une exécution sans progrès (aucun événement pendant le délai configuré, ou même échec répété trois fois) et notifier l'opérateur plateforme.
   * Acteur : Usine.
   * Déclencheur : Délai sans événement dépassé ou échec répété.
@@ -578,13 +653,31 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-029, AC-113, AC-123.
   * Objectifs métier : BG-004.
   * Preuves : C16.
+* `FR-133` : L'usine doit recalculer le plan des effets d'une étape irréversible (FR-132) au moment de l'appliquer et, si ce plan diffère du plan validé, n'appliquer l'action qu'après la décision explicite du porteur de l'intention ou d'un délégué désigné (FR-048).
+  * Acteur : Usine ; porteur d'intention ou délégué désigné.
+  * Déclencheur : Atteinte d'une étape irréversible.
+  * Résultat attendu : Action appliquée sans sollicitation si le plan est identique ; sinon décision demandée avec l'écart affiché, action annulée en cas de refus ou d'absence de réponse (BR-004).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-162.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-004, BR-011.
+  * Preuves : C96.
+* `FR-135` : L'usine doit refuser de démarrer une exécution dont une entrée déclarée par le processus (FR-134) est absente de la révision de référence, en nommant l'entrée manquante et sans émettre de requête vers un modèle.
+  * Acteur : Usine.
+  * Déclencheur : Demande de démarrage d'une exécution.
+  * Résultat attendu : Exécution au statut « refusée », distinct de « en échec » (glossaire : statut d'exécution), avec le motif publié sur le canal d'origine.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-164.
+  * Objectifs métier : BG-004.
+  * Règles appliquées : BR-009.
+  * Preuves : C11, C96.
 
 ### Isolation des exécutions et gestion des secrets
 
 * `FR-029` : L'usine doit exécuter chaque étape agent et chaque commande déterministe dans un environnement isolé propre à l'exécution, sans accès au système hôte ni aux autres exécutions.
   * Acteur : Usine.
   * Déclencheur : Démarrage d'une étape.
-  * Résultat attendu : Étape exécutée dans son environnement isolé.
+  * Résultat attendu : Étape exécutée dans son environnement isolé ; toute tentative d'accès refusée est consignée dans le journal de l'exécution.
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-030, AC-124.
   * Objectifs métier : BG-005 (condition d'adoption par les responsables sécurité et conformité, SH-06, A-004).
@@ -597,6 +690,14 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-031.
   * Objectifs métier : BG-005 (condition d'adoption par les responsables sécurité et conformité, SH-06, A-004).
   * Preuves : C21.
+* `FR-128` : L'usine doit libérer l'environnement isolé d'une exécution et révoquer ses accès temporaires dès que l'exécution est terminée, arrêtée ou en échec.
+  * Acteur : Usine.
+  * Déclencheur : Fin d'une exécution, quel qu'en soit le statut.
+  * Résultat attendu : Environnement libéré et accès révoqués ; seules les données prévues par la politique de conservation (NFR-032) subsistent ; les environnements orphelins après une panne relèvent de NFR-051.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-157.
+  * Objectifs métier : BG-004.
+  * Preuves : C91.
 
 ### Validation automatisée
 
@@ -636,7 +737,7 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Objectifs métier : BG-003, BG-004.
   * Règles appliquées : BR-009.
   * Preuves : C33.
-* `FR-035` : L'usine doit soumettre chaque livraison candidate à une revue par des agents distincts de ceux qui l'ont produite, couvrant au minimum l'intégrité des tests, les frontières d'architecture et la lisibilité métier, et bloquer la livraison tant qu'un constat de sévérité moyenne ou supérieure (glossaire : échelle de sévérité des constats de revue) reste ouvert.
+* `FR-035` : L'usine doit soumettre chaque livraison candidate de code à une revue par des agents distincts de ceux qui l'ont produite, couvrant au minimum l'intégrité des tests, les frontières d'architecture et la lisibilité métier, et bloquer la livraison tant qu'un constat de sévérité moyenne ou supérieure (glossaire : échelle de sévérité des constats de revue) reste ouvert ; les livrables documentaires relèvent de FR-137.
   * Acteur : Usine.
   * Déclencheur : Gates et scénarios réussis.
   * Résultat attendu : Verdict de revue enregistré ; livraison bloquée si un constat bloquant reste ouvert.
@@ -645,6 +746,50 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Objectifs métier : BG-003.
   * Règles appliquées : BR-001.
   * Preuves : C37, C42.
+* `FR-123` : L'usine doit exécuter les agents de revue et de validation sans droit d'écriture sur la livraison candidate qu'ils jugent.
+  * Acteur : Usine.
+  * Déclencheur : Revue (FR-035) ou exécution des scénarios de validation (FR-033).
+  * Résultat attendu : Aucune écriture possible sur la livraison jugée depuis l'environnement d'un agent juge.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-155.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-012.
+  * Preuves : C92.
+* `FR-124` : L'usine doit invalider le verdict d'une revue ou d'une validation pendant laquelle la livraison candidate a été modifiée, et consigner cette modification dans le journal d'audit.
+  * Acteur : Usine.
+  * Déclencheur : Révision de la livraison candidate différente au début et à la fin d'un jugement.
+  * Résultat attendu : Verdict invalidé, jugement repris sur la révision courante, entrée d'audit créée.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-165, AC-182.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-012.
+  * Preuves : C92.
+* `FR-130` : L'usine doit bloquer toute livraison candidate qui viole une contrainte du projet (FR-129), dans la version figée au démarrage de l'exécution, en désignant la contrainte en cause.
+  * Acteur : Usine.
+  * Déclencheur : Validation automatisée d'une livraison candidate.
+  * Résultat attendu : Livraison renvoyée en correction (FR-034) avec la contrainte violée.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-159.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-005.
+  * Preuves : C93.
+* `FR-140` : L'usine doit transmettre aux agents producteurs et aux agents de revue d'une exécution les contraintes du projet (FR-129) dans la version figée au démarrage de l'exécution.
+  * Acteur : Usine.
+  * Déclencheur : Démarrage d'une étape agent de production ou de revue.
+  * Résultat attendu : Contraintes du projet disponibles dans le contexte de chaque agent producteur et de chaque agent de revue ; version transmise consignée dans la chronologie.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-174.
+  * Objectifs métier : BG-003.
+  * Preuves : C93.
+* `FR-125` : L'usine doit vérifier, à la fréquence configurée pour chaque processus, que ses scénarios et agents de validation détectent des défauts introduits volontairement dans une copie d'une livraison, et signaler au concepteur d'usine tout défaut non détecté.
+  * Acteur : Usine, au bénéfice du concepteur d'usine.
+  * Déclencheur : Échéance du contrôle négatif (glossaire) configurée pour le processus.
+  * Résultat attendu : Taux de détection affiché par processus ; chaque défaut non détecté signalé comme échappement ; aucune copie modifiée n'est livrée ; le contrôle n'est pas une exécution de production et reste borné par le budget du processus (BR-007, BR-014).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-166, AC-183.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-007.
+  * Preuves : C39, C95.
 * `FR-036` : L'usine doit rejeter toute livraison candidate qui supprime, désactive ou affaiblit un test existant sans que la spécification l'exige explicitement.
   * Acteur : Usine.
   * Déclencheur : Analyse des changements d'une livraison candidate.
@@ -762,7 +907,7 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Objectifs métier : BG-001, BG-002.
   * Règles appliquées : BR-005.
   * Preuves : C03, C28.
-* `FR-043` : L'usine doit déployer chaque livraison candidate conforme dans un environnement de démonstration dédié, identifié par la révision livrée et accessible au porteur par un lien, avant de solliciter la validation humaine.
+* `FR-043` : L'usine doit déployer chaque livraison candidate de code conforme dans un environnement de démonstration dédié, identifié par la révision livrée et accessible selon NFR-050 et NFR-053, avant de solliciter la validation humaine.
   * Acteur : Usine.
   * Déclencheur : Livraison candidate conforme.
   * Résultat attendu : Démonstration disponible et identifiée par la révision livrée ; provisionnement (FR-086), scénarios rejoués (FR-087) et destruction (NFR-012) traités séparément.
@@ -779,7 +924,7 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-091, AC-092.
   * Objectifs métier : BG-003.
   * Preuves : C04.
-* `FR-087` : L'usine doit rejouer les scénarios de validation sur l'environnement de démonstration et ne solliciter la validation humaine que si tous ces scénarios y réussissent.
+* `FR-087` : L'usine doit rejouer les scénarios de validation sur l'environnement de démonstration d'une livraison de code et ne solliciter la validation humaine que si tous ces scénarios y réussissent.
   * Acteur : Usine.
   * Déclencheur : Démonstration déployée.
   * Résultat attendu : Validation humaine sollicitée uniquement après réussite de tous les scénarios sur la démonstration.
@@ -788,6 +933,24 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Objectifs métier : BG-003.
   * Règles appliquées : BR-005.
   * Preuves : C04, C45.
+* `FR-106` : L'usine doit attendre la conclusion des vérifications d'intégration continue exécutées par l'équipe sur la demande de fusion d'une livraison avant de solliciter la validation humaine.
+  * Acteur : Usine.
+  * Déclencheur : Demande de fusion prête (FR-042).
+  * Résultat attendu : Validation humaine sollicitée seulement lorsque les vérifications de l'équipe sur la révision livrée sont terminées et ne présentent aucun échec introduit par le changement ; attente visible dans la chronologie (FR-049) ; en l'absence de vérification de l'équipe, la sollicitation a lieu et l'absence est signalée dans le dossier de preuves ; au-delà du délai d'attente configuré (OQ-029), la livraison est signalée au concepteur d'usine.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-136, AC-190, AC-191.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-002, BR-013.
+  * Preuves : C79, C90.
+* `FR-107` : L'usine doit classer chaque échec d'une vérification d'intégration continue de l'équipe comme introduit, hérité ou dû à l'environnement (FR-040) et le traiter comme l'échec d'un gate.
+  * Acteur : Usine.
+  * Déclencheur : Échec d'une vérification d'intégration continue de l'équipe sur la demande de fusion.
+  * Résultat attendu : Classement fondé sur le résultat de la même vérification sur la révision d'origine lorsque l'équipe l'expose, l'échec étant classé introduit à défaut (échec fermé) ; échec introduit renvoyé en correction dans la limite de FR-034 ; échec dû à l'environnement relancé selon FR-085 ; échec hérité consigné dans le dossier de preuves sans bloquer (DD-021).
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-137, AC-192.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-005.
+  * Preuves : C32, C90.
 * `FR-044` : Skwad doit permettre au concepteur d'usine de choisir, par projet, le mode de fusion des livraisons acceptées : fusion par l'usine (par défaut) ou fusion par l'équipe (DD-022).
   * Acteur : Concepteur d'usine.
   * Déclencheur : Configuration d'un projet.
@@ -800,12 +963,39 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
 * `FR-088` : En mode fusion par l'usine, l'usine doit fusionner la demande de fusion d'une livraison après l'enregistrement de l'acceptation du porteur, ce qui déclenche le pipeline de déploiement de l'équipe.
   * Acteur : Usine.
   * Déclencheur : Décision d'acceptation enregistrée.
-  * Résultat attendu : Demande fusionnée et pipeline de l'équipe déclenché.
+  * Résultat attendu : Demande fusionnée et pipeline de l'équipe déclenché, sous réserve des vérifications préalables à la fusion (FR-108, FR-109, FR-136).
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-047.
   * Objectifs métier : BG-001.
   * Règles appliquées : BR-002.
   * Preuves : C03.
+* `FR-108` : L'usine doit, avant de fusionner une livraison acceptée, vérifier que la révision de la demande de fusion est celle qu'a acceptée le porteur et que la branche cible n'a pas évolué depuis la validation automatisée de cette révision.
+  * Acteur : Usine.
+  * Déclencheur : Décision d'acceptation enregistrée en mode fusion par l'usine (FR-088).
+  * Résultat attendu : Fusion réalisée seulement si les deux conditions sont remplies ; sinon, aucune fusion et traitement selon FR-109.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-138.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-002, BR-013.
+  * Preuves : C90.
+* `FR-109` : Lorsque la branche cible a évolué depuis la validation automatisée d'une livraison prête à valider ou acceptée, l'usine doit intégrer cette évolution à la livraison sans intervention humaine sur le code.
+  * Acteur : Usine.
+  * Déclencheur : Évolution de la branche cible constatée avant la fusion, en mode fusion par l'usine (FR-108) ou par l'équipe (FR-141), avec ou sans conflit.
+  * Résultat attendu : Nouvelle révision de la livraison intégrant l'évolution de la branche cible, soumise à FR-136 ; un conflit non résolu dans la limite des boucles de correction (FR-034) mène à l'échec de l'exécution avec les constats ouverts.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-139, AC-193.
+  * Objectifs métier : BG-001, BG-003.
+  * Règles appliquées : BR-001, BR-013.
+  * Preuves : C90.
+* `FR-136` : L'usine doit soumettre la révision d'une livraison mise à jour après une évolution de la branche cible (FR-109) au cycle complet de vérification, puis à une nouvelle validation humaine, toute acceptation précédente étant invalidée.
+  * Acteur : Usine ; porteur d'intention.
+  * Déclencheur : Nouvelle révision produite par FR-109.
+  * Résultat attendu : Quality gates, vérifications d'intégration continue de l'équipe, scénarios de validation et démonstration rejoués sur la nouvelle révision (FR-031, FR-106, FR-087, FR-043) ; nouvelle validation sollicitée ; acceptation précédente marquée invalidée (BR-013) ; seule une acceptation portant sur la nouvelle révision permet la fusion.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-169, AC-170.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-002, BR-013.
+  * Preuves : C90.
 * `FR-089` : En mode fusion par l'équipe, Skwad doit consigner dans le journal d'audit toute fusion d'une demande de fusion réalisée avant l'enregistrement de l'acceptation du porteur.
   * Acteur : Usine.
   * Déclencheur : Fusion d'une demande de fusion dont la livraison n'est pas acceptée.
@@ -818,12 +1008,30 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
 * `FR-103` : En mode fusion par l'équipe, l'usine doit publier sur la demande de fusion un statut de validation humaine en échec tant que l'acceptation du porteur n'est pas enregistrée (DD-037).
   * Acteur : Usine.
   * Déclencheur : Demande de fusion prête dans un projet en mode fusion par l'équipe.
-  * Résultat attendu : Statut en échec jusqu'à l'acceptation, puis en succès ; la protection de branche de l'équipe peut s'appuyer sur ce statut sans modification de son pipeline (NFR-016).
+  * Résultat attendu : Statut en échec jusqu'à l'acceptation, puis en succès sous réserve de FR-110 et FR-141 ; la protection de branche de l'équipe peut s'appuyer sur ce statut sans modification de son pipeline (NFR-016).
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-105, AC-119.
   * Objectifs métier : BG-003.
   * Règles appliquées : BR-002.
   * Preuves : C22, C28.
+* `FR-110` : En mode fusion par l'équipe, l'usine doit repasser en échec le statut de validation humaine d'une demande de fusion (FR-103) dès qu'une révision différente de la révision acceptée y est poussée.
+  * Acteur : Usine.
+  * Déclencheur : Nouvelle révision poussée sur la demande de fusion d'une livraison acceptée.
+  * Résultat attendu : Statut en échec jusqu'à une nouvelle acceptation portant sur la nouvelle révision ; la protection de branche empêche alors la fusion d'une révision non acceptée (A-013).
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-140.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-002, BR-013.
+  * Preuves : C90.
+* `FR-141` : En mode fusion par l'équipe, l'usine doit maintenir ou repasser en échec le statut de validation humaine (FR-103) d'une livraison dès que la branche cible diffère de son état lors de la validation automatisée de la révision livrée, y compris au moment de l'enregistrement de l'acceptation.
+  * Acteur : Usine.
+  * Déclencheur : Évolution de la branche cible après la validation automatisée d'une livraison, avant la fusion de sa demande de fusion.
+  * Résultat attendu : Statut en échec ; acceptation éventuelle invalidée (BR-013) ; livraison mise à jour selon FR-109 et FR-136 ; la protection de branche empêche la fusion d'une révision validée sur une base périmée (A-013).
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-175, AC-189.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-002, BR-013.
+  * Preuves : C90.
 * `FR-105` : Skwad doit avertir le concepteur d'usine lorsqu'un projet en mode fusion par l'équipe cible une branche dont la protection n'exige pas le statut de validation humaine publié par Skwad (DD-046).
   * Acteur : Usine, au bénéfice du concepteur d'usine.
   * Déclencheur : Configuration du mode fusion par l'équipe ou consultation de la configuration du projet.
@@ -880,6 +1088,92 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Objectifs métier : BG-003.
   * Règles appliquées : BR-004, BR-010.
   * Preuves : C25, C62.
+* `FR-120` : Skwad doit enregistrer comme acceptation d'une livraison l'approbation de sa demande de fusion par le porteur de l'intention ou un délégué désigné, lorsque cette approbation porte sur la révision prête à valider (DD-051).
+  * Acteur : Porteur d'intention ou délégué désigné.
+  * Déclencheur : Approbation de la demande de fusion d'une livraison prête à valider.
+  * Résultat attendu : Acceptation enregistrée, attribuée et portant sur la révision approuvée ; en mode fusion par l'équipe, le statut FR-103 passe en succès si la branche cible n'a pas évolué depuis la validation automatisée (FR-141) ; la fusion suit selon le mode du projet (FR-088 ou fusion par l'équipe) ; une approbation d'une autre personne ou sur une autre révision n'est pas enregistrée (BR-004) ; la fusion elle-même ne vaut jamais acceptation (FR-089).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-151, AC-152, AC-176, AC-177.
+  * Objectifs métier : BG-001.
+  * Règles appliquées : BR-002, BR-004, BR-010, BR-013.
+  * Preuves : C25, C96.
+* `FR-119` : Skwad doit traiter comme un rejet motivé (FR-046) une relecture demandant des changements sur la demande de fusion d'une livraison, code ou livrable documentaire, émise par le porteur ou un délégué désigné, les commentaires de la relecture constituant le texte du motif.
+  * Acteur : Porteur d'intention ou délégué désigné.
+  * Déclencheur : Relecture « changements demandés » sur la demande de fusion d'une livraison prête à valider.
+  * Résultat attendu : Rejet enregistré avec la catégorie de motif configurée pour les relectures ; production relancée sur la même demande de fusion avec les commentaires ; une relecture d'une autre personne est consignée sans valoir rejet (BR-004).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-150, AC-184, AC-198.
+  * Objectifs métier : BG-001, BG-006.
+  * Règles appliquées : BR-004.
+  * Preuves : C26, C96.
+
+### Processus enchaînés et livrables non-code
+
+Ces exigences permettent au concepteur d'usine de définir des processus dont le livrable n'est pas un changement de code, par exemple une chaîne de spécification allant du cadrage à la création d'éléments de suivi (DD-050). Chaque livrable est un résultat validé par le porteur au sens de BR-001, qu'aucun humain ne modifie. Un processus enchaîné ne produit jamais de changement de code : toute production exige une nouvelle intention humaine (DD-057, FR-142).
+
+* `FR-114` : Skwad doit permettre au concepteur d'usine de définir un processus dont le livrable est un ensemble de documents versionnés, livré par une demande de fusion dans le dépôt du projet au lieu d'un changement de code.
+  * Acteur : Concepteur d'usine ; usine.
+  * Déclencheur : Conception d'un processus à livrable documentaire (glossaire).
+  * Résultat attendu : Livrable documentaire soumis à la validation du porteur (FR-045) sans environnement de démonstration (FR-043 et FR-087 visent les livraisons de code) ; les profils de qualité du code (NFR-001 à NFR-003) ne s'appliquent qu'au code ; aucun humain ne modifie le livrable (BR-001, FR-097).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-145, AC-181.
+  * Objectifs métier : BG-001, BG-003.
+  * Règles appliquées : BR-001, BR-002.
+  * Preuves : C05, C96.
+* `FR-115` : Skwad doit permettre au concepteur d'usine d'enchaîner des processus à livrable non-code, de sorte que l'intégration à la branche cible du livrable accepté d'un processus démarre le processus suivant déclaré, rattaché à la même intention d'origine et recevant ce livrable en entrée.
+  * Acteur : Concepteur d'usine ; usine.
+  * Déclencheur : Intégration à la branche cible du livrable accepté d'un processus enchaîné.
+  * Résultat attendu : Processus suivant démarré dans une nouvelle exécution rattachée à l'intention d'origine ; aucun démarrage sans acceptation enregistrée, notamment après une fusion sans acceptation (FR-089) ; un processus enchaîné ne produit jamais de changement de code (FR-142).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-146, AC-178.
+  * Objectifs métier : BG-001.
+  * Règles appliquées : BR-014.
+  * Preuves : C96.
+* `FR-142` : Skwad doit refuser l'activation d'un enchaînement de processus dont un processus suivant produit un changement de code (DD-057).
+  * Acteur : Usine, au bénéfice du concepteur d'usine.
+  * Déclencheur : Demande d'activation d'un enchaînement de processus.
+  * Résultat attendu : Activation refusée en nommant le processus de production de code ; la production de code à partir d'un livrable exige une nouvelle intention humaine (BR-014), par exemple l'étiquetage d'un élément de suivi créé (FR-118).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-179.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-014.
+  * Preuves : C96.
+* `FR-116` : L'usine doit soumettre chaque livrable documentaire aux contrôles déterministes déclarés par le processus, dont la complétude et la traçabilité vers le livrable amont, et le renvoyer en correction, dans la limite de FR-034, lorsqu'un contrôle échoue.
+  * Acteur : Usine.
+  * Déclencheur : Livrable documentaire produit.
+  * Résultat attendu : Contrôles exécutés et consignés ; aucune sollicitation humaine tant qu'un contrôle échoue.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-147.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-005.
+  * Preuves : C96.
+* `FR-137` : L'usine doit soumettre chaque livrable documentaire dont les contrôles ont réussi (FR-116) à une revue par un agent distinct de l'agent rédacteur, et ne solliciter la validation humaine que si aucun constat de sévérité moyenne ou supérieure (glossaire : échelle de sévérité des constats de revue) ne reste ouvert.
+  * Acteur : Usine.
+  * Déclencheur : Contrôles déterministes du livrable réussis.
+  * Résultat attendu : Rapport de revue joint au livrable ; livrable renvoyé en correction dans la limite de FR-034 tant qu'un constat bloquant reste ouvert.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-171, AC-194.
+  * Objectifs métier : BG-003.
+  * Règles appliquées : BR-005, BR-012.
+  * Preuves : C37, C96.
+* `FR-117` : Skwad doit permettre au concepteur d'usine de définir un processus dont le livrable est un plan d'éléments de suivi à créer dans l'outil de suivi du projet, chaque entrée étant reliée à une exigence du livrable amont.
+  * Acteur : Concepteur d'usine ; usine.
+  * Déclencheur : Conception d'un processus de découpage.
+  * Résultat attendu : Plan d'éléments de suivi (glossaire) soumis à la validation du porteur ; aucun élément créé avant son acceptation et son intégration à la branche cible.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-148, AC-196.
+  * Objectifs métier : BG-001.
+  * Règles appliquées : BR-011.
+  * Preuves : C96.
+* `FR-118` : L'usine doit créer dans l'outil de suivi du projet un seul élément par entrée d'un plan d'éléments de suivi accepté et intégré à la branche cible, relié à l'intention d'origine, sans démarrer de production.
+  * Acteur : Usine.
+  * Déclencheur : Intégration à la branche cible d'un plan d'éléments de suivi accepté, après contrôle de dérive (FR-133).
+  * Résultat attendu : Éléments créés sans le libellé de déclenchement (FR-001) ; correspondance entre entrées du plan et éléments consignée dans le dossier de preuves ; la production d'un élément exige une intention humaine (BR-014).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-149, AC-168, AC-197, AC-199, AC-200.
+  * Objectifs métier : BG-001.
+  * Règles appliquées : BR-011, BR-014.
+  * Preuves : C96.
 
 ### Observabilité
 
@@ -899,14 +1193,32 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-054, AC-133.
   * Objectifs métier : BG-006.
   * Preuves : C21, C49.
-* `FR-051` : Skwad doit calculer et afficher le coût d'IA par étape, par modèle, par exécution et par livraison, en signalant « non mesuré » tout coût non reporté par l'environnement d'exécution d'agents.
+* `FR-051` : Skwad doit calculer et afficher le coût d'IA par étape, par modèle, par exécution et par livraison, en signalant « estimé » un coût estimé par Skwad (FR-111) et « non mesuré » un coût ni reporté par l'environnement d'exécution d'agents ni estimable.
   * Acteur : Tout utilisateur habilité.
   * Déclencheur : Consultation d'une exécution ou d'une livraison.
-  * Résultat attendu : Coûts affichés, coûts inconnus signalés comme non mesurés.
+  * Résultat attendu : Coûts affichés ; coûts estimés signalés « estimé » (FR-111) ; coûts ni reportés ni estimables signalés « non mesuré ».
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-055, AC-056.
   * Objectifs métier : BG-004.
   * Preuves : C51, C64.
+* `FR-111` : Skwad doit estimer le coût d'une étape dont l'environnement d'exécution d'agents ne rapporte pas le coût, à partir des volumes consommés rapportés et du barème de prix configuré par l'équipe, et l'afficher comme « estimé ».
+  * Acteur : Usine, au bénéfice du concepteur d'usine et de l'opérateur plateforme.
+  * Déclencheur : Fin d'une étape dont le coût n'est pas rapporté.
+  * Résultat attendu : Coût estimé affiché et distingué du coût mesuré ; coût « non mesuré » si ni volume ni barème ne sont disponibles.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-141.
+  * Objectifs métier : BG-004.
+  * Règles appliquées : BR-007.
+  * Preuves : C51, C84.
+* `FR-138` : L'usine doit appliquer les budgets d'IA au coût estimé (FR-111) d'une étape dont le coût mesuré n'est pas disponible.
+  * Acteur : Usine.
+  * Déclencheur : Contrôle d'un budget applicable (FR-058) pour une exécution comportant des étapes au coût estimé.
+  * Résultat attendu : Consommation du budget calculée avec les coûts estimés ; exécution suspendue sans nouvelle requête vers un modèle lorsque le budget est atteint.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-172.
+  * Objectifs métier : BG-004.
+  * Règles appliquées : BR-007.
+  * Preuves : C84.
 * `FR-052` : Skwad doit présenter à l'opérateur plateforme et au concepteur d'usine un tableau de bord des exécutions actives, en échec et en attente de décision, des alertes et du coût d'IA du jour.
   * Acteur : Opérateur plateforme, concepteur d'usine.
   * Déclencheur : Ouverture du tableau de bord.
@@ -986,6 +1298,15 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Objectifs métier : BG-004.
   * Règles appliquées : BR-007.
   * Preuves : C52.
+* `FR-112` : L'usine doit refuser de démarrer une étape agent soumise à un budget applicable lorsque son coût ne peut être ni mesuré ni estimé, et le signaler au porteur et au concepteur d'usine.
+  * Acteur : Usine.
+  * Déclencheur : Démarrage d'une étape agent dont l'environnement ne rapporte pas le coût et pour laquelle aucun barème n'est configuré.
+  * Résultat attendu : Étape non démarrée (échec fermé) et exécution suspendue avec le motif « coût non mesurable » ; aucune requête émise vers un modèle.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-142, AC-186.
+  * Objectifs métier : BG-004.
+  * Règles appliquées : BR-007.
+  * Preuves : C84.
 
 ### Boucle d'apprentissage
 
@@ -1030,6 +1351,15 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-068.
   * Objectifs métier : BG-006.
   * Preuves : C60.
+* `FR-126` : Skwad doit évaluer une proposition d'amélioration, avant son approbation, sur un corpus versionné de cas rejoués issus d'exécutions réelles, et présenter au concepteur d'usine sa comparaison avec la version en vigueur, avec l'effectif de l'échantillon.
+  * Acteur : Usine, au bénéfice du concepteur d'usine.
+  * Déclencheur : Proposition d'amélioration soumise à approbation (FR-062).
+  * Résultat attendu : Taux de réussite, boucles de correction et coût comparés à la version en vigueur, affichés avec l'effectif avant la décision ; corpus distinct des données ayant servi à produire la proposition.
+  * Priorité : COULD (après la 1.0).
+  * Critères d'acceptation : AC-167.
+  * Objectifs métier : BG-006.
+  * Règles appliquées : BR-007, BR-008.
+  * Preuves : C60, C86.
 
 ### Supervision de la flotte
 
@@ -1172,6 +1502,30 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-079.
   * Objectifs métier : BG-004.
   * Preuves : C64.
+* `FR-121` : Skwad doit permettre à l'opérateur plateforme de fixer, par équipe ou par projet, les zones d'hébergement autorisées pour les modèles, la zone de chaque modèle étant déclarée lors de sa configuration (FR-071).
+  * Acteur : Opérateur plateforme ; concepteur d'usine.
+  * Déclencheur : Configuration d'une équipe, d'un projet ou d'un modèle.
+  * Résultat attendu : Zones autorisées enregistrées ; tout modèle configuré porte une zone d'hébergement déclarée (glossaire).
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-153, AC-185.
+  * Objectifs métier : BG-005.
+  * Preuves : C70, C96.
+* `FR-122` : Skwad doit refuser l'activation d'un processus qui affecte une étape à un modèle, principal ou de repli, dont la zone d'hébergement n'est pas autorisée pour le projet, en nommant l'étape et le modèle.
+  * Acteur : Usine, au bénéfice du concepteur d'usine.
+  * Déclencheur : Demande d'activation d'un processus.
+  * Résultat attendu : Activation refusée avec l'étape et le modèle en cause.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-154.
+  * Objectifs métier : BG-005.
+  * Preuves : C70, C96.
+* `FR-139` : L'usine doit refuser d'exécuter une étape avec un modèle dont la zone d'hébergement n'est plus autorisée pour le projet à la suite d'une restriction des zones autorisées.
+  * Acteur : Usine, au bénéfice du concepteur d'usine.
+  * Déclencheur : Restriction des zones autorisées d'un projet dont un processus actif affecte une étape à un modèle hors zone.
+  * Résultat attendu : Aucune nouvelle étape exécutée avec ce modèle ; exécutions concernées suspendues et concepteur d'usine notifié avec l'étape et le modèle en cause.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-173, AC-195.
+  * Objectifs métier : BG-005.
+  * Preuves : C70, C96.
 
 ### Mesure des indicateurs clés
 
@@ -1205,7 +1559,7 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Déclencheur : Commit d'un auteur autre que l'usine sur une branche de livraison.
   * Résultat attendu : Livraison bloquée et commit en cause signalé sur la page de la livraison.
   * Priorité : MUST (MVP).
-  * Critères d'acceptation : AC-082.
+  * Critères d'acceptation : AC-082, AC-180.
   * Objectifs métier : BG-002.
   * Règles appliquées : BR-001.
   * Preuves : C62.
@@ -1217,14 +1571,22 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
   * Critères d'acceptation : AC-083.
   * Objectifs métier : BG-003, BG-006.
   * Preuves : C66.
-* `FR-079` : Skwad doit calculer, par équipe et par période, la part des exécutions restées dans leur budget et la part des livraisons dont le coût est entièrement mesuré.
+* `FR-079` : Skwad doit calculer, par équipe et par période, la part des exécutions restées dans leur budget et la part des livraisons dont le coût est entièrement mesuré, un coût estimé (FR-111) n'étant pas un coût mesuré.
   * Acteur : Usine.
   * Déclencheur : Fin d'exécution ou de livraison.
   * Résultat attendu : Parts affichées par équipe et par période dans la page Indicateurs de l'équipe.
   * Priorité : MUST (MVP).
-  * Critères d'acceptation : AC-084.
+  * Critères d'acceptation : AC-084, AC-188.
   * Objectifs métier : BG-004.
   * Preuves : C51, C66.
+* `FR-131` : Skwad doit calculer, par équipe et par période, le taux de réussite automatisée au premier passage, distinct du taux de validation au premier essai (FR-078).
+  * Acteur : Usine, au bénéfice du responsable d'équipe et du concepteur d'usine.
+  * Déclencheur : Fin d'une période de mesure.
+  * Résultat attendu : Part des livraisons candidates conformes sans boucle de correction (glossaire) affichée à côté du taux de validation au premier essai, afin qu'une amélioration de l'un ne masque pas une dégradation de l'autre.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-160.
+  * Objectifs métier : BG-003, BG-006.
+  * Preuves : C87.
 
 ### Conformité et domaines réglementés
 
@@ -1276,7 +1638,7 @@ Répartition : 71 MUST (67,6 %), 30 SHOULD, 4 COULD sur 105 exigences ; le taux 
 
 Les capacités suivantes sont exclues de la 1.0 et seront réexaminées à la revue de feuille de route qui suit la 1.0 (avril 2027), sauf mention d'un rejet :
 
-* Déclenchement d'exécutions planifiées ou événementielles sans intention humaine (F52)
+* Déclenchement d'exécutions planifiées ou événementielles sans intention humaine (F52) ; un événement qui prolonge le traitement d'une intention existante (intégration d'un livrable accepté, relecture demandant des changements) n'est pas concerné (DD-050, BR-014)
 * Production de plusieurs candidats concurrents départagés automatiquement (F53)
 * Jumeaux comportementaux des dépendances externes (F55)
 * Mémoire de projet partagée entre exécutions (F59)
@@ -1285,6 +1647,7 @@ Les capacités suivantes sont exclues de la 1.0 et seront réexaminées à la re
 * Génération d'un processus depuis une description en langage naturel et estimation du coût avant démarrage
 * Accès humain interactif (terminal, éditeur) aux environnements d'exécution : rejeté, car contraire à BR-001 (F54)
 * Fusion ou mise en production automatiques sans validation humaine, même pour des changements à faible risque : rejeté, car contraire à BR-002 (F24)
+* Livraison unique couvrant plusieurs dépôts d'un même projet ; chaque livraison porte sur un seul dépôt, même lorsqu'un projet en compte plusieurs (FR-068) (F77, DD-054)
 
 ---
 
@@ -1340,7 +1703,7 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
   * Preuves : C21, C44.
 * `NFR-006` : Le code modifié par une livraison doit être exempt de constats d'analyse statique de sécurité de sévérité élevée.
   * Mesure : Constats d'analyse statique de sécurité sur le code modifié.
-  * Seuil : Zéro constat de sévérité élevée ou critique non résolu, sur un profil couvrant au minimum les catégories de l'OWASP Top 10 (OQ-011).
+  * Seuil : Zéro constat de sévérité élevée ou critique non résolu, sur un profil couvrant au minimum les catégories de l'OWASP Top 10 ; seuil provisoire, profil à fixer par le PRD (OQ-011, DD-041).
   * Condition : Chaque livraison candidate.
   * Vérification : Analyse statique de sécurité exécutée par l'usine.
   * Priorité : SHOULD (1.0).
@@ -1489,6 +1852,13 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
   * Vérification : Tests d'injection d'erreurs.
   * Priorité : MUST (MVP).
   * Preuves : C16.
+* `NFR-052` : Les écritures externes de l'usine (forge, outil de suivi, canaux) doivent être idempotentes et vérifiées par relecture après application.
+  * Mesure : Doublons créés lors d'un rejeu explicite d'une étape d'écriture ; écarts entre l'effet attendu et l'effet relu non signalés.
+  * Seuil : Zéro doublon ; 100 % des écarts signalés au concepteur d'usine.
+  * Condition : Rejeu d'une étape d'écriture externe après une interruption simulée.
+  * Vérification : Tests de rejeu automatisés.
+  * Priorité : SHOULD (1.0).
+  * Preuves : C32, C96.
 * `NFR-023` : L'indisponibilité d'un canal ne doit altérer aucune exécution ni perdre de message.
   * Mesure : Exécutions altérées ; messages sortants perdus.
   * Seuil : Zéro exécution altérée ; zéro message perdu pour une indisponibilité ≤ 24 h, messages délivrés au rétablissement.
@@ -1496,6 +1866,13 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
   * Vérification : Test d'indisponibilité.
   * Priorité : SHOULD (1.0).
   * Preuves : C78.
+* `NFR-051` : Les environnements d'exécution orphelins après une panne de l'instance doivent être détectés et libérés.
+  * Mesure : Environnements d'exécution sans exécution active subsistant après le redémarrage de l'instance.
+  * Seuil : Zéro environnement orphelin 1 h après le redémarrage.
+  * Condition : Arrêt brutal de l'instance pendant 20 exécutions actives.
+  * Vérification : Test d'injection de panne.
+  * Priorité : MUST (MVP).
+  * Preuves : C91.
 
 ---
 
@@ -1522,6 +1899,20 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
   * Vérification : Tests d'autorisation automatisés à chaque version.
   * Priorité : MUST (MVP).
   * Preuves : C23, C61, C62.
+* `NFR-050` : L'accès à un environnement de démonstration provisionné sur l'hôte Skwad doit être réservé au porteur de l'intention, à ses délégués désignés et aux membres habilités du projet.
+  * Mesure : Accès réussis à une démonstration hébergée sur l'hôte Skwad sans authentification nominative d'une personne autorisée.
+  * Seuil : Zéro.
+  * Condition : Démonstrations provisionnées sur l'hôte Skwad (FR-086).
+  * Vérification : Tests d'autorisation automatisés à chaque version.
+  * Priorité : MUST (MVP).
+  * Preuves : C04, C94.
+* `NFR-053` : L'accès à un environnement de démonstration provisionné sur l'infrastructure déclarée par l'équipe doit passer par un lien nominatif ou par un lien signé de durée limitée, révoqué à la destruction de la démonstration.
+  * Mesure : Accès réussis sans lien nominatif ni lien signé valide, avec un lien signé expiré, ou avec un lien quelconque après la destruction de la démonstration (NFR-012).
+  * Seuil : Zéro ; durée de validité d'un lien signé configurable par projet, 24 h par défaut et au plus.
+  * Condition : Démonstrations provisionnées sur l'infrastructure déclarée par l'équipe (FR-086).
+  * Vérification : Tests d'accès automatisés à chaque version.
+  * Priorité : MUST (MVP).
+  * Preuves : C94.
 * `NFR-026` : Les secrets ne doivent jamais apparaître en clair dans les sorties de Skwad.
   * Mesure : Occurrences de secrets en clair dans journaux, traces, événements, dossiers de preuves, exports et réponses d'API.
   * Seuil : Zéro occurrence.
@@ -1606,9 +1997,16 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
   * Vérification : Vérification de la signature et de la SBOM.
   * Priorité : SHOULD (1.0).
   * Preuves : C69, C73.
+* `NFR-049` : Le projet Skwad doit publier une politique de signalement coordonné des vulnérabilités de Skwad et traiter chaque signalement dans des délais définis.
+  * Mesure : Délai d'accusé de réception ; délai d'évaluation initiale ; correctifs publiés avec un avis de sécurité.
+  * Seuil : Canal de signalement privé publié ; accusé de réception sous 2 jours ouvrés ; évaluation initiale sous 5 jours ouvrés ; 100 % des vulnérabilités corrigées accompagnées d'un avis de sécurité.
+  * Condition : Chaque signalement reçu, indépendamment de la qualification réglementaire reportée (DD-042).
+  * Vérification : Revue de la politique publiée et du registre des signalements à chaque version.
+  * Priorité : SHOULD (1.0).
+  * Preuves : C69.
 * `NFR-032` : Les données d'exécution doivent être conservées selon des durées configurables puis purgées.
   * Mesure : Durées de conservation par catégorie ; purge effective.
-  * Seuil : Configurables par catégorie ; défauts proposés : 90 jours pour journaux détaillés et prompts, 1 an pour dossiers de preuves et audit (OQ-014).
+  * Seuil : Configurables par catégorie ; défauts provisoires, à fixer par le PRD : 90 jours pour journaux détaillés et prompts, 1 an pour dossiers de preuves et audit (OQ-014, DD-041).
   * Condition : Toute instance.
   * Vérification : Test de purge.
   * Priorité : SHOULD (1.0).
@@ -1731,7 +2129,7 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
 
 ### Processus cible : de l'intention à la livraison validée et à l'apprentissage
 
-L'humain n'intervient qu'à deux endroits : il formule l'intention (réponses de clarification comprises) et valide le résultat. Le concepteur d'usine intervient hors du flux, sur la conception de l'usine et l'approbation des nouvelles versions de processus. L'atteinte d'un budget suspend l'exécution (FR-058) ; seule l'atteinte de la borne des boucles de correction mène à l'échec (FR-034).
+L'humain n'intervient qu'à deux endroits : il formule l'intention (réponses de clarification comprises) et valide le résultat ; dans une chaîne de processus enchaînés, le porteur valide chaque livrable (DD-050). Le concepteur d'usine intervient hors du flux, sur la conception de l'usine et l'approbation des nouvelles versions de processus. L'atteinte d'un budget suspend l'exécution (FR-058) ; seule l'atteinte de la borne des boucles de correction mène à l'échec (FR-034). Avant la validation humaine, l'usine attend les vérifications d'intégration continue de l'équipe (FR-106) ; avant la fusion, elle vérifie que la révision acceptée et la branche cible n'ont pas changé, sinon la livraison est mise à jour, vérifiée de nouveau et soumise à une nouvelle validation (FR-108, FR-109, BR-013).
 
 ```mermaid
 flowchart TB
@@ -1751,6 +2149,9 @@ flowchart TB
         U8{"Boucles de correction<br/>épuisées ?"}
         U9["Demande de fusion prête<br/>et dossier de preuves"]
         U10["Déployer la démonstration<br/>et rejouer les scénarios"]
+        U14["Attendre les vérifications<br/>d'intégration continue de l'équipe"]
+        U15{"Révision acceptée et<br/>branche cible inchangées ?"}
+        U16["Intégrer l'évolution de la<br/>branche cible à la livraison"]
         U11["Fusionner la demande<br/>(mode par défaut)"]
         U12["Déclarer l'échec<br/>avec les constats ouverts"]
         U13["Suspendre l'exécution<br/>et notifier"]
@@ -1773,9 +2174,12 @@ flowchart TB
     U8 -- "oui" --> U12
     U5 -.->|"budget atteint"| U13
     U13 -->|"budget relevé : reprise"| U5
-    U7 -- "oui" --> U9 --> U10 --> P3
+    U7 -- "oui" --> U9 --> U10 --> U14 --> P3
+    U14 -.->|"échec introduit"| U8
     P3 -- "rejet motivé" --> U3
-    P3 -- "acceptation" --> U11 --> E1 --> E2
+    P3 -- "acceptation" --> U15
+    U15 -- "oui" --> U11 --> E1 --> E2
+    U15 -- "non : acceptation invalidée" --> U16 --> U6
     P3 -.->|"sans réponse : relance, jamais d'acceptation"| P3
     P3 -- "décision" --> L1
     U12 --> L1
@@ -1798,31 +2202,63 @@ stateDiagram-v2
     state "Mise en production" as MiseEnProduction
     state "En échec" as EnEchec
     state "Arrêtée" as Arretee
-    state "Suspendue (budget atteint)" as Suspendue
+    state "Suspendue (budget atteint ou coût non mesurable)" as Suspendue
+    state "Refusée (entrée manquante)" as Refusee
     state "En pause" as EnPause
     state "Acceptée, en attente de fusion par l'équipe" as AttenteFusion
     [*] --> EnProduction : intention qualifiée
+    [*] --> Refusee : entrée déclarée absente
     EnProduction --> EnVerification : livraison candidate
     EnVerification --> EnProduction : gate ou scénario en échec, boucle bornée
     EnVerification --> EnEchec : borne des boucles de correction atteinte
-    EnProduction --> Suspendue : budget atteint
-    EnVerification --> Suspendue : budget atteint
-    Suspendue --> EnProduction : budget relevé, reprise
+    EnProduction --> Suspendue : budget atteint ou coût non mesurable
+    EnVerification --> Suspendue : budget atteint ou coût non mesurable
+    Suspendue --> EnProduction : budget relevé ou barème configuré, reprise
     Suspendue --> Arretee : arrêt par un utilisateur habilité
-    EnVerification --> PreteAValider : conforme et démonstration vérifiée
+    EnVerification --> PreteAValider : conforme, démonstration (livraison de code) et intégration continue de l'équipe vérifiées
     PreteAValider --> PreteAValider : sans réponse, relance
-    PreteAValider --> Acceptee : acceptation d'une personne habilitée
+    PreteAValider --> Acceptee : acceptation du porteur ou d'un délégué (canal d'origine, interface web ou approbation de la demande de fusion)
     PreteAValider --> Rejetee : rejet motivé
     Rejetee --> EnProduction : motif transmis à l'usine
-    Acceptee --> MiseEnProduction : fusion par l'usine puis pipeline de l'équipe
+    Acceptee --> MiseEnProduction : révision et branche cible inchangées, fusion par l'usine puis pipeline de l'équipe
+    Acceptee --> EnVerification : branche cible évoluée, livraison mise à jour et nouvelle validation
     Acceptee --> AttenteFusion : mode fusion par l'équipe
     AttenteFusion --> MiseEnProduction : fusion par l'équipe puis pipeline de l'équipe
+    AttenteFusion --> EnVerification : nouvelle révision poussée ou branche cible évoluée (FR-110, FR-141)
+    PreteAValider --> EnVerification : branche cible évoluée depuis la validation automatisée, mode fusion par l'équipe (FR-141)
     EnProduction --> EnPause : pause par un utilisateur habilité
     EnPause --> EnProduction : reprise
     EnProduction --> Arretee : arrêt par un utilisateur habilité ou absence de progrès
     MiseEnProduction --> [*]
     EnEchec --> [*]
     Arretee --> [*]
+    Refusee --> [*]
+```
+
+### Processus enchaînés : exemple de chaîne de spécification
+
+Exemple de chaîne qu'un concepteur d'usine peut définir (DD-050). Chaque processus produit un livrable validé par le porteur, et l'intégration du livrable accepté démarre le processus suivant, rattaché à la même intention ; aucun processus enchaîné ne produit de code (DD-057). Une relecture demandant des changements vaut rejet motivé (FR-119). La création des éléments de suivi est une action irréversible précédée d'un plan validé ; une dérive exige une décision explicite (BR-011). Les éléments créés ne déclenchent aucune production sans intention humaine (BR-014).
+
+```mermaid
+flowchart TB
+    I["Intention<br/>(porteur)"] --> C["Processus de cadrage<br/>livrable : document"]
+    C --> V1{"Validation<br/>du porteur"}
+    V1 -- "changements demandés" --> C
+    V1 -- "acceptation puis intégration" --> B["Processus d'exigences métier<br/>livrable : document"]
+    B --> V2{"Validation<br/>du porteur"}
+    V2 -- "changements demandés" --> B
+    V2 -- "acceptation puis intégration" --> P["Processus d'exigences produit<br/>livrable : document"]
+    P --> V3{"Validation<br/>du porteur"}
+    V3 -- "changements demandés" --> P
+    V3 -- "acceptation puis intégration" --> D["Processus de découpage<br/>livrable : plan d'éléments de suivi"]
+    D --> V4{"Validation<br/>du porteur"}
+    V4 -- "changements demandés" --> D
+    V4 -- "acceptation puis intégration" --> R{"Plan recalculé<br/>identique au plan validé ?"}
+    R -- "oui" --> K["Créer les éléments de suivi<br/>(idempotent, vérifié)"]
+    R -- "non" --> G{"Décision explicite du porteur<br/>ou d'un délégué"}
+    G -- "accepter l'écart" --> K
+    G -- "refus ou sans réponse" --> X["Action annulée"]
+    K --> F["Éléments créés sans libellé<br/>de déclenchement ; production<br/>sur nouvelle intention humaine"]
 ```
 
 ---
@@ -1850,6 +2286,9 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
   * Statut : Not Started.
 * `AC-112` : Étant donné une intention soumise depuis un canal donné, Quand l'intention passe à l'un des états « clarification demandée », « production démarrée », « acceptée », « rejetée » ou « mise en production », Alors Skwad publie sur ce canal un message indiquant le nouvel état et le lien de la page d'exécution.
   * Couvre : FR-004.
+  * Statut : Not Started.
+* `AC-156` : Étant donné une issue GitHub portant le libellé de déclenchement, Quand deux événements identiques pour cette issue sont reçus simultanément, puis un troisième après une reprise de l'instance, Alors une seule intention et au plus une exécution existent pour cette issue.
+  * Couvre : FR-127.
   * Statut : Not Started.
 
 ### Critères : clarification de l'intention et dérivation de la spécification
@@ -1917,6 +2356,15 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-021` : Étant donné un processus ouvert dans l'éditeur visuel, Quand le concepteur ajoute une étape et enregistre, Alors la définition textuelle exportée de la nouvelle version contient cette étape.
   * Couvre : FR-019.
   * Statut : Not Started.
+* `AC-158` : Étant donné un projet, Quand le concepteur d'usine modifie les contraintes du projet, Alors une nouvelle version attribuée est enregistrée et les exécutions déjà démarrées conservent la version figée à leur démarrage.
+  * Couvre : FR-129.
+  * Statut : Not Started.
+* `AC-161` : Étant donné un processus comportant une étape marquée irréversible sans plan des effets produit avant elle, Quand le concepteur d'usine demande son activation, Alors l'activation est refusée en nommant l'étape.
+  * Couvre : FR-132.
+  * Statut : Not Started.
+* `AC-163` : Étant donné un processus déclarant une entrée et un livrable, Quand le concepteur d'usine consulte la version du processus, Alors l'entrée et le livrable déclarés sont affichés.
+  * Couvre : FR-134.
+  * Statut : Not Started.
 
 ### Critères : exécution et orchestration
 
@@ -1956,6 +2404,21 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-123` : Étant donné une exécution arrêtée pour absence de progrès, Quand l'usine enregistre cet arrêt, Alors l'opérateur plateforme reçoit une notification désignant l'exécution arrêtée.
   * Couvre : FR-028.
   * Statut : Not Started.
+* `AC-143` : Étant donné deux unités de travail A et B d'une même intention, B dépendant de A, Quand la demande de fusion de A n'est pas encore intégrée à la branche cible, Alors B ne démarre pas, même si l'élément de suivi de A est clos.
+  * Couvre : FR-113.
+  * Statut : Not Started.
+* `AC-144` : Étant donné un découpage où deux unités dépendent l'une de l'autre, Quand l'usine planifie leur démarrage, Alors aucune des deux ne démarre et le motif « dépendance cyclique » est publié sur le canal d'origine.
+  * Couvre : FR-113.
+  * Statut : Not Started.
+* `AC-162` : Étant donné un plan des effets validé et un plan recalculé différent au moment de l'application, Quand la décision demandée reste sans réponse jusqu'à son échéance, Alors l'action n'est pas appliquée et l'écart est consigné.
+  * Couvre : FR-133.
+  * Statut : Not Started.
+* `AC-164` : Étant donné un processus déclarant une entrée absente de la révision de référence, Quand une exécution est demandée, Alors elle passe au statut « refusée » en nommant l'entrée manquante, sans requête vers un modèle.
+  * Couvre : FR-135.
+  * Statut : Not Started.
+* `AC-187` : Étant donné une unité de travail déclarée dépendante d'une unité inexistante, Quand l'usine planifie son démarrage, Alors l'unité reste en attente et le motif « dépendance vers une unité inexistante » est publié sur le canal d'origine.
+  * Couvre : FR-113.
+  * Statut : Not Started.
 
 ### Critères : isolation des exécutions et gestion des secrets
 
@@ -1967,6 +2430,9 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
   * Statut : Not Started.
 * `AC-031` : Étant donné un processus qui déclare un secret pour la seule étape de déploiement de la démonstration, Quand une étape agent de production liste ses variables d'environnement, Alors ce secret n'y figure pas.
   * Couvre : FR-030.
+  * Statut : Not Started.
+* `AC-157` : Étant donné une exécution arrêtée par un utilisateur habilité, Quand l'arrêt est enregistré, Alors son environnement isolé est libéré et ses accès temporaires ne permettent plus aucune opération.
+  * Couvre : FR-128.
   * Statut : Not Started.
 
 ### Critères : validation automatisée
@@ -2043,6 +2509,27 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-104` : Étant donné une intention de correction créée automatiquement pour une vulnérabilité héritée, Quand un utilisateur habilité consulte cette intention, Alors elle comporte un lien vers la livraison sur laquelle la vulnérabilité a été détectée.
   * Couvre : FR-102.
   * Statut : Not Started.
+* `AC-155` : Étant donné un agent de revue en cours d'exécution, Quand il tente d'écrire dans la livraison candidate qu'il juge, Alors l'écriture est refusée.
+  * Couvre : FR-123.
+  * Statut : Not Started.
+* `AC-165` : Étant donné une livraison candidate modifiée pendant sa revue, Quand la revue se termine, Alors son verdict est marqué invalidé et la revue est reprise sur la révision courante.
+  * Couvre : FR-124.
+  * Statut : Not Started.
+* `AC-159` : Étant donné un projet dont une contrainte interdit une dépendance donnée, Quand une livraison candidate ajoute cette dépendance, Alors la livraison est renvoyée en correction et le constat désigne la contrainte violée.
+  * Couvre : FR-130.
+  * Statut : Not Started.
+* `AC-166` : Étant donné un contrôle négatif dont le défaut injecté n'est pas détecté par les scénarios de validation, Quand le contrôle se termine, Alors le concepteur d'usine est notifié d'un échappement.
+  * Couvre : FR-125.
+  * Statut : Not Started.
+* `AC-182` : Étant donné une livraison candidate modifiée pendant sa revue, Quand la modification est constatée, Alors le journal d'audit contient une entrée décrivant cette modification.
+  * Couvre : FR-124.
+  * Statut : Not Started.
+* `AC-183` : Étant donné un processus ayant fait l'objet de 10 contrôles négatifs dont 9 défauts détectés, Quand le concepteur d'usine consulte le processus, Alors le taux de détection affiché vaut 90 %.
+  * Couvre : FR-125.
+  * Statut : Not Started.
+* `AC-174` : Étant donné un projet dont les contraintes sont en version V, Quand une étape agent de revue démarre, Alors la chronologie de l'exécution indique que les contraintes du projet en version V ont été transmises à l'agent.
+  * Couvre : FR-140.
+  * Statut : Not Started.
 
 ### Critères : livraison
 
@@ -2061,10 +2548,10 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-092` : Étant donné un projet ayant déclaré une infrastructure de démonstration, Quand l'usine déploie l'environnement de démonstration d'une livraison, Alors l'environnement est provisionné sur cette infrastructure.
   * Couvre : FR-086.
   * Statut : Not Started.
-* `AC-047` : Étant donné une livraison prête à valider, Quand le porteur l'accepte, Alors l'usine fusionne la demande de fusion dans la branche cible, ce qui déclenche le pipeline de déploiement de l'équipe.
+* `AC-047` : Étant donné une livraison prête à valider dont la révision et la branche cible sont inchangées depuis la validation automatisée, Quand le porteur l'accepte, Alors l'usine fusionne la demande de fusion dans la branche cible, ce qui déclenche le pipeline de déploiement de l'équipe.
   * Couvre : FR-088.
   * Statut : Not Started.
-* `AC-089` : Étant donné un projet configuré en mode « fusion par l'équipe », Quand le porteur accepte une livraison, Alors l'usine ne fusionne pas la demande de fusion et marque la livraison « acceptée, en attente de fusion par l'équipe ».
+* `AC-089` : Étant donné un projet configuré en mode « fusion par l'équipe » et une livraison prête à valider dont la branche cible est inchangée depuis la validation automatisée, Quand le porteur accepte cette livraison, Alors l'usine ne fusionne pas la demande de fusion et marque la livraison « acceptée, en attente de fusion par l'équipe ».
   * Couvre : FR-044.
   * Statut : Not Started.
 * `AC-097` : Étant donné un projet en mode « fusion par l'équipe », Quand un membre de l'équipe fusionne la demande de fusion avant l'enregistrement de l'acceptation du porteur, Alors le journal d'audit contient une entrée « fusion sans acceptation » indiquant l'auteur et l'horodatage de la fusion.
@@ -2073,11 +2560,50 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-105` : Étant donné un projet en mode « fusion par l'équipe » et une livraison prête à valider, Quand aucune acceptation du porteur n'est enregistrée, Alors la demande de fusion porte un statut de validation humaine en échec.
   * Couvre : FR-103.
   * Statut : Not Started.
-* `AC-119` : Étant donné un projet en mode « fusion par l'équipe » et une demande de fusion portant un statut de validation humaine en échec, Quand le porteur accepte la livraison, Alors ce statut passe en succès.
+* `AC-119` : Étant donné un projet en mode « fusion par l'équipe » et une demande de fusion portant un statut de validation humaine en échec, dont la branche cible est inchangée depuis la validation automatisée, Quand le porteur accepte la livraison, Alors ce statut passe en succès.
   * Couvre : FR-103.
   * Statut : Not Started.
 * `AC-135` : Étant donné un projet en mode « fusion par l'équipe » dont la branche cible n'exige pas le statut de validation humaine de Skwad, Quand le concepteur d'usine ouvre la configuration du projet, Alors Skwad affiche un avertissement indiquant qu'une fusion avant l'acceptation du porteur reste possible.
   * Couvre : FR-105.
+  * Statut : Not Started.
+* `AC-136` : Étant donné une livraison conforme dont la demande de fusion fait l'objet de vérifications d'intégration continue de l'équipe encore en cours, Quand l'usine s'apprête à solliciter la validation humaine, Alors aucune sollicitation n'est émise avant la conclusion de ces vérifications et la chronologie affiche l'attente.
+  * Couvre : FR-106.
+  * Statut : Not Started.
+* `AC-137` : Étant donné une demande de fusion dont une vérification d'intégration continue de l'équipe échoue alors qu'elle réussit sur la révision d'origine, Quand l'usine classe l'échec, Alors il est classé « introduit » et la livraison est renvoyée en correction sans sollicitation humaine.
+  * Couvre : FR-107.
+  * Statut : Not Started.
+* `AC-138` : Étant donné une livraison acceptée en mode fusion par l'usine dont la branche cible a reçu un nouveau commit après la validation automatisée, Quand l'usine s'apprête à fusionner, Alors elle ne fusionne pas la demande de fusion.
+  * Couvre : FR-108.
+  * Statut : Not Started.
+* `AC-139` : Étant donné une livraison prête à valider ou acceptée dont la branche cible a reçu un commit en conflit avec elle, Quand l'usine traite l'évolution de la branche cible, Alors elle produit une nouvelle révision de la livraison qui intègre ce commit.
+  * Couvre : FR-109.
+  * Statut : Not Started.
+* `AC-140` : Étant donné un projet en mode « fusion par l'équipe » et une demande de fusion dont le statut de validation humaine est en succès, Quand une nouvelle révision est poussée sur cette demande de fusion, Alors le statut repasse en échec.
+  * Couvre : FR-110.
+  * Statut : Not Started.
+* `AC-169` : Étant donné une révision de livraison mise à jour après une évolution de la branche cible, Quand l'usine la vérifie, Alors les quality gates, les vérifications d'intégration continue de l'équipe, les scénarios de validation et la démonstration sont rejoués sur cette révision avant toute sollicitation humaine.
+  * Couvre : FR-136.
+  * Statut : Not Started.
+* `AC-170` : Étant donné une livraison acceptée dont la révision a été mise à jour après une évolution de la branche cible, Quand la révision mise à jour est prête à valider, Alors une nouvelle validation du porteur est sollicitée et l'acceptation précédente est marquée invalidée.
+  * Couvre : FR-136.
+  * Statut : Not Started.
+* `AC-175` : Étant donné un projet en mode « fusion par l'équipe » et une livraison acceptée dont le statut de validation humaine est en succès, Quand un autre changement est intégré à la branche cible avant la fusion de cette livraison, Alors le statut de validation humaine de sa demande de fusion repasse en échec.
+  * Couvre : FR-141.
+  * Statut : Not Started.
+* `AC-189` : Étant donné un projet en mode « fusion par l'équipe » et une livraison prête à valider dont la branche cible a reçu un commit après la validation automatisée, Quand le porteur approuve la demande de fusion, Alors le statut de validation humaine reste en échec.
+  * Couvre : FR-141.
+  * Statut : Not Started.
+* `AC-190` : Étant donné une livraison conforme dont la demande de fusion ne fait l'objet d'aucune vérification d'intégration continue de l'équipe, Quand l'usine s'apprête à solliciter la validation, Alors la sollicitation est émise et le dossier de preuves signale l'absence de vérification.
+  * Couvre : FR-106.
+  * Statut : Not Started.
+* `AC-191` : Étant donné des vérifications d'intégration continue de l'équipe encore en cours au terme du délai d'attente configuré, Quand ce délai expire, Alors le concepteur d'usine reçoit un signalement nommant la livraison.
+  * Couvre : FR-106.
+  * Statut : Not Started.
+* `AC-192` : Étant donné l'échec d'une vérification d'intégration continue de l'équipe dont le résultat sur la révision d'origine n'est pas exposé, Quand l'usine classe cet échec, Alors il est classé « introduit ».
+  * Couvre : FR-107.
+  * Statut : Not Started.
+* `AC-193` : Étant donné une livraison dont le conflit avec la branche cible reste non résolu à la borne des boucles de correction, Quand la borne est atteinte, Alors l'exécution passe en échec avec le conflit parmi les constats ouverts.
+  * Couvre : FR-109.
   * Statut : Not Started.
 
 ### Critères : validation humaine du résultat
@@ -2109,6 +2635,75 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-052` : Étant donné un membre du canal Slack qui n'est ni le porteur de l'intention ni un délégué désigné, Quand il tente d'accepter la livraison depuis le fil Slack, Alors Skwad n'enregistre aucune décision et lui indique qu'il n'est pas habilité.
   * Couvre : FR-048.
   * Statut : Not Started.
+* `AC-151` : Étant donné une livraison prête à valider de révision R, Quand le porteur approuve la demande de fusion sur la révision R, Alors Skwad enregistre l'acceptation de R, attribuée au porteur.
+  * Couvre : FR-120.
+  * Statut : Not Started.
+* `AC-152` : Étant donné une livraison prête à valider, Quand une personne qui n'est ni le porteur ni un délégué désigné approuve sa demande de fusion, Alors Skwad n'enregistre aucune acceptation.
+  * Couvre : FR-120.
+  * Statut : Not Started.
+* `AC-176` : Étant donné une livraison prête à valider de révision R, Quand un délégué désigné approuve la demande de fusion sur la révision R, Alors Skwad enregistre l'acceptation de R, attribuée au délégué.
+  * Couvre : FR-120.
+  * Statut : Not Started.
+* `AC-177` : Étant donné une livraison prête à valider de révision R2 dont la demande de fusion portait auparavant la révision R1, Quand le porteur approuve la révision R1, Alors Skwad n'enregistre aucune acceptation.
+  * Couvre : FR-120.
+  * Statut : Not Started.
+* `AC-150` : Étant donné la demande de fusion d'un livrable prête à valider, Quand le porteur y publie une relecture demandant des changements, Alors Skwad enregistre un rejet dont le motif contient les commentaires de la relecture.
+  * Couvre : FR-119.
+  * Statut : Not Started.
+* `AC-184` : Étant donné un rejet enregistré à partir d'une relecture demandant des changements, Quand l'usine relance la production, Alors la nouvelle révision de la livraison est poussée sur la même demande de fusion.
+  * Couvre : FR-119.
+  * Statut : Not Started.
+* `AC-198` : Étant donné une livraison de code prête à valider, Quand le porteur publie sur sa demande de fusion une relecture demandant des changements, Alors Skwad enregistre un rejet dont le motif contient les commentaires de la relecture.
+  * Couvre : FR-119.
+  * Statut : Not Started.
+
+### Critères : processus enchaînés et livrables non-code
+
+* `AC-145` : Étant donné un processus à livrable documentaire, Quand l'usine livre le livrable, Alors la demande de fusion ne contient que les documents du livrable.
+  * Couvre : FR-114.
+  * Statut : Not Started.
+* `AC-146` : Étant donné deux processus enchaînés P1 puis P2 pour une intention I, Quand le livrable accepté de P1 est intégré à la branche cible, Alors une exécution de P2 démarre, rattachée à I, avec ce livrable en entrée.
+  * Couvre : FR-115.
+  * Statut : Not Started.
+* `AC-147` : Étant donné un livrable documentaire dont une exigence n'est reliée à aucun élément du livrable amont, Quand l'usine exécute les contrôles déclarés, Alors le contrôle de traçabilité échoue et le livrable est renvoyé en correction sans sollicitation humaine.
+  * Couvre : FR-116.
+  * Statut : Not Started.
+* `AC-148` : Étant donné un processus de découpage, Quand son livrable est prêt à valider, Alors le plan d'éléments de suivi est présenté au porteur, chaque entrée étant reliée à une exigence du livrable amont.
+  * Couvre : FR-117.
+  * Statut : Not Started.
+* `AC-149` : Étant donné N éléments de suivi déjà créés pour un plan accepté et intégré de N entrées, Quand l'usine rejoue la création, Alors exactement N éléments existent, chacun relié à l'intention d'origine.
+  * Couvre : FR-118.
+  * Statut : Not Started.
+* `AC-168` : Étant donné un plan d'éléments de suivi accepté et intégré, Quand l'usine crée les éléments correspondants, Alors aucun ne porte le libellé de déclenchement et aucune exécution de production ne démarre.
+  * Couvre : FR-118.
+  * Statut : Not Started.
+* `AC-181` : Étant donné un processus à livrable documentaire dont les contrôles et la revue ont réussi, Quand la validation du porteur est sollicitée, Alors aucun environnement de démonstration n'a été déployé pour cette livraison.
+  * Couvre : FR-114.
+  * Statut : Not Started.
+* `AC-178` : Étant donné deux processus enchaînés P1 puis P2 et la demande de fusion du livrable de P1 fusionnée sans acceptation enregistrée, Quand la fusion est constatée, Alors aucune exécution de P2 ne démarre.
+  * Couvre : FR-115.
+  * Statut : Not Started.
+* `AC-179` : Étant donné un enchaînement dont le processus suivant produit un changement de code, Quand le concepteur d'usine demande son activation, Alors l'activation est refusée en nommant ce processus.
+  * Couvre : FR-142.
+  * Statut : Not Started.
+* `AC-171` : Étant donné un livrable documentaire dont la revue relève un constat de sévérité moyenne, Quand l'usine évalue le verdict de la revue, Alors le livrable est renvoyé en correction sans sollicitation humaine.
+  * Couvre : FR-137.
+  * Statut : Not Started.
+* `AC-196` : Étant donné un plan d'éléments de suivi prêt à valider, Quand la validation du porteur est sollicitée, Alors aucun élément correspondant n'existe dans l'outil de suivi.
+  * Couvre : FR-117.
+  * Statut : Not Started.
+* `AC-197` : Étant donné un plan d'éléments de suivi accepté et intégré, Quand l'usine crée les éléments, Alors la correspondance entre entrées du plan et éléments figure dans le dossier de preuves.
+  * Couvre : FR-118.
+  * Statut : Not Started.
+* `AC-194` : Étant donné un livrable documentaire dont la revue ne relève aucun constat bloquant, Quand la validation du porteur est sollicitée, Alors le rapport de revue est joint au livrable.
+  * Couvre : FR-137.
+  * Statut : Not Started.
+* `AC-199` : Étant donné un plan d'éléments de suivi accepté dont la demande de fusion n'est pas encore intégrée à la branche cible, Quand l'usine évalue la création des éléments, Alors aucun élément correspondant n'existe dans l'outil de suivi.
+  * Couvre : FR-118.
+  * Statut : Not Started.
+* `AC-200` : Étant donné la demande de fusion d'un plan d'éléments de suivi fusionnée sans acceptation enregistrée, Quand la fusion est constatée, Alors aucun élément de suivi n'est créé.
+  * Couvre : FR-118.
+  * Statut : Not Started.
 
 ### Critères : observabilité
 
@@ -2124,7 +2719,7 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-055` : Étant donné une livraison acceptée issue de deux exécutions, Quand le porteur consulte la livraison, Alors Skwad affiche un coût d'IA égal à la somme des coûts des deux exécutions.
   * Couvre : FR-051.
   * Statut : Not Started.
-* `AC-056` : Étant donné un environnement d'exécution d'agents qui ne reporte pas le coût d'une étape, Quand un utilisateur consulte cette étape, Alors son coût est affiché « non mesuré » et non comme nul.
+* `AC-056` : Étant donné une étape dont l'environnement d'exécution d'agents ne reporte pas le coût et pour laquelle ni volume consommé ni barème ne sont disponibles, Quand un utilisateur consulte cette étape, Alors son coût est affiché « non mesuré » et non comme nul.
   * Couvre : FR-051.
   * Statut : Not Started.
 * `AC-057` : Étant donné une instance comportant une exécution en échec, Quand l'opérateur plateforme ouvre le tableau de bord, Alors l'exécution en échec y figure avec un lien vers sa page.
@@ -2135,6 +2730,9 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
   * Statut : Not Started.
 * `AC-059` : Étant donné un collecteur OpenTelemetry configuré par l'opérateur, Quand une étape agent se termine, Alors le collecteur reçoit une trace de l'étape contenant le modèle, les tokens consommés et le coût.
   * Couvre : FR-054.
+  * Statut : Not Started.
+* `AC-141` : Étant donné une étape exécutée avec un environnement d'exécution d'agents qui rapporte les tokens consommés sans coût, et un barème de prix configuré pour le modèle, Quand l'étape se termine, Alors son coût, calculé à partir des tokens et du barème, est affiché avec la mention « estimé ».
+  * Couvre : FR-111.
   * Statut : Not Started.
 
 ### Critères : gouvernance des coûts
@@ -2160,6 +2758,15 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-126` : Étant donné une exécution suspendue parce que son budget est atteint, Quand l'usine enregistre la suspension, Alors le porteur d'intention reçoit une notification désignant l'exécution et le budget atteint.
   * Couvre : FR-058.
   * Statut : Not Started.
+* `AC-142` : Étant donné une exécution soumise à un budget et une étape agent dont l'environnement ne rapporte pas le coût, sans barème configuré, Quand l'usine atteint cette étape, Alors l'étape ne démarre pas, aucune requête n'est émise vers un modèle et l'exécution est suspendue avec le motif « coût non mesurable ».
+  * Couvre : FR-112.
+  * Statut : Not Started.
+* `AC-172` : Étant donné une exécution dont le budget est atteint par le coût estimé de ses étapes, Quand l'étape agent suivante doit démarrer, Alors l'exécution est suspendue sans requête vers un modèle.
+  * Couvre : FR-138.
+  * Statut : Not Started.
+* `AC-186` : Étant donné une étape agent refusée pour coût non mesurable, Quand l'usine suspend l'exécution, Alors le porteur et le concepteur d'usine reçoivent une notification portant le motif « coût non mesurable ».
+  * Couvre : FR-112.
+  * Statut : Not Started.
 
 ### Critères : boucle d'apprentissage
 
@@ -2180,6 +2787,9 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
   * Statut : Not Started.
 * `AC-068` : Étant donné une version de processus utilisée par au moins 20 livraisons depuis son application, Quand le concepteur d'usine consulte son effet, Alors Skwad affiche le taux de validation au premier essai, le nombre moyen de boucles et le coût moyen avant et après cette version.
   * Couvre : FR-063.
+  * Statut : Not Started.
+* `AC-167` : Étant donné une proposition d'amélioration soumise à approbation, Quand le concepteur d'usine l'ouvre, Alors il voit, pour le corpus rejoué, le taux de réussite, le nombre de boucles et le coût de la proposition et de la version en vigueur, avec l'effectif de l'échantillon.
+  * Couvre : FR-126.
   * Statut : Not Started.
 
 ### Critères : supervision de la flotte
@@ -2241,6 +2851,21 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-109` : Étant donné un environnement d'exécution d'agents qui ne reporte pas les coûts, Quand le concepteur d'usine consulte ses capacités, Alors la capacité « report des coûts » est indiquée comme absente.
   * Couvre : FR-074.
   * Statut : Not Started.
+* `AC-153` : Étant donné un projet dont les zones d'hébergement autorisées sont limitées à une zone Z, Quand le concepteur d'usine configure un modèle sans déclarer sa zone d'hébergement, Alors Skwad refuse d'enregistrer le modèle.
+  * Couvre : FR-121.
+  * Statut : Not Started.
+* `AC-154` : Étant donné un projet limité à la zone Z et un processus dont le modèle de repli d'une étape est hébergé hors de Z, Quand le concepteur d'usine demande l'activation du processus, Alors l'activation est refusée en nommant l'étape et le modèle de repli.
+  * Couvre : FR-122.
+  * Statut : Not Started.
+* `AC-185` : Étant donné un projet dont les zones d'hébergement autorisées sont limitées à une zone Z, Quand le concepteur d'usine configure un modèle hébergé hors de Z, Alors Skwad indique que ce modèle n'est pas autorisé pour le projet.
+  * Couvre : FR-121.
+  * Statut : Not Started.
+* `AC-173` : Étant donné un processus actif dont une étape utilise un modèle hébergé dans la zone Z, Quand l'opérateur plateforme retire Z des zones autorisées du projet, Alors aucune nouvelle étape n'est exécutée avec ce modèle.
+  * Couvre : FR-139.
+  * Statut : Not Started.
+* `AC-195` : Étant donné une exécution en cours dont l'étape suivante utilise un modèle devenu hors zone après une restriction, Quand l'usine atteint cette étape, Alors l'exécution est suspendue et le concepteur d'usine est notifié avec l'étape et le modèle en cause.
+  * Couvre : FR-139.
+  * Statut : Not Started.
 
 ### Critères : mesure des indicateurs clés
 
@@ -2263,6 +2888,15 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
   * Couvre : FR-078.
   * Statut : Not Started.
 * `AC-084` : Étant donné 20 exécutions d'une équipe dans le mois dont 19 sont restées dans leur budget, Quand le responsable d'équipe consulte l'indicateur BG-004 dans la page Indicateurs de l'équipe, Alors Skwad affiche 95 % d'exécutions dans le budget.
+  * Couvre : FR-079.
+  * Statut : Not Started.
+* `AC-160` : Étant donné 10 livraisons candidates conformes d'une équipe dans le mois, dont 6 sans boucle de correction et 8 acceptées au premier essai, Quand le responsable d'équipe consulte la page Indicateurs de l'équipe, Alors Skwad affiche un taux de réussite automatisée au premier passage de 60 %, distinct du taux de validation au premier essai de 80 %.
+  * Couvre : FR-131.
+  * Statut : Not Started.
+* `AC-180` : Étant donné la demande de fusion d'un livrable documentaire sur laquelle un humain a poussé un commit, Quand l'usine s'apprête à solliciter la validation, Alors la sollicitation est bloquée et le commit en cause est désigné.
+  * Couvre : FR-097.
+  * Statut : Not Started.
+* `AC-188` : Étant donné 10 livraisons d'une équipe dans le mois, dont 9 au coût entièrement mesuré et 1 au coût estimé, Quand le responsable d'équipe consulte l'indicateur BG-004 dans la page Indicateurs de l'équipe, Alors Skwad affiche 90 % de livraisons au coût entièrement mesuré.
   * Couvre : FR-079.
   * Statut : Not Started.
 
@@ -2373,7 +3007,7 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 | FR-076 | Délai médian intention → production | AC-081, AC-093 | 2 |
 | FR-077 | Provenance du code livré | AC-110 | 1 |
 | FR-078 | Taux de validation au premier essai | AC-083 | 1 |
-| FR-079 | Respect des budgets et visibilité des coûts | AC-084 | 1 |
+| FR-079 | Respect des budgets et visibilité des coûts | AC-084, AC-188 | 2 |
 | FR-080 | Avertissement domaine réglementé | AC-085 | 1 |
 | FR-081 | Nomenclature logicielle des livraisons | AC-086 | 1 |
 | FR-082 | Signal d'adoption sur consentement | AC-087 | 1 |
@@ -2391,7 +3025,7 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 | FR-094 | Escalade d'une décision en retard | AC-070 | 1 |
 | FR-095 | Export du journal d'audit | AC-075 | 1 |
 | FR-096 | Refus d'activation sans capacité requise | AC-079 | 1 |
-| FR-097 | Blocage des commits externes | AC-082 | 1 |
+| FR-097 | Blocage des commits externes | AC-082, AC-180 | 2 |
 | FR-098 | Aperçu du signal d'adoption | AC-101 | 1 |
 | FR-099 | Contenu du signal d'adoption | AC-090 | 1 |
 | FR-100 | Consignation des décisions d'architecture | AC-102 | 1 |
@@ -2400,8 +3034,45 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 | FR-103 | Statut de validation humaine sur la demande de fusion | AC-105, AC-119 | 2 |
 | FR-104 | Tri de la file des décisions par risque | AC-134 | 1 |
 | FR-105 | Avertissement sur la protection de branche | AC-135 | 1 |
+| FR-106 | Attente de l'intégration continue de l'équipe | AC-136, AC-190, AC-191 | 3 |
+| FR-107 | Classement des échecs d'intégration continue | AC-137, AC-192 | 2 |
+| FR-108 | Contrôle de la révision avant fusion | AC-138 | 1 |
+| FR-109 | Intégration de l'évolution de la branche cible | AC-139, AC-193 | 2 |
+| FR-110 | Statut réinitialisé sur nouvelle révision | AC-140 | 1 |
+| FR-111 | Coût estimé | AC-141 | 1 |
+| FR-112 | Échec fermé sans coût mesurable | AC-142, AC-186 | 2 |
+| FR-113 | Dépendances exécutoires entre unités | AC-143, AC-144, AC-187 | 3 |
+| FR-114 | Processus à livrable documentaire | AC-145, AC-181 | 2 |
+| FR-115 | Enchaînement de processus à livrable non-code | AC-146, AC-178 | 2 |
+| FR-116 | Contrôles des livrables documentaires | AC-147 | 1 |
+| FR-117 | Plan d'éléments de suivi | AC-148, AC-196 | 2 |
+| FR-118 | Création des éléments de suivi | AC-149, AC-168, AC-197, AC-199, AC-200 | 5 |
+| FR-119 | Relecture « changements demandés » comme rejet | AC-150, AC-184, AC-198 | 3 |
+| FR-120 | Approbation de la demande de fusion comme acceptation | AC-151, AC-152, AC-176, AC-177 | 4 |
+| FR-121 | Zones d'hébergement autorisées | AC-153, AC-185 | 2 |
+| FR-122 | Refus d'activation hors zone | AC-154 | 1 |
+| FR-123 | Agents juges sans droit d'écriture | AC-155 | 1 |
+| FR-124 | Verdict invalidé en cas de modification | AC-165, AC-182 | 2 |
+| FR-125 | Contrôles négatifs de la validation | AC-166, AC-183 | 2 |
+| FR-126 | Évaluation des améliorations sur corpus rejoué | AC-167 | 1 |
+| FR-127 | Prise en charge unique d'une demande | AC-156 | 1 |
+| FR-128 | Libération des environnements d'exécution | AC-157 | 1 |
+| FR-129 | Contraintes du projet | AC-158 | 1 |
+| FR-130 | Blocage des violations de contraintes | AC-159 | 1 |
+| FR-131 | Taux de réussite automatisée au premier passage | AC-160 | 1 |
+| FR-132 | Étape irréversible avec plan des effets | AC-161 | 1 |
+| FR-133 | Contrôle de dérive du plan des effets | AC-162 | 1 |
+| FR-134 | Entrées et livrables d'un processus | AC-163 | 1 |
+| FR-135 | Refus de démarrage sur entrée manquante | AC-164 | 1 |
+| FR-136 | Nouvelle vérification et validation après mise à jour | AC-169, AC-170 | 2 |
+| FR-137 | Revue des livrables documentaires | AC-171, AC-194 | 2 |
+| FR-138 | Budgets appliqués au coût estimé | AC-172 | 1 |
+| FR-139 | Arrêt des modèles devenus hors zone | AC-173, AC-195 | 2 |
+| FR-140 | Transmission des contraintes du projet | AC-174 | 1 |
+| FR-141 | Statut réinitialisé sur évolution de la branche cible | AC-175, AC-189 | 2 |
+| FR-142 | Enchaînement sans production de code | AC-179 | 1 |
 
-Couverture FR → AC : 102 FR sur 105 reliés à au moins un AC, soit 97,1 % (seuil : 80,0 % ; cible visée : 90,0 %). Les FR sans AC sont des COULD (FR-020, FR-041, FR-055).
+Couverture FR → AC : 139 FR sur 142 reliés à au moins un AC, soit 97,9 % (seuil : 80,0 % ; cible visée : 90,0 %). Les FR sans AC sont des COULD (FR-020, FR-041, FR-055).
 
 ### Alignement FR → BG
 
@@ -2512,23 +3183,64 @@ Couverture FR → AC : 102 FR sur 105 reliés à au moins un AC, soit 97,1 % (se
 | FR-103 | Statut de validation humaine sur la demande de fusion | BG-003 | 1 |
 | FR-104 | Tri de la file des décisions par risque | BG-001 | 1 |
 | FR-105 | Avertissement sur la protection de branche | BG-003 | 1 |
+| FR-106 | Attente de l'intégration continue de l'équipe | BG-003 | 1 |
+| FR-107 | Classement des échecs d'intégration continue | BG-003 | 1 |
+| FR-108 | Contrôle de la révision avant fusion | BG-003 | 1 |
+| FR-109 | Intégration de l'évolution de la branche cible | BG-001, BG-003 | 2 |
+| FR-110 | Statut réinitialisé sur nouvelle révision | BG-003 | 1 |
+| FR-111 | Coût estimé | BG-004 | 1 |
+| FR-112 | Échec fermé sans coût mesurable | BG-004 | 1 |
+| FR-113 | Dépendances exécutoires entre unités | BG-001, BG-003 | 2 |
+| FR-114 | Processus à livrable documentaire | BG-001, BG-003 | 2 |
+| FR-115 | Enchaînement de processus à livrable non-code | BG-001 | 1 |
+| FR-116 | Contrôles des livrables documentaires | BG-003 | 1 |
+| FR-117 | Plan d'éléments de suivi | BG-001 | 1 |
+| FR-118 | Création des éléments de suivi | BG-001 | 1 |
+| FR-119 | Relecture « changements demandés » comme rejet | BG-001, BG-006 | 2 |
+| FR-120 | Approbation de la demande de fusion comme acceptation | BG-001 | 1 |
+| FR-121 | Zones d'hébergement autorisées | BG-005 | 1 |
+| FR-122 | Refus d'activation hors zone | BG-005 | 1 |
+| FR-123 | Agents juges sans droit d'écriture | BG-003 | 1 |
+| FR-124 | Verdict invalidé en cas de modification | BG-003 | 1 |
+| FR-125 | Contrôles négatifs de la validation | BG-003 | 1 |
+| FR-126 | Évaluation des améliorations sur corpus rejoué | BG-006 | 1 |
+| FR-127 | Prise en charge unique d'une demande | BG-001, BG-004 | 2 |
+| FR-128 | Libération des environnements d'exécution | BG-004 | 1 |
+| FR-129 | Contraintes du projet | BG-003 | 1 |
+| FR-130 | Blocage des violations de contraintes | BG-003 | 1 |
+| FR-131 | Taux de réussite automatisée au premier passage | BG-003, BG-006 | 2 |
+| FR-132 | Étape irréversible avec plan des effets | BG-003 | 1 |
+| FR-133 | Contrôle de dérive du plan des effets | BG-003 | 1 |
+| FR-134 | Entrées et livrables d'un processus | BG-004 | 1 |
+| FR-135 | Refus de démarrage sur entrée manquante | BG-004 | 1 |
+| FR-136 | Nouvelle vérification et validation après mise à jour | BG-003 | 1 |
+| FR-137 | Revue des livrables documentaires | BG-003 | 1 |
+| FR-138 | Budgets appliqués au coût estimé | BG-004 | 1 |
+| FR-139 | Arrêt des modèles devenus hors zone | BG-005 | 1 |
+| FR-140 | Transmission des contraintes du projet | BG-003 | 1 |
+| FR-141 | Statut réinitialisé sur évolution de la branche cible | BG-003 | 1 |
+| FR-142 | Enchaînement sans production de code | BG-003 | 1 |
 
-Alignement FR → BG : 105 FR sur 105 reliés à au moins un BG, soit 100,0 % (cible : 100,0 %).
+Alignement FR → BG : 142 FR sur 142 reliés à au moins un BG, soit 100,0 % (cible : 100,0 %).
 
 ### Application BR → FR
 
 | BR     | Règle (court) | FR d'application |
 |--------|---------------|------------------|
-| BR-001 | Aucun code écrit par un humain | FR-005, FR-026, FR-035, FR-077, FR-083, FR-097 |
-| BR-002 | Validation humaine avant mise en production | FR-043, FR-044, FR-045, FR-047, FR-084, FR-088, FR-089, FR-103, FR-105 |
+| BR-001 | Aucun code ni document modifié par un humain | FR-005, FR-026, FR-035, FR-077, FR-083, FR-097, FR-109, FR-114 |
+| BR-002 | Validation humaine avant mise en production | FR-043, FR-044, FR-045, FR-047, FR-084, FR-088, FR-089, FR-103, FR-105, FR-106, FR-108, FR-110, FR-114, FR-120, FR-136, FR-141 |
 | BR-003 | Critères de validation indépendants | FR-007, FR-033, FR-037 |
-| BR-004 | Décision humaine en échec fermé | FR-045, FR-047, FR-048, FR-090, FR-093, FR-094 |
-| BR-005 | Aucune régression introduite, dossier complet | FR-031, FR-032, FR-038, FR-040, FR-042, FR-084, FR-085, FR-087, FR-100 |
+| BR-004 | Décision humaine en échec fermé | FR-045, FR-047, FR-048, FR-090, FR-093, FR-094, FR-119, FR-120, FR-133 |
+| BR-005 | Aucune régression introduite, dossier complet | FR-031, FR-032, FR-038, FR-040, FR-042, FR-084, FR-085, FR-087, FR-100, FR-107, FR-116, FR-130, FR-137 |
 | BR-006 | Pas de modification des critères par l'agent | FR-036, FR-037 |
-| BR-007 | Exécution bornée par un budget | FR-012, FR-056, FR-058, FR-091, FR-092 |
-| BR-008 | Modifications de l'usine versionnées et approuvées | FR-014, FR-062 |
-| BR-009 | États et verdicts véridiques | FR-021, FR-034 |
-| BR-010 | Attribution et audit | FR-048, FR-069, FR-070, FR-089, FR-095, FR-101 |
+| BR-007 | Exécution bornée par un budget | FR-012, FR-056, FR-058, FR-091, FR-092, FR-111, FR-112, FR-125, FR-126, FR-138 |
+| BR-008 | Modifications de l'usine versionnées et approuvées | FR-014, FR-062, FR-126, FR-129 |
+| BR-009 | États et verdicts véridiques | FR-021, FR-034, FR-113, FR-135 |
+| BR-010 | Attribution et audit | FR-048, FR-069, FR-070, FR-089, FR-095, FR-101, FR-120 |
+| BR-011 | Plan des effets irréversibles et dérive | FR-117, FR-118, FR-132, FR-133 |
+| BR-012 | Agent juge sans modification | FR-123, FR-124, FR-137 |
+| BR-013 | Révision intégrée = révision validée | FR-106, FR-108, FR-109, FR-110, FR-120, FR-136, FR-141 |
+| BR-014 | Exécution rattachée à une intention humaine | FR-021, FR-115, FR-118, FR-142 |
 
 ---
 
@@ -2544,7 +3256,7 @@ Alignement FR → BG : 105 FR sur 105 reliés à au moins un BG, soit 100,0 % (c
 | A-004 | Les organisations adoptantes acceptent qu'aucun humain ne relise le code et que la validation porte sur le résultat observable.       | Untested         | Rejet de l'adoption par la sécurité ou la conformité.       | Consulter tôt SH-06 ; renforcer les preuves de validation.         | BRD discovery   |
 | A-005 | Les modèles d'IA actuels permettent de livrer de façon autonome des fonctionnalités de taille moyenne avec un taux de réussite utile. | Partially supported | BG-001 inatteignable.                                       | Recherche comparative en cours ; mesurer dès le MVP.               | BRD discovery ; C01, C67, C74 |
 | A-006 | L'environnement de démonstration peut être provisionné sur l'hôte Skwad ou sur l'infrastructure de démonstration déclarée par l'équipe adoptante. | Untested         | La validation humaine du résultat est impossible ou coûteuse. | Hôte Skwad par défaut, infrastructure déclarée par l'équipe sinon, destruction automatique (DD-026, NFR-012). | BRD discovery ; DD-026 |
-| A-007 | GitHub Copilot SDK et Claude Agent SDK exposent la consommation de tokens ou le coût de chaque étape, ce qui permet de calculer le coût de chaque livraison. | Untested | BG-004 non mesurable pour l'environnement concerné. | Coût affiché « non mesuré » (FR-051) ; vérification des deux environnements au début du MVP. | C51, C64 |
+| A-007 | GitHub Copilot SDK et Claude Agent SDK exposent la consommation de tokens ou le coût de chaque étape, ce qui permet de calculer le coût de chaque livraison. | Partially supported | BG-004 non mesurable sans barème pour l'environnement qui ne rapporte que les tokens ; budgets inapplicables sans estimation. | Coût estimé à partir des tokens et du barème de l'équipe (FR-111), échec fermé si aucun coût n'est mesurable ni estimable (FR-112) ; vérification des deux environnements au début du MVP. | C51, C64, C84 |
 | A-008 | Le référentiel skraft-plugin peut être étendu à TypeScript avant le MVP et à Java avant la 1.0 avec des seuils équivalents. | Untested | Qualité TypeScript ou Java non démontrable ; BG-003 compromis. | Définir le profil TypeScript en priorité (OQ-008). | C43 |
 | A-009 | Les scénarios de validation dérivés par l'usine reflètent suffisamment les attentes du porteur pour atteindre 70 % de validation au premier essai. | Untested | BG-003 inatteignable malgré des quality gates verts. | Clarification systématique (FR-005) ; mesure du taux par équipe (FR-078) au MVP, ventilation par version de processus (FR-063) à la 1.0 | C34, C67 |
 | A-010 | Les équipes adoptantes disposent d'une capacité d'exécution de conteneurs pour les bacs à sable et les environnements de démonstration. | Untested | Isolation ou démonstration impossible. | Prérequis d'installation documentés (NFR-036, DD-026). | C20, C73 |
@@ -2552,6 +3264,8 @@ Alignement FR → BG : 105 FR sur 105 reliés à au moins un BG, soit 100,0 % (c
 | A-012 | Chaque organisation adoptante exploite une seule instance de Skwad, si bien qu'une instance active qui transmet le signal d'adoption représente une organisation. | Untested | Le KPI de BG-005 surestime ou sous-estime le nombre d'organisations adoptantes. | Révision de la cible et de la méthode de comptage au plus tard le 2027-02-26 (OQ-006). | DD-030 |
 | A-013 | En mode fusion par l'équipe, la protection de branche de l'équipe exige le statut de validation humaine publié par Skwad (prérequis d'adoption). | Untested | Une fusion avant l'acceptation du porteur reste possible, ce qui contourne BR-002. | Avertissement du concepteur d'usine (FR-105) et consignation des fusions sans acceptation (FR-089). | DD-046 |
 | A-014 | Des adoptants volontaires acceptent de communiquer leurs indicateurs au mainteneur, de sorte que les instances pilotes totalisent au moins 30 livraisons par fenêtre de mesure. | Untested | BG-001, BG-003 et BG-006 ne sont mesurables au niveau du produit que sur l'instance du sponsor. | Prolongation des fenêtres de mesure (DD-043) ; recrutement d'équipes pilotes avant le MVP. | DD-043 |
+| A-015 | Les équipes adoptantes exécutent des vérifications d'intégration continue sur les demandes de fusion et en exposent le résultat à l'usine. | Partially supported | FR-106 n'a rien à attendre ; la confiance repose sur les seuls gates de l'usine. | Gates de l'usine obligatoires (FR-031) ; absence de vérification de l'équipe signalée dans le dossier de preuves. | A-001 ; C90 |
+| A-016 | La zone d'hébergement de chaque modèle peut être connue et déclarée de façon fiable par l'équipe. | Untested | La restriction par zone (FR-121, FR-122, FR-139) repose sur une déclaration inexacte. | Zone déclarée à la configuration et affichée ; qualification juridique des obligations de résidence (OQ-005). | C70, C96 |
 
 ### Dispositions des constats de recherche (Research Finding Dispositions)
 
@@ -2559,11 +3273,13 @@ Recherche bornée `discover-01` (gap `GAP-D01-comparable-solutions`, questions Q
 
 Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages du sponsor du 2026-09-27 (DD-017 à DD-027). Les autres, proposées par l'analyste, ont été confirmées le 2026-09-28 lors de la revue Govern : elles sont cohérentes avec BR-001, BR-002, DD-003 et le périmètre 1.0. Les cibles tiennent compte du découpage des exigences composées (DD-036) et du rôle responsable d'équipe (DD-031).
 
+Vérification bornée `verify-01` (gap `GAP-V01-coverage-verification`, 2026-09-29) : quatre audits de couverture du BRD 1.0.0 (trois solutions comparables et l'artefact de conception du sponsor) consolidés en 18 preuves neutres (C79 à C96) et 19 constats (F60 à F78). Les dispositions ont été arbitrées par le sponsor le 2026-09-29 (DD-049 à DD-056) ; les preuves C03, C21, C23, C31, C32, C58, C66 et C77 de `discover-01` sont corrigées (F61) ; la revue qualité Define du 2026-09-29 a conduit aux décisions DD-057 et DD-058.
+
 | Gap ID | Evidence IDs | Affected targets | Disposition | Rationale | Primary research artifact |
 |--------|--------------|------------------|-------------|-----------|---------------------------|
 | F01 (GAP-D01) | C01, C02 | Contexte métier, DD-003, BR-001 | Incorporated | Le modèle « harnais déterministe autour d'agents, humain sur l'intention et le résultat » est la norme du domaine. Conforte le positionnement décidé. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F02 (GAP-D01) | C02, C30 | FR-010, DD-016 | Revised | Les solutions placent souvent une approbation humaine du plan ou de la fusion. Le sponsor a écarté l'autonomie encadrée ; l'approbation de spécification ou de plan devient une option COULD désactivée par défaut. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F03 (GAP-D01) | C03 | FR-042, FR-044, FR-088, FR-103, FR-105, BR-002 | Incorporated | Aucun cycle ne va jusqu'à la mise en production. Différenciation : changement prêt à fusionner, puis mise en production par le pipeline de l'équipe après acceptation. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F03 (GAP-D01) | C03 | FR-042, FR-044, FR-088, FR-103, FR-105, BR-002 | Incorporated | Aucun cycle livré ne va jusqu'à la mise en production après validation humaine du résultat ; une fusion automatique existe sans cette validation (C79, corrigé par F61). Différenciation : changement prêt à fusionner, puis mise en production par le pipeline de l'équipe après acceptation. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F04 (GAP-D01) | C04, C45 | FR-043, FR-086, FR-087, NFR-011, NFR-012, A-006, DD-026 | Incorporated | Aucun environnement de démonstration par livraison. Condition de la validation humaine sur le résultat (DD-006) ; infrastructure déclarée par l'équipe, hôte Skwad par défaut, destruction automatique (DD-026). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F05 (GAP-D01) | C05 | FR-006, FR-007, FR-038 | Incorporated | L'intention et la spécification ne sont pas des objets de premier rang. Nécessaire à la traçabilité critère → scénario → preuve. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F06 (GAP-D01) | C06, C77 | FR-005, FR-009 | Incorporated | Clarification guidée et décomposition bornée existent. La clarification fait partie de la formulation de l'intention. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
@@ -2585,7 +3301,7 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | F22 (GAP-D01) | C27, C28 | FR-004, FR-045 | Incorporated | Décider depuis le canal d'origine est inégalement couvert. Exigence du sponsor (CON-005) et différenciation. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F23 (GAP-D01) | C29 | FR-064, FR-065, FR-093, FR-094, FR-104 | Incorporated | File de décisions priorisée. File simple au MVP, priorisation à la 1.0. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F24 (GAP-D01) | C03, C30 | BR-002 | Rejected | Fusion ou déploiement automatiques sous politique de risque. Incompatible avec BR-002 : aucune mise en production sans validation humaine explicite. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F25 (GAP-D01) | C32, C33 | FR-031, FR-034, FR-040, FR-085, BR-005, BR-009, DD-021 | Incorporated | Verdict déterministe, critères obligatoires, boucles bornées, échec véridique. Cœur de la confiance sans revue humaine ; seules les régressions introduites bloquent, les échecs hérités sont signalés (DD-021). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F25 (GAP-D01) | C32, C33 | FR-031, FR-034, FR-040, FR-085, BR-005, BR-009, DD-021 | Incorporated | Verdict déterministe (choix de différenciation, C82), critères obligatoires, boucles bornées, échec véridique. Cœur de la confiance sans revue humaine ; seules les régressions introduites bloquent, les échecs hérités sont signalés (DD-021). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F26 (GAP-D01) | C34 | BR-003, FR-007, FR-033, R-012 | Incorporated | L'indépendance des scénarios de validation n'est démontrée nulle part. Différenciation forte ; répond à R-001. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F27 (GAP-D01) | C35, C36 | BR-006, FR-036, FR-037 | Incorporated | Les agents peuvent affaiblir les tests ou modifier leurs critères. Répond à R-001. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F28 (GAP-D01) | C37, C42 | FR-035, FR-041, R-009 | Incorporated | Revues multi-perspectives ; erreurs corrélées possibles. Revue indépendante MUST ; hétérogénéité des fournisseurs COULD. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
@@ -2597,14 +3313,14 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | F34 (GAP-D01) | C47 | FR-083, FR-100, DD-019 | Revised | Les décisions d'architecture sont ratifiées par un humain dans le référentiel. Elles sont prises et ratifiées par un agent relecteur indépendant du producteur, tracées dans le dossier de preuves ; aucun humain ne les ratifie (DD-019). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F35 (GAP-D01) | C49, C50 | FR-049, FR-050, FR-054, NFR-008 | Incorporated | Flux d'événements temps réel et export OpenTelemetry. Couche d'observabilité DD-008. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F36 (GAP-D01) | C51, C64 | FR-051, A-007, R-010 | Incorporated | Coûts inégalement reportés selon l'environnement d'exécution d'agents. Coût « non mesuré » explicite plutôt que nul. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F37 (GAP-D01) | C52 | FR-056, FR-057, FR-058, FR-091, FR-092, BR-007 | Incorporated | Aucun budget bloquant fiable en auto-hébergement. Condition de BG-004 ; différenciation. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F37 (GAP-D01) | C52 | FR-056, FR-057, FR-058, FR-091, FR-092, BR-007 | Incorporated | Aucun budget bloquant au niveau de l'exécution, du projet ou de l'équipe en auto-hébergement ; plafond par étape pour un seul environnement (C84, corrigé par F61). Condition de BG-004 ; différenciation. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F38 (GAP-D01) | C53, C54, C55, C56 | FR-049, FR-052, FR-053, FR-055, FR-064, FR-066 | Incorporated | La supervision riche est l'attrait principal d'une solution. Page d'exécution et file des décisions au MVP ; tableau de bord opérateur, vue direction et vue de la flotte à la 1.0 ; rejeu COULD (DD-017). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F39 (GAP-D01) | C57, C70 | NFR-032, OQ-014, R-015 | Incorporated | Les journaux contiennent prompts et code source ; rétention faible. Protection des données. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F40 (GAP-D01) | C58, C59, C60 | FR-059 à FR-063, BR-008, DD-020 | Incorporated | Aucune boucle d'apprentissage fermée et mesurée. Propositions issues des motifs de rejet dès le MVP, appliquées après approbation obligatoire du concepteur d'usine ; mesure de l'effet à la 1.0 (DD-020). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F41 (GAP-D01) | C61, C62 | FR-068, FR-069, FR-070, FR-095, NFR-025 | Incorporated | Multi-équipes absent ou payant. DD-011 dans l'édition libre. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F40 (GAP-D01) | C58, C59, C60 | FR-059 à FR-063, BR-008, DD-020 | Incorporated | Aucune boucle d'apprentissage automatisée, fermée et mesurée ; rétrospectives automatiques retirées dans une solution (C86, corrigé par F61). Propositions issues des motifs de rejet dès le MVP, appliquées après approbation obligatoire du concepteur d'usine ; mesure de l'effet à la 1.0 (DD-020). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F41 (GAP-D01) | C61, C62 | FR-068, FR-069, FR-070, FR-095, NFR-025 | Incorporated | Instance partagée avec rôles absente ou payante ; collaboration d'équipe par conventions et verrous (C85, corrigé par F61). DD-011 dans l'édition libre. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F42 (GAP-D01) | C63, C65 | FR-071, FR-072, FR-073, NFR-015 | Incorporated | Multi-fournisseurs, affectation par étape, repli et modèles locaux. CON-003 et CON-006. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F43 (GAP-D01) | C64 | FR-074, FR-096, NFR-014 | Incorporated | Capacités inégales des environnements d'exécution d'agents. Évite l'échec silencieux d'une capacité. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F44 (GAP-D01) | C66, C67 | FR-075 à FR-079, FR-097, A-003, A-005 | Retained-assumption | Aucun KPI publié ; aucun gain universel démontré. A-005 reste à démontrer par la mesure ; la mesure est intégrée au produit. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F44 (GAP-D01) | C66, C67 | FR-075 à FR-079, FR-097, A-003, A-005 | Retained-assumption | Aucun gain mesuré par rapport à une référence n'est publié, même si des métriques opérationnelles le sont (C87, corrigé par F61) ; aucun gain universel démontré. A-005 reste à démontrer par la mesure ; la mesure est intégrée au produit. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F45 (GAP-D01) | C68, C69, C70 | FR-080, FR-081, OQ-005, OQ-019, DD-042 | Incorporated | Obligations européennes à qualifier par cas. Avertissement et SBOM retenus ; qualification juridique reportée. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F46 (GAP-D01) | C71 | OQ-005 | Deferred | Propriété intellectuelle des sorties générées incertaine. Relève de la qualification juridique de l'adoptant. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F47 (GAP-D01) | C48, C72 | CON-007, CON-008 | Incorporated | Licences hétérogènes ; skraft-plugin combinable avec l'AGPL. Inspiration sans copie ; conservation des notices GPL. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
@@ -2620,6 +3336,25 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | F57 (GAP-D01) | C78 | FR-004, NFR-023 | Incorporated | Notifications sur le canal d'origine ; échec de notification sans effet sur l'exécution. Retours au porteur sur le même canal. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F58 (GAP-D01) | C76 | Contexte métier, FR-053 | Incorporated | Profils utilisateurs observés (opérateur, direction, approbateur, responsable des scénarios). Conforte SH-02 à SH-07 ; la responsabilité des scénarios revient à l'usine. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F59 (GAP-D01) | C59 | Hors périmètre 1.0 | Deferred | Mémoire de projet gouvernée. À réévaluer avec la boucle d'apprentissage. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F60 (GAP-V01) | C79, C90 | FR-106 à FR-110, FR-136, FR-141, BR-013, DD-053, R-020 | Incorporated | Rien n'encadrait la période entre l'acceptation et la fusion. Attente de l'intégration continue de l'équipe, contrôle de la révision, mise à jour et nouvelle validation si la branche cible évolue (MUST) ; protège BR-002. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F61 (GAP-V01) | C79 à C89 | Contexte métier, F03, F25, F37, F40, F41, F44, DD-056 | Revised | Trois affirmations du contexte métier étaient contredites et plusieurs trop absolues ou datées. Contexte métier et preuves de `discover-01` (dont C32) corrigés, bornés à la date et au corpus étudiés, sans calque d'une source (CON-008). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F62 (GAP-V01) | C84 | FR-051, FR-111, FR-112, FR-138, A-007, R-023 | Incorporated | Un environnement de lancement ne rapporte que les tokens. Coût estimé à partir d'un barème et échec fermé sinon (MUST) ; A-007 partiellement étayée. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F63 (GAP-V01) | C89 | FR-113 | Incorporated | Les dépendances entre unités de travail n'étaient pas exécutoires. Démarrage conditionné à l'intégration effective des prérequis (SHOULD, comme FR-009). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F64 (GAP-V01) | C96 | FR-114 à FR-120, FR-137, FR-142, BR-001, BR-014, DD-050, DD-051, DD-057 | Incorporated | L'artefact de conception du sponsor décrit une chaîne de spécification. Processus à livrables non-code, enchaînés sur l'intégration du livrable accepté et rattachés à l'intention d'origine ; BR-001 étendue aux livrables documentaires (DD-057), DD-016 inchangée (SHOULD). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F65 (GAP-V01) | C70, C96 | FR-121, FR-122, FR-139, A-016, DD-052 | Incorporated | Aucune restriction des modèles par zone d'hébergement. Zones autorisées par équipe ou projet et refus d'activation hors zone (SHOULD) ; qualification juridique reportée (OQ-005). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F66 (GAP-V01) | C92 | BR-012, FR-123, FR-124 | Incorporated | Un juge qui peut modifier ce qu'il juge perd son indépendance. Agents juges sans droit d'écriture et verdict invalidé en cas de modification (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F67 (GAP-V01) | C39, C95 | FR-125 | Incorporated | Le dispositif de validation n'était jamais éprouvé par des défauts connus. Contrôles négatifs périodiques par processus (SHOULD) ; atténue R-001 et R-009. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F68 (GAP-V01) | C60, C86 | FR-126 | Incorporated | Les propositions d'amélioration n'étaient pas évaluées avant approbation. Évaluation sur corpus rejoué avec effectif (COULD, après la mesure avant/après de FR-063). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F69 (GAP-V01) | C69 | NFR-049 | Incorporated | Aucune politique de signalement des vulnérabilités de Skwad. Politique publiée et délais de traitement (SHOULD), indépendamment de la qualification CRA reportée (DD-042). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F70 (GAP-V01) | C04, C94 | NFR-050, NFR-053 | Incorporated | L'accès à la démonstration était un simple lien. Accès réservé au porteur, aux délégués et aux membres habilités (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F71 (GAP-V01) | C91 | FR-127 | Incorporated | Un événement reçu plusieurs fois pouvait ouvrir plusieurs intentions. Prise en charge unique par demande source (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F72 (GAP-V01) | C91 | FR-128, NFR-051 | Incorporated | La fin de vie des environnements d'exécution n'était pas définie. Libération et révocation des accès en fin d'exécution, orphelins détectés après panne (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F73 (GAP-V01) | C93 | FR-129, FR-130, FR-140 | Incorporated | Les contraintes propres au projet adopté n'étaient ni déclarées ni appliquées. Contraintes versionnées et vérifiées sur chaque livraison (SHOULD). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F74 (GAP-V01) | C87 | FR-131 | Incorporated | Le taux d'acceptation humaine pouvait masquer une dégradation de l'efficacité des agents. Taux de réussite automatisée au premier passage affiché séparément (SHOULD) ; BG-003 inchangé. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F75 (GAP-V01) | C32, C96 | BR-011, FR-132, FR-133, NFR-052 | Incorporated | Les actions irréversibles n'étaient précédées d'aucun plan et aucune dérive n'était détectée. Plan des effets validé avec le livrable, décision explicite en cas de dérive, écritures idempotentes et vérifiées (SHOULD). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F76 (GAP-V01) | C11, C96 | FR-134, FR-135 | Incorporated | Aucun contrôle des entrées avant le démarrage. Entrées et livrables déclarés par processus, refus de démarrer sans entrée (SHOULD), statut « refusée » distinct de l'échec. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F77 (GAP-V01) | – | Hors périmètre 1.0 | Deferred | Une livraison couvrant plusieurs dépôts d'un même projet n'était ni spécifiée ni exclue (lacune interne, FR-068). Ajoutée à la liste WON'T : une livraison porte sur un seul dépôt. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F78 (GAP-V01) | C19, C96 | BR-014, FR-115, FR-118, R-022 | Incorporated | Un enchaînement par événement ou des éléments de suivi créés par l'usine pouvaient déclencher une exécution sans intention humaine. Toute exécution est rattachée à une intention humaine ; la ligne WON'T F52 est précisée. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 
 ### Registre des risques (Risk Register)
 
@@ -2629,21 +3364,25 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | R-002 | Les coûts d'utilisation des modèles d'IA dérivent sans contrôle.                                                    | Moyenne     | Élevé  | Budgets, plafonds et visibilité des coûts par exécution.                           |
 | R-003 | L'exécution autonome de code expose des secrets ou l'infrastructure de l'adoptant.                                 | Moyenne     | Élevé  | Isolation des exécutions et gestion stricte des secrets.                           |
 | R-004 | Les politiques internes des adoptants imposent une revue de code humaine incompatible avec BR-001.                 | Moyenne     | Élevé  | Preuves de validation et traçabilité auditable ; consulter SH-06.                  |
-| R-005 | Le calendrier MVP à 4 mois reste ambitieux pour 71 exigences MUST (67,6 % des 105 FR, DD-028). | Moyenne     | Moyen  | Suivi hebdomadaire de l'avancement des MUST ; si, à la revue hebdomadaire, moins de 60 % des MUST sont terminés au 2026-12-15, les MUST de la liste OQ-024 passent en SHOULD dans l'ordre fixé, sur décision DD du sponsor (DD-013, DD-047). |
+| R-005 | Le calendrier MVP à 4 mois reste ambitieux pour 85 exigences MUST (59,9 % des 142 FR) et 35 NFR MUST (DD-028, DD-055). | Élevée     | Moyen  | Suivi hebdomadaire de l'avancement des MUST ; si, à la revue hebdomadaire, moins de 60 % des MUST sont terminés au 2026-12-15, les MUST de la liste OQ-024 passent en SHOULD dans l'ordre fixé, sur décision DD du sponsor (DD-013, DD-047). |
 | R-006 | Les fournisseurs d'IA modifient leurs API, leurs tarifs ou leurs conditions d'usage.                                | Moyenne     | Moyen  | Agnosticisme fournisseur (CON-003).                                                |
 | R-007 | La licence AGPL-3.0 freine l'adoption par certaines entreprises.                                                   | Moyenne     | Moyen  | Clarifier les obligations pour un usage interne auto-hébergé.                      |
 | R-008 | Des instructions malveillantes contenues dans une intention, une issue ou un fichier du dépôt conduisent un agent à agir hors de son mandat. | Moyenne | Élevé | Contenus traités comme données, isolation, agents sans identifiants de forge, campagne de tests d'injection (NFR-027, NFR-030, NFR-042, NFR-043). |
 | R-009 | Les agents producteurs et évaluateurs partagent les mêmes angles morts et valident à tort une livraison. | Moyenne | Élevé | Scénarios indépendants (BR-003), revue indépendante (FR-035), fournisseurs hétérogènes (FR-041), suivi des incidents (FR-060). |
-| R-010 | Un environnement d'exécution d'agents ne reporte pas les coûts ou n'offre pas une capacité requise. | Moyenne | Moyen | Coût « non mesuré » explicite (FR-051), capacités affichées et vérifiées (FR-074, FR-096), A-007. |
+| R-010 | Un environnement d'exécution d'agents ne reporte pas les coûts ou n'offre pas une capacité requise. | Moyenne | Moyen | Coût estimé à partir d'un barème (FR-111) ou échec fermé (FR-112), coût « non mesuré » explicite (FR-051), capacités affichées et vérifiées (FR-074, FR-096), A-007. |
 | R-011 | Les profils de qualité TypeScript et Java n'existent pas dans le référentiel et doivent être construits dans le calendrier. | Élevée | Élevé | Profil TypeScript prioritaire avant le MVP (OQ-008), profil Java à la 1.0 (NFR-003). |
 | R-012 | Des retours d'échec trop détaillés vers les agents producteurs rendent progressivement les scénarios de validation moins indépendants. | Moyenne | Élevé | Retours limités aux constats, renouvellement des scénarios, audit des accès (BR-003, FR-033). |
 | R-013 | Les capacités de supervision riches (éditeur visuel, vue de la flotte) détournent l'effort du flux intention → livraison validée. | Élevée | Moyen | Priorisation DD-015 : ces capacités sont SHOULD (1.0). |
-| R-014 | Des sollicitations humaines trop nombreuses ou trop tardives allongent le délai et lassent les porteurs. | Moyenne | Moyen | Deux points d'intervention humaine seulement (DD-003), relances et file des décisions (FR-047, FR-064, FR-090). |
+| R-014 | Des sollicitations humaines trop nombreuses ou trop tardives allongent le délai et lassent les porteurs. | Moyenne | Moyen | Deux points d'intervention humaine seulement (DD-003) ; dans les processus enchaînés, une validation par livrable et non par étape interne (DD-050) ; relances et file des décisions (FR-047, FR-064, FR-090). |
 | R-015 | Le code source, les prompts et d'éventuelles données personnelles transitent par les journaux et les fournisseurs d'IA. | Moyenne | Élevé | Masquage, rétention configurable (NFR-032), modèles locaux (NFR-015), qualification RGPD par l'adoptant (OQ-005). |
 | R-016 | Le projet repose sur un mainteneur unique. | Élevée | Moyen | Documentation vérifiée (NFR-035), qualité skraft-plugin (NFR-033), gouvernance ouverte aux contributeurs (SH-05). |
 | R-017 | Des garde-fous désactivables sont désactivés par une mauvaise configuration. | Moyenne | Élevé | Sécurité par défaut et tests de non-régression des réglages par défaut (NFR-027, NFR-029). |
 | R-018 | La durée et le coût des quality gates (mutation à 100 % du cœur) allongent le délai de livraison. | Moyenne | Moyen | Mutation différentielle pendant les boucles de correction, complète sur la livraison candidate proposée à la validation (NFR-001, NFR-002) ; suivi de la durée des gates. |
 | R-019 | Un échec introduit par le changement est classé à tort comme hérité, ce qui laisse passer une régression. | Faible | Élevé | Classement par nouvelle exécution déterministe du gate sur la révision d'origine (FR-040) ; échecs hérités visibles dans le dossier de preuves (BR-005, DD-021). |
+| R-020 | La branche cible évolue entre la validation et la fusion, et une révision différente de celle validée est intégrée. | Élevée | Élevé | Attente de l'intégration continue (FR-106), contrôle de la révision avant fusion (FR-108), mise à jour et nouvelle validation (FR-109, FR-136), statut réinitialisé en mode fusion par l'équipe (FR-110, FR-141), BR-013. |
+| R-021 | Sur les dépôts actifs, les nouvelles validations exigées après chaque évolution de la branche cible multiplient les sollicitations du porteur et allongent le délai, d'autant que toute évolution de la branche cible avant la fusion maintient le statut de validation en échec (FR-141). | Élevée | Moyen | Mesure du nombre de nouvelles validations par livraison pendant le MVP ; réexamen de la règle pour les mises à jour sans conflit et plafond de nouvelles validations par livraison (OQ-028). |
+| R-022 | Des éléments de suivi créés par l'usine déclenchent une production sans intention humaine ou sont créés en double. | Faible | Élevé | Éléments créés sans libellé de déclenchement (FR-118, AC-168), BR-014, écritures externes idempotentes et vérifiées (NFR-052). |
+| R-023 | Un barème de prix inexact fausse le coût estimé, donc l'application des budgets. | Moyenne | Moyen | Coût « estimé » distingué du coût mesuré (FR-111) ; part des livraisons au coût entièrement mesuré suivie (FR-079). |
 
 ---
 
@@ -2674,9 +3413,13 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | OQ-021 | Quelle fenêtre de mesure (mois, effectif minimal de livraisons) et quelle période de référence retenir pour BG-001, et quelle justification de la cible de 50 % au regard de A-005 et A-011 ? | BG-001 est SMART mais sa mesure reste imprécise. | Sébastien DEGODEZ | 2026-09-28 | Resolved | – | – | Revue qualité 2026-09-28 |
 | OQ-022 | Faut-il reformuler la cible de BG-004 en « aucune requête vers un modèle après l'atteinte du budget (FR-058) » et « coût entièrement mesuré pour 100 % des livraisons (FR-079) » ? | Aligne BG-004 sur FR-058 et FR-079. | Sébastien DEGODEZ | 2026-09-28 | Resolved | – | – | Revue qualité 2026-09-28 |
 | OQ-023 | Quel effectif minimal de livraisons par mois retenir pour BG-006, et comment attribuer la progression à la boucle d'apprentissage (FR-063) ? | Isole l'effet de la boucle d'apprentissage. | Sébastien DEGODEZ | 2026-09-28 | Resolved | – | – | Revue qualité 2026-09-28 |
-| OQ-024 | Quelle liste ordonnée de MUST rétrograder en SHOULD, et sur quel critère de déclenchement, si le jalon du 2027-01-26 est menacé ? | Rend opérationnelle l'atténuation de R-005 (DD-013, DD-028). | Sébastien DEGODEZ | 2026-11-15 | Deferred | Liste de repli établie avec la planification des lots du MVP (DD-041). | Implementation | Revue qualité 2026-09-28 |
+| OQ-024 | Quelle liste ordonnée de MUST rétrograder en SHOULD, et sur quel critère de déclenchement, si le jalon du 2027-01-26 est menacé ? | Rend opérationnelle l'atténuation de R-005 (DD-013, DD-028). | Sébastien DEGODEZ | 2026-11-15 | Deferred | Liste de repli établie avec la planification des lots du MVP (DD-041) ; les MUST ajoutées par la révision 1.1.0 entrent dans son périmètre (DD-055). | Implementation | Revue qualité 2026-09-28 |
 | OQ-025 | Faut-il passer les identifiants de parties prenantes au format à trois chiffres (SH-001 à SH-011), par dérogation à la règle de non-renumérotation ? | Harmonise le schéma d'identifiants. | Sébastien DEGODEZ | 2026-09-28 | Resolved | – | – | Revue qualité 2026-09-28 |
 | OQ-026 | La prise en charge de GitHub Enterprise Server est-elle confirmée pour la 1.0 (NFR-013) ? | Retire la mention « proposition » de NFR-013. | Sébastien DEGODEZ | 2026-09-28 | Resolved | – | – | Revue qualité 2026-09-28 |
+| OQ-027 | Comment mesurer BG-001 pour une intention traitée par des processus enchaînés puis par des éléments de suivi créés par l'usine : depuis l'intention d'origine ou depuis l'étiquetage de chaque élément ? | Conditionne la comparabilité de BG-001 (FR-076) pour les chaînes de spécification (DD-050). | Sébastien DEGODEZ | 2026-10-31 | Deferred | Règle de mesure relevant de la conception produit (DD-041). | PRD | verify-01 |
+| OQ-028 | Une mise à jour sans conflit d'une livraison sur une branche cible qui a évolué exige-t-elle toujours une nouvelle validation humaine (FR-136), ou une nouvelle vérification automatique suffit-elle, et faut-il plafonner le nombre de nouvelles validations par livraison au-delà duquel le concepteur d'usine est alerté ? | Arbitre entre BR-013 et le délai (R-021, BG-001). | Sébastien DEGODEZ | 2027-02-26 | Deferred | Règle actuelle : nouvelle validation dans tous les cas (DD-053) ; assouplissement à réévaluer d'après la mesure de R-021 pendant le MVP. | Operations | verify-01 |
+| OQ-029 | Quel délai maximal d'attente des vérifications d'intégration continue de l'équipe (FR-106) retenir avant de signaler la livraison au concepteur d'usine ? | Évite une attente indéfinie avant la validation humaine. | Sébastien DEGODEZ | 2026-10-31 | Deferred | Seuil technique relevant de la conception produit (DD-041). | PRD | verify-01 |
+| OQ-030 | Comment le porteur déclare-t-il la priorité d'une intention, dont dépend le risque d'une décision (FR-104) ? | Sans déclaration de priorité, le tri par risque de FR-104 reste sans effet (glossaire : risque d'une décision). | Sébastien DEGODEZ | 2026-10-31 | Deferred | Mode de saisie relevant de la conception produit (DD-041, DD-058). | PRD | Revue qualité 2026-09-29 |
 
 ---
 
@@ -2700,7 +3443,7 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | Commande déterministe | Étape exécutée sans IA (compilation, tests, analyse) dont le résultat dépend uniquement de ses entrées. |
 | Décision humaine | Étape où une personne habilitée répond ; sans réponse, elle échoue fermée (BR-004). |
 | Exécution (run) | Instance d'un processus de fabrication pour une intention, avec un cycle de vie et un historique horodatés. |
-| Statut d'exécution | État technique d'une exécution (en cours, en pause, suspendue (budget atteint), arrêtée, en échec, terminée), distinct du verdict de sa livraison ; « en échec » est réservé à l'atteinte de la borne des boucles de correction (FR-034), l'atteinte d'un budget menant à « suspendue » (FR-058) et l'absence de progrès à « arrêtée » (FR-028) |
+| Statut d'exécution | État technique d'une exécution (refusée, en cours, en pause, suspendue (budget atteint ou coût non mesurable), arrêtée, en échec, terminée), distinct du verdict de sa livraison ; « refusée » désigne une exécution qui n'a pas démarré faute d'une entrée déclarée (FR-135) ; « en échec » est réservé à l'atteinte de la borne des boucles de correction (FR-034), l'atteinte d'un budget ou un coût non mesurable menant à « suspendue » (FR-058, FR-112) et l'absence de progrès à « arrêtée » (FR-028) |
 | Version de processus | Définition figée d'un processus, utilisée sans changement par toute exécution démarrée avec elle. |
 | Point de reprise | État enregistré après chaque étape terminée, à partir duquel une exécution peut reprendre. |
 | Pilotage | Consigne adressée par le concepteur d'usine à une exécution en cours, sans écriture de code. |
@@ -2723,7 +3466,7 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | Échec fermé (fail-closed) | Comportement selon lequel une absence de réponse, d'information ou de preuve bloque l'action au lieu de l'autoriser. |
 | File des décisions | Liste des décisions humaines attendues d'un utilisateur (clarifications, validations). |
 | Vue de la flotte | Vue temps réel des agents actifs, des exécutions et des files d'attente d'une instance. |
-| Budget d'IA | Plafond de dépense d'IA fixé par équipe, période, projet ou exécution, bloquant lorsqu'il est atteint (BR-007). |
+| Budget d'IA | Plafond de dépense d'IA fixé par équipe, période, projet ou exécution, bloquant lorsqu'il est atteint (BR-007) ; il s'applique au coût mesuré ou, à défaut, au coût estimé (FR-111, FR-112, FR-138). |
 | Proposition d'amélioration | Modification de l'usine suggérée par la boucle d'apprentissage et justifiée par des données, appliquée comme nouvelle version de processus (BR-008). |
 | Référence de délai | Délai médian intention → production mesuré par une équipe sur son processus antérieur à l'adoption (BG-001). |
 | Provenance | Enregistrement de l'exécution, de l'étape et de l'agent à l'origine de chaque changement livré (BG-002). |
@@ -2742,6 +3485,23 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 | Échéance d'escalade | Délai, configuré par projet, au-delà duquel une décision sans réponse est escaladée vers le suppléant (FR-094). |
 | Risque d'une décision | Niveau (faible, moyen, élevé) attribué à une décision en attente, déduit de la priorité déclarée de l'intention concernée ; à défaut de priorité déclarée, le niveau est moyen (FR-104). |
 | Motif de rejet | Catégorie choisie dans une liste configurable par projet, complétée d'un texte libre ; deux rejets ont le même motif lorsqu'ils portent la même catégorie (FR-046, FR-061). |
+| Vérifications d'intégration continue de l'équipe | Contrôles exécutés par la chaîne d'intégration de l'équipe sur la demande de fusion, distincts des quality gates de l'usine (FR-106, FR-107). |
+| Livrable documentaire | Livrable d'un processus composé de documents versionnés (cadrage, exigences, découpage) livrés par une demande de fusion, sans environnement de démonstration, et validé par le porteur comme résultat au sens de BR-001 ; aucun humain ne le modifie (FR-114, DD-057). |
+| Processus enchaîné | Processus à livrable non-code démarré par l'intégration à la branche cible du livrable accepté du processus précédent, rattaché à la même intention d'origine (FR-115, DD-050) ; il ne produit jamais de changement de code (FR-142, DD-057). |
+| Plan d'éléments de suivi | Livrable listant les éléments de suivi à créer dans l'outil de suivi du projet, chacun relié à une exigence du livrable amont ; aucun élément n'est créé avant son acceptation et son intégration à la branche cible (FR-117, FR-118). |
+| Action à effet externe irréversible | Action de l'usine hors du dépôt dont l'effet ne peut pas être annulé par un rejet (création d'éléments de suivi, publication) ; elle est précédée d'un plan des effets validé (BR-011, FR-132). |
+| Plan des effets | Liste des effets qu'une action irréversible produira, validée avec le livrable qui la prépare, puis recalculée au moment de l'application (FR-132, FR-133). |
+| Dérive de plan | Différence entre le plan des effets validé et le plan recalculé au moment de l'application ; elle exige une décision explicite du porteur de l'intention ou d'un délégué désigné (FR-133). |
+| Zone d'hébergement | Zone géographique ou juridique déclarée pour un modèle, dans laquelle sont traitées les données qui lui sont envoyées (FR-121, FR-122). |
+| Coût estimé | Coût d'une étape calculé par Skwad à partir des volumes consommés rapportés et du barème de prix de l'équipe, lorsque l'environnement d'exécution d'agents ne rapporte pas le coût (FR-111). |
+| Barème de prix | Prix unitaires par modèle (par exemple par million de tokens) configurés par l'équipe pour estimer les coûts (FR-111). |
+| Taux de réussite automatisée au premier passage | Part des livraisons candidates déclarées conformes sans aucune boucle de correction, distincte du taux de validation humaine au premier essai (FR-131, FR-078). |
+| Contraintes du projet | Contraintes d'architecture, conventions et vérifications obligatoires propres à un projet, versionnées avec ses processus et appliquées à la production comme à la revue (FR-129, FR-130, FR-140). |
+| Contrôle négatif | Vérification que les scénarios et agents de validation détectent des défauts introduits volontairement dans une copie d'une livraison ; un défaut non détecté est un échappement (FR-125). |
+| Environnement d'exécution orphelin | Environnement isolé qui subsiste sans exécution active, par exemple après une panne de l'instance (NFR-051). |
+| Outil de suivi du projet | Gestionnaire d'issues du dépôt GitHub rattaché au projet (FR-068, CON-005), dans lequel l'usine crée les éléments de suivi (FR-117, FR-118). |
+| Lien nominatif | Lien d'accès qui exige l'authentification de la personne à laquelle il est attribué (NFR-053). |
+| Approbation de la demande de fusion | Relecture « Approuver » publiée sur la demande de fusion d'une livraison prête à valider ; elle vaut acceptation lorsqu'elle émane du porteur ou d'un délégué désigné et porte sur la révision prête à valider (FR-120) ; la fusion ne vaut jamais acceptation (FR-089). |
 
 ---
 
@@ -2749,13 +3509,14 @@ Les dispositions F04, F09, F25, F32, F34, F40 et F49 intègrent les arbitrages d
 
 ### Liste d'approbation
 
-* Sponsor métier : Sébastien DEGODEZ – APPROVED le 2026-09-28T20:37:38Z, approbation reconfirmée le 2026-09-28T21:03:03Z sur la version finale (correction éditoriale du résumé exécutif) ; approuve le cas d'affaires, l'alignement stratégique et, en tant qu'unique relecteur jusqu'à la 1.0 (OQ-001), la complétude des exigences.
+* Sponsor métier (version 1.1.0) : Sébastien DEGODEZ – APPROVED le 2026-09-30T11:48:12Z (DD-059) ; approuve la révision issue de `verify-01` et, en tant qu'unique relecteur jusqu'à la 1.0 (OQ-001), la complétude des exigences.
+* Sponsor métier (version 1.0.0) : Sébastien DEGODEZ – APPROVED le 2026-09-28T20:37:38Z, approbation reconfirmée le 2026-09-28T21:03:03Z sur la version finale (correction éditoriale du résumé exécutif) ; approuve le cas d'affaires, l'alignement stratégique et, en tant qu'unique relecteur jusqu'à la 1.0 (OQ-001), la complétude des exigences.
 * Product owner : Non désigné jusqu'à la 1.0 (OQ-001) ; le sponsor assume la relecture.
 * Responsable technique : Non désigné jusqu'à la 1.0 (OQ-001) ; le sponsor assume la relecture.
 * Responsable qualité : Non désigné jusqu'à la 1.0 (OQ-001) ; le sponsor assume la relecture.
 * Juridique et conformité : Non désigné jusqu'à la 1.0 (OQ-001) ; le sponsor assume la relecture.
 
-Date d'approbation : 2026-09-28.
+Date d'approbation : 2026-09-30 (version 1.1.0) ; 2026-09-28 (version 1.0.0).
 
 ### Dérogations (Waivers)
 
@@ -2765,20 +3526,22 @@ Aucune.
 
 Liste de préparation du transfert vers le PRD :
 
+* Transfert de la version 1.0.0 archivé (`.copilot-tracking/brd-sessions/skwad/archive/skwad.handoff.v1.0.0.yml`), non consommé ; il est remplacé par le transfert de la 1.1.0 (DD-059).
 * Seuils provisoires à fixer par le PRD avant la planification du MVP (échéance 2026-10-31, DD-041) :
   * NFR-002 : profil de qualité TypeScript (OQ-008)
   * NFR-006 : profil d'analyse statique de sécurité du code livré (OQ-011)
   * NFR-008, NFR-010, NFR-011 et NFR-046 : configuration de référence (OQ-018)
   * NFR-032 : durées de conservation par défaut (OQ-014)
-* Questions reportées au PRD : OQ-005 et OQ-019 (qualification juridique, 2027-03-26, DD-042), OQ-008, OQ-011, OQ-014 et OQ-018 (2026-10-31, DD-041)
+* Questions reportées au PRD : OQ-005 et OQ-019 (qualification juridique, 2027-03-26, DD-042), OQ-008, OQ-011, OQ-014, OQ-018, OQ-027, OQ-029 et OQ-030 (2026-10-31, DD-041)
 * Question reportée à l'implémentation : OQ-024 (liste ordonnée des MUST à rétrograder, 2026-11-15 ; critère de déclenchement fixé par DD-047)
-* Question reportée aux opérations : OQ-006 (révision de la cible de BG-005, 2027-02-26)
+* Questions reportées aux opérations : OQ-006 (révision de la cible de BG-005, 2027-02-26) et OQ-028 (nouvelle validation après une mise à jour sans conflit, 2027-02-26)
 * Question reportée à une version ultérieure : OQ-001 (désignation d'autres relecteurs avant la 1.0)
-* Hypothèses non testées à valider pendant le MVP : A-003, A-004, A-006 à A-014
-* Dispositions de recherche : les 59 constats (F01 à F59) sont confirmés, soit 45 intégrés, 5 révisés, 6 reportés, 2 rejetés et 1 conservé comme hypothèse
-* Approbation : sponsor APPROVED le 2026-09-28 (DD-048) ; aucune dérogation
+* Hypothèses à valider pendant le MVP : A-003, A-004, A-006 à A-016 (A-007 et A-015 partiellement étayées)
+* Détails de conception transmis au PRD par `verify-01` : branche et chemins paramétrés par exécution pour les processus enchaînés (FR-027), profils d'outils par type d'étape, quotas et plafonds par fournisseur, déduplication des événements de canal, commits signés et méthode de fusion imposés par la protection de branche, niveaux de modèles et effort de raisonnement par étape
+* Dispositions de recherche : les 78 constats sont confirmés ; `discover-01` (F01 à F59) : 45 intégrés, 5 révisés, 6 reportés, 2 rejetés et 1 conservé comme hypothèse ; `verify-01` (F60 à F78) : 17 intégrés, 1 révisé et 1 reporté
+* Approbation : version 1.1.0 APPROVED le 2026-09-30 (DD-059) ; version 1.0.0 APPROVED le 2026-09-28 (DD-048) ; aucune dérogation
 
-Le SHA-256 de l'artefact signé, les comptes d'identifiants, les couvertures de traçabilité et la référence du rapport qualité Govern sont consignés dans le transfert `.copilot-tracking/brd-sessions/skwad.handoff.yml` ; ils ne figurent pas dans le BRD, où une empreinte serait autoréférente.
+Le SHA-256 de l'artefact signé, les comptes d'identifiants, les couvertures de traçabilité et la référence du rapport qualité Govern sont consignés dans le transfert de la version 1.1.0 `.copilot-tracking/brd-sessions/skwad.handoff.yml` ; ils ne figurent pas dans le BRD, où une empreinte serait autoréférente.
 
 ---
 
@@ -2801,3 +3564,9 @@ Avertissement du modèle de BRD, reproduit dans sa langue d'origine :
 * Modèle canonique : `requirements-author/templates/brd/brd-full.md`.
 * Licence : CC-BY 4.0 (Microsoft HVE-Core).
 * Attribution : Microsoft HVE-Core Team.
+* Historique des versions :
+  * 1.0.0 : approuvée le 2026-09-28 (DD-048), SHA-256 `ee668f79e901d383557312978e3ee6334b8e8c69704038b43fa2d1eb101316bb`, conservée dans l'historique Git.
+  * 1.1.0-draft.1 : révision ouverte le 2026-09-29 après la vérification de couverture `verify-01` (DD-049 à DD-056).
+  * 1.1.0-draft.2 : corrections de la revue qualité Define du 2026-09-29 (FAIL, 1 RISK et 18 CAUTION) et arbitrages du sponsor (DD-051 révisée, DD-053 étendue, DD-057, DD-058).
+  * 1.1.0-draft.3 (2026-09-30) : corrections des 6 CAUTION de la revue Define de la draft.2 (APPROVED_WITH_COMMENTS) ; FR-141 alignée sur FR-108 ; revue Govern APPROVED_WITH_COMMENTS et corrections de ses 4 CAUTION de sévérité faible.
+  * 1.1.0 : approuvée le 2026-09-30 (DD-059) ; transfert vers le PRD émis.

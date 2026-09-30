@@ -1,6 +1,6 @@
 {
   "brdFile": "docs/project-planning/skwad-brd.md",
-  "lastAccessed": "2026-09-28T23:12:00+02:00",
+  "lastAccessed": "2026-09-30T13:56:00+02:00",
   "currentPhase": "Govern",
   "disclaimerShownAt": "2026-09-27T22:36:06+02:00",
   "phaseSkillsLoaded": [
@@ -64,7 +64,19 @@
     "regulatory-oq-deferral",
     "rec-1-population",
     "rec-2-9",
-    "govern-editorial-fix"
+    "govern-editorial-fix",
+    "revision-versioning",
+    "artifact-role",
+    "chained-process-validation",
+    "merge-as-acceptance",
+    "chained-process-priority",
+    "hosting-zone-restriction",
+    "merge-integrity-priority",
+    "gap-priority-plan",
+    "chained-process-no-code",
+    "doc-deliverable-modification",
+    "team-mode-branch-evolution",
+    "govern-1.1.0-signoff"
   ],
   "answeredQuestions": {
     "brd-language": "Français",
@@ -121,9 +133,27 @@
     "regulatory-oq-deferral": "OQ-005 et OQ-019 reportées au PRD : qualification juridique (AI Act, CRA, RGPD) avant la 1.0 auprès d'un conseil ; CRA principal au 2027-12-11",
     "rec-1-population": "Mesure sur instances pilotes (sponsor + adoptants volontaires), ≥ 30 livraisons par fenêtre, cible atteinte si ≥ 60 % des équipes pilotes ; conformité qualité BG-003 par contrôle indépendant sur échantillon",
     "rec-2-9": "Appliquer REC-2 à REC-9 telles que proposées",
-    "govern-editorial-fix": "Correction de la ligne 43 du résumé exécutif, approbation reconfirmée ; résidus FR-079, FR-104 et AC-124 transmis au PRD"
+    "govern-editorial-fix": "Correction de la ligne 43 du résumé exécutif, approbation reconfirmée ; résidus FR-079, FR-104 et AC-124 transmis au PRD",
+    "revision-versioning": "Révision en place : même brd_id, statut draft pendant les corrections, réapprobation en 1.1.0 (ou 2.0.0 si le périmètre change) ; historique v1.0.0 dans Git, artefacts govern-v1.0.0 archivés",
+    "artifact-role": "L'artefact (cadrage → BRD → PRD → backlog → tickets) est un exemple de processus qu'un concepteur d'usine doit pouvoir définir et exécuter dans Skwad",
+    "chained-process-validation": "Chaque étape est un processus dont le livrable est un résultat validé par le porteur ; enchaînement sur acceptation, rattaché à l'intention d'origine ; BR-001 et DD-016 inchangés",
+    "merge-as-acceptance": "Révisé le 2026-09-29 après la revue Define : l'approbation de la demande de fusion (relecture « Approuver ») par le porteur ou un délégué, sur la révision prête à valider, vaut acceptation ; le statut FR-103 passe en succès, puis la fusion suit ; la fusion elle-même ne vaut jamais acceptation (DD-051, FR-120)",
+    "chained-process-priority": "SHOULD (1.0)",
+    "hosting-zone-restriction": "SHOULD (1.0) : zone déclarée par modèle, restriction par équipe ou projet, refus d'activation hors zone ; OQ-005 reste ouverte",
+    "merge-integrity-priority": "MUST (MVP) : attente de la CI et reconstruction si la branche cible a évolué",
+    "gap-priority-plan": "Plan accepté tel quel : MUST H2, M1, M5, M7, M8 ; SHOULD H3, M2, M4, M9, M10, M11, M12 ; COULD M3 ; WON'T M6 ; corrections du contexte métier et de discover-01 appliquées d'office",
+    "chained-process-no-code": "Une chaîne enchaînée ne démarre jamais de production de code ; toute production exige une nouvelle intention humaine ; DD-016 et FR-010 inchangées (DD-057, FR-142)",
+    "doc-deliverable-modification": "Aucun humain ne modifie un livrable de l'usine, code ou document ; changements via relecture « changements demandés » (FR-119) ou rejet motivé ; commit humain bloquant (FR-097) ; BR-001 étendue (DD-057)",
+    "team-mode-branch-evolution": "Nouvelle FR MUST (FR-141) : en mode fusion par l'équipe, statut FR-103 repassé en échec dès que la branche cible évolue après l'acceptation, puis mise à jour et nouvelle validation (DD-053) ; alignée sur FR-108 le 2026-09-29 : toute évolution de la branche cible après la validation automatisée maintient le statut en échec (req-qual-037)",
+    "govern-1.1.0-signoff": "Sponsor APPROVED la version 1.1.0 le 2026-09-30T11:48:12Z (DD-059)"
   },
-  "referencesProcessed": [],
+  "referencesProcessed": [
+    {
+      "file": "~/Downloads/.skwad/workflows/{_conventions.md,cadrage.dot,brd.dot,prd.dot,backlog.dot,issues.dot}",
+      "status": "analyzed",
+      "keyFindings": "Chaîne de processus de spécification du sponsor (v0.2) ; 8 conflits avec le BRD 1.0.0 arbitrés par DD-050 à DD-052 ; preuve C96"
+    }
+  ],
   "rpiInvocations": [
     {
       "invocationId": "discover-01",
@@ -1137,11 +1167,352 @@
         "OQ-018",
         "OQ-019"
       ]
+    },
+    {
+      "invocationId": "verify-01",
+      "phase": "define",
+      "capability": "rpi-research",
+      "taskSlug": "skwad-brd-verify-01",
+      "dependsOnInvocationId": "discover-01",
+      "gapId": "GAP-V01-coverage-verification",
+      "questionIds": [
+        "V1-coverage-comparables",
+        "V2-coverage-sponsor-artifact",
+        "V3-market-claims-fact-check"
+      ],
+      "evidenceIds": [
+        "C79",
+        "C80",
+        "C81",
+        "C82",
+        "C83",
+        "C84",
+        "C85",
+        "C86",
+        "C87",
+        "C88",
+        "C89",
+        "C90",
+        "C91",
+        "C92",
+        "C93",
+        "C94",
+        "C95",
+        "C96"
+      ],
+      "artifactPaths": {
+        "research": ".copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md",
+        "plan": "",
+        "critique": "",
+        "changes": ""
+      },
+      "segmentStatus": "completed",
+      "userDisposition": "accepted",
+      "gateEffect": "supports",
+      "outcome": "Quatre audits de couverture (trois solutions comparables, artefact de conception du sponsor) : 18 preuves neutres (C79–C96), 19 constats (F60–F78), corrections de discover-01 (C03, C21, C23, C31, C58, C66, C77). Rapports détaillés nominatifs conservés hors dépôt.",
+      "notEstablished": "Ne vérifie pas les capacités des solutions par exécution ; ne valide ni la qualification juridique (OQ-005) ni le besoin réel des adoptants.",
+      "findingDispositions": [
+        {
+          "findingId": "F60",
+          "evidenceIds": [
+            "C79",
+            "C90"
+          ],
+          "affectedTargets": [
+            "FR-106 à FR-110",
+            "BR-013",
+            "DD-053",
+            "R-020"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Rien n'encadrait la période entre l'acceptation et la fusion. Attente de l'intégration continue de l'équipe, contrôle de la révision, mise à jour et nouvelle validation si la branche cible évolue (MUST) ; protège BR-002.",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F61",
+          "evidenceIds": [
+            "C79",
+            "C80",
+            "C81",
+            "C82",
+            "C83",
+            "C84",
+            "C85",
+            "C86",
+            "C87",
+            "C88",
+            "C89"
+          ],
+          "affectedTargets": [
+            "Contexte métier",
+            "F03",
+            "F25",
+            "F37",
+            "F40",
+            "F41",
+            "F44",
+            "DD-056"
+          ],
+          "disposition": "revised",
+          "rationale": "Trois affirmations du contexte métier étaient contredites et plusieurs trop absolues ou datées. Contexte métier et preuves de `discover-01` corrigés, bornés à la date et au corpus étudiés, sans calque d'une source (CON-008).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F62",
+          "evidenceIds": [
+            "C84"
+          ],
+          "affectedTargets": [
+            "FR-051",
+            "FR-111",
+            "FR-112",
+            "A-007",
+            "R-023"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Un environnement de lancement ne rapporte que les tokens. Coût estimé à partir d'un barème et échec fermé sinon (MUST) ; A-007 partiellement étayée.",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F63",
+          "evidenceIds": [
+            "C89"
+          ],
+          "affectedTargets": [
+            "FR-113"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les dépendances entre unités de travail n'étaient pas exécutoires. Démarrage conditionné à l'intégration effective des prérequis (SHOULD, comme FR-009).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F64",
+          "evidenceIds": [
+            "C96"
+          ],
+          "affectedTargets": [
+            "FR-114 à FR-120",
+            "BR-014",
+            "DD-050",
+            "DD-051"
+          ],
+          "disposition": "incorporated",
+          "rationale": "L'artefact de conception du sponsor décrit une chaîne de spécification. Processus à livrables non-code, enchaînés sur l'acceptation et rattachés à l'intention d'origine ; BR-001 et DD-016 inchangés (SHOULD).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F65",
+          "evidenceIds": [
+            "C70",
+            "C96"
+          ],
+          "affectedTargets": [
+            "FR-121",
+            "FR-122",
+            "A-016",
+            "DD-052"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Aucune restriction des modèles par zone d'hébergement. Zones autorisées par équipe ou projet et refus d'activation hors zone (SHOULD) ; qualification juridique reportée (OQ-005).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F66",
+          "evidenceIds": [
+            "C92"
+          ],
+          "affectedTargets": [
+            "BR-012",
+            "FR-123",
+            "FR-124"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Un juge qui peut modifier ce qu'il juge perd son indépendance. Agents juges sans droit d'écriture et verdict invalidé en cas de modification (MUST).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F67",
+          "evidenceIds": [
+            "C39",
+            "C95"
+          ],
+          "affectedTargets": [
+            "FR-125"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Le dispositif de validation n'était jamais éprouvé par des défauts connus. Contrôles négatifs périodiques par processus (SHOULD) ; atténue R-001 et R-009.",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F68",
+          "evidenceIds": [
+            "C60",
+            "C86"
+          ],
+          "affectedTargets": [
+            "FR-126"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les propositions d'amélioration n'étaient pas évaluées avant approbation. Évaluation sur corpus rejoué avec effectif (COULD, après la mesure avant/après de FR-063).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F69",
+          "evidenceIds": [
+            "C69"
+          ],
+          "affectedTargets": [
+            "NFR-049"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Aucune politique de signalement des vulnérabilités de Skwad. Politique publiée et délais de traitement (SHOULD), indépendamment de la qualification CRA reportée (DD-042).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F70",
+          "evidenceIds": [
+            "C04",
+            "C94"
+          ],
+          "affectedTargets": [
+            "NFR-050"
+          ],
+          "disposition": "incorporated",
+          "rationale": "L'accès à la démonstration était un simple lien. Accès réservé au porteur, aux délégués et aux membres habilités (MUST).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F71",
+          "evidenceIds": [
+            "C91"
+          ],
+          "affectedTargets": [
+            "FR-127"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Un événement reçu plusieurs fois pouvait ouvrir plusieurs intentions. Prise en charge unique par demande source (MUST).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F72",
+          "evidenceIds": [
+            "C91"
+          ],
+          "affectedTargets": [
+            "FR-128",
+            "NFR-051"
+          ],
+          "disposition": "incorporated",
+          "rationale": "La fin de vie des environnements d'exécution n'était pas définie. Libération et révocation des accès en fin d'exécution, orphelins détectés après panne (MUST).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F73",
+          "evidenceIds": [
+            "C93"
+          ],
+          "affectedTargets": [
+            "FR-129",
+            "FR-130"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les contraintes propres au projet adopté n'étaient ni déclarées ni appliquées. Contraintes versionnées et vérifiées sur chaque livraison (SHOULD).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F74",
+          "evidenceIds": [
+            "C87"
+          ],
+          "affectedTargets": [
+            "FR-131"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Le taux d'acceptation humaine pouvait masquer une dégradation de l'efficacité des agents. Taux de réussite automatisée au premier passage affiché séparément (SHOULD) ; BG-003 inchangé.",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F75",
+          "evidenceIds": [
+            "C32",
+            "C96"
+          ],
+          "affectedTargets": [
+            "BR-011",
+            "FR-132",
+            "FR-133",
+            "NFR-052"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Les actions irréversibles n'étaient précédées d'aucun plan et aucune dérive n'était détectée. Plan des effets validé avec le livrable, décision explicite en cas de dérive, écritures idempotentes et vérifiées (SHOULD).",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F76",
+          "evidenceIds": [
+            "C11",
+            "C96"
+          ],
+          "affectedTargets": [
+            "FR-134",
+            "FR-135"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Aucun contrôle des entrées avant le démarrage. Entrées et livrables déclarés par processus, refus de démarrer sans entrée (SHOULD), statut « refusée » distinct de l'échec.",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F77",
+          "evidenceIds": [],
+          "affectedTargets": [
+            "Hors périmètre 1.0"
+          ],
+          "disposition": "deferred",
+          "rationale": "Une livraison couvrant plusieurs dépôts d'un même projet n'était ni spécifiée ni exclue (lacune interne, FR-068). Ajoutée à la liste WON'T : une livraison porte sur un seul dépôt.",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        },
+        {
+          "findingId": "F78",
+          "evidenceIds": [
+            "C19",
+            "C96"
+          ],
+          "affectedTargets": [
+            "BR-014",
+            "FR-115",
+            "FR-118",
+            "R-022"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Un enchaînement par événement ou des éléments de suivi créés par l'usine pouvaient déclencher une exécution sans intention humaine. Toute exécution est rattachée à une intention humaine ; la ligne WON'T F52 est précisée.",
+          "confirmedBy": "Sébastien DEGODEZ",
+          "confirmedAt": "2026-09-29"
+        }
+      ]
     }
   ],
   "nextActions": [
-    "Démarrer le PRD Builder à partir de .copilot-tracking/brd-sessions/skwad.handoff.yml",
-    "Fixer les seuils provisoires (RES-004) avant le 2026-10-31",
+    "Démarrer le PRD Builder à partir de .copilot-tracking/brd-sessions/skwad.handoff.yml (BRD 1.1.0)",
+    "Fixer les seuils provisoires (RES-004), OQ-027 et OQ-029 avant le 2026-10-31",
+    "Liste de repli OQ-024 avant le 2026-11-15",
     "Qualification juridique OQ-005/OQ-019 avant le 2027-03-26"
   ],
   "qualityChecks": [
@@ -1167,7 +1538,7 @@
     "date": "2026-09-27",
     "evidence": "Périmètre borné (DD-001..DD-014, CON-001..CON-006), propriété explicite (SH-01..SH-10, sponsor owner et relecteur unique), hypothèses et contraintes consignées, amorce FR/NFR/BR et traçabilité produite depuis discover-01."
   },
-  "brdVersion": "1.0.0",
+  "brdVersion": "1.1.0",
   "qualityReviews": [
     {
       "phase": "Define",
@@ -1228,12 +1599,63 @@
       "reportPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.0.0.yml",
       "summary": "0 RISK, 6 CAUTION LOW ; résidus FR-079, FR-104, AC-124 transmis au PRD",
       "note": "Revue sur SHA 55cdff… ; artefact final ee668f… après correction éditoriale reconfirmée par le sponsor"
+    },
+    {
+      "phase": "Define",
+      "brdVersion": "1.1.0-draft.1",
+      "brdSha256": "ee03fda4d1d345cdac473864f703ab2a93d26f1d2053b23a871a96cdd7ea8f96",
+      "attempt": 1,
+      "status": "completed",
+      "overallStatus": "FAIL",
+      "defineExit": "BLOCKED",
+      "governExit": "NOT_EVALUATED",
+      "findingsPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.define-v1.1.0-draft.1.yml",
+      "reportPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v1.1.0-draft.1.yml",
+      "summary": "1 RISK (FR-120), 18 CAUTION (5 MEDIUM, 13 LOW) ; corrigés en 1.1.0-draft.2 (DD-051 révisée, DD-053 étendue, DD-057, DD-058)"
+    },
+    {
+      "phase": "Define",
+      "brdVersion": "1.1.0-draft.2",
+      "brdSha256": "6941eba6bb1855432af7297e1fc93fdf42790354bbdf005bfbf4b8776f2f4cde",
+      "attempt": 1,
+      "status": "completed",
+      "overallStatus": "NEEDS_REVIEW",
+      "defineExit": "APPROVED_WITH_COMMENTS",
+      "governExit": "NOT_EVALUATED",
+      "findingsPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.define-v1.1.0-draft.2.yml",
+      "reportPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v1.1.0-draft.2.yml",
+      "summary": "0 RISK, 6 CAUTION (1 MEDIUM, 5 LOW) ; req-qual-001 à 019 levés ; CAUTION 037 à 042 corrigées en 1.1.0-draft.3"
+    },
+    {
+      "phase": "Govern",
+      "brdVersion": "1.1.0-draft.3",
+      "brdSha256": "686b97d5db7b584e68852bb2daa407fe6be866f04f310e89895040d431e3d169",
+      "attempt": 1,
+      "status": "completed",
+      "overallStatus": "NEEDS_REVIEW",
+      "defineExit": "APPROVED_WITH_COMMENTS",
+      "governExit": "APPROVED_WITH_COMMENTS",
+      "findingsPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-standard-findings-v1.govern-v1.1.0.yml",
+      "reportPath": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.1.0.yml",
+      "summary": "0 RISK, 4 CAUTION LOW (req-qual-019, 043, 044, 045) corrigées avant la signature ; req-qual-037 à 042 levés",
+      "note": "Revue sur SHA 686b97d5… ; artefact signé b3572d5e… après correction des 4 CAUTION et des lignes de version et de signature"
     }
   ],
   "defineGate": {
     "decision": "APPROVED_WITH_COMMENTS",
-    "date": "2026-09-28",
-    "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v0.5.0.yml"
+    "date": "2026-09-29",
+    "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v1.1.0-draft.2.yml",
+    "note": "Constats résiduels 037 à 042 corrigés en 1.1.0-draft.3",
+    "previous": {
+      "decision": "REOPENED",
+      "date": "2026-09-29",
+      "reason": "Révision 1.1.0 ouverte après la vérification de couverture verify-01 (DD-049)",
+      "previous": {
+        "decision": "APPROVED_WITH_COMMENTS",
+        "date": "2026-09-28",
+        "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.define-v0.5.0.yml"
+      }
+    }
   },
   "signoff": {
     "status": "SIGNED_OFF",
@@ -1242,19 +1664,52 @@
         "name": "Sébastien DEGODEZ",
         "role": "Business Sponsor (unique relecteur jusqu'à la 1.0)",
         "decision": "APPROVED",
-        "decided_at": "2026-09-28T21:03:03Z",
-        "comments": "Approbation initiale 2026-09-28T20:37:38Z, reconfirmée sur la version finale"
+        "decided_at": "2026-09-30T11:48:12Z",
+        "comments": "Approbation de la révision 1.1.0 (DD-059)"
       }
     ],
     "waivers": []
   },
   "lifecycleStatus": "approved",
-  "brdSha256": "ee668f79e901d383557312978e3ee6334b8e8c69704038b43fa2d1eb101316bb",
+  "brdSha256": "b3572d5ead968b8bff33c66a1b7f42313ccd2a1d611a1b3e5cf547b38c030921",
   "governGate": {
     "decision": "APPROVED_WITH_COMMENTS",
-    "date": "2026-09-28",
-    "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.0.0.yml"
+    "date": "2026-09-30",
+    "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.1.0.yml"
   },
   "brdToPrdHandoff": ".copilot-tracking/brd-sessions/skwad.handoff.yml",
-  "inspirationSourcesNote": "Sources d'inspiration non citées ; liste conservée hors dépôt par le sponsor (DD-002)."
+  "inspirationSourcesNote": "Sources d'inspiration non citées ; liste conservée hors dépôt par le sponsor (DD-002).",
+  "signoffHistory": [
+    {
+      "brdVersion": "1.0.0",
+      "brdSha256": "ee668f79e901d383557312978e3ee6334b8e8c69704038b43fa2d1eb101316bb",
+      "signoff": {
+        "status": "SIGNED_OFF",
+        "approvers": [
+          {
+            "name": "Sébastien DEGODEZ",
+            "role": "Business Sponsor (unique relecteur jusqu'à la 1.0)",
+            "decision": "APPROVED",
+            "decided_at": "2026-09-28T21:03:03Z",
+            "comments": "Approbation initiale 2026-09-28T20:37:38Z, reconfirmée sur la version finale"
+          }
+        ],
+        "waivers": []
+      },
+      "governGate": {
+        "decision": "APPROVED_WITH_COMMENTS",
+        "date": "2026-09-28",
+        "report": ".copilot-tracking/brd-sessions/skwad/quality/brd-quality-report-v1.govern-v1.0.0.yml"
+      }
+    }
+  ],
+  "archivedHandoffs": [
+    {
+      "path": ".copilot-tracking/brd-sessions/skwad/archive/skwad.handoff.v1.0.0.yml",
+      "brdVersion": "1.0.0",
+      "brdSha256": "ee668f79e901d383557312978e3ee6334b8e8c69704038b43fa2d1eb101316bb",
+      "archivedAt": "2026-09-29T07:45:00+02:00",
+      "reason": "BRD rouvert en révision 1.1.0 avant toute consommation par le PRD (DD-049)"
+    }
+  ]
 }
