@@ -1,0 +1,414 @@
+{
+  "prdFile": "docs/project-planning/skwad-prd.md",
+  "prdId": "PRD-2026-Q3-001",
+  "prdVersion": "0.14.0",
+  "lifecycleStatus": "draft",
+  "language": "fr",
+  "lastAccessed": "2026-10-19T00:50:23+02:00",
+  "currentPhase": "build",
+  "disclaimerShownAt": "2026-09-30T13:51:18+02:00",
+  "phaseSkillsLoaded": [
+    "prd-author#assess",
+    "prd-author#discover",
+    "prd-author#create",
+    "prd-author#build"
+  ],
+  "sourceBrdHandoff": ".copilot-tracking/brd-sessions/skwad.handoff.yml",
+  "brdHandoffIngest": {
+    "schemaVersion": "BRD_TO_PRD_HANDOFF_V1",
+    "handoffId": "BRD-2026-Q3-001-handoff-20260930T115500Z",
+    "ingestedAt": "2026-09-30T13:51:18+02:00",
+    "brdId": "BRD-2026-Q3-001",
+    "brdVersion": "1.1.0",
+    "brdArtifactPath": "docs/project-planning/skwad-brd.md",
+    "brdSha256": "b3572d5ead968b8bff33c66a1b7f42313ccd2a1d611a1b3e5cf547b38c030921",
+    "sha256Verified": true,
+    "validationRulesPassed": 12,
+    "signoffStatus": "SIGNED_OFF",
+    "governExitDecision": "APPROVED_WITH_COMMENTS",
+    "qualityOverallStatus": "NEEDS_REVIEW",
+    "counts": {
+      "fr": 142,
+      "nfr": 53,
+      "br": 14,
+      "con": 9,
+      "ac": 200,
+      "bg": 6
+    },
+    "frToAcCoveragePct": 97.9,
+    "frToBgCoveragePct": 100.0,
+    "waivers": [],
+    "mvpScope": {
+      "brdFrMust": 85,
+      "brdNfrMust": 35,
+      "epics": 14,
+      "brdFrMustMappedToEpics": 85,
+      "brdNfrMustCategorized": 35
+    }
+  },
+  "feasibilityHandoff": null,
+  "questionsAsked": [
+    "prd-scope",
+    "brd-relationship",
+    "brd-reference-notation",
+    "ref-config",
+    "typescript-profile",
+    "capacity",
+    "oq-027",
+    "oq-029",
+    "goal-005",
+    "goal-006",
+    "ep001-unauthorized-author",
+    "ep001-terminal-retrigger",
+    "ep001-notification-failure-mvp",
+    "ep001-web-form-fields",
+    "ep001-source-closed",
+    "oq-029-interpretation-confirm",
+    "factory-config-as-files",
+    "factory-repo-location",
+    "factory-layering",
+    "factory-file-format",
+    "factory-validation-cli-priority",
+    "brd-oq-011",
+    "brd-oq-014",
+    "goal-001-window",
+    "ref-process-loop-bound",
+    "ref-process-selection",
+    "ref-process-unreproducible",
+    "ep002-reply-rules",
+    "ep002-clarification-bound",
+    "ep002-criterion-source",
+    "ep002-unverifiable-criterion",
+    "ep004-waiting-status",
+    "ep004-resume-loops",
+    "ep004-stop-porteur-author",
+    "ep004-instance-cap",
+    "ep005-secret-store",
+    "ep005-missing-secret",
+    "ep005-suspended-env-release",
+    "ep006-baseline-reuse",
+    "ep006-scenario-feedback",
+    "ep006-write-perimeter-exception",
+    "ep006-evidence-download",
+    "ep006-refused-adr",
+    "ep006-correction-intention-owner",
+    "reference-gaps-11",
+    "kubernetes-mvp",
+    "ep007-delivery",
+    "ep008-human-validation",
+    "ep011-accounts",
+    "ep012-multi-account"
+  ],
+  "answeredQuestions": {
+    "prd-scope": "MVP (2027-01-26) détaillé, 1.0 esquissée dans le cadrage de release (DD-002)",
+    "brd-relationship": "Épics EP-### avec FR/NFR/AC PRD propres tracés vers le BRD (DD-003)",
+    "brd-reference-notation": "Familles BRD_FR-###, BRD_NFR-###, BRD_AC-###, BRD_BR-###, BRD_CON-###, BRD_DD-###, BRD_OQ-###, BRD_RES-### (DD-004)",
+    "language": "Français (DD-001, hérité de BRD_DD-001)",
+    "ref-config": "Hôte 8 vCPU, 32 Go RAM, 256 Go SSD ; application .NET en couches ~50 000 lignes, ~1 000 tests (DD-011)",
+    "typescript-profile": "Backend Skwad en .NET (DD-007, CON-001) ; code livré .NET et TypeScript au MVP, seuils skraft (DD-008, DD-009)",
+    "capacity": "MVP : 20 par projet, 50 par instance ; 1.0 : 100 par instance ; multi-compte IA (DD-010)",
+    "latency": "Conservée : p95 2 s, p90 15 min (DD-014)",
+    "oq-027": "Principal depuis intention d origine, secondaire par élément de suivi (DD-012)",
+    "oq-029": "30 min par défaut, hors délais des étapes agent (DD-013)",
+    "goal-005": ">= 2 organisations pilotes actives au 2027-02-26",
+    "goal-006": "100 % des équipes pilotes appliquent >= 1 amélioration approuvée le 1er mois",
+    "ep001-draft": "EP-001 rédigé (FR-001 à FR-013, AC-001 à AC-017), soumis à revue le 2026-10-01",
+    "factory-config-as-files": "Définition de l'usine en fichiers texte versionnés dans Git, source de vérité, très configurable (DD-015, demande du 2026-10-02)",
+    "factory-repo-location": "Dépôt Git dédié par équipe (DD-016)",
+    "factory-layering": "Trois niveaux Skwad, équipe, projet ; le plus précis l'emporte (DD-016, FR-015)",
+    "factory-file-format": "YAML pour processus et paramètres, Markdown pour instructions, skills en répertoires SKILL.md (DD-016, FR-030)",
+    "factory-validation-cli-priority": "Commande de validation hors instance au MVP (DD-016, FR-027)",
+    "ep001-unauthorized-author": "Refus avec motif publié (DD-017)",
+    "ep001-terminal-retrigger": "Nouvelle intention liée (DD-017)",
+    "ep001-notification-failure-mvp": "Signalement sur la page au MVP (DD-017)",
+    "ep001-web-form-fields": "Projet et texte libre uniquement (DD-017)",
+    "ep001-source-closed": "Aucun arrêt automatique ; arrêt explicite (DD-017, FR-031)",
+    "oq-029-interpretation-confirm": "Confirmé : délai hors étapes agent (DD-013)",
+    "brd-oq-011": "100 % domaine/application, 80 % ailleurs, zéro élevé/critique (DD-018, NFR-011) — confirmé",
+    "brd-oq-014": "7 jours journaux détaillés et prompts ; 1 an preuves et audit (DD-019) — confirmé",
+    "goal-001-window": "Période fixe du 2027-01-26 au 2027-02-08 (DD-020) — lecture littérale de la réponse 5.c",
+    "ref-process-loop-bound": "3 itérations par défaut (DD-021)",
+    "ref-process-selection": "Libellés GitHub seuls au MVP (DD-021)",
+    "ref-process-unreproducible": "Retour en clarification (DD-021)",
+    "ep002-reply-rules": "Confirmé (DD-022)",
+    "ep002-clarification-bound": "Confirmé (DD-022)",
+    "ep002-criterion-source": "Option 1 : écarté et affiché (DD-023)",
+    "ep002-unverifiable-criterion": "Option 1 : retour en clarification (DD-023)",
+    "ep004-waiting-status": "Oui (DD-024)",
+    "ep004-resume-loops": "Oui (DD-024)",
+    "ep004-stop-porteur-author": "Tout porteur de l équipe (DD-024)",
+    "ep004-instance-cap": "Oui, 50 par défaut (DD-024)",
+    "ep005-secret-store": "Oui (DD-025)",
+    "ep005-missing-secret": "Oui (DD-025)",
+    "ep005-suspended-env-release": "Oui (DD-025)",
+    "ep006-scenario-feedback": "Adopté par référence (DD-026)",
+    "ep006-evidence-download": "Adopté par référence (DD-026)",
+    "ep006-refused-adr": "Adopté par référence (DD-026)",
+    "ep006-baseline-reuse": "Oui (DD-027)",
+    "ep006-write-perimeter-exception": "Oui (DD-027)",
+    "ep006-correction-intention-owner": "Oui (DD-027)",
+    "reference-gaps-11": "Recommandations acceptées (DD-027) ; Kubernetes à la 1.0 (NFR-025), conteneurs de l hôte au MVP (CON-002)",
+    "kubernetes-mvp": "1.0 (confirmé le 2026-10-17, question 12.a) : NFR-025 à la 1.0, CON-002 au MVP (DD-027)",
+    "ep007-ep008-ep011-ep012-draft": "Rédigés le 2026-10-19 : EP-007 (FR-087 à FR-120), EP-008 (FR-121 à FR-146), EP-011 (FR-147 à FR-171), EP-012 (FR-172 à FR-191) ; AC-124 à AC-284 ; NFR-026 à NFR-040 ; RSK-007 à RSK-014"
+  },
+  "referencesProcessed": [
+    {
+      "file": ".copilot-tracking/brd-sessions/skwad.handoff.yml",
+      "status": "analyzed",
+      "timestamp": "2026-09-30T13:51:18+02:00",
+      "keyFindings": "Handoff valide ; 85 FR MUST, 35 NFR MUST pour le MVP ; éléments ouverts ciblant le PRD : RES-004, OQ-005, OQ-008, OQ-011, OQ-014, OQ-018, OQ-019, OQ-027, OQ-029, OQ-030, RES-006.",
+      "integratedSections": [
+        "executive-summary",
+        "design-decisions",
+        "product-goals",
+        "functional-requirements",
+        "non-functional-requirements",
+        "mvp-framing",
+        "risks-and-assumptions"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Fixer RES-004, OQ-027, OQ-029 avant le 2026-10-31"
+      ]
+    },
+    {
+      "file": "docs/project-planning/skwad-brd.md",
+      "status": "analyzed",
+      "timestamp": "2026-09-30T13:51:18+02:00",
+      "keyFindings": "Structure des FR par domaine, priorités MoSCoW, NFR par catégorie ISO 25010, parties prenantes SH-01 à SH-11.",
+      "integratedSections": [
+        "users-and-personas",
+        "functional-requirements",
+        "non-functional-requirements",
+        "constraints"
+      ],
+      "conflicts": [],
+      "pendingActions": []
+    },
+    {
+      "file": ".copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md",
+      "status": "pending",
+      "userNotes": "Source des détails de conception RES-006 ; à exploiter par épic en Build."
+    },
+    {
+      "file": ".copilot-tracking/prd-sessions/skwad-prd/research/build-01-reference-solutions.md",
+      "status": "analyzed",
+      "timestamp": "2026-10-02T12:53:20+02:00",
+      "keyFindings": "Comparaison anonymisée avec deux solutions de référence ; sources nommées hors dépôt (dossier de session).",
+      "integratedSections": [
+        "FR-018",
+        "FR-027",
+        "FR-081",
+        "FR-082",
+        "DD-026",
+        "research-finding-dispositions"
+      ],
+      "conflicts": [],
+      "pendingActions": [
+        "Arbitrer 11.a à 11.l"
+      ]
+    }
+  ],
+  "nextActions": [
+    "Recueillir les réponses du sponsor aux questions 13.a à 16.k et les consigner dans DD-028",
+    "Rédiger EP-009 (observabilité et coûts), EP-010 (apprentissage), EP-013 (indicateurs) et EP-014 (domaines réglementés, adoption)",
+    "Rédiger les NFR restantes : sécurité (BRD_NFR-029, BRD_NFR-030, BRD_NFR-039), observabilité, langues de l'interface, compatibilité (BRD_NFR-013, BRD_NFR-016)",
+    "Préparer la liste de repli BRD_OQ-024 avant le 2026-11-15"
+  ],
+  "qualityChecks": [
+    "brd-handoff-validated",
+    "brd-must-coverage-mapped",
+    "markdownlint-hve-core-config-pass",
+    "build-decisions-dd-007-to-dd-014-recorded",
+    "ep001-fr-ac-coverage-100",
+    "ep001-brd-ac-reprised",
+    "markdownlint-pass-0.3.0",
+    "ep003-factory-definition-fr-ac-coverage-100",
+    "markdownlint-pass-0.4.0",
+    "markdownlint-pass-0.5.0",
+    "markdownlint-pass-0.6.0",
+    "markdownlint-pass-0.7.0",
+    "markdownlint-pass-0.8.0",
+    "markdownlint-pass-0.9.0",
+    "markdownlint-pass-0.10.0",
+    "markdownlint-pass-0.11.0",
+    "fr-ac-crossref-consistent-80fr-111ac",
+    "markdownlint-pass-0.12.0",
+    "markdownlint-pass-0.13.0",
+    "markdownlint-pass-0.14.0",
+    "fr-ac-crossref-consistent-191fr-284ac",
+    "brd-ac-reprised-ep007-ep008-ep011-ep012-40-of-40",
+    "brd-must-coverage-62-of-85"
+  ],
+  "userPreferences": {
+    "detail-level": "comprehensive",
+    "question-style": "structured",
+    "no-third-party-product-citations": true
+  },
+  "rpiInvocations": [
+    {
+      "invocationId": "build-01",
+      "phase": "build",
+      "capability": "rpi-research",
+      "taskSlug": "skwad-prd-build-01",
+      "dependsOnInvocationId": null,
+      "gapId": "GAP-PRD-001-reference-solutions",
+      "questionIds": [
+        "Q1",
+        "Q2",
+        "Q3"
+      ],
+      "evidenceIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22"
+      ],
+      "artifactPaths": {
+        "research": ".copilot-tracking/prd-sessions/skwad-prd/research/build-01-reference-solutions.md",
+        "plan": "",
+        "critique": "",
+        "changes": ""
+      },
+      "segmentStatus": "completed",
+      "userDisposition": "accepted",
+      "gateEffect": "supports",
+      "outcome": "22 constats ; 4 intégrés sans doute (P02, P03, P05, P07) ; 10.b, 10.d, 10.e adoptés (DD-026) ; 12 écarts soumis au sponsor (questions 11.a à 11.l). Arbitrages du sponsor : DD-027 (FR-083 à FR-086, NFR-023 à NFR-025, CON-002).",
+      "notEstablished": "Ne valide ni le besoin utilisateur ni une exigence ; aucune reprise d'éléments tiers (BRD_CON-008) ; aucun produit nommé dans le PRD (DD-006).",
+      "findingDispositions": [
+        {
+          "evidenceIds": [
+            "P02"
+          ],
+          "affectedTargets": [
+            "FR-027",
+            "AC-112"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Validation connectée avant intégration"
+        },
+        {
+          "evidenceIds": [
+            "P03"
+          ],
+          "affectedTargets": [
+            "FR-018",
+            "AC-024"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Effort par étape, BRD_RES-006"
+        },
+        {
+          "evidenceIds": [
+            "P05"
+          ],
+          "affectedTargets": [
+            "FR-081",
+            "AC-113",
+            "AC-114"
+          ],
+          "disposition": "incorporated",
+          "rationale": "BRD_BR-012 dès la configuration"
+        },
+        {
+          "evidenceIds": [
+            "P07"
+          ],
+          "affectedTargets": [
+            "FR-082",
+            "AC-115",
+            "AC-116"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Transitions vérifiables"
+        },
+        {
+          "evidenceIds": [
+            "P20",
+            "P21"
+          ],
+          "affectedTargets": [
+            "FR-067",
+            "FR-072",
+            "FR-074"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Appuie 10.b, 10.d, 10.e (DD-026)"
+        },
+        {
+          "evidenceIds": [
+            "P04",
+            "P06",
+            "P08",
+            "P09",
+            "P10",
+            "P11",
+            "P12",
+            "P13",
+            "P14",
+            "P15",
+            "P16",
+            "P19"
+          ],
+          "affectedTargets": [
+            "Questions 11.a à 11.l"
+          ],
+          "disposition": "deferred",
+          "rationale": "Arbitrage du sponsor"
+        },
+        {
+          "evidenceIds": [
+            "P17",
+            "P18"
+          ],
+          "affectedTargets": [
+            "FR-087",
+            "FR-089",
+            "FR-090",
+            "FR-122",
+            "FR-125",
+            "AC-178",
+            "AC-179"
+          ],
+          "disposition": "incorporated",
+          "rationale": "P18 : brouillon puis prête (EP-007) ; P17 : boutons de décision Slack et web (EP-008)"
+        },
+        {
+          "evidenceIds": [
+            "P22"
+          ],
+          "affectedTargets": [
+            "Contexte produit"
+          ],
+          "disposition": "incorporated",
+          "rationale": "Différenciateurs confirmés"
+        }
+      ],
+      "unresolvedItems": []
+    }
+  ],
+  "pendingQuestions": {
+    "EP-007": "13.a à 13.t",
+    "EP-008": "14.a à 14.o",
+    "EP-011": "15.a à 15.q",
+    "EP-012": "16.a à 16.k"
+  }
+}
