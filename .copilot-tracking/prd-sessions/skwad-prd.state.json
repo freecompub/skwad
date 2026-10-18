@@ -1,10 +1,10 @@
 {
   "prdFile": "docs/project-planning/skwad-prd.md",
   "prdId": "PRD-2026-Q3-001",
-  "prdVersion": "0.14.0",
+  "prdVersion": "0.15.0",
   "lifecycleStatus": "draft",
   "language": "fr",
-  "lastAccessed": "2026-10-19T00:50:23+02:00",
+  "lastAccessed": "2026-10-19T02:00:00+02:00",
   "currentPhase": "build",
   "disclaimerShownAt": "2026-09-30T13:51:18+02:00",
   "phaseSkillsLoaded": [
@@ -97,7 +97,13 @@
     "ep007-delivery",
     "ep008-human-validation",
     "ep011-accounts",
-    "ep012-multi-account"
+    "ep012-multi-account",
+    "ep009-costs",
+    "ep010-learning",
+    "ep013-kpi",
+    "ep014-regulated-adoption",
+    "nfr-remaining",
+    "oq024-fallback"
   ],
   "answeredQuestions": {
     "prd-scope": "MVP (2027-01-26) détaillé, 1.0 esquissée dans le cadrage de release (DD-002)",
@@ -149,7 +155,12 @@
     "ep006-correction-intention-owner": "Oui (DD-027)",
     "reference-gaps-11": "Recommandations acceptées (DD-027) ; Kubernetes à la 1.0 (NFR-025), conteneurs de l hôte au MVP (CON-002)",
     "kubernetes-mvp": "1.0 (confirmé le 2026-10-17, question 12.a) : NFR-025 à la 1.0, CON-002 au MVP (DD-027)",
-    "ep007-ep008-ep011-ep012-draft": "Rédigés le 2026-10-19 : EP-007 (FR-087 à FR-120), EP-008 (FR-121 à FR-146), EP-011 (FR-147 à FR-171), EP-012 (FR-172 à FR-191) ; AC-124 à AC-284 ; NFR-026 à NFR-040 ; RSK-007 à RSK-014"
+    "ep007-ep008-ep011-ep012-draft": "Rédigés le 2026-10-19 : EP-007 (FR-087 à FR-120), EP-008 (FR-121 à FR-146), EP-011 (FR-147 à FR-171), EP-012 (FR-172 à FR-191) ; AC-124 à AC-284 ; NFR-026 à NFR-040 ; RSK-007 à RSK-014",
+    "ep007-questions-13": "13.a à 13.t : recommandations adoptées (DD-028)",
+    "ep008-questions-14": "14.a à 14.o : recommandations adoptées (DD-028)",
+    "ep011-questions-15": "15.a à 15.q : recommandations adoptées (DD-028)",
+    "ep012-questions-16": "16.a à 16.k : recommandations adoptées (DD-028)",
+    "ep009-ep010-ep013-ep014-nfr-oq024-draft": "Rédigés le 2026-10-19 : EP-009 (FR-192 à FR-216), EP-010 (FR-217 à FR-239), EP-013 (FR-240 à FR-266), EP-014 (FR-267 à FR-280) ; AC-285 à AC-420 ; NFR-041 à NFR-064 (35 BRD_NFR MUST couvertes) ; RSK-015 à RSK-030 ; liste de repli BRD_OQ-024 proposée"
   },
   "referencesProcessed": [
     {
@@ -210,10 +221,9 @@
     }
   ],
   "nextActions": [
-    "Recueillir les réponses du sponsor aux questions 13.a à 16.k et les consigner dans DD-028",
-    "Rédiger EP-009 (observabilité et coûts), EP-010 (apprentissage), EP-013 (indicateurs) et EP-014 (domaines réglementés, adoption)",
-    "Rédiger les NFR restantes : sécurité (BRD_NFR-029, BRD_NFR-030, BRD_NFR-039), observabilité, langues de l'interface, compatibilité (BRD_NFR-013, BRD_NFR-016)",
-    "Préparer la liste de repli BRD_OQ-024 avant le 2026-11-15"
+    "Recueillir les réponses du sponsor aux questions 17.a à 22.n et les consigner (DD-029) ; arbitrer BRD_OQ-024 avant le 2026-11-15",
+    "Compléter les personas et les hypothèses clés, puis l'ordre de livraison des épics et lots du MVP",
+    "Passer en phase Validate : PRD Quality Reviewer (PRD_STANDARD_FINDINGS_V1, PRD_QUALITY_REPORT_V1)"
   ],
   "qualityChecks": [
     "brd-handoff-validated",
@@ -238,7 +248,12 @@
     "markdownlint-pass-0.14.0",
     "fr-ac-crossref-consistent-191fr-284ac",
     "brd-ac-reprised-ep007-ep008-ep011-ep012-40-of-40",
-    "brd-must-coverage-62-of-85"
+    "brd-must-coverage-62-of-85",
+    "markdownlint-pass-0.15.0",
+    "fr-ac-crossref-consistent-280fr-420ac",
+    "brd-ac-reprised-72-of-72-ep007-to-ep014",
+    "brd-must-coverage-85-of-85",
+    "brd-nfr-must-coverage-35-of-35"
   ],
   "userPreferences": {
     "detail-level": "comprehensive",
@@ -406,9 +421,11 @@
     }
   ],
   "pendingQuestions": {
-    "EP-007": "13.a à 13.t",
-    "EP-008": "14.a à 14.o",
-    "EP-011": "15.a à 15.q",
-    "EP-012": "16.a à 16.k"
+    "EP-009": "17.a à 17.p",
+    "EP-010": "18.a à 18.p",
+    "EP-013": "19.a à 19.p",
+    "EP-014": "20.a à 20.l",
+    "NFR": "21.a à 21.p",
+    "BRD_OQ-024": "22.a à 22.n (avant le 2026-11-15)"
   }
 }
