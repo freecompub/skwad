@@ -1,10 +1,10 @@
 {
   "prdFile": "docs/project-planning/skwad-prd.md",
   "prdId": "PRD-2026-Q3-001",
-  "prdVersion": "0.15.0",
+  "prdVersion": "0.16.0",
   "lifecycleStatus": "draft",
   "language": "fr",
-  "lastAccessed": "2026-10-19T02:00:00+02:00",
+  "lastAccessed": "2026-10-19T09:18:21+02:00",
   "currentPhase": "build",
   "disclaimerShownAt": "2026-09-30T13:51:18+02:00",
   "phaseSkillsLoaded": [
@@ -160,7 +160,14 @@
     "ep008-questions-14": "14.a à 14.o : recommandations adoptées (DD-028)",
     "ep011-questions-15": "15.a à 15.q : recommandations adoptées (DD-028)",
     "ep012-questions-16": "16.a à 16.k : recommandations adoptées (DD-028)",
-    "ep009-ep010-ep013-ep014-nfr-oq024-draft": "Rédigés le 2026-10-19 : EP-009 (FR-192 à FR-216), EP-010 (FR-217 à FR-239), EP-013 (FR-240 à FR-266), EP-014 (FR-267 à FR-280) ; AC-285 à AC-420 ; NFR-041 à NFR-064 (35 BRD_NFR MUST couvertes) ; RSK-015 à RSK-030 ; liste de repli BRD_OQ-024 proposée"
+    "ep009-ep010-ep013-ep014-nfr-oq024-draft": "Rédigés le 2026-10-19 : EP-009 (FR-192 à FR-216), EP-010 (FR-217 à FR-239), EP-013 (FR-240 à FR-266), EP-014 (FR-267 à FR-280) ; AC-285 à AC-420 ; NFR-041 à NFR-064 (35 BRD_NFR MUST couvertes) ; RSK-015 à RSK-030 ; liste de repli BRD_OQ-024 proposée",
+    "ep009-questions-17": "17.a à 17.p : adoptées (DD-029)",
+    "ep010-questions-18": "18.a à 18.p : adoptées (DD-029)",
+    "ep013-questions-19": "19.a à 19.p : adoptées (DD-029)",
+    "ep014-questions-20": "20.a à 20.l : adoptées (DD-029)",
+    "nfr-questions-21": "21.a à 21.p : adoptées (DD-029)",
+    "oq024-questions-22": "22.a à 22.n : adoptées (DD-029) ; BRD_OQ-024 clos",
+    "build-leftovers-questions-23": "23.a à 23.d : recommandations adoptées (DD-030)"
   },
   "referencesProcessed": [
     {
@@ -221,9 +228,7 @@
     }
   ],
   "nextActions": [
-    "Recueillir les réponses du sponsor aux questions 17.a à 22.n et les consigner (DD-029) ; arbitrer BRD_OQ-024 avant le 2026-11-15",
-    "Compléter les personas et les hypothèses clés, puis l'ordre de livraison des épics et lots du MVP",
-    "Passer en phase Validate : PRD Quality Reviewer (PRD_STANDARD_FINDINGS_V1, PRD_QUALITY_REPORT_V1)"
+    "Phase Validate : PRD Quality Reviewer (PRD_STANDARD_FINDINGS_V1, PRD_QUALITY_REPORT_V1), puis traitement des constats"
   ],
   "qualityChecks": [
     "brd-handoff-validated",
@@ -253,7 +258,10 @@
     "fr-ac-crossref-consistent-280fr-420ac",
     "brd-ac-reprised-72-of-72-ep007-to-ep014",
     "brd-must-coverage-85-of-85",
-    "brd-nfr-must-coverage-35-of-35"
+    "brd-nfr-must-coverage-35-of-35",
+    "markdownlint-pass-0.16.0",
+    "build-todos-cleared",
+    "fr-ac-crossref-consistent-280fr-420ac-0.16.0"
   ],
   "userPreferences": {
     "detail-level": "comprehensive",
@@ -419,13 +427,5 @@
       ],
       "unresolvedItems": []
     }
-  ],
-  "pendingQuestions": {
-    "EP-009": "17.a à 17.p",
-    "EP-010": "18.a à 18.p",
-    "EP-013": "19.a à 19.p",
-    "EP-014": "20.a à 20.l",
-    "NFR": "21.a à 21.p",
-    "BRD_OQ-024": "22.a à 22.n (avant le 2026-11-15)"
-  }
+  ]
 }
