@@ -1,0 +1,311 @@
+schema_version: PRD_QUALITY_REPORT_V1
+report_id: PRD-2026-Q3-001-quality-20261019T075613Z
+generated_at: "2026-10-19T07:56:13Z"
+prd:
+  id: PRD-2026-Q3-001
+  version: 0.16.0
+  phase: Validate
+  artifact_path: docs/project-planning/skwad-prd.md
+overall_status: NEEDS_REVIEW
+decision_thresholds:
+  iso_29148_core_min_score: 2
+  fr_to_ac_min_pct: 80.0
+  fr_to_goal_target_pct: 100.0
+gate_decisions:
+  validate_exit: APPROVED_WITH_COMMENTS
+  finalize_exit: NOT_EVALUATED
+summary_counts:
+  RISK: 0
+  CAUTION: 26
+  COVERED: 12
+  NOT_APPLICABLE: 1
+severity_breakdown:
+  CRITICAL: 0
+  HIGH: 3
+  MEDIUM: 10
+  LOW: 13
+standards_assessed:
+  - skill_name: requirements-quality
+    skill_version: "1.1"
+    overall_status: CAUTION
+    findings_count: 39
+category_summaries:
+  iso_29148:
+    average_score: 2.22
+    weakest_attribute: appropriate
+    weakest_attribute_score: 2
+  nist_800_160:
+    covered_categories: 10
+    missing_categories: []
+  smart:
+    goals_total: 6
+    goals_passing: 4
+    pass_rate_pct: 66.67
+  fr_ac_coverage:
+    fr_total: 280
+    fr_with_ac: 280
+    coverage_pct: 100.0
+    threshold_pct: 80.0
+  fr_goal_coverage:
+    fr_total: 280
+    fr_with_goal: 280
+    goal_total: 6
+    coverage_pct: 100.0
+    target_pct: 100.0
+    waiver_required: false
+top_findings:
+  - finding_id: req-qual-001
+    standard: requirements-quality
+    severity: HIGH
+    status: CAUTION
+    location:
+      section: "Objectifs produit (Product Goals)"
+      line_range: L192-L195
+    finding: >-
+      GOAL-002 n'a ni échéance ni fenêtre de mesure bornée (« pendant le MVP » ; plan de mesure « en continu dès le
+      2027-01-26 ») et son KPI parle de « commit d'auteur humain » au lieu de « commit externe » ; échec SMART Time-bound.
+    recommendation: >-
+      Borner GOAL-002 par une fenêtre explicite (par exemple du 2027-01-26 au 2027-02-24 inclus) dans l'objectif et le plan
+      de mesure, et aligner le KPI sur « commit externe (FR-254) ».
+  - finding_id: req-qual-002
+    standard: requirements-quality
+    severity: HIGH
+    status: CAUTION
+    location:
+      section: "Objectifs produit (Product Goals)"
+      line_range: L200-L203
+    finding: >-
+      GOAL-004 ne porte ni fenêtre ni cible pour son second KPI dans son énoncé ; la cible 100 % n'est que dans le plan de
+      mesure, dont la fenêtre reste ouverte ; échec SMART Time-bound.
+    recommendation: >-
+      Réécrire GOAL-004 en forme SMART autonome (zéro requête après budget atteint ; 100 % des livraisons au coût entièrement
+      mesuré lorsque l'environnement rapporte le coût ; fenêtre du 2027-01-26 au 2027-02-24 inclus).
+  - finding_id: req-qual-005
+    standard: requirements-quality
+    severity: HIGH
+    status: CAUTION
+    location:
+      section: "EP-003 : Conception des processus et processus de référence"
+      line_range: L535-L542
+    finding: >-
+      FR-024 et AC-031 figent toute la définition pendant l'exécution, alors que FR-207 et AC-308 lisent budgets et barème
+      dans la version active ; deux MUST et leurs AC se contredisent.
+    recommendation: >-
+      Amender FR-024 et AC-031 pour exclure explicitement les paramètres de coût régis par FR-207, avec renvoi croisé dans DD-029.
+  - finding_id: req-qual-003
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Objectifs produit (Product Goals)"
+      line_range: L213-L221
+    finding: >-
+      Le bloc d'évaluation SMART est vide et product_goal_smart_status vaut « deferred » en phase Validate ; l'évaluation du
+      relecteur donne 4 objectifs SMART sur 6.
+    recommendation: >-
+      Après correction de GOAL-002 et GOAL-004, renseigner l'évaluation S/M/A/R/T par objectif et passer le statut à « pass ».
+  - finding_id: req-qual-004
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Exigences fonctionnelles (Functional Requirements) / NFR"
+      line_range: L2883-L3434
+    finding: >-
+      Le titre « ## Exigences non fonctionnelles (Non-Functional Requirements) » du modèle canonique est absent ; les dix
+      sous-sections NFR sont rattachées à la section des exigences fonctionnelles.
+    recommendation: Insérer le titre de niveau 2 manquant avant L2883, avec un séparateur et une phrase d'introduction.
+  - finding_id: req-qual-006
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Contexte produit (Product Context)"
+      line_range: L72
+    finding: >-
+      BRD_BR-011 (plan des effets avant toute action à effet externe irréversible, obligatoire) n'est référencée nulle part
+      dans le PRD, seule des 14 règles métier dans ce cas.
+    recommendation: >-
+      Ajouter une disposition explicite de BRD_BR-011 au MVP (absence d'étape irréversible hors fusion validée, avec refus
+      d'activation, ou FR qui l'appliquent).
+  - finding_id: req-qual-007
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Sécurité (Security) ; Cadrage MVP et release, lot L3"
+      line_range: L3004-L3010
+    finding: >-
+      NFR-011 est SHOULD (1.0) et FR-063 la renvoie à la 1.0, mais le critère de fin du lot L3 du MVP (L5483) l'exige.
+    recommendation: Retirer NFR-011 du critère de L3 ou la passer en MUST (MVP) par une décision tracée et aligner FR-063.
+  - finding_id: req-qual-008
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Confidentialité (Privacy)"
+      line_range: L3146-L3152
+    finding: >-
+      La purge à l'échéance (NFR-012) est SHOULD (1.0) alors que NFR-047, NFR-051 et NFR-059 (MUST MVP) supposent une purge
+      à 7 jours ; au MVP, prompts et journaux détaillés ne sont bornés par aucune exigence de suppression.
+    recommendation: >-
+      Avancer au MVP la purge des journaux détaillés et des prompts, ou reformuler ces conditions en conservation minimale et
+      consigner le risque de minimisation.
+  - finding_id: req-qual-009
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "EP-007 : Livraison, démonstration et intégrité de la fusion"
+      line_range: L1136-L1143
+    finding: >-
+      La démonstration est détruite au plus tard après 7 jours (FR-100) alors que la demande de validation n'expire pas et que
+      les relances continuent (FR-139) ; le comportement après expiration n'est pas spécifié.
+    recommendation: >-
+      Ajouter une FR et son AC : redéploiement de la démonstration de la même révision à la demande du porteur, ou relance
+      signalant l'expiration avec l'action de recréation.
+  - finding_id: req-qual-010
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Sécurité (Security)"
+      line_range: L3056-L3062
+    finding: >-
+      NFR-028 fixe un seuil zéro que RSK-007 reconnaît ne pas pouvoir garantir (fenêtre résiduelle de la forge) ; NFR-028 et
+      FR-110 renvoient encore à « le risque proposé » au lieu de RSK-007.
+    recommendation: >-
+      Préciser la condition de garantie du zéro et le comportement hors condition (détection a posteriori, audit,
+      invalidation) ; citer RSK-007.
+recommendations:
+  - id: REC-1
+    priority: P1
+    target_section: "Objectifs produit (Product Goals) ; Indicateurs de succès (Success Metrics)"
+    action: >-
+      Rendre GOAL-002 et GOAL-004 SMART de façon autonome (cible et fenêtre d'évaluation bornée dans l'énoncé, reprises dans
+      le plan de mesure), aligner le KPI de GOAL-002 sur « commit externe », puis remplir l'évaluation SMART par objectif et
+      passer product_goal_smart_status à « pass » avant la demande de Finalize.
+    related_finding_ids:
+      - req-qual-001
+      - req-qual-002
+      - req-qual-003
+  - id: REC-2
+    priority: P1
+    target_section: "EP-003 (FR-024, AC-031) ; EP-009 (FR-207, AC-308) ; DD-029"
+    action: >-
+      Lever la contradiction de gel de la définition : FR-024 et AC-031 excluent explicitement budgets et barème, régis par
+      FR-207 ; ajouter le renvoi croisé dans DD-029.
+    related_finding_ids:
+      - req-qual-005
+  - id: REC-3
+    priority: P2
+    target_section: "Structure du document ; Fiabilité et résilience (NFR-049)"
+    action: >-
+      Ajouter le titre « ## Exigences non fonctionnelles (Non-Functional Requirements) » avant L2883 et remplacer
+      l'identifiant non canonique « AC-E13-xx » de NFR-049 par « AC-359 à AC-398 ».
+    related_finding_ids:
+      - req-qual-004
+      - req-qual-014
+  - id: REC-4
+    priority: P2
+    target_section: "Contexte produit (invariants) ; Décisions de conception"
+    action: >-
+      Consigner la disposition de BRD_BR-011 au MVP par une DD et, si nécessaire, une FR de refus d'activation des étapes à
+      effet externe irréversible non couvertes par la fusion validée.
+    related_finding_ids:
+      - req-qual-006
+  - id: REC-5
+    priority: P2
+    target_section: "Sécurité (NFR-011) ; Confidentialité (NFR-012) ; Cadrage MVP et release (lot L3)"
+    action: >-
+      Aligner priorités et lots : arbitrer le périmètre MVP de NFR-011 (lot L3 contre SHOULD 1.0) et celui de la purge de
+      NFR-012 face aux conditions de NFR-047, NFR-051 et NFR-059, par des décisions tracées.
+    related_finding_ids:
+      - req-qual-007
+      - req-qual-008
+  - id: REC-6
+    priority: P2
+    target_section: "EP-007 : Démonstration ; EP-008 : Validation humaine"
+    action: >-
+      Spécifier par une FR et un AC le devenir d'une demande de validation ouverte dont la démonstration a expiré, et le
+      contenu des relances qui suivent.
+    related_finding_ids:
+      - req-qual-009
+  - id: REC-7
+    priority: P2
+    target_section: "Sécurité (NFR-026, NFR-028) ; EP-007 (FR-098, FR-110) ; Registre des risques (RSK-007)"
+    action: >-
+      Réconcilier les seuils zéro de NFR-028 et NFR-026 avec les limites reconnues (fenêtre résiduelle de RSK-007, lien
+      signé de FR-098) en précisant les conditions de garantie, et citer RSK-007 au lieu de « risque proposé ».
+    related_finding_ids:
+      - req-qual-010
+      - req-qual-021
+  - id: REC-8
+    priority: P2
+    target_section: "Exigences fonctionnelles ; Critères d'acceptation"
+    action: >-
+      Atomiser les exigences implicites logées dans « Résultat attendu » et « Décision » des FR les plus chargées (FR-049,
+      FR-186, FR-209, FR-247, FR-258, FR-260, FR-262, FR-279) en FR distinctes avec AC, et scinder les cinq AC à double
+      Quand/Alors (AC-013, AC-078, AC-081, AC-277, AC-278).
+    related_finding_ids:
+      - req-qual-011
+      - req-qual-018
+  - id: REC-9
+    priority: P2
+    target_section: "Décisions de conception (DD-015, DD-028, DD-029) ; EP-003 (FR-021, FR-025) ; NFR-010"
+    action: >-
+      Scinder DD-028 et DD-029 en décisions atomiques justifiées, remplacer les champs « Proposition » de FR-021, FR-025 et
+      NFR-010 par « Décision : DD-015 » et consigner l'avancement partiel de BRD_FR-013 au MVP.
+    related_finding_ids:
+      - req-qual-012
+      - req-qual-013
+  - id: REC-10
+    priority: P3
+    target_section: "NFR-045 ; FR-008 ; FR-047 ; Observabilité (NFR-041, NFR-044)"
+    action: >-
+      Lever les ambiguïtés de formulation : seuil explicite dans l'énoncé de NFR-045, motif d'échec défini par son contenu
+      dans FR-008 et AC-011, statut « en attente » qualifié par motif, et reclassement de NFR-041 et NFR-044 hors Observabilité.
+    related_finding_ids:
+      - req-qual-015
+      - req-qual-016
+      - req-qual-017
+      - req-qual-019
+  - id: REC-11
+    priority: P3
+    target_section: "Contraintes ; Utilisabilité et accessibilité ; Registre des risques ; Validation (Sign-Off) ; Épics du MVP ; NFR-007"
+    action: >-
+      Avant Finalize : requalifier CON-002 et préciser CON-001, dater le TODO réglementaire ; consigner le report de
+      l'accessibilité (BRD_NFR-018) ; dater la revue Validate du registre des risques ; désigner les approbateurs technique
+      et qualité ; justifier les rattachements indirects à GOAL-005 ; préciser le traitement des mutants équivalents.
+    related_finding_ids:
+      - req-qual-020
+      - req-qual-022
+      - req-qual-023
+      - req-qual-024
+      - req-qual-025
+      - req-qual-026
+warnings:
+  - id: WARN-001
+    severity: ADVISORY
+    message: >-
+      Revue par échantillonnage : 118 FR sur 280 lues intégralement (14 épics), les 64 NFR, les 30 DD et les 2 CON lues en
+      totalité, les 280 FR et 420 AC balayées par heuristique ; des incohérences analogues à req-qual-005 peuvent subsister
+      dans les FR non lues.
+  - id: WARN-002
+    severity: WARNING
+    message: >-
+      Deux objectifs (GOAL-002, GOAL-004) échouent au critère SMART Time-bound ; le contrat exige des objectifs SMART à la
+      sortie Finalize, qui sera bloquée tant que REC-1 n'est pas appliquée.
+    related_finding_ids:
+      - req-qual-001
+      - req-qual-002
+      - req-qual-003
+  - id: WARN-003
+    severity: INFO
+    message: >-
+      Le payload PRD_STANDARD_FINDINGS_V1 apparié est conservé hors dépôt, dans le dossier de session
+      (prd-standard-findings-v1.validate-v0.16.0.yml) ; findings_ref est omis car le chemin n'est pas relatif à l'espace de travail.
+notes: >-
+  Aucun constat RISK, aucun attribut ISO 29148 du noyau (necessary, unambiguous, singular, verifiable) sous 2, couverture
+  FR → AC et FR → GOAL à 100 % : verdict NEEDS_REVIEW et sortie Validate APPROVED_WITH_COMMENTS. Les recommandations P1
+  (REC-1, REC-2) conditionnent une future sortie Finalize ; les P2 sont attendues avant la demande de Finalize.

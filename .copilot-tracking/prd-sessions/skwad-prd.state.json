@@ -1,17 +1,18 @@
 {
   "prdFile": "docs/project-planning/skwad-prd.md",
   "prdId": "PRD-2026-Q3-001",
-  "prdVersion": "0.16.0",
+  "prdVersion": "0.17.0",
   "lifecycleStatus": "draft",
   "language": "fr",
-  "lastAccessed": "2026-10-19T09:18:21+02:00",
-  "currentPhase": "build",
+  "lastAccessed": "2026-10-19T12:00:00+02:00",
+  "currentPhase": "validate",
   "disclaimerShownAt": "2026-09-30T13:51:18+02:00",
   "phaseSkillsLoaded": [
     "prd-author#assess",
     "prd-author#discover",
     "prd-author#create",
-    "prd-author#build"
+    "prd-author#build",
+    "prd-author#validate"
   ],
   "sourceBrdHandoff": ".copilot-tracking/brd-sessions/skwad.handoff.yml",
   "brdHandoffIngest": {
@@ -167,7 +168,8 @@
     "ep014-questions-20": "20.a à 20.l : adoptées (DD-029)",
     "nfr-questions-21": "21.a à 21.p : adoptées (DD-029)",
     "oq024-questions-22": "22.a à 22.n : adoptées (DD-029) ; BRD_OQ-024 clos",
-    "build-leftovers-questions-23": "23.a à 23.d : recommandations adoptées (DD-030)"
+    "build-leftovers-questions-23": "23.a à 23.d : recommandations adoptées (DD-030)",
+    "validate-questions-24": "24.a à 24.l : recommandations adoptées (DD-031)"
   },
   "referencesProcessed": [
     {
@@ -228,7 +230,7 @@
     }
   ],
   "nextActions": [
-    "Phase Validate : PRD Quality Reviewer (PRD_STANDARD_FINDINGS_V1, PRD_QUALITY_REPORT_V1), puis traitement des constats"
+    "Phase Finalize : relancer le PRD Quality Reviewer (phase Finalize) sur v0.17.0, préparer la section Préparation du transfert et l'approbation"
   ],
   "qualityChecks": [
     "brd-handoff-validated",
@@ -261,7 +263,10 @@
     "brd-nfr-must-coverage-35-of-35",
     "markdownlint-pass-0.16.0",
     "build-todos-cleared",
-    "fr-ac-crossref-consistent-280fr-420ac-0.16.0"
+    "fr-ac-crossref-consistent-280fr-420ac-0.16.0",
+    "markdownlint-pass-0.17.0",
+    "fr-ac-crossref-consistent-293fr-442ac",
+    "validate-exit-approved-with-comments"
   ],
   "userPreferences": {
     "detail-level": "comprehensive",
@@ -427,5 +432,46 @@
       ],
       "unresolvedItems": []
     }
-  ]
+  ],
+  "validateReview": {
+    "findingsPath": ".copilot-tracking/prd-sessions/skwad-prd/quality/prd-standard-findings-v1.validate-v0.16.0.yml",
+    "reportPath": ".copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.validate-v0.16.0.yml",
+    "reviewedVersion": "0.16.0",
+    "overallStatus": "NEEDS_REVIEW",
+    "validateExit": "APPROVED_WITH_COMMENTS",
+    "counts": {
+      "RISK": 0,
+      "CAUTION": 26,
+      "COVERED": 12,
+      "NOT_APPLICABLE": 1
+    },
+    "dispositions": {
+      "req-qual-001": "resolved: GOAL-002 fenêtre 2027-01-26 → 2027-02-24, commit externe (DD-031)",
+      "req-qual-002": "resolved: GOAL-004 réécrit avec cibles et fenêtre (DD-031)",
+      "req-qual-003": "resolved: évaluation SMART par objectif, product_goal_smart_status pass",
+      "req-qual-004": "resolved: titre ## Exigences non fonctionnelles rétabli",
+      "req-qual-005": "resolved: FR-024 et AC-031 excluent budgets et barème (FR-207)",
+      "req-qual-006": "resolved: FR-281, AC-426, invariants (DD-031)",
+      "req-qual-007": "resolved: NFR-011 retirée du critère de fin du lot L3 (1.0)",
+      "req-qual-008": "resolved: NFR-012 MUST (MVP) pour journaux détaillés et prompts (DD-031)",
+      "req-qual-009": "resolved: FR-282, AC-427, AC-428, FR-139 (DD-031)",
+      "req-qual-010": "resolved: NFR-028 condition et RSK-007 ; FR-110",
+      "req-qual-011": "resolved: FR-283 à FR-293, AC-429 à AC-442 ; champs allégés (DD-031)",
+      "req-qual-012": "resolved: registre docs/project-planning/skwad-prd-decisions.md (DD-031)",
+      "req-qual-013": "resolved: FR-021, FR-025, NFR-010 en décisions (DD-015, DD-031)",
+      "req-qual-014": "resolved: NFR-049 cite AC-359 à AC-398",
+      "req-qual-015": "resolved: énoncé de NFR-045 chiffré",
+      "req-qual-016": "resolved: FR-008 et AC-011 précisent le contenu du motif",
+      "req-qual-017": "resolved: statut « en attente » toujours affiché avec son motif (FR-047)",
+      "req-qual-018": "resolved: AC-013, AC-078, AC-081, AC-277, AC-278 scindés (AC-421 à AC-425)",
+      "req-qual-019": "resolved: NFR-041 et NFR-044 déplacées en Maintenabilité et exploitabilité",
+      "req-qual-020": "resolved: périmètre de CON-001 précisé ; CON-002 maintenue ; TODO réglementaire déplacé vers BRD_OQ-005/019 (DD-031)",
+      "req-qual-021": "resolved: FR-098 lien nominatif obligatoire (DD-031)",
+      "req-qual-022": "resolved: NFR-065 WCAG 2.2 niveau A au MVP, AA à la 1.0 (DD-031)",
+      "req-qual-023": "resolved: registre des risques consolidé, propriétaire et cadence de revue",
+      "req-qual-024": "resolved: dérogation W-001 (DD-031) ; préparation du transfert reste à Finalize",
+      "req-qual-025": "resolved: justification du rattachement d EP-005 à GOAL-005 (A-004)",
+      "req-qual-026": "resolved: règle des mutants équivalents (NFR-007, NFR-008, DD-031)"
+    }
+  }
 }
