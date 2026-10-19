@@ -1,0 +1,235 @@
+schema_version: PRD_QUALITY_REPORT_V1
+report_id: PRD-2026-Q3-001-quality-20261019T142728Z
+generated_at: "2026-10-19T14:27:28Z"
+prd:
+  id: PRD-2026-Q3-001
+  version: 0.18.0
+  phase: Finalize
+  artifact_path: docs/project-planning/skwad-prd.md
+overall_status: NEEDS_REVIEW
+decision_thresholds:
+  iso_29148_core_min_score: 2
+  fr_to_ac_min_pct: 80.0
+  fr_to_goal_target_pct: 100.0
+gate_decisions:
+  validate_exit: APPROVED_WITH_COMMENTS
+  finalize_exit: APPROVED_WITH_COMMENTS
+summary_counts:
+  RISK: 0
+  CAUTION: 8
+  COVERED: 19
+  NOT_APPLICABLE: 1
+severity_breakdown:
+  CRITICAL: 0
+  HIGH: 1
+  MEDIUM: 2
+  LOW: 5
+standards_assessed:
+  - skill_name: requirements-quality
+    skill_version: "1.1"
+    overall_status: CAUTION
+    findings_count: 28
+category_summaries:
+  iso_29148:
+    average_score: 2.44
+    weakest_attribute: unambiguous
+    weakest_attribute_score: 2
+  nist_800_160:
+    covered_categories: 10
+    missing_categories: []
+  smart:
+    goals_total: 6
+    goals_passing: 6
+    pass_rate_pct: 100.0
+  fr_ac_coverage:
+    fr_total: 293
+    fr_with_ac: 293
+    coverage_pct: 100.0
+    threshold_pct: 80.0
+  fr_goal_coverage:
+    fr_total: 293
+    fr_with_goal: 293
+    goal_total: 6
+    coverage_pct: 100.0
+    target_pct: 100.0
+    waiver_required: false
+top_findings:
+  - finding_id: req-qual-001
+    standard: requirements-quality
+    severity: HIGH
+    status: CAUTION
+    location:
+      section: "Cadrage MVP et release (MVP and Release Framing) — lots L1 à L6"
+      line_range: L5669-L5754
+    finding: >-
+      Les 13 FR MUST ajoutées par DD-031 (FR-281 à FR-293) ne figurent dans aucun lot ni critère de fin. Or elles sont
+      rattachées à dix BRD_FR MUST : les cumuls des revues de BRD_DD-047 et le backlog dérivé des lots ne peuvent plus
+      être tenus. FR-282 (chaîne non rétrogradable) dépend des relances de FR-139, au rang 9 de la liste de repli.
+    recommendation: >-
+      Affecter FR-281 à L1, FR-283 à FR-287 à L2, FR-282 à L3 et FR-288 à FR-293 à L4. Ajouter leurs AC aux critères de
+      fin. Préciser l'effet du rang 9 sur FR-282.
+  - finding_id: req-qual-002
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "Contexte produit ; EP-003 (FR-281) ; AC-426"
+      line_range: L72-L72, L650-L658, L3848-L3850
+    finding: >-
+      La disposition de BRD_BR-011 exempte les actions de l'usine elle-même, alors que la règle vise toute action de
+      l'usine. De plus, FR-281 repose sur des actions « déclarées », non définies, qu'une commande déterministe dotée
+      d'un secret et d'une destination réseau peut contourner.
+    recommendation: >-
+      Justifier action par action (fusion protégée par FR-110 et FR-113, démonstration réversible, publications non
+      destructrices). Définir « action à effet externe » comme une liste fermée d'éléments du schéma, ou borner
+      destinations et secrets des commandes au MVP. À défaut, consigner le risque résiduel.
+  - finding_id: req-qual-003
+    standard: requirements-quality
+    severity: MEDIUM
+    status: CAUTION
+    location:
+      section: "EP-002 ; FR-032 ; FR-046 ; AC-056 ; AC-286"
+      line_range: L379, L664-L672, L721-L728, L3721, L4648
+    finding: >-
+      Clarification et dérivation sont des étapes agent du processus, que AC-056 et AC-286 placent dans l'exécution ;
+      FR-046 ne crée pourtant l'exécution qu'après elles. L'imputation de leurs requêtes aux budgets (FR-205, FR-209,
+      GOAL-004) est donc indéterminée.
+    recommendation: >-
+      Créer l'exécution à l'enregistrement de l'intention complète, ou déclarer ces étapes hors exécution mais bornées
+      par les budgets de projet et d'équipe. Aligner FR-046, AC-056 et AC-286.
+  - finding_id: req-qual-004
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "FR-239 ; liste de repli (rang 11) ; Indicateurs de succès"
+      line_range: L2088-L2096, L5637, L5769
+    finding: >-
+      FR-239 ne compte que les propositions de la boucle, alors que le contournement du rang 11 repose sur des
+      améliorations rédigées par le concepteur d'usine. En cas de repli, GOAL-006 vaudrait 0 % par construction.
+    recommendation: >-
+      Définir la mesure de GOAL-006 en cas de repli, dans FR-239 ou dans l'entrée de rang 11.
+  - finding_id: req-qual-005
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "Confidentialité (NFR-012)"
+      line_range: L3276-L3283
+    finding: >-
+      NFR-012 porte deux priorités : MUST au MVP pour les journaux détaillés et les prompts, SHOULD à la 1.0 pour les
+      autres catégories.
+    recommendation: >-
+      Scinder NFR-012 en une NFR MUST (MVP) et une NFR SHOULD (1.0).
+  - finding_id: req-qual-006
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "EP-004 (FR-047) ; AC-062 ; AC-070"
+      line_range: L729-L737, L3890, L3917
+    finding: >-
+      Le motif du statut « en attente » figure seulement dans le champ « Décision » de FR-047. Aucun AC ne vérifie le
+      motif « file de concurrence », et le glossaire ne le définit pas.
+    recommendation: >-
+      Porter le motif dans l'énoncé de FR-047, compléter AC-070 et ajouter l'entrée au glossaire.
+  - finding_id: req-qual-007
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "EP-011 — Matrice des rôles"
+      line_range: L2105-L2123
+    finding: >-
+      La matrice des rôles ne couvre ni la gestion du signal d'adoption (FR-273 à FR-275, FR-277, FR-280), ni le
+      redéploiement d'une démonstration (FR-282), ni le test d'un modèle (FR-191). FR-273 s'y réfère pourtant.
+    recommendation: >-
+      Ajouter les lignes manquantes à la matrice des rôles.
+  - finding_id: req-qual-008
+    standard: requirements-quality
+    severity: LOW
+    status: CAUTION
+    location:
+      section: "NFR-059 ; matrice BRD_FR → FR ; AC-013, AC-078, AC-081, AC-277, AC-278 ; FR-240 ; registre compagnon"
+      line_range: L3442, L5565, L3672, L3948, L3961, L4602, L4608, L2559
+    finding: >-
+      Défauts éditoriaux :
+      * NFR-059 cite FR-050 au lieu de FR-195.
+      * La ligne BRD_FR-090 de la matrice omet FR-282.
+      * Cinq AC et FR-240 ont une ponctuation résiduelle de la scission.
+      * Le registre compagnon parle de « ces trois décisions » au lieu de quatre.
+    recommendation: >-
+      Corriger les références et la ponctuation.
+recommendations:
+  - id: REC-1
+    priority: P1
+    target_section: "Cadrage MVP et release (MVP and Release Framing)"
+    action: >-
+      Planifier FR-281 à FR-293 dans les lots L1 à L4 avec leurs FR d'origine et ajouter leurs AC aux critères de fin.
+      Vérifier que chaque BRD_FR enrichie reste « terminée » au cumul annoncé de son lot. Indiquer l'effet du rang 9 sur
+      FR-282. À faire avant l'enregistrement de la version 1.0.0, puisque la section Préparation du transfert désigne
+      les lots comme source du backlog.
+    related_finding_ids:
+      - req-qual-001
+  - id: REC-2
+    priority: P2
+    target_section: "Contexte produit ; EP-003 ; EP-004 ; Registre des risques ; Glossaire"
+    action: >-
+      Reformuler la disposition de BRD_BR-011 action par action, rendre FR-281 vérifiable (liste fermée ou bornage des
+      commandes) ou consigner le risque résiduel. Trancher le rattachement des étapes de clarification et de dérivation
+      à l'exécution et aux budgets (FR-046, AC-056, AC-286).
+    related_finding_ids:
+      - req-qual-002
+      - req-qual-003
+  - id: REC-3
+    priority: P3
+    target_section: "EP-004 ; EP-010 ; EP-011 ; Confidentialité ; Observabilité ; Matrice de traçabilité"
+    action: >-
+      Corrections mineures :
+      * mesure de GOAL-006 en cas de repli (FR-239) ;
+      * scission de NFR-012 ;
+      * motif « en attente » dans FR-047, AC-070 et le glossaire ;
+      * lignes manquantes de la matrice des rôles ;
+      * références et ponctuation (NFR-059, BRD_FR-090, AC scindés, FR-240, registre compagnon).
+    related_finding_ids:
+      - req-qual-004
+      - req-qual-005
+      - req-qual-006
+      - req-qual-007
+      - req-qual-008
+warnings:
+  - id: WARN-001
+    severity: INFO
+    message: >-
+      finalize_exit est accordé sous réserve de l'enregistrement par le sponsor des éléments suivants, absents à ce jour
+      sans que ce soit un défaut de contenu : date d'approbation, statut « approved » et version 1.0.0 ; décisions des
+      approbateurs ; référence de ce rapport dans la section Préparation du transfert ; empreinte SHA-256 de l'artefact
+      approuvé dans le fichier d'état. Toute modification du contenu après ce rapport, y compris l'application de REC-1
+      à REC-3, change l'empreinte et doit se limiter aux corrections recommandées.
+  - id: WARN-002
+    severity: ADVISORY
+    message: >-
+      W-001 est accordée par la personne qui en bénéficie (sponsor, Product Owner, responsable technique et responsable
+      qualité confondus). Elle est conforme au modèle, mais aucune revue indépendante n'interviendra avant la désignation
+      d'un autre approbateur, au plus tard le 2027-04-26.
+  - id: WARN-003
+    severity: INFO
+    message: >-
+      Contrôle de dérive : les 26 corrections de la revue de Validate sont présentes (26/26). Cinq d'entre elles ont
+      introduit des défauts mineurs (req-qual-001, 002, 005, 006, 008), d'où un assessment_outcome « drift ». Aucun
+      constat RISK et aucune régression de couverture.
+    related_finding_ids:
+      - req-qual-001
+      - req-qual-002
+      - req-qual-005
+      - req-qual-006
+      - req-qual-008
+notes: >-
+  Revue de Finalize de la version candidate 0.18.0 (SHA-256 au moment de la revue :
+  d505c25d6a82e7e0af8f3c71a58fe5641fee50aaaf594246597842b5303d79f1). validate_exit reprend le résultat obtenu sur la
+  v0.16.0 (APPROVED_WITH_COMMENTS) ; il reste cohérent avec le verdict NEEDS_REVIEW de la présente revue.
+  finalize_exit vaut APPROVED_WITH_COMMENTS, conformément à la règle 9 : aucune condition bloquante, ni constat RISK,
+  ni attribut ISO 29148 central sous 2, ni couverture FR → AC sous 80 %, ni écart FR → GOAL sans dérogation ; seuls des
+  constats CAUTION subsistent. REC-1, de priorité P1, est recommandée avant l'enregistrement de la version 1.0.0. Les
+  payloads ne sont pas persistés dans le dépôt ; le fichier de constats associé est
+  prd-standard-findings-v1.finalize-v0.18.0.yml, dans le dossier de session, d'où l'absence de findings_ref.

@@ -1,12 +1,12 @@
 ---
 title: "Skwad – Registre détaillé des arbitrages du PRD"
 prd_id: "PRD-2026-Q3-001"
-prd_version: "0.17.0"
+prd_version: "0.19.0"
 status: "draft"
 last_updated: "2026-10-19"
 ---
 
-Ce registre rend traçable chaque arbitrage adopté en bloc par les décisions DD-028, DD-029, DD-030 et DD-031 du [PRD de Skwad](./skwad-prd.md). Ces trois décisions ont été prises le 2026-10-19 par Sébastien DEGODEZ, sponsor, qui a adopté sans exception les recommandations des questions 13.a à 23.d ; la décision DD-031 (questions 24.a à 24.l) est ajoutée en fin de registre.
+Ce registre rend traçable chaque arbitrage adopté en bloc par les décisions DD-028, DD-029, DD-030 et DD-031 du [PRD de Skwad](./skwad-prd.md). Ces quatre décisions ont été prises le 2026-10-19 par Sébastien DEGODEZ, sponsor, qui a adopté sans exception les recommandations des questions 13.a à 23.d ; la décision DD-031 (questions 24.a à 24.l) est ajoutée en fin de registre.
 Pour chaque question, le tableau indique l'option recommandée et retenue, les options écartées et les exigences du PRD concernées. Le PRD reste la référence : en cas d'écart, son texte prévaut.
 
 ## DD-028 : arbitrages d'EP-007, EP-008, EP-011 et EP-012

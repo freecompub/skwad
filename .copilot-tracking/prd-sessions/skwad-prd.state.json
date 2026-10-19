@@ -1,18 +1,19 @@
 {
   "prdFile": "docs/project-planning/skwad-prd.md",
   "prdId": "PRD-2026-Q3-001",
-  "prdVersion": "0.17.0",
+  "prdVersion": "0.19.0",
   "lifecycleStatus": "draft",
   "language": "fr",
-  "lastAccessed": "2026-10-19T12:00:00+02:00",
-  "currentPhase": "validate",
+  "lastAccessed": "2026-10-19T16:18:13+02:00",
+  "currentPhase": "finalize",
   "disclaimerShownAt": "2026-09-30T13:51:18+02:00",
   "phaseSkillsLoaded": [
     "prd-author#assess",
     "prd-author#discover",
     "prd-author#create",
     "prd-author#build",
-    "prd-author#validate"
+    "prd-author#validate",
+    "prd-author#finalize"
   ],
   "sourceBrdHandoff": ".copilot-tracking/brd-sessions/skwad.handoff.yml",
   "brdHandoffIngest": {
@@ -230,7 +231,7 @@
     }
   ],
   "nextActions": [
-    "Phase Finalize : relancer le PRD Quality Reviewer (phase Finalize) sur v0.17.0, préparer la section Préparation du transfert et l'approbation"
+    "Approbation du sponsor : statut approved, version 1.0.0, date d'approbation, SHA-256 de l'artefact approuvé"
   ],
   "qualityChecks": [
     "brd-handoff-validated",
@@ -266,7 +267,10 @@
     "fr-ac-crossref-consistent-280fr-420ac-0.16.0",
     "markdownlint-pass-0.17.0",
     "fr-ac-crossref-consistent-293fr-442ac",
-    "validate-exit-approved-with-comments"
+    "validate-exit-approved-with-comments",
+    "markdownlint-pass-0.19.0",
+    "fr-ac-crossref-consistent-294fr-443ac",
+    "finalize-findings-resolved-8-of-8"
   ],
   "userPreferences": {
     "detail-level": "comprehensive",
@@ -472,6 +476,30 @@
       "req-qual-024": "resolved: dérogation W-001 (DD-031) ; préparation du transfert reste à Finalize",
       "req-qual-025": "resolved: justification du rattachement d EP-005 à GOAL-005 (A-004)",
       "req-qual-026": "resolved: règle des mutants équivalents (NFR-007, NFR-008, DD-031)"
+    }
+  },
+  "finalizeReview": {
+    "findingsPath": ".copilot-tracking/prd-sessions/skwad-prd/quality/prd-standard-findings-v1.finalize-v0.18.0.yml",
+    "reportPath": ".copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.finalize-v0.18.0.yml",
+    "reviewedVersion": "0.18.0",
+    "overallStatus": "NEEDS_REVIEW",
+    "finalizeExit": "APPROVED_WITH_COMMENTS (sous réserve de l enregistrement de l approbation)",
+    "driftCheck": "26/26",
+    "counts": {
+      "RISK": 0,
+      "CAUTION": 8,
+      "COVERED": 19,
+      "NOT_APPLICABLE": 1
+    },
+    "dispositions": {
+      "req-qual-001": "resolved in 0.19.0 (DD-032)",
+      "req-qual-002": "resolved in 0.19.0 (DD-032)",
+      "req-qual-003": "resolved in 0.19.0 (DD-032)",
+      "req-qual-004": "resolved in 0.19.0 (DD-032)",
+      "req-qual-005": "resolved in 0.19.0 (DD-032)",
+      "req-qual-006": "resolved in 0.19.0 (DD-032)",
+      "req-qual-007": "resolved in 0.19.0 (DD-032)",
+      "req-qual-008": "resolved in 0.19.0 (DD-032)"
     }
   }
 }

@@ -1,0 +1,510 @@
+schema_version: PRD_STANDARD_FINDINGS_V1
+assessment_id: requirements-quality-PRD-2026-Q3-001-20261019T142728Z
+assessed_at: "2026-10-19T14:27:28Z"
+prd:
+  id: PRD-2026-Q3-001
+  version: 0.18.0
+  phase: Finalize
+  artifact_path: docs/project-planning/skwad-prd.md
+standard:
+  skill_name: requirements-quality
+  skill_version: "1.1"
+mode: plan
+assessment_outcome: drift
+overall_status: CAUTION
+summary_counts:
+  RISK: 0
+  CAUTION: 8
+  COVERED: 19
+  NOT_APPLICABLE: 1
+findings:
+  - finding_id: req-qual-001
+    checklist_item: delivery-plan-coverage
+    requirement_id: FR-285
+    status: CAUTION
+    severity: HIGH
+    location:
+      section: "Cadrage MVP et release (MVP and Release Framing) — lots L1 à L6"
+      line_range: L5669-L5754
+    finding: >-
+      Aucune des 13 FR ajoutées par DD-031 (FR-281 à FR-293, toutes MUST au MVP) n'est affectée à un lot : L2 liste
+      « FR-192 à FR-202, FR-205 à FR-216 » et « FR-172 à FR-190 », L4 « FR-243 à FR-251, FR-260 à FR-266 » et
+      « FR-276, FR-278, FR-279 », L1 et L3 n'incluent ni FR-281 ni FR-282. Or une BRD_FR n'est « terminée » que lorsque
+      toutes ses FR le sont (L5622) et la matrice BRD_FR → FR rattache désormais ces FR à BRD_FR-012, 022, 043, 058, 076,
+      077, 078, 079, 099 et 138 : les cumuls des revues du 2026-12-01, 2026-12-15 et 2027-01-05 et le backlog que la
+      section Préparation du transfert fait dériver des lots ne peuvent plus être tenus. De plus, FR-282 (BRD_FR-043,
+      chaîne non rétrogradable) dépend des relances de FR-139, qui sont au rang 9 de la liste de repli.
+    recommendation: >-
+      Affecter chaque nouvelle FR au lot de sa FR d'origine (FR-281 en L1 avec EP-003 ; FR-283, FR-284 et FR-285 à
+      FR-287 en L2 ; FR-282 en L3 ; FR-288 à FR-292 et FR-293 en L4), ajouter au moins un AC de chaque au critère de fin
+      correspondant, et préciser dans l'entrée de rang 9 que FR-282 se réduit au redéploiement depuis la page de la
+      livraison si les relances sont rétrogradées.
+  - finding_id: req-qual-002
+    checklist_item: brd-business-rule-consistency
+    requirement_id: FR-281
+    status: CAUTION
+    severity: MEDIUM
+    location:
+      section: "Contexte produit ; EP-003 (FR-281) ; Critères EP-003 (AC-426)"
+      line_range: L72-L72, L650-L658, L3848-L3850
+    finding: >-
+      La disposition de BRD_BR-011 exempte « les actions que l'usine réalise elle-même », alors que BRD_BR-011 vise
+      précisément « toute action de l'usine à effet externe irréversible » (BRD L343). De plus, FR-281 refuse les
+      étapes qui « déclarent » une action à effet externe, terme absent du glossaire. Or le schéma de FR-016 ne connaît
+      que des étapes agent, des commandes déterministes et des décisions humaines. Une commande déterministe dotée d'un
+      secret (FR-056) et d'une destination réseau déclarée (FR-061) peut donc produire un effet irréversible que FR-281
+      ne détecte pas. AC-426 ne teste qu'un cas déclaratif.
+    recommendation: >-
+      Remplacer la justification par une correspondance explicite : la fusion respecte BRD_BR-011, car le plan validé
+      est la révision acceptée et l'application recalculée est contrôlée par FR-110 et FR-113 ; la démonstration est
+      réversible (FR-100) ; les publications sur les canaux ne sont pas destructrices. Définir « action à effet externe »
+      dans le glossaire comme une liste fermée d'éléments du schéma, ou borner au MVP les destinations réseau et les
+      secrets des commandes déterministes. À défaut, consigner le risque résiduel dans le registre des risques avec sa
+      mitigation (revue par le concepteur d'usine, FR-020).
+  - finding_id: req-qual-003
+    checklist_item: iso-29148-correct
+    requirement_id: FR-046
+    status: CAUTION
+    severity: MEDIUM
+    location:
+      section: "EP-002 (introduction) ; EP-003 (FR-032) ; EP-004 (FR-046) ; Critères EP-002 et EP-009"
+      line_range: L379, L664-L672, L721-L728, L3721, L4648
+    finding: >-
+      La clarification et la dérivation sont des étapes agent du processus (L379, FR-032), et AC-056 et AC-286 les situent
+      dans l'exécution. Mais FR-046 ne crée l'exécution qu'une fois l'intention « complète dont les scénarios sont
+      dérivés ». Le PRD ne dit donc pas à quelle exécution et à quels budgets (FR-205, FR-209) sont imputées les requêtes
+      de ces étapes agent : GOAL-004 (zéro requête après l'atteinte d'un budget) et NFR-041 ne couvrent explicitement
+      que les étapes d'une exécution.
+    recommendation: >-
+      Choisir l'une des deux options et aligner FR-046, son déclencheur et AC-056/AC-286. Option 1 : créer l'exécution à
+      l'enregistrement de l'intention complète, avant la clarification, celle-ci étant alors soumise à FR-205 et FR-209.
+      Option 2 : déclarer les étapes de clarification et de dérivation hors exécution, mais bornées par les budgets de
+      projet et d'équipe, avec la même suspension sans requête.
+  - finding_id: req-qual-004
+    checklist_item: goal-measurement-consistency
+    requirement_id: FR-239
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "EP-010 (FR-239) ; liste de repli (rang 11) ; Indicateurs de succès (GOAL-006)"
+      line_range: L2088-L2096, L5637, L5769
+    finding: >-
+      FR-239 ne compte, pour GOAL-006, que les propositions de la boucle et exclut expressément tout autre changement du
+      dépôt d'usine. Or le contournement du rang 11 (FR-222 à FR-238) est « amélioration rédigée par le concepteur
+      d'usine et approuvée ». Si ce rang est rétrogradé, l'indicateur de GOAL-006 vaut 0 % par construction, alors
+      que la ligne de coupe interdit de rétrograder les exigences qui mesurent les objectifs pendant leur fenêtre.
+    recommendation: >-
+      Préciser dans FR-239 ou dans l'entrée de rang 11 comment GOAL-006 est mesuré en cas de repli (par exemple compter
+      les activations approuvées que le concepteur d'usine désigne comme améliorations), ou indiquer que la DD de
+      rétrogradation ajuste le KPI de GOAL-006 (arbitrage 22.j).
+  - finding_id: req-qual-005
+    checklist_item: iso-29148-singular
+    requirement_id: NFR-012
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Confidentialité (Privacy)"
+      line_range: L3276-L3283
+    finding: >-
+      La correction de req-qual-008 a donné deux priorités à une même NFR : « MUST (MVP) pour les journaux détaillés et
+      les prompts ; SHOULD (1.0) pour les autres catégories ». Le seuil de 1 an des dossiers de preuves y reste présent.
+      Une même exigence n'a plus d'échéance unique, ce qui gêne la planification, le statut des AC et la ligne de coupe.
+    recommendation: >-
+      Scinder NFR-012 : une NFR MUST (MVP) pour la purge à 7 jours des journaux détaillés, des prompts et des traces
+      (NFR-059) au plus 24 h après l'échéance, et une NFR SHOULD (1.0) pour les autres catégories ; mettre à jour FR-197
+      et la matrice des rôles.
+  - finding_id: req-qual-006
+    checklist_item: iso-29148-verifiable
+    requirement_id: FR-047
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "EP-004 (FR-047) ; Critères EP-004 (AC-062, AC-070)"
+      line_range: L729-L737, L3890, L3917
+    finding: >-
+      La correction de req-qual-017 a placé la règle normative « le statut en attente est toujours affiché avec son
+      motif » dans le champ « Décision » de FR-047, à rebours de req-qual-011. Aucun AC ne vérifie le motif « file de
+      concurrence » : AC-062 et AC-070 ne le contrôlent pas. Le glossaire ne qualifie pas non plus le statut.
+    recommendation: >-
+      Intégrer le motif à l'énoncé de FR-047 ou de FR-053, compléter AC-070 (« … restent "en attente" avec le motif
+      "file de concurrence" ») et ajouter l'entrée « Statut en attente (motif) » au glossaire.
+  - finding_id: req-qual-007
+    checklist_item: iso-29148-complete
+    requirement_id: FR-156
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "EP-011 — Matrice des rôles"
+      line_range: L2105-L2123
+    finding: >-
+      FR-273 refuse l'activation du signal d'adoption aux autres rôles « selon la matrice des rôles (FR-156) ». Pourtant,
+      la matrice n'a aucune ligne pour la gestion du signal (aperçu, activation, désactivation, régénération de
+      l'identifiant, historique : FR-273 à FR-275, FR-277, FR-280). Elle n'en a pas non plus pour le redéploiement d'une
+      démonstration expirée (FR-282, porteur ou délégué) ni pour le test d'un modèle (FR-191). Les autorisations de ces
+      actions ne se lisent que dans le texte des FR.
+    recommendation: >-
+      Ajouter à la matrice une ligne « Gérer le signal d'adoption », limitée à l'opérateur plateforme, et une ligne
+      « Redéployer une démonstration expirée » pour le porteur et ses délégués (PI) ; vérifier que chaque action d'une FR
+      dont l'acteur est un rôle figure dans la matrice.
+  - finding_id: req-qual-008
+    checklist_item: cross-reference-integrity
+    requirement_id: NFR-059
+    status: CAUTION
+    severity: LOW
+    location:
+      section: "Observabilité ; Matrice BRD_FR → FR ; Critères d'acceptation ; registre compagnon"
+      line_range: L3442, L5565, L3672, L3948, L3961, L4602, L4608, L2559
+    finding: >-
+      Défauts éditoriaux de référence :
+      * NFR-059 renvoie aux « entrées de journal (FR-050) », alors que FR-050 refuse la reprise d'une exécution
+        terminée ; la référence visée est FR-195.
+      * La ligne BRD_FR-090 de la matrice omet FR-282, qui déclare pourtant la couvrir.
+      * AC-013, AC-078, AC-081, AC-277 et AC-278 se terminent par « ␣. », reliquat de la scission.
+      * FR-240 contient « ;. ».
+      * skwad-prd-decisions.md (L9) parle de « ces trois décisions » pour DD-028 à DD-031.
+    recommendation: >-
+      Remplacer « FR-050 » par « FR-195 » dans NFR-059, ajouter FR-282 à la ligne BRD_FR-090, corriger la ponctuation des
+      six emplacements et écrire « ces quatre décisions » dans le registre.
+  - finding_id: req-qual-009
+    checklist_item: drift-check-validate-dispositions
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Document entier"
+    finding: >-
+      Les 26 corrections de la revue de Validate figurent dans la v0.18.0, conformément aux dispositions du fichier
+      d'état et à DD-031 :
+      * GOAL-002, GOAL-004 et l'évaluation SMART (L193-L225).
+      * Titre des NFR (L3009) ; FR-024 et AC-031 (L539, L3780) ; FR-281 et AC-426.
+      * NFR-011 retirée de L3 (L5710) ; NFR-012 ; FR-282 et AC-427, AC-428 ; NFR-028 et FR-110 (RSK-007).
+      * FR-283 à FR-293 ; registre compagnon ; FR-021, FR-025 et NFR-010 en décisions.
+      * NFR-049, NFR-045, FR-008 et AC-011, FR-047 ; AC-421 à AC-425.
+      * NFR-041 et NFR-044 déplacées ; CON-001 précisée ; FR-098 ; NFR-065.
+      * Registre des risques daté (L5876) ; W-001 ; justification d'EP-005 (L800) ; mutants équivalents.
+      Plus aucun TODO, champ « Proposition » ni « AC-E13 ». Cinq corrections ont introduit des défauts mineurs, relevés
+      à part (req-qual-001, 002, 005, 006, 008).
+    recommendation: null
+  - finding_id: req-qual-010
+    checklist_item: fr-ac-coverage
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Matrice de traçabilité — Couverture FR → AC"
+      line_range: L5137-L5436
+    finding: >-
+      293 FR sur 293 ont au moins un AC (442 AC). Les références FR ↔ AC sont mutuelles et la matrice est alignée,
+      y compris pour FR-281 à FR-293 (L5423-L5435). Le seuil de 80 % est dépassé.
+    recommendation: null
+  - finding_id: req-qual-011
+    checklist_item: fr-goal-traceability
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Matrice de traçabilité — Alignement FR → GOAL"
+      line_range: L5437-L5502
+    finding: >-
+      293 FR sur 293 sont rattachées à au moins un objectif valide (100 %). Le rattachement d'EP-005 à GOAL-005 est
+      désormais justifié par l'hypothèse A-004 (L800).
+    recommendation: null
+  - finding_id: req-qual-012
+    checklist_item: brd-must-coverage
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Matrice de traçabilité — Couverture BRD_FR → FR"
+      line_range: L5503-L5596
+    finding: >-
+      85/85 BRD_FR MUST et 35/35 BRD_NFR MUST sont couvertes, et les nouvelles FR sont intégrées à la matrice. Aucune
+      exigence ne contredit une règle BRD_BR, à la réserve près de la justification de BRD_BR-011 (req-qual-002).
+    recommendation: null
+  - finding_id: req-qual-013
+    checklist_item: fr-statement-form
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Exigences fonctionnelles (EP-001 à EP-014)"
+    finding: >-
+      Lecture intégrale d'environ 200 FR, centrée sur FR-001 à FR-086 et FR-192 à FR-293 :
+      * EP-001 à EP-006 ;
+      * EP-009, EP-010 et EP-013 ;
+      * EP-014 (FR-267 à FR-280) ;
+      * FR-094 à FR-101, FR-147 à FR-152 et FR-185 à FR-191.
+      Comme la revue de Validate n'avait lu que 118 FR, au moins 80 de ces FR n'avaient jamais été relues, au-delà du
+      minimum de 40 demandé. Toutes suivent la forme EARS et portent leurs champs, sans terme vague non borné. Les
+      contradictions relevées font l'objet de constats distincts (req-qual-002, req-qual-003, req-qual-004).
+    recommendation: null
+  - finding_id: req-qual-014
+    checklist_item: new-requirements-quality
+    requirement_id: FR-283
+    status: COVERED
+    severity: N/A
+    location:
+      section: "EP-009, EP-012, EP-013, EP-014 ; Critères correspondants"
+      line_range: L1842-L1868, L2525-L2542, L2818-L2862, L2997-L3005, L4602-L4638, L4770-L4779, L5033-L5049, L5125
+    finding: >-
+      FR-282 à FR-293 sont atomiques, en forme EARS et cohérentes avec leurs FR d'origine (FR-186, FR-209, FR-247,
+      FR-258, FR-260, FR-262, FR-279) ainsi qu'avec FR-024, FR-053 et FR-215. Les AC-421 à AC-442 sont des Étant donné /
+      Quand / Alors uniques à valeurs concrètes, et leurs résultats chiffrés ont été recalculés :
+      * AC-436 : 72 h ;
+      * AC-437 : 64 h ;
+      * AC-438 : 100 lignes et 96 % ;
+      * AC-440 : 75 % ;
+      * AC-441 : 8 USD qualifiés « estimé ».
+      FR-281 fait l'objet de req-qual-002.
+    recommendation: null
+  - finding_id: req-qual-015
+    checklist_item: nfr-measurable-threshold
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Exigences non fonctionnelles (Non-Functional Requirements)"
+      line_range: L3009-L3572
+    finding: >-
+      Les 65 NFR, dont la nouvelle NFR-065 (WCAG 2.2 niveau A), comportent mesure, seuil chiffré ou binaire, condition,
+      vérification et priorité. L'énoncé de NFR-045 est chiffré et la règle des mutants équivalents de NFR-007 et
+      NFR-008 est vérifiable.
+    recommendation: null
+  - finding_id: req-qual-016
+    checklist_item: nist-800-160-category-presence
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Exigences non fonctionnelles (Non-Functional Requirements)"
+      line_range: L3009-L3572
+    finding: >-
+      Les dix catégories NIST SP 800-160 sont couvertes. Utilisabilité et accessibilité dispose désormais d'une cible
+      d'accessibilité (NFR-065), et NFR-041 et NFR-044 sont classées en Maintenabilité et exploitabilité.
+    recommendation: null
+  - finding_id: req-qual-017
+    checklist_item: smart-product-goals
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Objectifs produit (Product Goals)"
+      line_range: L185-L225
+    finding: >-
+      Les six objectifs sont SMART : GOAL-002 et GOAL-004 sont bornés du 2027-01-26 au 2027-02-24 avec des cibles
+      chiffrées dans l'énoncé. Le tableau d'évaluation est renseigné et product_goal_smart_status vaut « pass ».
+      GOAL-006 reste borné relativement (1er mois d'usage de chaque équipe pilote).
+    recommendation: null
+  - finding_id: req-qual-018
+    checklist_item: success-metrics-plan
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Indicateurs de succès (Success Metrics)"
+      line_range: L5758-L5771
+    finding: >-
+      Chaque objectif a définition, référence, cible, fenêtre et source de données. Les fenêtres de GOAL-002 et GOAL-004
+      sont alignées sur DD-031.
+    recommendation: null
+  - finding_id: req-qual-019
+    checklist_item: identifier-schema-conformance
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Document entier"
+    finding: >-
+      Les identifiants FR-001 à FR-293, AC-001 à AC-442, NFR-001 à NFR-065, CON-001 à CON-002, GOAL-001 à GOAL-006,
+      DD-001 à DD-031, RSK-001 à RSK-030 et W-001 ont tous un suffixe à trois chiffres, sans doublon de définition ni
+      référence à un identifiant inexistant. Les comptes de la section Préparation du transfert sont exacts.
+    recommendation: null
+  - finding_id: req-qual-020
+    checklist_item: template-section-presence
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Document entier"
+    finding: >-
+      Toutes les sections du modèle prd-full.md sont présentes, dans l'ordre canonique. Le titre « Exigences non
+      fonctionnelles » est rétabli (L3009), et les sections Validation, Dérogations, Préparation du transfert,
+      Avertissement et Métadonnées sont renseignées.
+    recommendation: null
+  - finding_id: req-qual-021
+    checklist_item: constraint-well-formed
+    requirement_id: CON-002
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Contraintes (Constraints)"
+      line_range: L3575-L3591
+    finding: >-
+      CON-001 et CON-002 précisent tous deux source, périmètre, non-négociabilité, catégorie et impact. CON-002, limitée
+      au MVP, est maintenue par une décision tracée du sponsor (DD-031, 24.h). Le TODO réglementaire est remplacé par le
+      suivi daté de BRD_OQ-005 et BRD_OQ-019 (L5810-L5811).
+    recommendation: null
+  - finding_id: req-qual-022
+    checklist_item: waiver-conformance
+    requirement_id: W-001
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Validation (Sign-Off) — Dérogations"
+      line_range: L5966-L5973
+    finding: >-
+      W-001 porte tous les champs exigés par le modèle :
+      * identifiant ;
+      * objet couvert (req-qual-024) ;
+      * accordant (sponsor, DD-031) ;
+      * justification (mainteneur unique, BRD_OQ-001) ;
+      * date d'approbation (2026-10-19) ;
+      * expiration (désignation d'un approbateur, au plus tard le 2027-04-26).
+      Elle est cohérente avec la liste d'approbation et le registre des risques. Aucune dérogation de couverture n'est
+      requise.
+    recommendation: null
+  - finding_id: req-qual-023
+    checklist_item: handoff-readiness
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Validation (Sign-Off) — Préparation du transfert"
+      line_range: L5975-L5984
+    finding: >-
+      La section reprend les éléments du modèle canonique : rapport de Validate, comptes d'identifiants exacts, métriques
+      de traçabilité, statut des dérogations, éléments transférés et consommateurs aval. Trois éléments restent
+      volontairement en attente de l'acte d'approbation, ce qui n'est pas un défaut de contenu :
+      * la référence du rapport de Finalize (« à produire ») ;
+      * la décision et la date d'approbation ;
+      * l'empreinte SHA-256 de l'artefact approuvé, renvoyée au fichier d'état (absente à ce jour).
+    recommendation: null
+  - finding_id: req-qual-024
+    checklist_item: risk-register-review
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Registre des risques (Risk Register)"
+      line_range: L5839-L5876
+    finding: >-
+      Les 30 risques ont probabilité, impact et mitigation. Le registre est daté de Validate (2026-10-19), avec un
+      propriétaire et une cadence de revue alignée sur BRD_DD-047.
+    recommendation: null
+  - finding_id: req-qual-025
+    checklist_item: brd-open-items-disposition
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Éléments ouverts hérités du BRD"
+      line_range: L5797-L5817
+    finding: >-
+      Les éléments transmis par le BRD sont résolus par des DD ou ont une phase cible et un traitement daté. BRD_OQ-005
+      et BRD_OQ-019 sont désormais suivis jusqu'au 2027-03-26.
+    recommendation: null
+  - finding_id: req-qual-026
+    checklist_item: design-decision-quality
+    requirement_id: DD-031
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Décisions de conception ; skwad-prd-decisions.md"
+      line_range: L145-L181
+    finding: >-
+      Les décisions groupées DD-028 à DD-031 sont désormais traçables arbitrage par arbitrage dans le registre compagnon,
+      qui donne pour chacune l'option retenue, les alternatives écartées et les exigences liées. DD-031 couvre les
+      questions 24.a à 24.l.
+    recommendation: null
+  - finding_id: req-qual-027
+    checklist_item: research-finding-disposition
+    status: COVERED
+    severity: N/A
+    location:
+      section: "Dispositions des constats de recherche"
+      line_range: L5819-L5837
+    finding: >-
+      Chaque constat de build-01 a une disposition, des cibles et une justification.
+    recommendation: null
+  - finding_id: req-qual-028
+    checklist_item: feasibility-candidate-disposition
+    status: NOT_APPLICABLE
+    severity: N/A
+    location:
+      section: "Matrice de traçabilité — Dispositions des candidats de faisabilité"
+      line_range: L5133-L5136
+    finding: >-
+      Aucun transfert de faisabilité n'a été fourni, et la section le déclare sans objet.
+    recommendation: null
+iso_29148_attributes:
+  necessary: 3
+  appropriate: 3
+  unambiguous: 2
+  complete: 2
+  singular: 2
+  feasible: 3
+  verifiable: 2
+  correct: 2
+  conforming: 3
+nist_800_160_nfr_categories:
+  performance_and_capacity: true
+  reliability_and_resilience: true
+  security: true
+  privacy: true
+  scalability_and_elasticity: true
+  maintainability_and_operability: true
+  observability: true
+  usability_and_accessibility: true
+  compatibility_and_interoperability: true
+  portability: true
+smart_product_goals:
+  - goal_id: GOAL-001
+    statement: "Mesurer, pour chaque équipe pilote, le délai médian entre la soumission d'une intention et sa mise en production, comparé à la référence de l'équipe, afin de confirmer ou réviser la cible de réduction de 50 %."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: GOAL-002
+    statement: "Garantir que 100 % des changements livrés du 2027-01-26 au 2027-02-24 inclus sont produits par des agents."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: GOAL-003
+    statement: "Atteindre un taux de validation au premier essai d'au moins 70 % sur la fenêtre du 2027-01-26 au 2027-02-24, avec 100 % d'un échantillon de 10 livraisons conformes aux profils .NET et TypeScript lors d'un contrôle indépendant."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: GOAL-004
+    statement: "N'émettre aucune requête vers un modèle après l'atteinte d'un budget applicable et produire au coût entièrement mesuré 100 % des livraisons issues d'un environnement qui rapporte le coût, du 2027-01-26 au 2027-02-24 inclus."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: GOAL-005
+    statement: "Compter au moins 2 organisations pilotes actives au 2027-02-26, afin de réviser la cible d'adoption de la 1.0."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+  - goal_id: GOAL-006
+    statement: "Rendre opérationnelle la première boucle d'apprentissage pour chaque équipe pilote."
+    specific: true
+    measurable: true
+    achievable: true
+    relevant: true
+    time_bound: true
+    overall: PASS
+fr_ac_coverage:
+  fr_total: 293
+  fr_with_ac: 293
+  coverage_pct: 100.0
+notes: >-
+  Revue de Finalize en lecture seule de la version candidate 0.18.0 (6 002 lignes ; SHA-256 au moment de la revue :
+  d505c25d6a82e7e0af8f3c71a58fe5641fee50aaaf594246597842b5303d79f1), comparée au commit e91bd43 (v0.17.0, diff de
+  24 lignes limité au frontmatter et à la section Validation). Lectures intégrales : frontmatter, résumé, contexte,
+  personas, DD, objectifs, EP-001 à EP-006, EP-009, EP-010, EP-013, EP-014, une partie d'EP-007, EP-008, EP-011 et
+  EP-012, les 65 NFR, les contraintes, le cadrage MVP et release, les indicateurs, les hypothèses, les éléments ouverts,
+  le registre des risques, la section Validation, ainsi que DD-028 à DD-031 dans le registre compagnon. Les AC-421 à
+  AC-442 et les AC touchés par la revue de Validate ont été lus et recalculés. Les comptes du script parent ont été
+  recoupés : 293 FR, 442 AC, 65 NFR, 31 DD, 30 RSK, 13 lignes FR-281 à FR-293 dans les matrices FR → AC, FR → GOAL et
+  BRD_FR → FR. assessment_outcome vaut « drift », car le contrôle de dérive relève des incohérences introduites par les
+  corrections (req-qual-001 et req-qual-002 notamment). Aucune régression ne touche une exigence MUST, la couverture,
+  les objectifs SMART ou une règle BRD de façon bloquante. Aucun constat RISK.
