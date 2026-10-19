@@ -1,8 +1,8 @@
 ---
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
-status: "draft"
-version: "0.19.0"
+status: "approved"
+version: "1.0.0"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
@@ -40,7 +40,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : draft | Version : 0.19.0 | Dernière mise à jour : 2026-10-19 | Source : BRD-2026-Q3-001 v1.1.0
+> **PRD-2026-Q3-001** | Statut : approved | Version : 1.0.0 | Dernière mise à jour : 2026-10-19 | Source : BRD-2026-Q3-001 v1.1.0
 
 ## Résumé exécutif (Executive Summary)
 
@@ -180,7 +180,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-029      | Arbitrages d'EP-009, EP-010, EP-013, EP-014, des NFR restantes et de la liste de repli : recommandations des questions 17.a à 22.n adoptées sans exception. Principaux points : budget par exécution obligatoire, budgets d'équipe et de projet au mois civil, USD seulement, budgets et barème lus dans la version active à chaque contrôle (FR-206, FR-203, FR-204, FR-207, seule exception au gel de FR-024) ; coût mesurable requête par requête, sinon « coût non mesurable » (FR-208) ; journal d'étape en direct (NFR-042) ; analyse d'amélioration déclenchée par 3 rejets de même catégorie sur une version de processus ou à la demande, sans calendrier, budget de 5 USD, 1er mois d'usage compté depuis la première intention (FR-219 à FR-224, GOAL-006) ; mise en production datée par le déploiement GitHub vers l'environnement de production déclaré, à défaut par la fusion après 14 jours ; commit externe détecté par le registre de provenance (FR-243 à FR-247, FR-254) ; signal d'adoption activé par l'opérateur après aperçu, GOAL-005 mesuré sur les signaux de janvier complétés par les données communiquées par les pilotes (FR-272 à FR-280) ; ASVS 5.0.0 niveau 1, CloudEvents, OpenMetrics et traces OTLP au MVP, interface en français et en anglais (NFR-054 à NFR-062) ; liste de repli de BRD_OQ-024 et critère de déclenchement de BRD_DD-047 (revues du 2026-12-01, du 2026-12-15 et du 2027-01-05, gel au 2027-01-12). Détail de chaque arbitrage : [skwad-prd-decisions.md](./skwad-prd-decisions.md). | Réponse du sponsor du 2026-10-19 : adoption de toutes les recommandations. Clôt BRD_OQ-024. | Sébastien DEGODEZ | 2026-10-19 | FR-192 à FR-280, NFR-041 à NFR-064, BRD_OQ-024, BRD_DD-047 |
 | DD-030      | Arbitrages de fin de Build (questions 23.a à 23.d) : aucune exigence ajoutée entre le gel du 2027-01-12 et le MVP du 2027-01-26, la période servant aux campagnes finales, à la correction des anomalies et à l'intégration des équipes pilotes ; FR-230 à FR-232, FR-234 à FR-236 et FR-238 rattachées à l'entrée 11 de la liste de repli, BRD_FR-062 étant réalisée par FR-019, FR-020, FR-024, FR-166 et FR-239 ; l'observateur est un rôle de consultation sans persona propre ; le squelette du lot L1 utilise l'environnement d'agents dont la remontée des coûts requête par requête est vérifiée en premier, la vérification de BRD A-007 étant avancée au lot L1. Détail de chaque arbitrage : [skwad-prd-decisions.md](./skwad-prd-decisions.md). | Réponses du sponsor du 2026-10-19 (recommandations adoptées). | Sébastien DEGODEZ | 2026-10-19 | Personas, ordre de livraison, BRD_OQ-024, RSK-015 |
 | DD-031      | Arbitrages de la revue qualité de Validate (questions 24.a à 24.l) : GOAL-002 et GOAL-004 évalués du 2027-01-26 au 2027-02-24 inclus ; BRD_BR-011 respectée au MVP en refusant toute action à effet externe irréversible hors de celles de l'usine (FR-281), plan des effets à la 1.0 ; purge des journaux détaillés et des prompts à 7 jours dès le MVP (NFR-012) ; redéploiement d'une démonstration expirée à la demande du porteur (FR-282) ; règles implicites des champs descriptifs promues en exigences ; registre détaillé des arbitrages dans [skwad-prd-decisions.md](./skwad-prd-decisions.md) ; avancement partiel de BRD_FR-013 confirmé (FR-021) ; CON-002 maintenue pour le MVP et contraintes réglementaires suivies avec BRD_OQ-005 et BRD_OQ-019 ; lien nominatif obligatoire pour une démonstration sur l'infrastructure de l'équipe (FR-098) ; accessibilité WCAG 2.2 niveau A au MVP (NFR-065) ; dérogation W-001 pour les approbateurs technique et qualité ; mutants équivalents exclus seulement s'ils sont déclarés, justifiés et confirmés par un agent juge (NFR-007, NFR-008). | Réponses du sponsor du 2026-10-19 aux constats `PRD_STANDARD_FINDINGS_V1` de la revue de Validate (recommandations adoptées). | Sébastien DEGODEZ | 2026-10-19 | GOAL-002, GOAL-004, FR-021, FR-098, FR-281, FR-282, NFR-007, NFR-008, NFR-012, NFR-065, CON-002, W-001 |
-| DD-032      | Corrections de la revue qualité de Finalize (constats `req-qual-001` à `req-qual-008` du rapport `finalize-v0.18.0`) : FR-281 à FR-294 placées dans les lots L1 à L4 ; justification action par action de BRD_BR-011 au MVP et risque résiduel RSK-031 ; étapes agent de clarification et de dérivation soumises aux budgets d'étape, de projet et d'équipe, leur coût imputé à l'intention (FR-294) ; mesure de GOAL-006 en cas de rétrogradation du rang 11 ; NFR-012 limitée aux journaux détaillés et aux prompts (MUST, MVP) et NFR-066 pour les autres catégories (SHOULD, 1.0) ; motif du statut « en attente » porté par FR-047 et AC-070 ; lignes ajoutées à la matrice des rôles. | Constats de la revue de Finalize ; corrections soumises au sponsor avec la demande d'approbation. | Sébastien DEGODEZ | 2026-10-19 | FR-047, FR-281 à FR-294, NFR-012, NFR-066, RSK-031, AC-070, AC-443 |
+| DD-032      | Corrections de la revue qualité de Finalize (constats `req-qual-001` à `req-qual-008` du rapport `finalize-v0.18.0`) : FR-281 à FR-294 placées dans les lots L1 à L4 ; justification action par action de BRD_BR-011 au MVP et risque résiduel RSK-031 ; étapes agent de clarification et de dérivation soumises aux budgets d'étape, de projet et d'équipe, leur coût imputé à l'intention (FR-294) ; mesure de GOAL-006 en cas de rétrogradation du rang 11 ; NFR-012 limitée aux journaux détaillés et aux prompts (MUST, MVP) et NFR-066 pour les autres catégories (SHOULD, 1.0) ; motif du statut « en attente » porté par FR-047 et AC-070 ; lignes ajoutées à la matrice des rôles. | Constats de la revue de Finalize ; corrections confirmées par le sponsor lors de l'approbation du 2026-10-19, dont FR-294 et NFR-066. | Sébastien DEGODEZ | 2026-10-19 | FR-047, FR-281 à FR-294, NFR-012, NFR-066, RSK-031, AC-070, AC-443 |
 
 ---
 
@@ -5988,13 +5988,13 @@ Le glossaire du BRD s'applique. Termes propres au PRD :
 
 ### Liste d'approbation
 
-* Sponsor produit : Sébastien DEGODEZ – approuve l'opportunité et l'alignement stratégique.
-* Product Owner : Sébastien DEGODEZ – approuve la complétude des exigences.
-* Responsable technique : Sébastien DEGODEZ (dérogation W-001).
-* Responsable qualité : Sébastien DEGODEZ (dérogation W-001).
+* Sponsor produit : Sébastien DEGODEZ – approuve l'opportunité et l'alignement stratégique. Décision : approuvé le 2026-10-19.
+* Product Owner : Sébastien DEGODEZ – approuve la complétude des exigences. Décision : approuvé le 2026-10-19.
+* Responsable technique : Sébastien DEGODEZ (dérogation W-001). Décision : approuvé le 2026-10-19.
+* Responsable qualité : Sébastien DEGODEZ (dérogation W-001). Décision : approuvé le 2026-10-19.
 * Juridique et conformité : non requis pour le MVP ; avis requis avant la 1.0, au plus tard le 2027-03-26 (BRD_OQ-005, BRD_OQ-019, BRD_DD-042).
 
-Date d'approbation : en attente de la décision du sponsor, après la revue qualité de Finalize.
+Date d'approbation : 2026-10-19, sur la base du rapport qualité de Finalize (`finalize_exit` : APPROVED_WITH_COMMENTS) et des corrections de DD-032.
 
 ### Dérogations (Waivers)
 
@@ -6008,8 +6008,8 @@ Date d'approbation : en attente de la décision du sponsor, après la revue qual
 ### Préparation du transfert (Handoff Readiness)
 
 * Rapport qualité de Validate : `.copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.validate-v0.16.0.yml` (`validate_exit` : APPROVED_WITH_COMMENTS ; 26 constats CAUTION résolus en v0.17.0, DD-031, dispositions dans le fichier d'état).
-* Rapport qualité de Finalize : `.copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.finalize-v0.18.0.yml` (`finalize_exit` : APPROVED_WITH_COMMENTS sous réserve de l'enregistrement de l'approbation ; contrôle de dérive 26/26 ; 0 RISK, 8 CAUTION corrigés en v0.19.0, DD-032).
-* Empreinte SHA-256 : celle de l'artefact approuvé est consignée dans le fichier d'état de la session PRD (`.copilot-tracking/prd-sessions/skwad-prd.state.json`), le PRD ne pouvant contenir sa propre empreinte.
+* Rapport qualité de Finalize : `.copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.finalize-v0.18.0.yml` (`finalize_exit` : APPROVED_WITH_COMMENTS, condition levée par l'approbation du 2026-10-19 ; contrôle de dérive 26/26 ; 0 RISK, 8 CAUTION corrigés en v0.19.0, DD-032).
+* Empreinte SHA-256 : celle de l'artefact approuvé en version 1.0.0 est consignée dans le fichier d'état de la session PRD (`.copilot-tracking/prd-sessions/skwad-prd.state.json`, clé `approval.prdSha256`), le PRD ne pouvant contenir sa propre empreinte.
 * Identifiants : 294 FR, 443 AC, 66 NFR, 2 CON, 6 GOAL, 32 DD, 31 RSK, 14 épics.
 * Traçabilité : FR → AC 100 % (seuil 80 %) ; FR → GOAL 100 % (cible 100 %) ; 85 BRD_FR MUST sur 85 couvertes ; 35 BRD_NFR MUST sur 35 couvertes ; BRD_AC des exigences MUST reprises ; évaluation SMART des objectifs : pass.
 * Dérogations : W-001 active ; aucune dérogation de couverture.

@@ -1,10 +1,10 @@
 {
   "prdFile": "docs/project-planning/skwad-prd.md",
   "prdId": "PRD-2026-Q3-001",
-  "prdVersion": "0.19.0",
-  "lifecycleStatus": "draft",
+  "prdVersion": "1.0.0",
+  "lifecycleStatus": "approved",
   "language": "fr",
-  "lastAccessed": "2026-10-19T16:18:13+02:00",
+  "lastAccessed": "2026-10-19T17:28:39+02:00",
   "currentPhase": "finalize",
   "disclaimerShownAt": "2026-09-30T13:51:18+02:00",
   "phaseSkillsLoaded": [
@@ -170,7 +170,8 @@
     "nfr-questions-21": "21.a à 21.p : adoptées (DD-029)",
     "oq024-questions-22": "22.a à 22.n : adoptées (DD-029) ; BRD_OQ-024 clos",
     "build-leftovers-questions-23": "23.a à 23.d : recommandations adoptées (DD-030)",
-    "validate-questions-24": "24.a à 24.l : recommandations adoptées (DD-031)"
+    "validate-questions-24": "24.a à 24.l : recommandations adoptées (DD-031)",
+    "prd-approval": "Approuvé le 2026-10-19 : version 1.0.0, FR-294 et NFR-066 confirmées"
   },
   "referencesProcessed": [
     {
@@ -231,7 +232,9 @@
     }
   ],
   "nextActions": [
-    "Approbation du sponsor : statut approved, version 1.0.0, date d'approbation, SHA-256 de l'artefact approuvé"
+    "Transfert aval : planification du backlog par lots L1 à L6 (agent de planification PRD vers éléments de travail)",
+    "Revues de la liste de repli les 2026-12-01, 2026-12-15 et 2027-01-05 (BRD_DD-047, DD-029)",
+    "Qualification juridique avant le 2027-03-26 (BRD_OQ-005, BRD_OQ-019)"
   ],
   "qualityChecks": [
     "brd-handoff-validated",
@@ -270,7 +273,10 @@
     "validate-exit-approved-with-comments",
     "markdownlint-pass-0.19.0",
     "fr-ac-crossref-consistent-294fr-443ac",
-    "finalize-findings-resolved-8-of-8"
+    "finalize-findings-resolved-8-of-8",
+    "markdownlint-pass-1.0.0",
+    "fr-ac-crossref-consistent-1.0.0",
+    "prd-approved-1.0.0"
   ],
   "userPreferences": {
     "detail-level": "comprehensive",
@@ -501,5 +507,75 @@
       "req-qual-007": "resolved in 0.19.0 (DD-032)",
       "req-qual-008": "resolved in 0.19.0 (DD-032)"
     }
+  },
+  "approval": {
+    "approvedAt": "2026-10-19",
+    "status": "approved",
+    "version": "1.0.0",
+    "prdArtifactPath": "docs/project-planning/skwad-prd.md",
+    "prdSha256": "d4b60f5b5e2d8239abb12b1d7afdf362e51a249a8b43402647eff34b12f5ac4d",
+    "decisionsRegisterPath": "docs/project-planning/skwad-prd-decisions.md",
+    "decisionsRegisterSha256": "bed0b8f9c2a4d6d8d729fc73200bca887afabe8ab79ac6c63433489c63ac07f6",
+    "finalQualityReport": ".copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.finalize-v0.18.0.yml",
+    "finalizeExit": "APPROVED_WITH_COMMENTS (condition levée par l approbation)",
+    "approvers": [
+      {
+        "role": "Sponsor produit",
+        "name": "Sébastien DEGODEZ",
+        "decision": "approved",
+        "date": "2026-10-19"
+      },
+      {
+        "role": "Product Owner",
+        "name": "Sébastien DEGODEZ",
+        "decision": "approved",
+        "date": "2026-10-19"
+      },
+      {
+        "role": "Responsable technique",
+        "name": "Sébastien DEGODEZ",
+        "decision": "approved",
+        "date": "2026-10-19",
+        "waiver": "W-001"
+      },
+      {
+        "role": "Responsable qualité",
+        "name": "Sébastien DEGODEZ",
+        "decision": "approved",
+        "date": "2026-10-19",
+        "waiver": "W-001"
+      },
+      {
+        "role": "Juridique et conformité",
+        "name": null,
+        "decision": "not-required-for-MVP",
+        "date": null,
+        "note": "avis requis avant la 1.0, au plus tard le 2027-03-26"
+      }
+    ],
+    "waivers": [
+      "W-001"
+    ],
+    "counts": {
+      "fr": 294,
+      "ac": 443,
+      "nfr": 66,
+      "con": 2,
+      "goal": 6,
+      "dd": 32,
+      "rsk": 31,
+      "epics": 14
+    },
+    "traceability": {
+      "frToAcPct": 100.0,
+      "frToGoalPct": 100.0,
+      "brdFrMustCovered": "85/85",
+      "brdNfrMustCovered": "35/35",
+      "smart": "pass"
+    },
+    "sponsorConfirmations": [
+      "FR-294",
+      "NFR-066"
+    ]
   }
 }

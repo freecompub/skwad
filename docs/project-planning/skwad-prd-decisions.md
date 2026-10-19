@@ -1,8 +1,8 @@
 ---
 title: "Skwad – Registre détaillé des arbitrages du PRD"
 prd_id: "PRD-2026-Q3-001"
-prd_version: "0.19.0"
-status: "draft"
+prd_version: "1.0.0"
+status: "approved"
 last_updated: "2026-10-19"
 ---
 
