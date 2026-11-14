@@ -2,7 +2,7 @@
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
 status: "draft"
-version: "1.1.0-draft.3"
+version: "1.1.0-draft.4"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
@@ -40,7 +40,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.3 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
+> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.4 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
 
 ## Résumé exécutif (Executive Summary)
 
@@ -189,6 +189,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-038      | Le résultat de chaque étape agent est contraint par un schéma déclaré (FR-082) et le moteur refuse une réponse hors schéma ; aucune transition ne dépend d'un texte libre. Le verdict d'une revue par lectures indépendantes est calculé par le moteur à partir des constats des relecteurs et de leur vérification par un agent distinct ; aucun agent ne le prononce. | Décision du sponsor du 2026-11-14, reprise de la règle de verdict du référentiel de craft. Le flux reste déterministe même quand le contenu ne l'est pas. | Sébastien DEGODEZ | 2026-11-14 | FR-082, EP-006, BRD_DD-019 |
 | DD-039      | Le référentiel skraft-plugin s'exécute nativement sur le moteur : ses agents, ses skills et leur enchaînement sont repris tels quels dans la définition fournie par Skwad (FR-015) ; ses scripts d'état, son serveur d'outils et son intégration aux orchestrations d'outils hôtes ne le sont pas. | Décision du sponsor du 2026-11-14 (BRD_DD-061) : Skwad devient la base d'exécution du référentiel. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-061, BRD_DD-007, FR-015, FR-030 |
 | DD-040      | Le découpage du MVP en contextes bornés, avec leurs agrégats, commandes, requêtes et événements, est tenu dans un document compagnon, `skwad-prd-domain-model.md`. Ce document ne crée aucune exigence : chaque élément renvoie à un épic, et le PRD fait foi en cas d'écart. | Demande du sponsor du 2026-11-14 : préparer le découpage en modules et la séparation des commandes et des requêtes sans alourdir le PRD. | Sébastien DEGODEZ | 2026-11-14 | DD-034, DD-036, EP-001 à EP-014 |
+| DD-041      | Le découpage des épics en stories suit les skills `backlog-slicing` et `story-elaboration` du référentiel skraft. Le PRD prépare ce découpage dans la section « Préparation du découpage des épics » : résultat, contrôles de fin et fil traceur de chaque épic, tranches des épics denses et questions de cadrage (QC-01 à QC-06). | Demande du sponsor du 2026-11-14 : préparer le découpage dès le PRD pour que la carte des stories soit vérifiable mécaniquement (couverture de chaque FR, un fil traceur par épic, dépendances réelles seulement). | Sébastien DEGODEZ | 2026-11-14 | EP-001 à EP-014, DD-039 |
 
 ---
 
@@ -260,6 +261,66 @@ Les exigences produit `FR-###` sont rédigées par épic pendant la phase Build.
 | EP-014 | Domaines réglementés et signal d'adoption             | BRD_FR-080, BRD_FR-082, BRD_FR-098, BRD_FR-099                                                                                                                                         | GOAL-005       |
 
 Total : 85 exigences BRD MUST réparties sur 14 épics, chacune dans un seul épic.
+
+### Préparation du découpage des épics
+
+Cette section prépare les 14 épics pour leur découpage en stories selon les skills `backlog-slicing` et `story-elaboration` du référentiel skraft (DD-041). Elle ne crée aucune exigence et ne remplace ni les épics ni les lots : elle ajoute à chaque épic ce que la carte des stories attend de lui, puis liste les questions de cadrage à trancher avant le premier découpage.
+
+Règles reprises du skill, appliquées ici :
+
+* Un épic du PRD donne un épic du backlog, avec le même identifiant et le même titre.
+* Chaque épic porte un résultat en une phrase (pour qui, ce qui change) et 2 à 5 contrôles de fin, dont la livraison en production.
+* La première story de chaque épic est son fil traceur : le chemin le plus mince à travers toutes les couches que l'épic touche, démontrable une fois terminé.
+* Une story couvre au plus 4 FR et ne descend pas sous une demi-journée ; un épic compte en général 8 à 12 stories, et au-delà de 12 un découpage de l'épic est proposé.
+* Une dépendance entre stories n'existe que pour un prérequis réel (donnée, décision ou code produit par une autre story), jamais pour redire l'ordre de construction.
+* Un jalon par lot du PRD (L1 à L6) ; une story n'attend jamais une story d'un jalon ultérieur.
+
+#### Résultat, contrôles de fin et fil traceur de chaque épic
+
+Les épics sont listés dans leur ordre de construction (principe d'ordonnancement du cadrage de release). « Lots » indique le premier lot où l'épic apparaît, puis ceux où il se poursuit.
+
+| Ordre | Épic | Lots | Résultat (pour qui, ce qui change) | Terminé quand | Fil traceur proposé |
+|-------|------|------|------------------------------------|---------------|---------------------|
+| 1 | EP-011 | L1, L6 | L'opérateur plateforme ouvre l'instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe. | Une équipe, un projet et leurs rôles sont créés et appliqués ; l'auteur d'un événement GitHub ou Slack est résolu ; le journal d'audit se consulte ; livré sur l'instance pilote avec L1. | Un opérateur crée une équipe et un projet rattaché à un dépôt, attribue un rôle, et l'action paraît au journal d'audit. |
+| 2 | EP-003 | L1, L5 | Le concepteur d'usine décrit son usine dans des fichiers versionnés et dispose d'un processus de référence sans rien écrire. | Une définition du dépôt d'usine est lue, assemblée sur trois niveaux, validée puis activée ; un processus invalide est refusé ; le processus d'évolution de référence s'applique par défaut ; livré avec L1. | Un fichier de processus à une étape est lu depuis le dépôt d'usine, validé, activé et affiché avec son graphe (FR-014 à FR-016). |
+| 3 | EP-001 | L1, L6 | Le porteur d'intention soumet son besoin depuis GitHub ou Slack et suit son avancement sur le même canal. | Une issue étiquetée et une mention Slack créent chacune une intention ; un auteur non habilité est refusé avec un motif ; l'état est publié sur le canal d'origine ; livré avec L1. | Une issue GitHub étiquetée devient une intention visible sur sa page (FR-001). |
+| 4 | EP-005 | L1 | L'équipe sait que chaque exécution tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés. | Chaque exécution a son environnement ; un secret manquant suspend l'exécution ; une exécution suspendue ne consomme aucune ressource ; livré avec L1. | Une étape s'exécute dans un conteneur créé pour elle, avec un secret injecté par son nom, puis le conteneur est détruit. |
+| 5 | EP-002 | L1, L2 | Le porteur d'intention obtient une spécification vérifiable de son besoin sans rédiger de critères lui-même. | Une question de clarification reçoit sa réponse sur le canal ; les critères sans source sont écartés et affichés ; les scénarios de validation restent hors de portée des agents producteurs ; livré avec L2. | Une intention claire donne une spécification et un scénario de validation, sans clarification (FR-038, FR-041, FR-043). |
+| 6 | EP-004 | L1, L2 | Le concepteur d'usine voit une exécution avancer étape par étape et peut la reprendre ou l'arrêter. | Une exécution suit le graphe figé de sa version ; les boucles s'arrêtent à leur borne ; une exécution suspendue ou en échec reprend ; la concurrence est plafonnée ; le test de charge de L2 passe. | Une exécution d'un processus à une étape démarre, se termine et affiche son statut (FR-046). |
+| 7 | EP-012 | L1, L2 | Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents. | Les deux environnements passent la suite de conformité ; un modèle local est utilisable ; les exécutions se répartissent entre les comptes sous quotas ; livré avec L2. | Une étape agent s'exécute sur un environnement d'agents avec un modèle déclaré dans la définition (FR-172). |
+| 8 | EP-009 | L2, L5, L6 | Le concepteur d'usine suit chaque exécution en temps réel et aucun budget d'IA n'est dépassé. | La chronologie s'affiche en temps réel ; chaque coût est qualifié mesuré, estimé ou non mesuré ; aucune requête n'est émise après l'atteinte d'un budget ; l'exécution reprend après relèvement ; livré avec L2. | La chronologie d'une exécution affiche ses événements à mesure qu'ils arrivent. |
+| 9 | EP-006 | L1, L2, L3, L6 | Le porteur d'intention reçoit un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves. | Les quality gates classent régressions et échecs hérités ; les agents juges n'ont aucun droit d'écriture ; un résultat non vérifiable ne vaut jamais « conforme » ; le dossier de preuves est produit ; livré avec L3. | Un quality gate s'exécute sur une révision et son résultat figure dans un dossier de preuves (FR-063, FR-072). |
+| 10 | EP-007 | L1, L3, L4, L6 | Le porteur d'intention éprouve le résultat sur une démonstration, et seule la révision qu'il a acceptée est fusionnée. | Une demande de fusion et une démonstration à accès restreint existent par livraison ; la validation n'est sollicitée qu'après la réussite de l'intégration continue de l'équipe ; une branche cible qui évolue invalide l'acceptation ; livré avec L4. | Une demande de fusion en brouillon et une démonstration sur l'hôte Skwad sont créées pour une révision (FR-087, FR-093 à FR-095). |
+| 11 | EP-014 | L1, L3, L4 | L'opérateur plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé. | Le signal d'adoption reste désactivé sans activation explicite ; son aperçu montre le contenu exact ; l'avertissement paraît sur l'intention, la livraison et la demande de fusion ; livré avec L4. | Le signal d'adoption est désactivé à l'installation et son aperçu s'affiche sans rien transmettre (FR-272 à FR-275). |
+| 12 | EP-008 | L1, L4, L5 | Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence. | Une acceptation et un rejet motivé s'enregistrent depuis GitHub, Slack et la page de la livraison ; une réponse ambiguë ou non habilitée est refusée ; relances et file fonctionnent ; livré avec L5. | Une commande `/skwad accepter` dans l'issue d'origine enregistre l'acceptation de la révision ouverte (FR-121, FR-124, FR-128). |
+| 13 | EP-013 | L1, L2, L4 | Le responsable d'équipe mesure le délai, la qualité, la provenance et le coût de son équipe contre sa référence. | La référence de délai est enregistrée ; le délai médian et sa décomposition sont calculés ; un commit externe est détecté et bloque ; la page Indicateurs et l'export sont disponibles avant le 2027-01-25. | Un responsable d'équipe enregistre la référence de délai de son équipe et la retrouve sur la page Indicateurs (FR-240 à FR-242). |
+| 14 | EP-010 | L4, L5 | Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions. | Les données d'apprentissage sont enregistrées par livraison ; une analyse produit une proposition sous forme de demande de fusion du dépôt d'usine ; son approbation active une version ; le retour arrière fonctionne ; livré avec L5. | Les données d'apprentissage d'une livraison décidée sont enregistrées avec sa version de processus (FR-217 à FR-221). |
+
+Le squelette de bout en bout du lot L1 est la somme des fils traceurs d'EP-002, EP-004, EP-006, EP-007, EP-008 et EP-012 : leurs premières stories sont donc livrées en L1, avant le reste de leur épic.
+
+#### Épics denses
+
+Un épic de plus de 30 FR dépasse 12 stories dès que ses stories couvrent 2 à 3 FR en moyenne. Quatre épics sont dans ce cas ; chacun se découpe en tranches le long de ses sous-sections, sans changer d'identifiant.
+
+| Épic | FR | Stories au minimum (4 FR par story) | Tranches proposées |
+|------|----|-------------------------------------|--------------------|
+| EP-007 | 35 | 9 | (a) Demande de fusion et démonstration, 15 FR ; (b) Intégration continue de l'équipe, fusion et intégrité de la révision, 13 FR ; (c) Mode fusion par l'équipe, 7 FR (rang 6 de la liste de repli) |
+| EP-013 | 32 | 8 | (a) Référence, datation et délai, 12 FR ; (b) Provenance et commits externes, 8 FR ; (c) Validation au premier essai, coûts, page Indicateurs et export, 12 FR |
+| EP-003 | 30 | 8 | (a) Définition de l'usine sous forme de fichiers, 24 FR ; (b) Processus de référence, 6 FR |
+| EP-009 | 29 | 8 | (a) Chronologie et journaux d'étape, 6 FR ; (b) Coûts et budgets, 10 FR ; (c) Contrôle, suspension, reprise et notifications, 13 FR |
+
+Les dix autres épics comptent de 8 à 26 FR et tiennent en 12 stories au plus ; EP-008 (26 FR) et EP-011 (25 FR) sont à surveiller au premier découpage.
+
+#### Questions de cadrage à trancher avant le découpage
+
+| ID | Question | Options | Recommandation |
+|----|----------|---------|----------------|
+| QC-01 | Où placer le socle de la plateforme (mise en place du dépôt, intégration continue, déploiement de l'instance, cœur du moteur d'exécution de DD-034 et DD-036) ? Aucun épic ne le porte. | (1) Premières stories d'EP-011, premier épic construit ; (2) nouvel épic placé avant EP-011 | Option 1 : aucun identifiant ne change et la traçabilité reste intacte |
+| QC-02 | Les dates des lots sont-elles recalées ? L1 couvrait le 2026-11-02 au 2026-11-13 et le PRD n'a pas encore servi. | (1) Garder les six lots et leur ordre, décaler leurs dates, MVP inchangé au 2027-01-26 ; (2) décaler aussi le MVP ; (3) réduire le périmètre par la liste de repli | À décider par le sponsor : l'option 1 retire deux semaines sur dix au calendrier, BRD_CON-004 fixe les échéances |
+| QC-03 | Les quatre épics denses sont-ils découpés en tranches ou en nouveaux épics ? | (1) Tranches nommées dans l'épic ; (2) nouveaux épics numérotés | Option 1 : chaque tranche commence par sa propre story démontrable, sans renumérotation |
+| QC-04 | À quel épic rattacher chaque NFR et chaque contrainte ? Les lots les citent, les épics non. | (1) Ajouter au PRD une table NFR et CON par épic avant l'inventaire ; (2) laisser l'agent de découpage les répartir | Option 1 : la couverture de chaque épic doit lister les NFR et CON qui le lient |
+| QC-05 | Une story par canal ? EP-001 et EP-008 servent GitHub, Slack et l'interface web. | (1) Partie commune d'abord, puis une story par canal ; (2) une story par parcours, tous canaux | Option 1 : chaque canal fonctionne et se vérifie sans les autres |
+| QC-06 | Une story par environnement d'agents dans EP-012 ? | (1) Contrat d'adaptateur d'abord, puis une story par environnement ; (2) les deux ensemble | Option 1 : le squelette de L1 n'en utilise qu'un (FR-172) |
 
 ### EP-001 : Réception et suivi des intentions
 
@@ -2368,7 +2429,7 @@ Matrice des rôles appliquée par FR-156 ; « Op » : opérateur plateforme, « 
 Statut : rédigé ; arbitrages du sponsor enregistrés dans DD-028.
 
 EP-012 complète BRD_FR-071, déjà couverte en partie par FR-018 et FR-083 (affectation des modèles) et par FR-057 (clés d'accès) : il ajoute la déclaration des environnements d'exécution d'agents, des fournisseurs, des modèles (y compris locaux), des niveaux de modèles et des comptes d'IA de l'équipe, ainsi que la répartition des exécutions entre ces comptes sous quotas et plafonds (DD-010, BRD_RES-006), dans le respect des conditions d'utilisation des fournisseurs (BRD_CON-009).
-Les déclarations relèvent de la définition de l'usine (DD-015, DD-016) et les valeurs des clés de Skwad (DD-025) ; les budgets et coûts relèvent d'EP-009, les statuts et files d'EP-004, l'isolation d'EP-005. Le modèle de repli (BRD_FR-073), l'affichage et le contrôle des capacités (BRD_FR-074, BRD_FR-096), les zones d'hébergement (BRD_FR-121, BRD_FR-122, BRD_FR-139) et les autres environnements par protocole standard (DD-027) restent à la 1.0.
+Les déclarations relèvent de la définition de l'usine (DD-015, DD-016) et les valeurs des clés de Skwad (DD-025) ; les budgets et coûts relèvent d'EP-009, les statuts et files d'EP-004, l'isolation d'EP-005. Le modèle de repli (BRD_FR-073), l'affichage et le contrôle des capacités (BRD_FR-074, BRD_FR-096), et les autres environnements par protocole standard (DD-027) restent à la 1.0 ; les zones d'hébergement sont retirées (BRD_DD-060).
 
 * `FR-172` : L'usine doit pouvoir exécuter toute étape agent avec GitHub Copilot SDK ou avec Claude Agent SDK, sans qu'aucun des deux soit requis pour faire fonctionner l'usine.
   * Acteur : Usine (système), au bénéfice du concepteur d'usine.
