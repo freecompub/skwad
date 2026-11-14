@@ -2,7 +2,7 @@
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
 status: "draft"
-version: "1.1.0-draft.8"
+version: "1.1.0-draft.9"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
@@ -16,8 +16,8 @@ lineage:
   supersedes: []
   superseded_by: []
 source_brd_id: "BRD-2026-Q3-001"
-source_brd_version: "1.2.0-draft.2"
-source_brd_sha256: "6c04378e0583ba07f8a3a79d7a8db89fc70d9e844c8733013e549ea44f5d5473"
+source_brd_version: "1.2.0-draft.3"
+source_brd_sha256: "c413fa4eb7951fe9025f08a33b79f00cb505dda335a152d4cfebab785248ca56"
 source_brd_handoff: ".copilot-tracking/brd-sessions/skwad.handoff.yml"
 requirement_id_prefixes:
   fr: "FR"
@@ -40,13 +40,13 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.8 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
+> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.9 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.3
 
 ## Résumé exécutif (Executive Summary)
 
 Skwad est un produit open source (AGPL-3.0), auto-hébergé, qui permet à une équipe de développement d'opérer une « dark factory » logicielle : des agents d'IA transforment une intention exprimée par un humain en changements livrés, testés et démontrables, sans qu'aucun humain n'écrive ni ne modifie le code. L'humain formule l'intention, puis valide le résultat observable (BRD_DD-003, BRD_BR-001).
 
-Ce PRD traduit le BRD BRD-2026-Q3-001 v1.2.0-draft.2 en capacités produit ; comme le BRD, il est repris en brouillon et modifié directement (DD-033). Il détaille le MVP livrable au plus tard le 2027-01-26 (BRD_CON-004), soit les 85 exigences fonctionnelles MUST et les 35 exigences non fonctionnelles MUST du BRD, regroupées en 21 épics, précédés du socle EP-000. La version 1.0 (2027-04-26) n'est qu'esquissée dans le cadrage de release (DD-002).
+Ce PRD traduit le BRD BRD-2026-Q3-001 v1.2.0-draft.3 en capacités produit ; comme le BRD, il est repris en brouillon et modifié directement (DD-033). Il détaille le MVP livrable au plus tard le 2027-01-26 (BRD_CON-004), soit les 87 exigences fonctionnelles MUST et les 35 exigences non fonctionnelles MUST du BRD, regroupées en 21 épics, précédés du socle EP-000. La version 1.0 (2027-04-26) n'est qu'esquissée dans le cadrage de release (DD-002).
 
 Le MVP couvre le flux de bout en bout : intention reçue depuis GitHub, Slack ou l'interface web → clarification → production par des agents isolés → quality gates dérivés du référentiel skraft-plugin (.NET, TypeScript) → démonstration à accès restreint → attente de l'intégration continue de l'équipe → validation humaine → fusion de la seule révision validée.
 Il inclut l'observabilité, les budgets d'IA bloquants appliqués aux coûts mesurés ou estimés, les agents juges sans droit d'écriture, une première boucle d'apprentissage et l'administration multi-équipes.
@@ -65,8 +65,8 @@ Rappel des différenciateurs que le MVP doit rendre tangibles :
 
 * Validation humaine du résultat observable (démonstration par livraison), pas de la seule demande de fusion.
 * Scénarios de validation tenus hors de portée des agents producteurs et verdict de conformité réservé aux contrôles déterministes.
-* Budgets d'IA bloquants par exécution, projet et équipe, y compris au coût estimé.
-* Instance partagée par plusieurs équipes avec rôles applicatifs.
+* Budgets d'IA bloquants par projet, par équipe et par période, en plus du budget par exécution, appliqués à tous les processus et au coût estimé.
+* Instance partagée par plusieurs équipes cloisonnées, avec des rôles applicatifs par équipe.
 * Boucle d'apprentissage qui applique ses améliorations sous forme de nouvelles versions de processus.
 
 Invariants hérités du BRD que toute exigence du PRD doit préserver : BRD_BR-001 à BRD_BR-014, BRD_CON-001 à BRD_CON-009 et BRD_DD-002 (aucun produit d'inspiration cité). Au MVP, BRD_BR-011 est respectée ainsi : les publications sur les canaux n'agissent pas sur les systèmes de l'équipe ; l'écriture sur la branche dédiée et la demande de fusion restent réversibles ; la démonstration est isolée puis détruite (FR-100) ;
@@ -181,7 +181,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-030      | Arbitrages de fin de Build (questions 23.a à 23.d) : aucune exigence ajoutée entre le gel du 2027-01-12 et le MVP du 2027-01-26, la période servant aux campagnes finales, à la correction des anomalies et à l'intégration des équipes pilotes ; FR-230 à FR-232, FR-234 à FR-236 et FR-238 rattachées à l'entrée 11 de la liste de repli, BRD_FR-062 étant réalisée par FR-019, FR-020, FR-024, FR-166 et FR-239 ; l'observateur est un rôle de consultation sans persona propre ; le squelette du lot L1 utilise l'environnement d'agents dont la remontée des coûts requête par requête est vérifiée en premier, la vérification de BRD A-007 étant avancée au lot L1. Détail de chaque arbitrage : [skwad-prd-decisions.md](./skwad-prd-decisions.md). | Réponses du sponsor du 2026-10-19 (recommandations adoptées). | Sébastien DEGODEZ | 2026-10-19 | Personas, ordre de livraison, BRD_OQ-024, RSK-015 |
 | DD-031      | Arbitrages de la revue qualité de Validate (questions 24.a à 24.l) : GOAL-002 et GOAL-004 évalués du 2027-01-26 au 2027-02-24 inclus ; BRD_BR-011 respectée au MVP en refusant toute action à effet externe irréversible hors de celles de l'usine (FR-281), plan des effets à la 1.0 ; purge des journaux détaillés et des prompts à 7 jours dès le MVP (NFR-012) ; redéploiement d'une démonstration expirée à la demande du porteur (FR-282) ; règles implicites des champs descriptifs promues en exigences ; registre détaillé des arbitrages dans [skwad-prd-decisions.md](./skwad-prd-decisions.md) ; avancement partiel de BRD_FR-013 confirmé (FR-021) ; CON-002 maintenue pour le MVP et contraintes réglementaires suivies avec BRD_OQ-005 et BRD_OQ-019 ; lien nominatif obligatoire pour une démonstration sur l'infrastructure de l'équipe (FR-098) ; accessibilité WCAG 2.2 niveau A au MVP (NFR-065) ; dérogation W-001 pour les approbateurs technique et qualité ; mutants équivalents exclus seulement s'ils sont déclarés, justifiés et confirmés par un agent juge (NFR-007, NFR-008). | Réponses du sponsor du 2026-10-19 aux constats `PRD_STANDARD_FINDINGS_V1` de la revue de Validate (recommandations adoptées). | Sébastien DEGODEZ | 2026-10-19 | GOAL-002, GOAL-004, FR-021, FR-098, FR-281, FR-282, NFR-007, NFR-008, NFR-012, NFR-065, CON-002, W-001 |
 | DD-032      | Corrections de la revue qualité de Finalize (constats `req-qual-001` à `req-qual-008` du rapport `finalize-v0.18.0`) : FR-281 à FR-294 placées dans les lots L1 à L4 ; justification action par action de BRD_BR-011 au MVP et risque résiduel RSK-031 ; étapes agent de clarification et de dérivation soumises aux budgets d'étape, de projet et d'équipe, leur coût imputé à l'intention (FR-294) ; mesure de GOAL-006 en cas de rétrogradation du rang 11 ; NFR-012 limitée aux journaux détaillés et aux prompts (MUST, MVP) et NFR-066 pour les autres catégories (SHOULD, 1.0) ; motif du statut « en attente » porté par FR-047 et AC-070 ; lignes ajoutées à la matrice des rôles. | Constats de la revue de Finalize ; corrections confirmées par le sponsor lors de l'approbation du 2026-10-19, dont FR-294 et NFR-066. | Sébastien DEGODEZ | 2026-10-19 | FR-047, FR-281 à FR-294, NFR-012, NFR-066, RSK-031, AC-070, AC-443 |
-| DD-033      | Le PRD, jamais utilisé depuis son approbation, est repris en brouillon (1.1.0-draft.1) et modifié directement, à la suite du BRD 1.2.0-draft.2. La restriction des modèles par zone d'hébergement et la qualification des obligations européennes sortent du cadrage de la 1.0 ; l'avertissement de domaine réglementé d'EP-016 est conservé. | Décision du sponsor du 2026-11-14 (BRD_DD-060). | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-060, EP-016 |
+| DD-033      | Le PRD, jamais utilisé depuis son approbation, est repris en brouillon (1.1.0-draft.1) et modifié directement, à la suite du BRD 1.2.0-draft.1. La restriction des modèles par zone d'hébergement et la qualification des obligations européennes sortent du cadrage de la 1.0 ; l'avertissement de domaine réglementé d'EP-016 est conservé. | Décision du sponsor du 2026-11-14 (BRD_DD-060). | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-060, EP-016 |
 | DD-034      | Skwad exécute les processus avec son propre moteur d'exécution, développé en .NET (CON-001). Le moteur possède la boucle d'exécution, les sessions d'agent et le journal ; les environnements d'exécution d'agents (BRD_CON-006) sont des adaptateurs qui exécutent un tour d'agent à sa demande et ne possèdent ni session ni journal. Aucun mécanisme d'orchestration d'un outil hôte tiers n'est requis. | Décision du sponsor du 2026-11-14 (BRD_DD-061). Un seul journal, un seul modèle d'événements et un seul chemin de permissions, quel que soit l'environnement d'agents ; l'exécution devient observable étape par étape. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-061, BRD_CON-006, CON-001, EP-007, EP-008 |
 | DD-035      | Le graphe d'un processus (FR-016) est déclaré dans un fichier DOT : la forme d'un nœud donne son type (départ, fin, étape agent, commande déterministe, décision humaine, condition, départ en parallèle, jonction, appel d'un autre processus) et ses attributs nomment l'agent, le skill et la classe de modèle. Une arête porte soit une issue attendue, soit une condition sur les champs déclarés du résultat (FR-082). Chaque arête de retour porte une borne d'itérations obligatoire, et le moteur plafonne en plus le nombre de visites d'une étape par exécution. Une étape peut être marquée comme porte de fin : l'exécution ne se termine en succès que si elle a réussi. Aucun prompt ni nom de modèle n'y figure : les instructions restent en Markdown (FR-017) et l'affectation des modèles en YAML (FR-018, FR-083). Le dialecte est propre à Skwad (BRD_CON-008). Révise DD-016 et FR-014. | Décision du sponsor du 2026-11-14 : le graphe DOT est déjà la base de travail du référentiel de craft. Les arêtes expriment les boucles, le différentiel se relit dans une demande de fusion et le fichier se dessine sans outil propre. | Sébastien DEGODEZ | 2026-11-14 | DD-016, FR-014, FR-016, FR-017, FR-018, FR-083, BRD_CON-008 |
 | DD-036      | Le journal d'une exécution est en ajout seul et fait foi ; la base de données n'en est qu'une projection pour les listes, la chronologie, les coûts et la recherche. Chaque étape y enregistre son entrée, son résultat, son coût et, à sa fin, un point de reprise : la révision de la branche dédiée qui contient son travail. La reprise (FR-049, FR-060) remet l'espace de travail à la révision du dernier point de reprise, réutilise le résultat enregistré des étapes terminées et ne réexécute que l'étape interrompue et les suivantes. Chaque exécution d'une étape a son propre identifiant, distinct du nombre de visites et du nombre de tentatives : une reprise ajoute une exécution, elle ne réécrit pas l'histoire. Une étape peut être déclarée « toujours réexécutée à la reprise » lorsque sa réussite ne garantit pas la validité de ce qu'elle a produit. Une étape dont l'effet externe a pu avoir lieu n'est jamais rejouée sans décision humaine. | Décision du sponsor du 2026-11-14 (BRD_DD-061). Reprendre sans repayer les agents, et reconstruire tout état affiché à partir d'une seule source. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-061, FR-049, EP-007, EP-009 à EP-011 |
@@ -197,6 +197,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-046      | Dans EP-008, le contrat d'adaptateur d'un environnement d'exécution d'agents (DD-034) est la première story ; chaque environnement fait ensuite l'objet d'une story distincte, vérifiée par la suite de conformité. Tranche QC-06. | Réponse du sponsor du 2026-11-14. Chaque environnement fonctionne et se vérifie sans l'autre ; le squelette du lot L1 n'en utilise qu'un. | Sébastien DEGODEZ | 2026-11-14 | EP-008, DD-034, NFR-037, FR-172 |
 | DD-047      | Toute vue de visualisation de Skwad (graphe d'un processus, graphe et chronologie d'une exécution, file des décisions, page d'une livraison, indicateurs) est construite pour s'afficher à deux endroits : dans l'interface web de Skwad et comme canvas de l'application GitHub Copilot. Une vue ne dépend que de l'API publique (NFR-023). EP-000 livre la coquille commune aux deux. Les exigences correspondantes restent à écrire (QC-08). | Demande du sponsor du 2026-11-14 : les utilisateurs de l'application GitHub Copilot visualisent l'usine sans quitter leur outil. | Sébastien DEGODEZ | 2026-11-14 | EP-000, NFR-023, DD-045 |
 | DD-048      | DD-035 à DD-038 sont précisées après relecture, le 2026-11-14, de la documentation et du code publics de trois solutions open source de référence dans leur état du 2026-11-13 : types de nœuds complets, conditions d'arête et porte de fin (DD-035) ; point de reprise lié à une révision du code, identifiant d'exécution d'étape et étape toujours réexécutée (DD-036) ; permission sans question à un humain et limite des contrôles sur les environnements qui exécutent leurs propres outils (DD-037) ; tours de correction d'un résultat hors schéma (DD-038). Le calcul du verdict de revue par le moteur ne vient d'aucune des trois : il est propre à Skwad et à son référentiel de craft. Deux écarts restent à arbitrer (QC-09, QC-10). | Demande du sponsor du 2026-11-14 de vérifier la proposition sur ces références. Aucune n'est nommée et aucun élément n'en est repris (BRD_DD-002, DD-006, BRD_CON-008). | Sébastien DEGODEZ | 2026-11-14 | DD-035, DD-036, DD-037, DD-038, DD-026, NFR-037 |
+| DD-049      | Les étapes parallèles et l'appel d'un processus par un autre sont livrés au MVP (FR-295 à FR-298, AC-444 à AC-451), dans EP-002 pour leur déclaration et EP-007 pour leur exécution, au lot L2 ; DD-027, qui les plaçait à la 1.0, est révisée sur ces deux points. Deux limites au MVP : les branches parallèles sont en lecture seule, et un processus appelé n'en appelle aucun autre ; les branches en écriture et les appels sur plusieurs niveaux restent à la 1.0. Le MVP couvre 87 exigences BRD MUST. Les différenciateurs rappelés dans le contexte produit suivent le BRD 1.2.0-draft.3. Tranche QC-09 et QC-10. | Décision du sponsor du 2026-11-14 (BRD_DD-062). L'enchaînement du référentiel de craft (DD-039) lance ses relecteurs en parallèle et appelle sa revue comme un processus à part ; ses relecteurs ne modifient rien, ce qui rend la limite en lecture seule sans effet sur lui. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-062, BRD_FR-020, BRD_FR-143, DD-027, DD-038, DD-039, FR-084, FR-295 à FR-298 |
 
 ---
 
@@ -254,7 +255,7 @@ Les exigences produit `FR-###` sont rédigées par épic pendant la phase Build.
 |-------|--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
 | EP-000 | Socle de la plateforme et moteur d'exécution | Aucune : réalise CON-001, CON-002, les NFR transverses (DD-043) et DD-034 à DD-037 | – |
 | EP-001 | Administration multi-équipes et audit | BRD_FR-068, BRD_FR-069, BRD_FR-070, BRD_FR-095 | GOAL-005 |
-| EP-002 | Définition de l'usine sous forme de fichiers | BRD_FR-011, BRD_FR-012, BRD_FR-014 | GOAL-003, GOAL-006 |
+| EP-002 | Définition de l'usine sous forme de fichiers | BRD_FR-011, BRD_FR-012, BRD_FR-014, BRD_FR-020, BRD_FR-143 | GOAL-003, GOAL-006 |
 | EP-003 | Processus de référence | BRD_FR-015, BRD_FR-016 | GOAL-003, GOAL-006 |
 | EP-004 | Réception et suivi des intentions | BRD_FR-001, BRD_FR-002, BRD_FR-003, BRD_FR-004, BRD_FR-127 | GOAL-001 |
 | EP-005 | Isolation des exécutions et secrets | BRD_FR-029, BRD_FR-030, BRD_FR-128 | GOAL-002, GOAL-004, GOAL-005 |
@@ -275,7 +276,7 @@ Les exigences produit `FR-###` sont rédigées par épic pendant la phase Build.
 | EP-020 | Indicateurs de l'équipe | BRD_FR-078, BRD_FR-079 | GOAL-001 à GOAL-004 |
 | EP-021 | Boucle d'apprentissage | BRD_FR-059, BRD_FR-061, BRD_FR-062 | GOAL-006 |
 
-Total : 85 exigences BRD MUST réparties sur 21 épics (EP-001 à EP-021), chacune rattachée à un seul épic : une exigence réalisée par plusieurs épics issus d'un même découpage est comptée dans le premier. EP-000 n'en porte aucune : il livre le socle sur lequel les 21 autres sont construits (DD-042, DD-044).
+Total : 87 exigences BRD MUST réparties sur 21 épics (EP-001 à EP-021), chacune rattachée à un seul épic : une exigence réalisée par plusieurs épics issus d'un même découpage est comptée dans le premier. EP-000 n'en porte aucune : il livre le socle sur lequel les 21 autres sont construits (DD-042, DD-044).
 
 ### Préparation du découpage des épics
 
@@ -330,7 +331,7 @@ Le squelette de bout en bout du lot L1 est la somme des fils traceurs d'EP-006, 
 
 #### Taille des épics
 
-Les quatre épics de plus de 28 FR ont été découpés par DD-044. Après découpage, aucun épic ne dépasse 26 FR ; EP-017 (26 FR), EP-001 (25 FR) et EP-002 (24 FR) sont à surveiller au premier découpage en stories.
+Les quatre épics de plus de 28 FR ont été découpés par DD-044. Après découpage, aucun épic ne dépasse 26 FR ; EP-002 (26 FR), EP-017 (26 FR) et EP-001 (25 FR) sont à surveiller au premier découpage en stories.
 
 #### Exigences non fonctionnelles et contraintes par épic
 
@@ -373,8 +374,8 @@ Chacune des 66 NFR du PRD est rattachée à un seul épic, celui dont les storie
 | QC-06 | Une story par environnement d'agents ? | Contrat d'adaptateur d'abord, puis une story par environnement (DD-046) |
 | QC-07 | La liste de repli et le contenu des lots suivent-ils le nouvel ordre des canaux ? La soumission web (FR-003) y est au rang 4 des exigences rétrogradables et au lot L6, alors que les exigences Slack sont au lot L1. | **Ouvert.** À réviser avant le découpage : DD-045 fixe l'ordre des stories, pas encore celui des lots |
 | QC-08 | Quelles exigences décrivent la compatibilité canvas (DD-047) ? Aucune `FR` ne la porte. | **Ouvert.** À ajouter dans EP-000 avec leurs critères d'acceptation |
-| QC-09 | Les étapes parallèles et l'appel d'un processus par un autre passent-ils de la 1.0 au MVP ? DD-027 les place à la 1.0, alors que l'enchaînement du référentiel de craft repris par DD-039 lance ses relecteurs en parallèle et appelle sa revue comme un processus à part. Les trois solutions de référence relues offrent les deux. | **Ouvert.** Recommandation : les avancer au MVP, dans EP-002 et EP-007 ; sans eux, la revue par lectures indépendantes s'exécute en séquence et le processus de revue est recopié dans chaque processus |
-| QC-10 | Le contexte métier du BRD est-il mis à jour ? Il date du 2026-09-27 au 2026-09-29 ; depuis, une solution de référence plafonne le travail et la dépense d'une exécution et refuse un coût inconnu, livre une chaîne complète jusqu'à une file de fusion épinglée sur la révision relue, et distingue des rôles administrateur et membre ; une autre expose une URL d'aperçu temporaire d'un service lancé par l'agent. | **Ouvert.** Recommandation : refaire la vérification de couverture du BRD avant de publier ses lacunes du marché ; les budgets de projet et d'équipe, la démonstration par livraison validée par le porteur et la boucle d'apprentissage n'ont pas été trouvés dans ce qui a été relu |
+| QC-09 | Les étapes parallèles et l'appel d'un processus par un autre passent-ils de la 1.0 au MVP ? | Oui : FR-295 à FR-298, dans EP-002 et EP-007 (DD-049) |
+| QC-10 | Le contexte métier du BRD est-il mis à jour ? | Oui : relecture `verify-02`, BRD 1.2.0-draft.3 (BRD_DD-062) ; les différenciateurs rappelés dans le contexte produit sont ajustés (DD-049) |
 
 ### EP-000 : Socle de la plateforme et moteur d'exécution
 
@@ -806,7 +807,7 @@ La définition de l'usine regroupe ce que le concepteur d'usine configure : proc
 * `FR-084` : Skwad doit permettre de déclarer un fragment de processus (groupe d'étapes et de transitions) dans un fichier du dépôt d'usine et de l'importer dans plusieurs processus.
   * Acteur : Concepteur d'usine.
   * Déclencheur : Import d'un fragment par un processus.
-  * Résultat attendu : L'import est résolu à l'activation ; modifier le fragment produit une nouvelle version de chaque processus qui l'importe ; un import circulaire ou vers un fragment inexistant rend la définition invalide (FR-021). L'appel d'un processus par un autre relève de la 1.0. Recherche build-01 (P08).
+  * Résultat attendu : L'import est résolu à l'activation ; modifier le fragment produit une nouvelle version de chaque processus qui l'importe ; un import circulaire ou vers un fragment inexistant rend la définition invalide (FR-021). L'appel d'un processus par un autre relève de FR-297. Recherche build-01 (P08).
   * Décision : DD-027.
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-119, AC-120.
@@ -840,6 +841,24 @@ La définition de l'usine regroupe ce que le concepteur d'usine configure : proc
   * Critères d'acceptation : AC-426.
   * Objectifs produit : GOAL-003.
   * BRD couverts : BRD_BR-011, BRD_FR-012.
+* `FR-295` : Skwad doit permettre de déclarer dans un processus un départ en parallèle, les étapes de ses branches et l'étape de jonction qui agrège leurs résultats, avec un nombre maximal de branches simultanées.
+  * Acteur : Concepteur d'usine.
+  * Déclencheur : Écriture ou modification d'un fichier de processus.
+  * Résultat attendu : Branches déclarées dans le graphe du processus (DD-035). Un départ peut aussi lancer la même étape une fois par élément d'une liste déclarée dans le résultat d'une étape précédente (FR-082), dans la limite fixée par la définition. Au MVP, les étapes d'une branche ont un profil d'outils en lecture seule (FR-081). Un départ sans jonction, une jonction sans départ, une transition entre deux branches ou une branche dotée d'un profil en lecture-écriture rend la définition invalide (FR-021).
+  * Décision : DD-049, qui révise DD-027 ; branches en lecture seule au MVP, pour que deux agents n'écrivent jamais en même temps dans le même espace de travail.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-444, AC-445.
+  * Objectifs produit : GOAL-001, GOAL-003.
+  * BRD couverts : BRD_FR-020.
+* `FR-297` : Skwad doit permettre de déclarer dans un processus une étape qui appelle un autre processus du dépôt d'usine, en liant par leur nom les entrées que celui-ci déclare.
+  * Acteur : Concepteur d'usine.
+  * Déclencheur : Écriture ou modification d'un fichier de processus.
+  * Résultat attendu : L'appel est résolu à l'activation ; modifier le processus appelé produit une nouvelle version de chaque processus qui l'appelle (FR-219). L'issue renvoyée par le processus appelé est un champ déclaré, utilisable par les transitions du processus appelant (FR-082). Au MVP, un processus appelé n'en appelle aucun autre. Une entrée requise non liée, un processus inexistant, un appel circulaire ou un appel à plus d'un niveau rend la définition invalide (FR-021).
+  * Décision : DD-049, qui révise DD-027 ; un seul niveau d'appel au MVP.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-448, AC-449.
+  * Objectifs produit : GOAL-003, GOAL-006.
+  * BRD couverts : BRD_FR-143.
 
 ### EP-003 : Processus de référence
 
@@ -1246,6 +1265,24 @@ Statut : rédigé ; arbitrages du sponsor enregistrés dans DD-024. Le MVP couvr
   * Critères d'acceptation : AC-072.
   * Objectifs produit : GOAL-001.
   * BRD couverts : BRD_FR-027, BRD_NFR-010.
+* `FR-296` : Lorsqu'une exécution atteint un départ en parallèle, l'usine doit exécuter ses branches simultanément, dans la limite déclarée et sous le plafond de concurrence de l'instance, et ne démarrer l'étape de jonction qu'après la fin de toutes les branches.
+  * Acteur : Usine (système).
+  * Déclencheur : Atteinte d'un départ en parallèle (FR-295).
+  * Résultat attendu : Chaque branche a son résultat, son coût et ses entrées au journal de l'exécution (DD-036) ; la page de l'exécution les affiche côte à côte (FR-048). L'échec d'une branche est transmis à la jonction avec les résultats des autres et n'est jamais agrégé en succès (BRD_BR-009). Les budgets applicables portent sur la somme des branches. À la reprise (FR-049), seules les branches non terminées sont exécutées de nouveau.
+  * Décision : DD-049.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-446, AC-447.
+  * Objectifs produit : GOAL-001, GOAL-003.
+  * BRD couverts : BRD_FR-020.
+* `FR-298` : Lorsqu'une exécution atteint une étape qui appelle un autre processus, l'usine doit exécuter les étapes de ce processus dans la même exécution, puis poursuivre le processus appelant selon l'issue renvoyée.
+  * Acteur : Usine (système).
+  * Déclencheur : Atteinte d'une étape d'appel (FR-297).
+  * Résultat attendu : Les étapes du processus appelé sont inscrites au journal de l'exécution et affichées sous l'étape appelante (FR-048), avec la version figée au démarrage de l'exécution (FR-024), le même environnement isolé et les mêmes budgets. L'échec du processus appelé est l'échec de l'étape appelante, traité selon FR-086. La reprise (FR-049) repart de la première étape non terminée du processus appelé.
+  * Décision : DD-049.
+  * Priorité : MUST (MVP).
+  * Critères d'acceptation : AC-450, AC-451.
+  * Objectifs produit : GOAL-003.
+  * BRD couverts : BRD_FR-143.
 
 ### EP-008 : Fournisseurs et environnements d'exécution d'agents
 
@@ -4052,6 +4089,19 @@ Rédigés au format Gherkin (Étant donné / Quand / Alors), comme dans le BRD ;
 * `AC-426` : Étant donné une définition de l'usine dont une étape déclare un déploiement vers l'environnement de production de l'équipe, Quand le concepteur d'usine intègre ce changement dans le dépôt d'usine, Alors Skwad refuse d'activer la nouvelle version en nommant l'étape et l'action.
   * Couvre : FR-281.
   * Statut : Not Started.
+* `AC-444` : Étant donné un fichier de processus déclarant un départ en parallèle, trois branches à profil en lecture seule et une étape de jonction, Quand le concepteur d'usine valide la définition, Alors elle est valide et le graphe affiché montre les trois branches entre le départ et la jonction.
+  * Couvre : FR-295.
+  * Statut : Not Started.
+* `AC-445` : Étant donné un fichier de processus dont une branche parallèle a un profil d'outils en lecture-écriture, Quand le concepteur d'usine valide la définition, Alors elle est invalide et le message nomme la branche.
+  * Couvre : FR-295.
+  * Statut : Not Started.
+* `AC-448` : Étant donné un processus dont une étape appelle un processus de revue en liant toutes ses entrées requises, Quand le concepteur d'usine valide la définition, Alors elle est valide et la version du processus appelant change lorsque le processus de revue est modifié.
+  * Couvre : FR-297.
+  * Reprend : BRD_AC-204.
+  * Statut : Not Started.
+* `AC-449` : Étant donné un processus appelé qui appelle lui-même un autre processus, Quand le concepteur d'usine valide la définition, Alors elle est invalide et le message nomme l'étape d'appel en cause.
+  * Couvre : FR-297.
+  * Statut : Not Started.
 
 ### Critères : EP-003 Processus de référence
 
@@ -4281,6 +4331,21 @@ Rédigés au format Gherkin (Étant donné / Quand / Alors), comme dans le BRD ;
   * Statut : Not Started.
 * `AC-072` : Étant donné un plafond d'instance de 4 et deux projets dont le plafond est de 3, Quand chacun des projets démarre 3 productions, Alors 4 exécutions se déroulent simultanément sur l'instance et 2 restent « en attente ».
   * Couvre : FR-054.
+  * Statut : Not Started.
+* `AC-446` : Étant donné une exécution qui atteint un départ en parallèle de trois branches, Quand les branches s'exécutent, Alors la troisième démarre avant la fin de la première et l'étape de jonction ne démarre qu'après la fin des trois.
+  * Couvre : FR-296.
+  * Reprend : BRD_AC-201.
+  * Statut : Not Started.
+* `AC-447` : Étant donné trois branches parallèles dont une échoue, Quand l'étape de jonction démarre, Alors elle reçoit l'échec avec les deux autres résultats et son résultat agrégé n'est pas un succès.
+  * Couvre : FR-296.
+  * Reprend : BRD_AC-202.
+  * Statut : Not Started.
+* `AC-450` : Étant donné une exécution dont une étape appelle un processus de revue de deux étapes, Quand l'exécution atteint cette étape, Alors les deux étapes de la revue figurent au journal et sur la page de l'exécution sous l'étape appelante, et le processus appelant suit la transition correspondant à l'issue renvoyée.
+  * Couvre : FR-298.
+  * Reprend : BRD_AC-203.
+  * Statut : Not Started.
+* `AC-451` : Étant donné une exécution en échec pendant la seconde étape d'un processus appelé, Quand un concepteur d'usine demande sa reprise, Alors l'exécution repart de cette seconde étape sans réexécuter la première.
+  * Couvre : FR-298.
   * Statut : Not Started.
 
 ### Critères : EP-008 Fournisseurs et environnements d'exécution d'agents
@@ -5307,7 +5372,7 @@ Sans objet : aucun handoff de faisabilité n'a été fourni.
 
 ### Couverture FR → AC
 
-Formule : `(FR avec au moins un AC / FR) × 100`. Seuil : 80,0 %. État après EP-001 à EP-021 et la revue de Validate : 294 FR sur 294 couvertes, soit 100,0 %.
+Formule : `(FR avec au moins un AC / FR) × 100`. Seuil : 80,0 %. État après EP-001 à EP-021 et la revue de Validate : 298 FR sur 298 couvertes, soit 100,0 %.
 
 | FR     | Titre court                            | AC                                 | Nombre |
 |--------|----------------------------------------|------------------------------------|--------|
@@ -5605,10 +5670,14 @@ Formule : `(FR avec au moins un AC / FR) × 100`. Seuil : 80,0 %. État après E
 | FR-292 | Coût d'une livraison | AC-441 | 1 |
 | FR-293 | Espacement croissant des tentatives | AC-442 | 1 |
 | FR-294 | Budgets des étapes avant exécution | AC-443 | 1 |
+| FR-295 | Déclaration d'étapes parallèles | AC-444, AC-445 | 2 |
+| FR-296 | Exécution des étapes parallèles | AC-446, AC-447 | 2 |
+| FR-297 | Déclaration d'un appel de processus | AC-448, AC-449 | 2 |
+| FR-298 | Exécution d'un processus appelé | AC-450, AC-451 | 2 |
 
 ### Alignement FR → GOAL
 
-Formule : `(FR avec au moins un GOAL / FR) × 100`. Cible : 100,0 %. État après EP-001 à EP-021 et la revue de Validate : 294 FR sur 294 alignées, soit 100,0 %.
+Formule : `(FR avec au moins un GOAL / FR) × 100`. Cible : 100,0 %. État après EP-001 à EP-021 et la revue de Validate : 298 FR sur 298 alignées, soit 100,0 %.
 
 | FR                                                   | GOAL               |
 |------------------------------------------------------|--------------------|
@@ -5672,10 +5741,13 @@ Formule : `(FR avec au moins un GOAL / FR) × 100`. Cible : 100,0 %. État aprè
 | FR-290, FR-291 | GOAL-003, GOAL-006 |
 | FR-293 | GOAL-005 |
 | FR-294 | GOAL-004 |
+| FR-295, FR-296 | GOAL-001, GOAL-003 |
+| FR-297 | GOAL-003, GOAL-006 |
+| FR-298 | GOAL-003 |
 
 ### Couverture BRD_FR → FR
 
-Chacune des 85 exigences BRD MUST doit être couverte par au moins une exigence produit `FR-###` ; cible : 100 %. État après EP-001 à EP-021 : 85 sur 85, soit 100,0 %.
+Chacune des 87 exigences BRD MUST doit être couverte par au moins une exigence produit `FR-###` ; cible : 100 %. État après EP-001 à EP-021 : 87 sur 87, soit 100,0 %.
 
 | BRD_FR     | FR                                         | BRD_AC repris          |
 |------------|--------------------------------------------|------------------------|
@@ -5692,6 +5764,8 @@ Chacune des 85 exigences BRD MUST doit être couverte par au moins une exigence 
 | BRD_FR-005 | FR-038, FR-039, FR-040                     | BRD_AC-006             |
 | BRD_FR-006 | FR-041, FR-042, FR-045                     | BRD_AC-007             |
 | BRD_FR-007 | FR-043, FR-044, FR-045                     | BRD_AC-008             |
+| BRD_FR-020 | FR-295, FR-296 | BRD_AC-201, BRD_AC-202 |
+| BRD_FR-143 | FR-297, FR-298 | BRD_AC-203, BRD_AC-204 |
 | BRD_FR-021 | FR-046, FR-047, FR-048                     | BRD_AC-022, BRD_AC-122 |
 | BRD_FR-022 | FR-049, FR-050, FR-051, FR-283, FR-284 | BRD_AC-023 |
 | BRD_FR-024 | FR-050, FR-052                             | BRD_AC-025             |
@@ -5771,9 +5845,9 @@ Chacune des 85 exigences BRD MUST doit être couverte par au moins une exigence 
 
 | Release          | Échéance   | Périmètre                                                                                                               | Statut dans ce PRD  |
 |------------------|------------|-------------------------------------------------------------------------------------------------------------------------|---------------------|
-| MVP              | 2027-01-26 | 85 FR MUST et 35 NFR MUST du BRD, répartis sur EP-001 à EP-021                                                          | Détaillé            |
-| 1.0              | 2027-04-26 | 52 FR SHOULD et 18 NFR SHOULD du BRD                                                                                    | Esquissé (DD-002)   |
-| Après la 1.0     | –          | 5 FR COULD (BRD_FR-010, BRD_FR-020, BRD_FR-041, BRD_FR-055, BRD_FR-126) et éléments WON'T (dont Python et le multi-dépôt) ; les langages supplémentaires sont les premiers candidats (DD-008) | Hors périmètre      |
+| MVP              | 2027-01-26 | 87 FR MUST et 35 NFR MUST du BRD, répartis sur EP-001 à EP-021                                                          | Détaillé            |
+| 1.0              | 2027-04-26 | 49 FR SHOULD et 18 NFR SHOULD du BRD                                                                                    | Esquissé (DD-002)   |
+| Après la 1.0     | –          | 4 FR COULD (BRD_FR-010, BRD_FR-041, BRD_FR-055, BRD_FR-126) et éléments WON'T (dont Python et le multi-dépôt) ; les langages supplémentaires sont les premiers candidats (DD-008) | Hors périmètre      |
 
 Esquisse de la 1.0 par thème :
 
@@ -5783,7 +5857,7 @@ Esquisse de la 1.0 par thème :
 * Mesure de l'effet des améliorations (BRD_FR-063).
 * Processus enchaînés à livrables documentaires et création d'éléments de suivi (BRD_FR-114 à BRD_FR-120, BRD_FR-137, BRD_FR-142).
 * Dépendances exécutoires, contrôles négatifs, contraintes du projet, plan des effets et contrôle de dérive.
-* Configuration de l'usine (DD-027) : outils externes déclarés par étape, appel d'un processus par un autre, étapes parallèles (BRD_FR-020), niveau « instance » de bibliothèques de processus partagées, pause, consignes et retour à une étape antérieure (BRD_FR-023, BRD_FR-025, BRD_FR-026).
+* Configuration de l'usine (DD-027) : outils externes déclarés par étape, branches parallèles en écriture et appels de processus sur plusieurs niveaux (DD-049), niveau « instance » de bibliothèques de processus partagées, pause, consignes et retour à une étape antérieure (BRD_FR-023, BRD_FR-025, BRD_FR-026).
 * Exécution (DD-027) : déploiement Kubernetes (NFR-025), bacs à sable distants, autres environnements d'agents branchés par un protocole standard.
 * Accessibilité WCAG 2.2 AA de l'interface web (BRD_NFR-018).
 * Observabilité : export des traces, métriques et journaux vers un collecteur de l'adoptant (BRD_NFR-017).
@@ -5809,13 +5883,13 @@ Les lots réalisent d'abord les exigences non rétrogradables, puis les entrées
 | 11 | Propositions d'amélioration de l'usine | BRD_FR-061 | EP-021 | FR-222 à FR-238 ; volet usine de FR-026 | Fort (GOAL-006) | Amélioration rédigée par le concepteur d'usine et approuvée (BRD_FR-062) ; GOAL-006 compte alors les améliorations rédigées par le concepteur d'usine, approuvées (FR-020, FR-166) et signalées comme telles dans leur demande de fusion | Élevé |
 | 12 | Intégration de l'évolution de la branche cible | BRD_FR-109, 136 | EP-014 | FR-111, FR-112 | Fort (GOAL-001), moyen (GOAL-003) | Acceptation invalidée (FR-113), échec « base périmée » et relance (FR-012) | Élevé |
 
-La liste couvre 19 BRD_FR (22,4 % des MUST). Les allègements propres au PRD (FR-191, FR-027, FR-084, comptes d'IA multiples de DD-010) peuvent être reportés à la 1.0 par une DD du PRD, sans rétrograder de BRD_FR.
+La liste couvre 19 BRD_FR (21,8 % des MUST). Les allègements propres au PRD (FR-191, FR-027, FR-084, comptes d'IA multiples de DD-010) peuvent être reportés à la 1.0 par une DD du PRD, sans rétrograder de BRD_FR.
 
 Arbitrages du sponsor enregistrés dans DD-030.
 
 Le MVP est livré en six lots, du 2026-11-02 au gel du 2027-01-12.
 
-**Principe d'ordonnancement.** Les lots 1 à 4 réalisent les 66 BRD_FR non rétrogradables dans l'ordre du graphe des épics :
+**Principe d'ordonnancement.** Les lots 1 à 4 réalisent les 68 BRD_FR non rétrogradables dans l'ordre du graphe des épics :
 
 * EP-000 à EP-003 viennent en premier (socle, administration, définition de l'usine) ;
 * suivent EP-004 à EP-008 ;
@@ -5834,9 +5908,9 @@ Les lots 4 à 6 prennent ensuite les entrées de la liste de repli (BRD_OQ-024) 
 
 **Cibles cumulées et revues.** Les cibles cumulées de BRD_FR MUST terminées encadrent les revues de BRD_DD-047 :
 
-* 39 BRD_FR (45,9 %) le 2026-12-01 ;
-* 52 BRD_FR (61,2 %) le 2026-12-15 ;
-* 73 BRD_FR (85,9 %) le 2027-01-05.
+* 41 BRD_FR (47,1 %) le 2026-12-01 ;
+* 54 BRD_FR (62,1 %) le 2026-12-15 ;
+* 75 BRD_FR (86,2 %) le 2027-01-05.
 
 **Après le gel.** Aucune FR n'est ajoutée entre le gel du 2027-01-12 et le MVP du 2027-01-26 ; la période sert aux campagnes finales, à la correction des anomalies et à l'intégration des équipes pilotes (DD-030).
 
@@ -5856,13 +5930,14 @@ Les lots 4 à 6 prennent ensuite les entrées de la liste de repli (BRD_OQ-024) 
   * **Démonstration :** sur l'application de référence, une issue GitHub étiquetée est fusionnée après une acceptation `/skwad` sur la démonstration.
   * **AC :** AC-001, AC-004, AC-018, AC-026, AC-073, AC-077, AC-212, AC-217, AC-227, AC-240, AC-248, AC-359, AC-406, AC-410, AC-426.
   * **NFR :** NFR-017, NFR-018, NFR-032, NFR-036 et NFR-056 vérifiées.
-  * **Cumul :** 16 BRD_FR (18,8 %).
+  * **Cumul :** 16 BRD_FR (18,4 %).
 
 **L2 : orchestration, fournisseurs et coûts** (2026-11-16 → 2026-11-27 ; dépend de : L1)
 
 * Contenu :
   * EP-006 : FR-038 à FR-045
   * EP-007 : FR-046 à FR-054
+  * Étapes parallèles et appel d'un processus (DD-049) : FR-295 à FR-298
   * EP-008 : FR-172 à FR-190 (FR-191 reportable)
   * EP-009 à EP-011 sans FR-203 ni FR-204 : FR-192 à FR-202, FR-205 à FR-216
   * EP-012, gates et intégrité des juges : FR-063, FR-064, FR-071, FR-079, FR-080
@@ -5872,8 +5947,8 @@ Les lots 4 à 6 prennent ensuite les entrées de la liste de repli (BRD_OQ-024) 
   * **Test de charge RSK-001 :** NFR-004 et NFR-005 tenues sans dégrader NFR-001 ni NFR-042, flux d'événements compris (NFR-057) ; NFR-039 sur fournisseur simulé.
   * **Suite de conformité NFR-037 :** passe sur les deux environnements, avec vérification de BRD A-007 (RSK-015) et du modèle local (RSK-014).
   * **NFR :** NFR-041, NFR-050, NFR-014.
-  * **AC :** AC-049, AC-053, AC-054, AC-056, AC-058, AC-067, AC-070, AC-084, AC-086, AC-257, AC-262, AC-266, AC-274, AC-285, AC-294, AC-309, AC-311, AC-316, AC-376, AC-380, AC-429 à AC-435, AC-443.
-  * **Cumul :** 39 BRD_FR (45,9 %), revue d'alerte du 2026-12-01.
+  * **AC :** AC-049, AC-053, AC-054, AC-056, AC-058, AC-067, AC-070, AC-084, AC-086, AC-257, AC-262, AC-266, AC-274, AC-285, AC-294, AC-309, AC-311, AC-316, AC-376, AC-380, AC-429 à AC-435, AC-443, AC-444, AC-446, AC-448, AC-450.
+  * **Cumul :** 41 BRD_FR (47,1 %), revue d'alerte du 2026-12-01.
 
 **L3 : validation automatisée et démonstration** (2026-11-30 → 2026-12-11 ; dépend de : L2)
 
@@ -5886,7 +5961,7 @@ Les lots 4 à 6 prennent ensuite les entrées de la liste de repli (BRD_OQ-024) 
   * **Test de charge RSK-001 :** rejoué avec les démonstrations ; NFR-003 (p90 ≤ 15 min) tenue.
   * **NFR :** NFR-007, NFR-008, NFR-021, NFR-022, NFR-026, NFR-027 ; première campagne NFR-055.
   * **AC :** AC-091, AC-097, AC-102, AC-103, AC-104, AC-124, AC-127, AC-129, AC-132, AC-134, AC-142, AC-147, AC-148, AC-150, AC-399, AC-401, AC-427, AC-428.
-  * **Cumul :** 52 BRD_FR (61,2 %), revue du 2026-12-15.
+  * **Cumul :** 54 BRD_FR (62,1 %), revue du 2026-12-15.
 
 **L4 : décision humaine, fusion et mesure, puis rang 12** (2026-12-14 → 2026-12-23 ; dépend de : L3)
 
@@ -5903,7 +5978,7 @@ Les lots 4 à 6 prennent ensuite les entrées de la liste de repli (BRD_OQ-024) 
   * **NFR :** NFR-028, NFR-029, NFR-031, NFR-046, NFR-048, NFR-049 ; suite de bout en bout NFR-063 sur GitHub et Slack, en français et en anglais.
   * **AC :** AC-161, AC-162, AC-164, AC-166, AC-167, AC-169, AC-177, AC-178, AC-181, AC-188, AC-195, AC-198, AC-209, AC-322, AC-357, AC-365, AC-369, AC-374, AC-387, AC-394, AC-397, AC-413, AC-417, AC-436 à AC-442.
   * **Pilotes :** export des indicateurs disponible pour les équipes pilotes avant l'échéance du 2027-01-25.
-  * **Cumul :** 68 BRD_FR (80,0 %) ; toutes les BRD_FR non rétrogradables sont terminées, BRD_FR-062 par FR-019, FR-020, FR-024, FR-166 et FR-239 (DD-030).
+  * **Cumul :** 70 BRD_FR (80,5 %) ; toutes les BRD_FR non rétrogradables sont terminées, BRD_FR-062 par FR-019, FR-020, FR-024, FR-166 et FR-239 (DD-030).
 
 **L5 : rangs 11 à 7** (2026-12-28 → 2027-01-05 ; dépend de : L4 (EP-017, EP-021))
 
@@ -5916,7 +5991,7 @@ Les lots 4 à 6 prennent ensuite les entrées de la liste de repli (BRD_OQ-024) 
 * Critère de fin :
   * **NFR :** NFR-045, NFR-047, NFR-030.
   * **AC :** AC-043, AC-202, AC-205, AC-303, AC-330, AC-335, AC-345, AC-349, AC-353, AC-356.
-  * **Cumul :** 73 BRD_FR (85,9 %), revue de confirmation du 2027-01-05.
+  * **Cumul :** 75 BRD_FR (86,2 %), revue de confirmation du 2027-01-05.
 
 **L6 : rangs 6 à 1 (zone de coupe)** (2027-01-06 → 2027-01-12 (gel) ; dépend de : L4 (EP-013 à EP-015, EP-001))
 
@@ -5929,7 +6004,7 @@ Les lots 4 à 6 prennent ensuite les entrées de la liste de repli (BRD_OQ-024) 
   * Rang 1 : FR-098, et FR-095, FR-096 sur l'infrastructure de l'équipe
 * Critère de fin :
   * **AC :** AC-006, AC-106, AC-136, AC-141, AC-158, AC-171, AC-172, AC-175, AC-176, AC-255, AC-305.
-  * **Cumul :** 85 BRD_FR (100 %) au gel. Une entrée non terminée au gel est rétrogradée en entier par une DD du sponsor (BRD_DD-015).
+  * **Cumul :** 87 BRD_FR (100 %) au gel. Une entrée non terminée au gel est rétrogradée en entier par une DD du sponsor (BRD_DD-015).
 
 ---
 
@@ -6015,7 +6090,7 @@ Recherche `build-01` (solutions de référence, 2026-10-02) : `.copilot-tracking
 
 ### Registre des risques (Risk Register)
 
-Risques hérités à probabilité élevée : R-005 (calendrier, 85 MUST) et R-021 (nouvelles validations répétées sur les dépôts actifs) du BRD.
+Risques hérités à probabilité élevée : R-005 (calendrier, 87 MUST) et R-021 (nouvelles validations répétées sur les dépôts actifs) du BRD.
 
 | ID      | Risque                                                                                                                                                    | Probabilité | Impact | Mitigation                                                                                                                                                              |
 |---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -6156,8 +6231,8 @@ Date d'approbation : 2026-10-19, sur la base du rapport qualité de Finalize (`f
 * Rapport qualité de Validate : `.copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.validate-v0.16.0.yml` (`validate_exit` : APPROVED_WITH_COMMENTS ; 26 constats CAUTION résolus en v0.17.0, DD-031, dispositions dans le fichier d'état).
 * Rapport qualité de Finalize : `.copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.finalize-v0.18.0.yml` (`finalize_exit` : APPROVED_WITH_COMMENTS, condition levée par l'approbation du 2026-10-19 ; contrôle de dérive 26/26 ; 0 RISK, 8 CAUTION corrigés en v0.19.0, DD-032).
 * Empreinte SHA-256 : celle de l'artefact approuvé en version 1.0.0 est consignée dans le fichier d'état de la session PRD (`.copilot-tracking/prd-sessions/skwad-prd.state.json`, clé `approval.prdSha256`), le PRD ne pouvant contenir sa propre empreinte.
-* Identifiants : 294 FR, 443 AC, 66 NFR, 2 CON, 6 GOAL, 32 DD, 31 RSK, 22 épics.
-* Traçabilité : FR → AC 100 % (seuil 80 %) ; FR → GOAL 100 % (cible 100 %) ; 85 BRD_FR MUST sur 85 couvertes ; 35 BRD_NFR MUST sur 35 couvertes ; BRD_AC des exigences MUST reprises ; évaluation SMART des objectifs : pass.
+* Identifiants : 298 FR, 451 AC, 66 NFR, 2 CON, 6 GOAL, 49 DD, 31 RSK, 22 épics.
+* Traçabilité : FR → AC 100 % (seuil 80 %) ; FR → GOAL 100 % (cible 100 %) ; 87 BRD_FR MUST sur 87 couvertes ; 35 BRD_NFR MUST sur 35 couvertes ; BRD_AC des exigences MUST reprises ; évaluation SMART des objectifs : pass.
 * Dérogations : W-001 active ; aucune dérogation de couverture.
 * Éléments transférés à l'aval : qualification juridique avant la 1.0 (BRD_OQ-005, BRD_OQ-019) ; cible définitive de BG-005 au 2027-02-26 (BRD_OQ-006) ; hypothèses du BRD à tester pendant le MVP (BRD_RES-005, section Hypothèses clés) ; revues de la liste de repli les 2026-12-01, 2026-12-15 et 2027-01-05 (BRD_DD-047, DD-029).
 * Consommateurs aval : planification du backlog à partir des épics et des lots L1 à L6 (section Cadrage MVP et release) ; décisions d'architecture (CON-001, CON-002, NFR-023, NFR-025) ; registre des arbitrages [skwad-prd-decisions.md](./skwad-prd-decisions.md).

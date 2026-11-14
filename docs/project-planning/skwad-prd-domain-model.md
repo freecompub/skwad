@@ -1,16 +1,16 @@
 ---
 title: "Skwad – Modèle de domaine du PRD : contextes bornés, commandes et requêtes"
 status: "draft"
-version: "0.3.0"
+version: "0.4.0"
 owners: ["Sébastien DEGODEZ"]
 created_date: "2026-11-14"
 last_updated: "2026-11-14"
 source_prd_id: "PRD-2026-Q3-001"
-source_prd_version: "1.1.0-draft.8"
+source_prd_version: "1.1.0-draft.9"
 diagram_format: "mermaid"
 ---
 
-> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.3.0 | Dernière mise à jour : 2026-11-14
+> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.4.0 | Dernière mise à jour : 2026-11-14
 
 ## Objet
 
@@ -96,7 +96,7 @@ flowchart TB
 |----------|------|----------|----------------|
 | Intentions | Cœur | `Intent` ; `Specification` | Porteur, clarification, tour de clarification, critère d'acceptation, critère écarté, scénario de validation |
 | Usine | Cœur | `FactoryDefinition` ; `ProcessVersion` | Dépôt d'usine, graphe de processus, étape typée, instruction, skill, profil de qualité, affectation des modèles |
-| Exécution | Cœur | `Run` | Étape, exécution d'étape, visite, tentative, journal, résultat d'étape, point de reprise, porte de fin, boucle bornée, suspension, reprise, environnement isolé, secret |
+| Exécution | Cœur | `Run` | Étape, exécution d'étape, visite, tentative, journal, résultat d'étape, point de reprise, porte de fin, branche parallèle, jonction, processus appelé, boucle bornée, suspension, reprise, environnement isolé, secret |
 | Validation automatisée | Cœur | `Review` ; `EvidenceFile` | Quality gate, contrôle déterministe, relecteur, constat, vérification d'un constat, verdict, échec hérité |
 | Décisions humaines | Cœur | `ValidationRequest` | Décision, acceptation, rejet, motif, délégué désigné, relance, file des décisions |
 | Livraison | Support | `Delivery` | Branche dédiée, révision livrée, demande de fusion, démonstration, mode de fusion |
@@ -262,7 +262,7 @@ Les événements sont au passé et immuables. Ceux du contexte Exécution formen
 
 | ID | Question | Pourquoi c'est important |
 |----|----------|--------------------------|
-| DM-01 | Les relecteurs d'une revue tournent-ils en parallèle dès le MVP ? Le PRD place les étapes parallèles à la 1.0 (DD-027), alors que la revue par lectures indépendantes en a besoin (DD-038). | Conditionne `StartReview` et la durée d'une exécution. |
+| DM-01 | Les relecteurs d'une revue tournent-ils en parallèle dès le MVP ? | Tranché : oui, en branches parallèles en lecture seule (DD-049 du PRD, FR-295 et FR-296). |
 | DM-02 | Observabilité et Mesure forment-elles un seul contexte ou deux ? Elles sont regroupées ici, car aucune ne possède d'agrégat. | Conditionne le découpage des modules de lecture. |
 | DM-03 | Les environnements d'exécution d'agents imposés au lancement (BRD_CON-006) restent-ils les deux seuls adaptateurs du moteur au MVP ? | Conditionne le contrat d'adaptateur de DD-034. |
 | DM-04 | Le journal d'audit doit-il être chaîné par empreinte, ou l'ajout seul suffit-il ? | Conditionne le stockage du contexte Identité et audit. |
