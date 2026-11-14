@@ -138,8 +138,8 @@ Une commande est refusée si son auteur n'est pas habilité (contexte Identité 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
 | `StartRun` | Moteur, sur une spécification figée | `Run` | Exécution créée « en attente » avec sa version de processus figée ; admission demandée | EP-007 |
-| `RequestRunAdmission` | Moteur, sur `RunStarted` ou une reprise | `RunAdmission` | Place accordée dans les plafonds du projet et de l'instance, ou exécution mise en file dans l'ordre d'enregistrement de l'intention, avec le motif « file de concurrence » ou « démarrages bloqués » | EP-007 |
-| `ReleaseRunSlot` | Moteur, sur fin, arrêt, échec ou suspension d'une exécution | `RunAdmission` | Place libérée, première exécution admissible de la file admise ; une pause conserve sa place | EP-007 |
+| `RequestRunAdmission` | Moteur, sur `RunStarted` ou une reprise (après suspension ou pause) | `RunAdmission` | Place accordée dans les plafonds du projet et de l'instance, ou exécution mise en file dans l'ordre d'enregistrement de l'intention, avec le motif « file de concurrence » ou « démarrages bloqués » | EP-007 |
+| `ReleaseRunSlot` | Moteur, sur fin, arrêt, échec, suspension ou pause d'une exécution | `RunAdmission` | Place libérée, première exécution admissible de la file admise | EP-007 |
 | `SetInstanceConcurrencyCap` | Opérateur plateforme | `RunAdmission` | Plafond de concurrence de l'instance modifié (FR-054) | EP-007 |
 | `ProvisionEnvironment` | Moteur | `Run` | Environnement isolé créé, secrets injectés par leur nom | EP-005 |
 | `ExecuteStep` | Moteur | `Run` | Étape lancée : tour d'agent, commande déterministe ou attente d'une décision | EP-007 |
@@ -149,8 +149,8 @@ Une commande est refusée si son auteur n'est pas habilité (contexte Identité 
 | `SuspendRun` | Moteur | `Run` | Exécution suspendue (budget, secret manquant), environnement libéré | EP-007, EP-005 |
 | `ResumeRun` | Concepteur d'usine, opérateur plateforme | `Run` | Espace de travail remis au dernier point de reprise, étapes terminées non réexécutées, nouvelle exécution de l'étape interrompue (DD-036) | EP-007 |
 | `StopRun` | Porteur, concepteur d'usine, opérateur plateforme | `Run` | Exécution arrêtée, statut terminal | EP-007 |
-| `PauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Exécution « en pause » après la requête ou la commande en cours ; environnement et place de concurrence conservés (1.0) | EP-007 |
-| `UnpauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Exécution reprise à l'état exact de la pause, sans revenir au dernier point de reprise (1.0) | EP-007 |
+| `PauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Exécution « en pause » à la fin de l'étape en cours ; environnement libéré et place rendue (1.0) | EP-007 |
+| `UnpauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Admission redemandée ; dès qu'une place est accordée, environnement recréé et reprise à la première étape non terminée (1.0) | EP-007 |
 | `SendSteeringInstruction` | Concepteur d'usine | `Run` | Consigne remise à l'agent producteur, au prochain tour ou en interrompant l'étape ; refusée pour la dérivation des scénarios, un relecteur ou une commande déterministe (1.0) | EP-007 |
 | `StopRuns` | Opérateur plateforme | Aucun : processus `ScopeStopProcess` | Bloque les démarrages si demandé, lit dans `RunAdmission` les exécutions admises de la portée, puis émet un `StopRun` idempotent par exécution (1.0) | EP-007 |
 | `BlockRunStarts` | Opérateur plateforme | `RunAdmission` | Plus aucune admission dans la portée (instance ou projet ; hôte d'exécution avec Kubernetes) ; les demandes sont mises en file avec le motif « démarrages bloqués » (1.0) | EP-007 |
