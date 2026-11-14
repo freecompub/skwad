@@ -1,16 +1,16 @@
 ---
 title: "Skwad – Modèle de domaine du PRD : contextes bornés, commandes et requêtes"
 status: "draft"
-version: "0.2.0"
+version: "0.3.0"
 owners: ["Sébastien DEGODEZ"]
 created_date: "2026-11-14"
 last_updated: "2026-11-14"
 source_prd_id: "PRD-2026-Q3-001"
-source_prd_version: "1.1.0-draft.7"
+source_prd_version: "1.1.0-draft.8"
 diagram_format: "mermaid"
 ---
 
-> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.2.0 | Dernière mise à jour : 2026-11-14
+> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.3.0 | Dernière mise à jour : 2026-11-14
 
 ## Objet
 
@@ -96,7 +96,7 @@ flowchart TB
 |----------|------|----------|----------------|
 | Intentions | Cœur | `Intent` ; `Specification` | Porteur, clarification, tour de clarification, critère d'acceptation, critère écarté, scénario de validation |
 | Usine | Cœur | `FactoryDefinition` ; `ProcessVersion` | Dépôt d'usine, graphe de processus, étape typée, instruction, skill, profil de qualité, affectation des modèles |
-| Exécution | Cœur | `Run` | Étape, visite, journal, résultat d'étape, boucle bornée, suspension, reprise, environnement isolé, secret |
+| Exécution | Cœur | `Run` | Étape, exécution d'étape, visite, tentative, journal, résultat d'étape, point de reprise, porte de fin, boucle bornée, suspension, reprise, environnement isolé, secret |
 | Validation automatisée | Cœur | `Review` ; `EvidenceFile` | Quality gate, contrôle déterministe, relecteur, constat, vérification d'un constat, verdict, échec hérité |
 | Décisions humaines | Cœur | `ValidationRequest` | Décision, acceptation, rejet, motif, délégué désigné, relance, file des décisions |
 | Livraison | Support | `Delivery` | Branche dédiée, révision livrée, demande de fusion, démonstration, mode de fusion |
@@ -140,10 +140,11 @@ Une commande est refusée si son auteur n'est pas habilité (contexte Identité 
 | `StartRun` | Moteur, sur une spécification figée | `Run` | Exécution créée avec sa version de processus figée, ou placée en file | EP-007 |
 | `ProvisionEnvironment` | Moteur | `Run` | Environnement isolé créé, secrets injectés par leur nom | EP-005 |
 | `ExecuteStep` | Moteur | `Run` | Étape lancée : tour d'agent, commande déterministe ou attente d'une décision | EP-007 |
-| `RecordStepResult` | Moteur | `Run` | Résultat conforme au schéma ajouté au journal ; réponse hors schéma refusée (DD-038) | EP-007 |
+| `RecordStepResult` | Moteur | `Run` | Résultat conforme au schéma ajouté au journal ; réponse hors schéma corrigée dans la limite fixée, puis étape en échec (DD-038) | EP-007 |
+| `RecordCheckpoint` | Moteur | `Run` | Point de reprise ajouté au journal à la fin d'une étape, avec la révision de la branche dédiée (DD-036) | EP-007 |
 | `FollowTransition` | Moteur | `Run` | Étape suivante choisie d'après le résultat ; borne de boucle vérifiée | EP-007 |
 | `SuspendRun` | Moteur | `Run` | Exécution suspendue (budget, secret manquant), environnement libéré | EP-007, EP-005 |
-| `ResumeRun` | Concepteur d'usine, opérateur plateforme | `Run` | Reprise depuis le journal, étapes terminées non réexécutées (DD-036) | EP-007 |
+| `ResumeRun` | Concepteur d'usine, opérateur plateforme | `Run` | Espace de travail remis au dernier point de reprise, étapes terminées non réexécutées, nouvelle exécution de l'étape interrompue (DD-036) | EP-007 |
 | `StopRun` | Porteur, concepteur d'usine, opérateur plateforme | `Run` | Exécution arrêtée, statut terminal | EP-007 |
 | `FailRun` | Moteur | `Run` | Échec véridique enregistré et publié | EP-007 |
 | `StoreSecret` | Concepteur d'usine | `Project`, `Team` | Valeur enregistrée, jamais réaffichée | EP-005 |
@@ -249,7 +250,7 @@ Les événements sont au passé et immuables. Ceux du contexte Exécution formen
 |----------|------------|---------------|
 | Intentions | `IntentSubmitted`, `IntentRefused`, `ClarificationRequested`, `ClarificationAnswered`, `SpecificationFrozen`, `IntentStopped` | Exécution, Canaux, Observabilité et mesure |
 | Usine | `VersionActivated`, `ActivationRefused` | Exécution, Apprentissage |
-| Exécution | `RunStarted`, `StepStarted`, `StepResultRecorded`, `TransitionFollowed`, `RunSuspended`, `RunResumed`, `RunStopped`, `RunFailed`, `RunCompleted` | Validation automatisée, Livraison, Modèles et coûts, Observabilité et mesure |
+| Exécution | `RunStarted`, `StepStarted`, `StepResultRecorded`, `CheckpointRecorded`, `TransitionFollowed`, `RunSuspended`, `RunResumed`, `RunStopped`, `RunFailed`, `RunCompleted` | Validation automatisée, Livraison, Modèles et coûts, Observabilité et mesure |
 | Validation automatisée | `QualityGatesRun`, `FindingRecorded`, `FindingChecked`, `VerdictComputed`, `EvidenceFileProduced` | Exécution, Livraison |
 | Livraison | `PullRequestOpened`, `DemoDeployed`, `DeliveryReadyForValidation`, `DeliveryUpdated`, `RevisionMerged`, `DemoDestroyed` | Décisions humaines, Canaux, Observabilité et mesure |
 | Décisions humaines | `ValidationRequestOpened`, `DeliveryAccepted`, `DeliveryRejected`, `DecisionReminded` | Livraison, Exécution, Apprentissage, Observabilité et mesure |
