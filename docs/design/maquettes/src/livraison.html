@@ -1,0 +1,135 @@
+      <header class="head">
+        <div class="head-main">
+          <div class="title-row"><h1>Afficher l'échéancier dans l'espace adhérent</h1><span class="st st--human">Attend votre décision</span></div>
+          <p class="head-sub">INT-139 · portail-adherent · soumise par Claire Moreau dans <a href="#">#paiements-produit {{p-ext}}</a> · délégué désigné : Lucas Ferrand</p>
+        </div>
+      </header>
+
+      <section class="fil" aria-labelledby="fil-title">
+        <div class="fil-head">
+          <h2 id="fil-title">Fil de l'intention</h2>
+          <p class="fil-total">Écoulé <b class="num">2 j 6 h</b>, dont attente humaine <b class="num" style="color:var(--human-text)">2 j 4 h · 96 %</b></p>
+          <p class="fil-legend"><span><i style="background:var(--agent)"></i>Agents</span><span><i style="background:var(--control)"></i>Contrôles</span><span><i style="background:var(--human)"></i>Attente humaine</span></p>
+        </div>
+        <div class="fil-band"><div class="fil-track" role="img" aria-label="Agents et contrôles 2 h 15, attente de votre décision 2 j 4 h, soit 96 % du délai"><i class="h" style="--w:9"></i><i class="a" style="--w:4"></i><i class="a" style="--w:82"></i><i class="c" style="--w:31"></i><i class="a" style="--w:9"></i><i class="h n" style="--w:3120"></i></div><span class="fil-tail" aria-hidden="true">à venir</span></div>
+        <ol class="fil-steps"><li class="k-h">{{p-human}}<b>Clarification</b><span>9 min · 1 tour</span></li><li class="k-a">{{p-agent}}<b>Spécification</b><span>4 min</span></li><li class="k-a">{{p-agent}}<b>Production</b><span>1 h 22</span></li><li class="k-c">{{p-check}}<b>Vérification</b><span>31 min</span></li><li class="k-a">{{p-demo}}<b>Démonstration</b><span>9 min</span></li><li class="k-h now">{{p-human}}<b>Décision</b><span>2 j 4 h · 2 relances</span></li><li class="k-t todo">{{p-merge}}<b>Mise en prod.</b><span>à venir</span></li></ol>
+      </section>
+
+      <section class="decide" aria-labelledby="dec-title">
+        <div class="decide-head">
+        <div class="decide-who">
+          {{p-human}}
+          <div>
+            <h2 id="dec-title">Éprouvez le résultat, puis décidez</h2>
+            <p>Révision <span class="mono">a3f9c2e</span>. Tous les contrôles automatiques sont passés ; il reste ce qu'aucun contrôle ne peut juger : est-ce bien ce que vous vouliez ?</p>
+          </div>
+        </div>
+        <div class="decide-actions">
+          <button class="btn btn--ghost" type="button" data-open="reject" aria-expanded="false" aria-controls="reject">{{p-ko}}Rejeter</button>
+          <button class="btn btn--human" type="button" data-open="accept" aria-expanded="false" aria-controls="accept">{{p-ok}}Accepter</button>
+        </div>
+        </div>
+        <div class="demo">
+          {{p-demo}}
+          <div><a href="#">Ouvrir la démonstration {{p-ext}}</a><br><small>Accès réservé au porteur et aux délégués · détruite dans 4 j 20 h</small></div>
+          <small style="margin-left:auto">Compte de test <span class="mono">adherent-demo-07</span></small>
+        </div>
+
+        <div class="panel" id="accept" role="region" aria-label="Confirmer l'acceptation">
+          <p class="irrev">{{p-warn}}<span>Accepter fusionne la révision <b class="mono">a3f9c2e</b> dans <b class="mono">main</b> par la PR #409. La fusion ne se défait pas depuis Skwad. Si la révision change avant la fusion, votre acceptation est invalidée.</span></p>
+          <div class="row">
+            <button class="btn btn--human" type="button">{{p-merge}}Accepter et fusionner a3f9c2e</button>
+            <button class="btn btn--ghost" type="button" data-close>Annuler</button>
+          </div>
+        </div>
+
+        <form class="panel" id="reject" aria-label="Motif du rejet" novalidate>
+          <fieldset class="field" style="border:0;padding:0;margin:0 0 var(--s4)">
+            <legend style="font-weight:620;font-size:14px;margin-bottom:6px">Catégorie</legend>
+            <div class="chips">
+              <label><input type="radio" name="cat" checked> Ne correspond pas à l'intention</label>
+              <label><input type="radio" name="cat"> Anomalie observée</label>
+              <label><input type="radio" name="cat"> Critère manquant</label>
+              <label><input type="radio" name="cat"> Ergonomie</label>
+            </div>
+          </fieldset>
+          <div class="field field--motif">
+            <label for="motif">Ce qui ne va pas</label>
+            <span class="help" id="motif-help">Décrivez ce que vous avez observé sur la démonstration. Une nouvelle exécution démarrera avec ce motif.</span>
+            <textarea id="motif" aria-describedby="motif-help motif-err"></textarea>
+            <span class="err" id="motif-err" hidden>{{p-warn}}Le motif est obligatoire : dites ce que vous attendiez.</span>
+          </div>
+          <div class="row">
+            <button class="btn btn--primary" type="submit">Rejeter et relancer</button>
+            <button class="btn btn--ghost" type="button" data-close>Annuler</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="cols">
+        <div>
+          <section class="sec" aria-labelledby="crit-title">
+            <h2 id="crit-title">Vos critères, vérifiés <small>4 sur 4 · 9 scénarios exécutés hors de portée des agents producteurs</small></h2>
+            <table class="tbl">
+              <thead><tr><th scope="col">Critère</th><th scope="col" class="hide-sm">Issu de vos mots</th><th scope="col" class="r">Scénarios</th><th scope="col">Verdict</th></tr></thead>
+              <tbody>
+                <tr><td class="full"><b>CA-1</b> L'échéancier liste les 12 prochaines mensualités avec date et montant.</td><td class="tag-proj hide-sm">« voir mes prochaines échéances »</td><td class="r num" data-l="Scénarios">3</td><td><span class="st st--done">Vérifié</span></td></tr>
+                <tr><td class="full"><b>CA-2</b> Une échéance déjà prélevée apparaît comme payée.</td><td class="tag-proj hide-sm">« savoir ce qui est déjà payé »</td><td class="r num" data-l="Scénarios">2</td><td><span class="st st--done">Vérifié</span></td></tr>
+                <tr><td class="full"><b>CA-3</b> Un adhérent sans contrat actif voit un message, pas un tableau vide.</td><td class="tag-proj hide-sm">réponse du tour 1</td><td class="r num" data-l="Scénarios">2</td><td><span class="st st--done">Vérifié</span></td></tr>
+                <tr><td class="full"><b>CA-4</b> L'échéancier se télécharge en PDF.</td><td class="tag-proj hide-sm">« pouvoir l'imprimer »</td><td class="r num" data-l="Scénarios">2</td><td><span class="st st--done">Vérifié</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="sec" aria-labelledby="g-title">
+            <h2 id="g-title">Quality gates <small>profil TypeScript · déterministes</small></h2>
+            <table class="tbl">
+              <thead><tr><th scope="col">Gate</th><th scope="col" class="r">Mesure</th><th scope="col" class="r">Seuil</th><th scope="col">Verdict</th></tr></thead>
+              <tbody>
+                <tr><td class="full">Tests</td><td class="r" data-l="Mesure">286 / 286</td><td class="r" data-l="Seuil">100 %</td><td><span class="st st--done">Passé</span></td></tr>
+                <tr><td class="full">Couverture des lignes ajoutées</td><td class="r" data-l="Mesure">88 %</td><td class="r" data-l="Seuil">85 %</td><td><span class="st st--done">Passé</span></td></tr>
+                <tr><td class="full">Score de mutation</td><td class="r" data-l="Mesure">74 %</td><td class="r" data-l="Seuil">70 %</td><td><span class="st st--done">Passé</span></td></tr>
+                <tr><td class="full">Analyse statique, sévérité élevée ou critique</td><td class="r" data-l="Mesure">0</td><td class="r" data-l="Seuil">0</td><td><span class="st st--done">Passé</span></td></tr>
+                <tr><td class="full">Dépendances interdites entre couches</td><td class="r" data-l="Mesure">0</td><td class="r" data-l="Seuil">0</td><td><span class="st st--done">Passé</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="sec" aria-labelledby="r-title">
+            <h2 id="r-title">Revue par agents juges <small>distincts des producteurs, sans droit d'écriture</small></h2>
+            <ul class="judges">
+              <li>{{p-agent}}<b>Intégrité des tests</b><p>Aucun test affaibli ni supprimé. Constat mineur corrigé en boucle 1 : assertion de date sensible au fuseau.</p><span class="st st--done">Conforme · 1 mineur</span></li>
+              <li>{{p-agent}}<b>Frontières d'architecture</b><p>Le calcul des échéances reste dans le domaine ; le composant d'affichage n'appelle que l'API.</p><span class="st st--done">Conforme</span></li>
+              <li>{{p-agent}}<b>Sécurité</b><p>L'identifiant d'adhérent vient de la session, jamais du paramètre d'URL.</p><span class="st st--done">Conforme</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="side" aria-label="Contexte de la livraison">
+          <div>
+            <h2>Demande de validation</h2>
+            <dl class="facts">
+              <dt>Ouverte</dt><dd class="num">12/11 à 16:40</dd>
+              <dt>Attente</dt><dd class="wait-long num">2 j 4 h</dd>
+              <dt>Relances</dt><dd class="num">2 · prochaine demain 9:00</dd>
+              <dt>Peuvent décider</dt><dd>Claire Moreau, Lucas Ferrand</dd>
+            </dl>
+          </div>
+          <div>
+            <h2>Intégration continue de l'équipe</h2>
+            <p class="row" style="font-size:13.5px"><span class="st st--done">6 / 6</span> sur <span class="mono">a3f9c2e</span></p>
+          </div>
+          <div>
+            <h2>Coût de la livraison</h2>
+            <div class="meter"><div class="meter-top"><span>Exécution</span><span><b>6,84</b> / 10,00 $</span></div><div class="meter-bar"><i style="--v:68.4%"></i></div></div>
+          </div>
+          <div>
+            <h2>Références</h2>
+            <dl class="facts">
+              <dt>Fusion</dt><dd><a href="#">PR #409</a> · prête</dd>
+              <dt>Exécution</dt><dd><a href="execution.html" class="mono">EXE-371</a></dd>
+              <dt>Preuves</dt><dd><a href="#">Dossier complet {{p-ext}}</a></dd>
+            </dl>
+          </div>
+        </aside>
+      </div>

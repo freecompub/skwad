@@ -1,0 +1,134 @@
+      <header class="head">
+        <div class="head-main">
+          <h1>Ce qui attend votre décision</h1>
+          <p class="head-sub">3 demandes. La plus ancienne attend depuis <b class="wait-long">2 j 4 h</b> et a été relancée deux fois.</p>
+        </div>
+        <div class="head-actions">
+          <a class="btn btn--primary" href="#">{{p-flag}}Nouvelle intention</a>
+        </div>
+      </header>
+
+      <section class="home-fil fil" aria-labelledby="hf-title">
+        <div class="fil-head">
+          <h2 id="hf-title">Où passe le délai de l'équipe · 30 jours</h2>
+          <p class="fil-total">Délai médian jusqu'à la mise en production <b class="num">1 j 6 h</b>, référence <b class="num">4 j 2 h</b></p>
+        </div>
+        <div class="fil-band"><div class="fil-track" role="img" aria-label="Agents 38 %, contrôles 14 %, attente humaine 48 %"><i class="a" style="--w:38"></i><i class="c" style="--w:14"></i><i class="h" style="--w:48"></i></div></div>
+        <ol class="fil-steps">
+          <li class="k-a">{{p-agent}}<b>Agents</b><span>38 % · 11 h 50 cumulées</span></li>
+          <li class="k-c">{{p-check}}<b>Contrôles déterministes</b><span>14 % · 4 h 22</span></li>
+          <li class="k-h">{{p-human}}<b>Attente humaine</b><span>48 % · dont 71 % en décision</span></li>
+        </ol>
+      </section>
+
+      <div class="cols">
+        <div>
+          <section class="sec" aria-labelledby="q-title">
+            <h2 id="q-title">File des décisions <small>de la plus ancienne à la plus récente</small></h2>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th scope="col">Intention</th>
+                  <th scope="col">Ce qui est attendu</th>
+                  <th scope="col" class="hide-sm">Projet</th>
+                  <th scope="col" class="r"><button type="button" aria-label="Trier par attente">Attente {{p-chev}}</button></th>
+                  <th scope="col" class="r hide-sm">Relances</th>
+                  <th scope="col"><span class="sr">Action</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="t-title"><a href="livraison.html">Afficher l'échéancier dans l'espace adhérent</a><small>INT-139 · rév. <span class="mono">a3f9c2e</span></small></td>
+                  <td><span class="st st--human">Valider la livraison</span></td>
+                  <td class="hide-sm tag-proj">portail-adherent</td>
+                  <td class="r wait-long" data-l="Attente">2 j 4 h</td>
+                  <td class="r hide-sm num">2</td>
+                  <td class="r act"><a class="btn btn--human btn--sm" href="livraison.html">Éprouver la démo</a></td>
+                </tr>
+                <tr>
+                  <td class="t-title"><a href="intention.html">Limiter les tentatives de virement à 3 par jour</a><small>INT-146 · tour 2 sur 3</small></td>
+                  <td><span class="st st--human">Répondre à 1 question</span></td>
+                  <td class="hide-sm tag-proj">api-remboursements</td>
+                  <td class="r num" data-l="Attente">3 h 12</td>
+                  <td class="r hide-sm num">0</td>
+                  <td class="r act"><a class="btn btn--ghost btn--sm" href="intention.html">Répondre</a></td>
+                </tr>
+                <tr>
+                  <td class="t-title"><a href="#">Corriger l'arrondi des frais de dossier</a><small>INT-148 · rév. <span class="mono">71be04d</span> · délégation de L. Ferrand</small></td>
+                  <td><span class="st st--human">Valider la livraison</span></td>
+                  <td class="hide-sm tag-proj">api-remboursements</td>
+                  <td class="r num" data-l="Attente">41 min</td>
+                  <td class="r hide-sm num">0</td>
+                  <td class="r act"><a class="btn btn--ghost btn--sm" href="#">Éprouver la démo</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="sec" aria-labelledby="mine-title">
+            <h2 id="mine-title">Vos intentions en cours <small>5 · délai médian de l'équipe : 1 j 6 h</small></h2>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th scope="col">Intention</th>
+                  <th scope="col">État</th>
+                  <th scope="col" style="width:30%">Fil <span class="sr">(durée par phase)</span></th>
+                  <th scope="col" class="r">Écoulé</th>
+                  <th scope="col" class="r hide-sm">Coût</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="t-title"><a href="intention.html">Exporter les remboursements au format CSV</a><small>INT-142</small></td>
+                  <td><span class="st st--check">Vérification</span></td>
+                  <td class="full"><div class="mfil" role="img" aria-label="Clarification 12 min, spécification 3 min, production 48 min, vérification en cours"><i class="h" style="--w:12"></i><i class="a" style="--w:51"></i><i class="c n" style="--w:31"></i><i class="t"></i></div></td>
+                  <td class="r num" data-l="Écoulé">1 h 34</td>
+                  <td class="r hide-sm num">3,91 $</td>
+                </tr>
+                <tr>
+                  <td class="t-title"><a href="livraison.html">Afficher l'échéancier dans l'espace adhérent</a><small>INT-139</small></td>
+                  <td><span class="st st--human">Attend votre décision</span></td>
+                  <td class="full"><div class="mfil" role="img" aria-label="Agents et contrôles 2 h 15, attente de votre décision 2 j 4 h"><i class="h" style="--w:9"></i><i class="a" style="--w:95"></i><i class="c" style="--w:31"></i><i class="h n" style="--w:3120"></i><i class="t"></i></div></td>
+                  <td class="r num wait-long" data-l="Écoulé">2 j 6 h</td>
+                  <td class="r hide-sm num">6,84 $</td>
+                </tr>
+                <tr>
+                  <td class="t-title"><a href="#">Notifier l'adhérent quand un remboursement est rejeté</a><small>INT-144 · position 2 dans la file</small></td>
+                  <td><span class="st st--idle">En attente</span></td>
+                  <td class="full"><div class="mfil" role="img" aria-label="Clarification 25 min, en file d'attente"><i class="h" style="--w:25"></i><i class="a" style="--w:4"></i><i class="q n" style="--w:9"></i><i class="t"></i></div></td>
+                  <td class="r num" data-l="Écoulé">38 min</td>
+                  <td class="r hide-sm num">0,22 $</td>
+                </tr>
+                <tr>
+                  <td class="t-title"><a href="execution.html">Ajouter l'IBAN étranger au formulaire de remboursement</a><small>INT-137 · borne de 3 boucles atteinte</small></td>
+                  <td><span class="st st--fail">En échec</span></td>
+                  <td class="full"><div class="mfil" role="img" aria-label="Échec en vérification après 3 boucles de correction"><i class="h" style="--w:10"></i><i class="a" style="--w:150"></i><i class="c" style="--w:70"></i><i class="f" style="--w:12"></i></div></td>
+                  <td class="r num" data-l="Écoulé">4 h 02</td>
+                  <td class="r hide-sm num">9,37 $</td>
+                </tr>
+                <tr>
+                  <td class="t-title"><a href="#">Masquer le RIB complet dans les courriels</a><small>INT-131 · fusionnée le 13/11</small></td>
+                  <td><span class="st st--done">Mise en production</span></td>
+                  <td class="full"><div class="mfil" role="img" aria-label="Terminé en 5 h 20"><i class="h" style="--w:6"></i><i class="a" style="--w:120"></i><i class="c" style="--w:50"></i><i class="h" style="--w:130"></i><i class="c" style="--w:14"></i></div></td>
+                  <td class="r num" data-l="Écoulé">5 h 20</td>
+                  <td class="r hide-sm num">4,05 $</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <aside class="side" aria-label="Capacité et budget de l'équipe">
+          <div>
+            <h2>Exécutions du projet</h2>
+            <div class="meter-top" style="font-size:13.5px"><span><b class="num">7</b> en cours, 2 en file</span><span class="num">plafond 20</span></div>
+            <div class="cap" role="img" aria-label="7 sur 20 en cours, 2 en file"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="wait"></i><i class="wait"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="meter-note">Instance : 23 sur 50.</p>
+          </div>
+          <div>
+            <h2>Budget de l'équipe · novembre</h2>
+            <div class="meter"><div class="meter-top"><span>Consommé</span><span><b>412,80</b> / 1 500 $</span></div><div class="meter-bar"><i style="--v:27.5%"></i></div></div>
+            <p class="meter-note" style="margin-top:6px">Dont 3 requêtes au coût estimé.</p>
+          </div>
+        </aside>
+      </div>

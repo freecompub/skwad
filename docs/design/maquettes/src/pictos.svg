@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Pictogrammes Skwad : grille 24, angles 0/45/90°, aplats pleins -->
+  <symbol id="p-human" viewBox="0 0 24 24"><circle cx="12" cy="4.3" r="3.8"/><path d="M7.5 9.5h9l3.5 3.5-2.1 2.1-1.9-1.9V23h-3v-6.5h-2V23h-3v-9.8l-1.9 1.9L4 13z"/></symbol>
+  <symbol id="p-agent" viewBox="0 0 24 24"><path d="M8.3 .5h7.4v7.4H8.3z"/><path d="M7.5 9.5h9l3.5 3.5-2.1 2.1-1.9-1.9V23h-3v-6.5h-2V23h-3v-9.8l-1.9 1.9L4 13z"/></symbol>
+  <symbol id="p-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3l18 18H3zm3.5 8.5v6h6z"/></symbol>
+  <symbol id="p-demo" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 3h20v13H2zm3 3v7h14V6z"/><path d="M10 7.5l4 2-4 2z"/><path d="M10.5 16h3v3h-3zM7 19h10v2H7z"/></symbol>
+  <symbol id="p-merge" viewBox="0 0 24 24"><path d="M3.5 2h3v6.4l7 7V22h-3v-5.4l-7-7z"/><path d="M17.5 2h3v7.6l-7 7-2.1-2.1 6.1-6.1z"/></symbol>
+  <symbol id="p-flag" viewBox="0 0 24 24"><path d="M4 2h2.5v20H4z"/><path d="M6.5 3H20l-4 5 4 5H6.5z"/></symbol>
+  <symbol id="p-factory" viewBox="0 0 24 24"><path d="M2 21V9l6 4V9l6 4V9l6 4V3h2v18z"/></symbol>
+  <symbol id="p-bars" viewBox="0 0 24 24"><path d="M3 21h18v-2H3zM4 17h4V9H4zm6 0h4V4h-4zm6 0h4v-5h-4z"/></symbol>
+  <symbol id="p-team" viewBox="0 0 24 24"><circle cx="7" cy="5" r="2.5"/><path d="M4 9h6v7H9v6H5v-6H4z"/><path d="M14.5 2.5h5v5h-5z"/><path d="M14 9h6v7h-1v6h-4v-6h-1z"/></symbol>
+  <symbol id="p-scenario" viewBox="0 0 24 24"><path d="M8.5 2h7v2h-1v5.5L21 20v2H3v-2l6.5-10.5V4h-1z"/></symbol>
+  <symbol id="p-gate" viewBox="0 0 24 24"><path d="M3 4h3v18H3zM18 4h3v18h-3z"/><path d="M6 8h12v4H6z"/></symbol>
+  <symbol id="p-review" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2h12v12H2zm3 3v6h6V5z"/><path d="M13 15l2-2 7 7-2 2z"/></symbol>
+  <symbol id="p-ci" viewBox="0 0 24 24"><path d="M3 6h11V2l7 6-7 6v-4H3zM21 18H10v4l-7-6 7-6v4h11z" transform="scale(.92) translate(1 1)"/></symbol>
+  <symbol id="p-coin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2l10 10-10 10L2 12zm0 5l-5 5 5 5 5-5z"/></symbol>
+  <symbol id="p-ext" viewBox="0 0 24 24"><path d="M9 4h11v11h-3V9.1l-9.4 9.4-2.1-2.1L14.9 7H9z"/><path d="M4 8h3v12h12v-3h1.5v4.5h-16.5z" opacity=".55"/></symbol>
+  <symbol id="p-ok" viewBox="0 0 24 24"><path d="M9.5 19L3 12.5l2.1-2.1 4.4 4.4L19 5.3l2.1 2.1z"/></symbol>
+  <symbol id="p-ko" viewBox="0 0 24 24"><path d="M5.1 3L12 9.9 18.9 3 21 5.1 14.1 12 21 18.9 18.9 21 12 14.1 5.1 21 3 18.9 9.9 12 3 5.1z"/></symbol>
+  <symbol id="p-wait" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 2h14v3l-5 7 5 7v3H5v-3l5-7-5-7zm3.5 3L12 9.9 15.5 5z"/></symbol>
+  <symbol id="p-warn" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2l11 20H1zm-1.5 7v6h3V9zm0 8v2.5h3V17z"/></symbol>
+  <symbol id="p-loop" viewBox="0 0 24 24"><path d="M4 4h12V1l5 5-5 5V7H7v6H4zM20 20H8v3l-5-5 5-5v4h9v-6h3z"/></symbol>
+  <symbol id="p-chev" viewBox="0 0 24 24"><path d="M8.6 4.5L16.1 12l-7.5 7.5-2.1-2.1L11.9 12 6.5 6.6z"/></symbol>
+  <symbol id="p-lock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 10V7l3-3h4l3 3v3h2v12H5V10zm3 0h4V7.5L13 6.5h-2l-1 1z"/></symbol>
+  <symbol id="p-stop" viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M8 10.5h8v3H8z" style="fill:var(--canvas)"/></symbol>
+  <symbol id="p-theme" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 3v14a7 7 0 0 0 0-14z"/></symbol>
+  <symbol id="p-steer" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 3h20v14H11l-6 5v-5H2zm4 4v3h12V7zm0 5v2h8v-2z"/></symbol>
+  <symbol id="p-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+</svg>
