@@ -17,7 +17,7 @@ lineage:
   superseded_by: []
 source_brd_id: "BRD-2026-Q3-001"
 source_brd_version: "1.2.0-draft.4"
-source_brd_sha256: "a3e45addae33acaa3bb9891ebf55c433d7e34f92f7b199b0f45b0449cccccb9a"
+source_brd_sha256: "bb6d512f17928759eeabf19ec2d65e1867efaa8f8b80e1447c6daae87a8ff796"
 source_brd_handoff: ".copilot-tracking/brd-sessions/skwad.handoff.yml"
 requirement_id_prefixes:
   fr: "FR"
@@ -198,7 +198,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-047      | Toute vue de visualisation de Skwad (graphe d'un processus, graphe et chronologie d'une exécution, file des décisions, page d'une livraison, indicateurs) est construite pour s'afficher à deux endroits : dans l'interface web de Skwad et comme canvas de l'application GitHub Copilot. Une vue ne dépend que de l'API publique (NFR-023). EP-000 livre la coquille commune aux deux. Les exigences correspondantes restent à écrire (QC-08). | Demande du sponsor du 2026-11-14 : les utilisateurs de l'application GitHub Copilot visualisent l'usine sans quitter leur outil. | Sébastien DEGODEZ | 2026-11-14 | EP-000, NFR-023, DD-045 |
 | DD-048      | DD-035 à DD-038 sont précisées après relecture, le 2026-11-14, de la documentation et du code publics de trois solutions open source de référence dans leur état du 2026-11-13 : types de nœuds complets, conditions d'arête et porte de fin (DD-035) ; point de reprise lié à une révision du code, identifiant d'exécution d'étape et étape toujours réexécutée (DD-036) ; permission sans question à un humain et limite des contrôles sur les environnements qui exécutent leurs propres outils (DD-037) ; tours de correction d'un résultat hors schéma (DD-038). Le calcul du verdict de revue par le moteur ne vient d'aucune des trois : il est propre à Skwad et à son référentiel de craft. Deux écarts restent à arbitrer (QC-09, QC-10). | Demande du sponsor du 2026-11-14 de vérifier la proposition sur ces références. Aucune n'est nommée et aucun élément n'en est repris (BRD_DD-002, DD-006, BRD_CON-008). | Sébastien DEGODEZ | 2026-11-14 | DD-035, DD-036, DD-037, DD-038, DD-026, NFR-037 |
 | DD-049      | Les étapes parallèles et l'appel d'un processus par un autre sont livrés au MVP (FR-295 à FR-298, AC-444 à AC-451), dans EP-002 pour leur déclaration et EP-007 pour leur exécution, au lot L2 ; DD-027, qui les plaçait à la 1.0, est révisée sur ces deux points. Deux limites au MVP : les branches parallèles sont en lecture seule, et un processus appelé n'en appelle aucun autre ; les branches en écriture et les appels sur plusieurs niveaux restent à la 1.0. Le MVP couvre 87 exigences BRD MUST. Les différenciateurs rappelés dans le contexte produit suivent le BRD 1.2.0-draft.3. Tranche QC-09 et QC-10. | Décision du sponsor du 2026-11-14 (BRD_DD-062). L'enchaînement du référentiel de craft (DD-039) lance ses relecteurs en parallèle et appelle sa revue comme un processus à part ; ses relecteurs ne modifient rien, ce qui rend la limite en lecture seule sans effet sur lui. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-062, BRD_FR-020, BRD_FR-143, DD-027, DD-038, DD-039, FR-084, FR-295 à FR-298 |
-| DD-050      | La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global des exécutions avec blocage des démarrages (FR-302, FR-303) sont spécifiés pour la 1.0 dans EP-007, sans changer le périmètre ni les lots du MVP. Une consigne n'est remise qu'aux agents producteurs : dérivation des scénarios, relecteurs et commandes déterministes n'en reçoivent jamais. Commandes et événements ajoutés au [modèle de domaine](./skwad-prd-domain-model.md). | Besoins issus des maquettes des écrans Exécution et Flotte (2026-11-14) ; l'arrêt global s'appuie sur BRD_FR-144 (BRD_DD-063). L'indépendance des relecteurs protège la valeur de preuve du verdict (FR-029). | Sébastien DEGODEZ | 2026-11-14 | BRD_FR-023, BRD_FR-026, BRD_FR-144, EP-007 |
+| DD-050      | La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global des exécutions avec blocage des démarrages (FR-302, FR-303) sont spécifiés pour la 1.0 dans EP-007, sans changer le périmètre ni les lots du MVP. Une consigne n'est remise qu'aux agents producteurs : dérivation des scénarios, relecteurs et commandes déterministes n'en reçoivent jamais. Les plafonds de concurrence, la file et les blocages sont portés par un seul agrégat `RunAdmission` par instance ; l'arrêt global est un processus qui émet un `StopRun` par exécution ; la portée « hôte d'exécution » remplace « nœud » (DD-035). Commandes et événements ajoutés au [modèle de domaine](./skwad-prd-domain-model.md) (DM-05 tranché). | Besoins issus des maquettes des écrans Exécution et Flotte (2026-11-14) ; l'arrêt global s'appuie sur BRD_FR-144 (BRD_DD-063). L'indépendance des relecteurs protège la valeur de preuve du verdict (FR-029). | Sébastien DEGODEZ | 2026-11-14 | BRD_FR-023, BRD_FR-026, BRD_FR-144, EP-007 |
 
 ---
 
@@ -1203,7 +1203,7 @@ La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global
   * Acteur : Usine (système), au bénéfice des membres de l'équipe.
   * Déclencheur : Consultation de l'exécution ou de l'intention.
   * Résultat attendu : Une exécution « terminée » n'est jamais présentée comme conforme si son verdict ne l'est pas (BRD_BR-009).
-  * Décision : DD-024 ; le statut « en attente » est toujours affiché avec son motif, « file de concurrence » (FR-053) ou « compte d'IA » avec le motif « quota » ou « limite de débit » (FR-185), et complète la liste du glossaire du BRD, dont « en pause » et « refusée » arrivent à la 1.0.
+  * Décision : DD-024 ; le statut « en attente » est toujours affiché avec son motif, « file de concurrence » (FR-053), « démarrages bloqués » (FR-303, 1.0) ou « compte d'IA » avec le motif « quota » ou « limite de débit » (FR-185), et complète la liste du glossaire du BRD, dont « en pause » et « refusée » arrivent à la 1.0.
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-062.
   * Objectifs produit : GOAL-001, GOAL-003.
@@ -1313,10 +1313,10 @@ La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global
   * Critères d'acceptation : AC-456.
   * Objectifs produit : GOAL-003.
   * BRD couverts : BRD_FR-026.
-* `FR-302` : Lorsque l'opérateur plateforme arrête toutes les exécutions d'une portée (instance, projet ou nœud d'exécution) en confirmant par la saisie du nom de l'instance et en saisissant un motif, l'usine doit passer chaque exécution en cours de cette portée au statut définitif « arrêtée » comme dans FR-052.
+* `FR-302` : Lorsque l'opérateur plateforme arrête toutes les exécutions d'une portée (instance, projet ou hôte d'exécution) en confirmant par la saisie du nom de l'instance et en saisissant un motif, l'usine doit passer chaque exécution en cours de cette portée au statut définitif « arrêtée » comme dans FR-052.
   * Acteur : Opérateur plateforme.
   * Déclencheur : Demande d'arrêt global depuis l'écran Flotte ou l'API.
-  * Résultat attendu : Aucune nouvelle requête vers un modèle ; chaque arrêt est publié sur le canal d'origine avec le motif ; les demandes de validation ouvertes et les démonstrations sont conservées ; le travail non commité des environnements détruits est perdu, ce que l'interface annonce avant confirmation ; l'action et la liste des exécutions arrêtées sont inscrites au journal d'audit (FR-168). La portée « nœud » suppose le déploiement Kubernetes (NFR-025).
+  * Résultat attendu : Aucune nouvelle requête vers un modèle ; chaque arrêt est publié sur le canal d'origine avec le motif ; les demandes de validation ouvertes et les démonstrations sont conservées ; le travail non commité des environnements détruits est perdu, ce que l'interface annonce avant confirmation ; l'action et la liste des exécutions arrêtées sont inscrites au journal d'audit (FR-168). La portée « hôte d'exécution » suppose le déploiement Kubernetes (NFR-025) ; le terme évite toute confusion avec les nœuds d'un graphe de processus (DD-035).
   * Décision : DD-050.
   * Priorité : SHOULD (1.0).
   * Critères d'acceptation : AC-457.
@@ -1325,7 +1325,7 @@ La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global
 * `FR-303` : Lorsque l'opérateur plateforme bloque les démarrages d'une portée, l'usine doit placer en file toute nouvelle exécution de cette portée avec le motif « démarrages bloqués », jusqu'à ce qu'il les rouvre.
   * Acteur : Opérateur plateforme.
   * Déclencheur : Option cochée lors d'un arrêt global (FR-302) ou action dédiée ; réouverture explicite.
-  * Résultat attendu : Les intentions reçues restent enregistrées et clarifiées ; seules les exécutions attendent. Le blocage et la réouverture sont inscrits au journal d'audit et visibles sur l'écran Flotte et sur la page des intentions concernées.
+  * Résultat attendu : Les intentions reçues restent enregistrées et clarifiées ; seules les exécutions attendent. Le blocage vaut aussi pour la reprise d'une exécution suspendue (FR-049), dont la suspension a libéré la place (FR-060) ; une exécution en pause (FR-299) garde la sienne et n'est pas concernée. Le blocage et la réouverture sont inscrits au journal d'audit et visibles sur l'écran Flotte et sur la page des intentions concernées.
   * Décision : DD-050.
   * Priorité : SHOULD (1.0).
   * Critères d'acceptation : AC-457, AC-458.
@@ -5939,7 +5939,7 @@ Esquisse de la 1.0 par thème :
 * Processus enchaînés à livrables documentaires et création d'éléments de suivi (BRD_FR-114 à BRD_FR-120, BRD_FR-137, BRD_FR-142).
 * Dépendances exécutoires, contrôles négatifs, contraintes du projet, plan des effets et contrôle de dérive.
 * Configuration de l'usine (DD-027) : outils externes déclarés par étape, branches parallèles en écriture et appels de processus sur plusieurs niveaux (DD-049), niveau « instance » de bibliothèques de processus partagées, pause, consignes et retour à une étape antérieure (BRD_FR-023, BRD_FR-025, BRD_FR-026 ; FR-299 à FR-301, DD-050).
-* Arrêt global des exécutions par l'opérateur plateforme, par instance, projet ou nœud, et blocage des démarrages (BRD_FR-144 ; FR-302, FR-303, DD-050).
+* Arrêt global des exécutions par l'opérateur plateforme, par instance, projet ou hôte d'exécution, et blocage des démarrages (BRD_FR-144 ; FR-302, FR-303, DD-050).
 * Exécution (DD-027) : déploiement Kubernetes (NFR-025), bacs à sable distants, autres environnements d'agents branchés par un protocole standard.
 * Accessibilité WCAG 2.2 AA de l'interface web (BRD_NFR-018).
 * Observabilité : export des traces, métriques et journaux vers un collecteur de l'adoptant (BRD_NFR-017).

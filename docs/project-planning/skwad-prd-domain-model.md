@@ -96,7 +96,7 @@ flowchart TB
 |----------|------|----------|----------------|
 | Intentions | Cœur | `Intent` ; `Specification` | Porteur, clarification, tour de clarification, critère d'acceptation, critère écarté, scénario de validation |
 | Usine | Cœur | `FactoryDefinition` ; `ProcessVersion` | Dépôt d'usine, graphe de processus, étape typée, instruction, skill, profil de qualité, affectation des modèles |
-| Exécution | Cœur | `Run` ; `RunQueue` | Étape, exécution d'étape, visite, tentative, journal, résultat d'étape, point de reprise, porte de fin, branche parallèle, jonction, processus appelé, boucle bornée, suspension, reprise, pause, consigne de pilotage, agent producteur, démarrages bloqués, environnement isolé, secret |
+| Exécution | Cœur | `Run` ; `RunAdmission` | Étape, exécution d'étape, visite, tentative, journal, résultat d'étape, point de reprise, porte de fin, branche parallèle, jonction, processus appelé, boucle bornée, suspension, reprise, pause, consigne de pilotage, agent producteur, admission, place, portée de démarrage, démarrages bloqués, hôte d'exécution, environnement isolé, secret |
 | Validation automatisée | Cœur | `Review` ; `EvidenceFile` | Quality gate, contrôle déterministe, relecteur, constat, vérification d'un constat, verdict, échec hérité |
 | Décisions humaines | Cœur | `ValidationRequest` | Décision, acceptation, rejet, motif, délégué désigné, relance, file des décisions |
 | Livraison | Support | `Delivery` | Branche dédiée, révision livrée, demande de fusion, démonstration, mode de fusion |
@@ -137,7 +137,10 @@ Une commande est refusée si son auteur n'est pas habilité (contexte Identité 
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `StartRun` | Moteur, sur une spécification figée | `Run` | Exécution créée avec sa version de processus figée, ou placée en file | EP-007 |
+| `StartRun` | Moteur, sur une spécification figée | `Run` | Exécution créée « en attente » avec sa version de processus figée ; admission demandée | EP-007 |
+| `RequestRunAdmission` | Moteur, sur `RunStarted` ou une reprise | `RunAdmission` | Place accordée dans les plafonds du projet et de l'instance, ou exécution mise en file dans l'ordre d'enregistrement de l'intention, avec le motif « file de concurrence » ou « démarrages bloqués » | EP-007 |
+| `ReleaseRunSlot` | Moteur, sur fin, arrêt, échec ou suspension d'une exécution | `RunAdmission` | Place libérée, première exécution admissible de la file admise ; une pause conserve sa place | EP-007 |
+| `SetInstanceConcurrencyCap` | Opérateur plateforme | `RunAdmission` | Plafond de concurrence de l'instance modifié (FR-054) | EP-007 |
 | `ProvisionEnvironment` | Moteur | `Run` | Environnement isolé créé, secrets injectés par leur nom | EP-005 |
 | `ExecuteStep` | Moteur | `Run` | Étape lancée : tour d'agent, commande déterministe ou attente d'une décision | EP-007 |
 | `RecordStepResult` | Moteur | `Run` | Résultat conforme au schéma ajouté au journal ; réponse hors schéma corrigée dans la limite fixée, puis étape en échec (DD-038) | EP-007 |
@@ -149,9 +152,9 @@ Une commande est refusée si son auteur n'est pas habilité (contexte Identité 
 | `PauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Exécution « en pause » après la requête ou la commande en cours ; environnement et place de concurrence conservés (1.0) | EP-007 |
 | `UnpauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Exécution reprise à l'état exact de la pause, sans revenir au dernier point de reprise (1.0) | EP-007 |
 | `SendSteeringInstruction` | Concepteur d'usine | `Run` | Consigne remise à l'agent producteur, au prochain tour ou en interrompant l'étape ; refusée pour la dérivation des scénarios, un relecteur ou une commande déterministe (1.0) | EP-007 |
-| `StopRuns` | Opérateur plateforme | `Run` | Toutes les exécutions en cours d'une portée (instance, projet, nœud) arrêtées comme par `StopRun` (1.0) | EP-007 |
-| `BlockRunStarts` | Opérateur plateforme | `RunQueue` | Nouvelles exécutions de la portée retenues en file avec le motif « démarrages bloqués » (1.0) | EP-007 |
-| `ReopenRunStarts` | Opérateur plateforme | `RunQueue` | Démarrages rouverts, file reprise dans l'ordre d'enregistrement (1.0) | EP-007 |
+| `StopRuns` | Opérateur plateforme | Aucun : processus `ScopeStopProcess` | Bloque les démarrages si demandé, lit dans `RunAdmission` les exécutions admises de la portée, puis émet un `StopRun` idempotent par exécution (1.0) | EP-007 |
+| `BlockRunStarts` | Opérateur plateforme | `RunAdmission` | Plus aucune admission dans la portée (instance ou projet ; hôte d'exécution avec Kubernetes) ; les demandes sont mises en file avec le motif « démarrages bloqués » (1.0) | EP-007 |
+| `ReopenRunStarts` | Opérateur plateforme | `RunAdmission` | Démarrages rouverts, file reprise dans l'ordre d'enregistrement (1.0) | EP-007 |
 | `FailRun` | Moteur | `Run` | Échec véridique enregistré et publié | EP-007 |
 | `StoreSecret` | Concepteur d'usine | `Project`, `Team` | Valeur enregistrée, jamais réaffichée | EP-005 |
 
@@ -257,7 +260,7 @@ Les événements sont au passé et immuables. Ceux du contexte Exécution formen
 |----------|------------|---------------|
 | Intentions | `IntentSubmitted`, `IntentRefused`, `ClarificationRequested`, `ClarificationAnswered`, `SpecificationFrozen`, `IntentStopped` | Exécution, Canaux, Observabilité et mesure |
 | Usine | `VersionActivated`, `ActivationRefused` | Exécution, Apprentissage |
-| Exécution | `RunStarted`, `StepStarted`, `StepResultRecorded`, `CheckpointRecorded`, `TransitionFollowed`, `RunSuspended`, `RunResumed`, `RunPaused`, `RunUnpaused`, `SteeringInstructionSent`, `SteeringInstructionAcknowledged`, `SteeringInstructionApplied`, `SteeringInstructionDiscarded`, `SteeringInstructionRefused`, `RunStopped`, `RunStartsBlocked`, `RunStartsReopened`, `RunFailed`, `RunCompleted` | Validation automatisée, Livraison, Modèles et coûts, Observabilité et mesure |
+| Exécution | `RunStarted`, `StepStarted`, `StepResultRecorded`, `CheckpointRecorded`, `TransitionFollowed`, `RunSuspended`, `RunResumed`, `RunPaused`, `RunUnpaused`, `SteeringInstructionSent`, `SteeringInstructionAcknowledged`, `SteeringInstructionApplied`, `SteeringInstructionDiscarded`, `SteeringInstructionRefused`, `RunStopped`, `RunFailed`, `RunCompleted` ; `RunAdmitted`, `RunQueued`, `RunSlotReleased`, `InstanceConcurrencyCapChanged`, `RunStartsBlocked`, `RunStartsReopened` (`RunAdmission`) ; `ScopeStopRequested`, `ScopeStopCompleted` (`ScopeStopProcess`) | Validation automatisée, Livraison, Modèles et coûts, Observabilité et mesure |
 | Validation automatisée | `QualityGatesRun`, `FindingRecorded`, `FindingChecked`, `VerdictComputed`, `EvidenceFileProduced` | Exécution, Livraison |
 | Livraison | `PullRequestOpened`, `DemoDeployed`, `DeliveryReadyForValidation`, `DeliveryUpdated`, `RevisionMerged`, `DemoDestroyed` | Décisions humaines, Canaux, Observabilité et mesure |
 | Décisions humaines | `ValidationRequestOpened`, `DeliveryAccepted`, `DeliveryRejected`, `DecisionReminded` | Livraison, Exécution, Apprentissage, Observabilité et mesure |
@@ -273,4 +276,4 @@ Les événements sont au passé et immuables. Ceux du contexte Exécution formen
 | DM-02 | Observabilité et Mesure forment-elles un seul contexte ou deux ? Elles sont regroupées ici, car aucune ne possède d'agrégat. | Conditionne le découpage des modules de lecture. |
 | DM-03 | Les environnements d'exécution d'agents imposés au lancement (BRD_CON-006) restent-ils les deux seuls adaptateurs du moteur au MVP ? | Conditionne le contrat d'adaptateur de DD-034. |
 | DM-04 | Le journal d'audit doit-il être chaîné par empreinte, ou l'ajout seul suffit-il ? | Conditionne le stockage du contexte Identité et audit. |
-| DM-05 | Le blocage des démarrages porte-t-il un agrégat propre (`RunQueue`) ou un état de l'instance dans le contexte Identité et audit ? | Conditionne où vit la portée « instance, projet, nœud » de FR-302 et FR-303. |
+| DM-05 | Le blocage des démarrages porte-t-il un agrégat propre ou un état de l'instance ? | Tranché (DD-050) : un seul agrégat `RunAdmission` par instance, dans le contexte Exécution, porte les plafonds de concurrence (FR-053, FR-054), la file dans l'ordre d'enregistrement et les blocages, seul endroit où ces règles sont garanties ensemble au moment de l'admission. La portée est un objet valeur `StartScope` (instance, projet ; hôte d'exécution à la 1.0). L'arrêt global est le processus `ScopeStopProcess`. Identité et audit ne fait qu'inscrire ces actions. |
