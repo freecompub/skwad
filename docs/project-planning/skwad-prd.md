@@ -1,12 +1,12 @@
 ---
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
-status: "approved"
-version: "1.0.0"
+status: "draft"
+version: "1.1.0-draft.1"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
-last_updated: "2026-10-19"
+last_updated: "2026-11-14"
 product_goal_ids: ["GOAL-001", "GOAL-002", "GOAL-003", "GOAL-004", "GOAL-005", "GOAL-006"]
 product_goal_smart_status: "pass"
 fr_to_ac_coverage_threshold_pct: 80.0
@@ -16,8 +16,8 @@ lineage:
   supersedes: []
   superseded_by: []
 source_brd_id: "BRD-2026-Q3-001"
-source_brd_version: "1.1.0"
-source_brd_sha256: "b3572d5ead968b8bff33c66a1b7f42313ccd2a1d611a1b3e5cf547b38c030921"
+source_brd_version: "1.2.0-draft.1"
+source_brd_sha256: "a5febe45091cfeedca94cd567894beec3d15dec10533475b261b3eaf0d7400e8"
 source_brd_handoff: ".copilot-tracking/brd-sessions/skwad.handoff.yml"
 requirement_id_prefixes:
   fr: "FR"
@@ -40,13 +40,13 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : approved | Version : 1.0.0 | Dernière mise à jour : 2026-10-19 | Source : BRD-2026-Q3-001 v1.1.0
+> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.1 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.1
 
 ## Résumé exécutif (Executive Summary)
 
 Skwad est un produit open source (AGPL-3.0), auto-hébergé, qui permet à une équipe de développement d'opérer une « dark factory » logicielle : des agents d'IA transforment une intention exprimée par un humain en changements livrés, testés et démontrables, sans qu'aucun humain n'écrive ni ne modifie le code. L'humain formule l'intention, puis valide le résultat observable (BRD_DD-003, BRD_BR-001).
 
-Ce PRD traduit le BRD approuvé BRD-2026-Q3-001 v1.1.0 en capacités produit. Il détaille le MVP livrable au plus tard le 2027-01-26 (BRD_CON-004), soit les 85 exigences fonctionnelles MUST et les 35 exigences non fonctionnelles MUST du BRD, regroupées en 14 épics. La version 1.0 (2027-04-26) n'est qu'esquissée dans le cadrage de release (DD-002).
+Ce PRD traduit le BRD BRD-2026-Q3-001 v1.2.0-draft.1 en capacités produit ; comme le BRD, il est repris en brouillon et modifié directement (DD-033). Il détaille le MVP livrable au plus tard le 2027-01-26 (BRD_CON-004), soit les 85 exigences fonctionnelles MUST et les 35 exigences non fonctionnelles MUST du BRD, regroupées en 14 épics. La version 1.0 (2027-04-26) n'est qu'esquissée dans le cadrage de release (DD-002).
 
 Le MVP couvre le flux de bout en bout : intention reçue depuis GitHub, Slack ou l'interface web → clarification → production par des agents isolés → quality gates dérivés du référentiel skraft-plugin (.NET, TypeScript) → démonstration à accès restreint → attente de l'intégration continue de l'équipe → validation humaine → fusion de la seule révision validée.
 Il inclut l'observabilité, les budgets d'IA bloquants appliqués aux coûts mesurés ou estimés, les agents juges sans droit d'écriture, une première boucle d'apprentissage et l'administration multi-équipes.
@@ -150,7 +150,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | Decision ID | Décision                                                                                                                                                                                                                  | Justification                                                                                                                   | Décideur          | Date       | IDs liés                 |
 |-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|-------------------|------------|--------------------------|
 | DD-001      | Le PRD est rédigé en français.                                                                                                                                                                                            | Continuité avec le BRD (BRD_DD-001) et langue de travail du sponsor.                                                            | Sébastien DEGODEZ | 2026-09-30 | BRD_DD-001               |
-| DD-002      | Le PRD détaille le MVP (2027-01-26) ; la 1.0 (2027-04-26) est esquissée dans le cadrage de release et sera détaillée dans une révision ultérieure du PRD.                                                                 | Échéance de planification du MVP (BRD_RES-004 au 2026-10-31) et volume du BRD (142 FR).                                          | Sébastien DEGODEZ | 2026-09-30 | BRD_CON-004              |
+| DD-002      | Le PRD détaille le MVP (2027-01-26) ; la 1.0 (2027-04-26) est esquissée dans le cadrage de release et sera détaillée dans une révision ultérieure du PRD.                                                                 | Échéance de planification du MVP (BRD_RES-004 au 2026-10-31) et volume du BRD (139 FR).                                          | Sébastien DEGODEZ | 2026-09-30 | BRD_CON-004              |
 | DD-003      | Le PRD structure le MVP en épics (`EP-###`) portant des exigences produit propres (`FR-###`, `NFR-###`, `AC-###`), chacune tracée vers les exigences du BRD.                                                              | Passer d'exigences métier à des capacités produit planifiables, sans dupliquer le BRD.                                          | Sébastien DEGODEZ | 2026-09-30 | –                        |
 | DD-004      | Les références au BRD utilisent des familles préfixées `BRD_` (`BRD_FR-###`, `BRD_NFR-###`, `BRD_AC-###`, `BRD_BR-###`, `BRD_CON-###`, `BRD_DD-###`, `BRD_OQ-###`, `BRD_RES-###`) ; les objectifs métier restent `BG-###`. | Conformité au schéma d'identifiants (préfixe sans tiret interne) et absence de collision avec les identifiants du PRD.          | Sébastien DEGODEZ | 2026-09-30 | –                        |
 | DD-005      | Le BRD approuvé fait autorité : aucune exigence du PRD ne contredit une règle métier, une contrainte ou une exigence MUST du BRD ; tout écart est consigné comme question ouverte et arbitré explicitement.                | Préserver l'autorité du BRD signé (handoff `BRD-2026-Q3-001-handoff-20260930T115500Z`).                                         | Sébastien DEGODEZ | 2026-09-30 | BRD_BR-001 à BRD_BR-014  |
@@ -181,6 +181,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-030      | Arbitrages de fin de Build (questions 23.a à 23.d) : aucune exigence ajoutée entre le gel du 2027-01-12 et le MVP du 2027-01-26, la période servant aux campagnes finales, à la correction des anomalies et à l'intégration des équipes pilotes ; FR-230 à FR-232, FR-234 à FR-236 et FR-238 rattachées à l'entrée 11 de la liste de repli, BRD_FR-062 étant réalisée par FR-019, FR-020, FR-024, FR-166 et FR-239 ; l'observateur est un rôle de consultation sans persona propre ; le squelette du lot L1 utilise l'environnement d'agents dont la remontée des coûts requête par requête est vérifiée en premier, la vérification de BRD A-007 étant avancée au lot L1. Détail de chaque arbitrage : [skwad-prd-decisions.md](./skwad-prd-decisions.md). | Réponses du sponsor du 2026-10-19 (recommandations adoptées). | Sébastien DEGODEZ | 2026-10-19 | Personas, ordre de livraison, BRD_OQ-024, RSK-015 |
 | DD-031      | Arbitrages de la revue qualité de Validate (questions 24.a à 24.l) : GOAL-002 et GOAL-004 évalués du 2027-01-26 au 2027-02-24 inclus ; BRD_BR-011 respectée au MVP en refusant toute action à effet externe irréversible hors de celles de l'usine (FR-281), plan des effets à la 1.0 ; purge des journaux détaillés et des prompts à 7 jours dès le MVP (NFR-012) ; redéploiement d'une démonstration expirée à la demande du porteur (FR-282) ; règles implicites des champs descriptifs promues en exigences ; registre détaillé des arbitrages dans [skwad-prd-decisions.md](./skwad-prd-decisions.md) ; avancement partiel de BRD_FR-013 confirmé (FR-021) ; CON-002 maintenue pour le MVP et contraintes réglementaires suivies avec BRD_OQ-005 et BRD_OQ-019 ; lien nominatif obligatoire pour une démonstration sur l'infrastructure de l'équipe (FR-098) ; accessibilité WCAG 2.2 niveau A au MVP (NFR-065) ; dérogation W-001 pour les approbateurs technique et qualité ; mutants équivalents exclus seulement s'ils sont déclarés, justifiés et confirmés par un agent juge (NFR-007, NFR-008). | Réponses du sponsor du 2026-10-19 aux constats `PRD_STANDARD_FINDINGS_V1` de la revue de Validate (recommandations adoptées). | Sébastien DEGODEZ | 2026-10-19 | GOAL-002, GOAL-004, FR-021, FR-098, FR-281, FR-282, NFR-007, NFR-008, NFR-012, NFR-065, CON-002, W-001 |
 | DD-032      | Corrections de la revue qualité de Finalize (constats `req-qual-001` à `req-qual-008` du rapport `finalize-v0.18.0`) : FR-281 à FR-294 placées dans les lots L1 à L4 ; justification action par action de BRD_BR-011 au MVP et risque résiduel RSK-031 ; étapes agent de clarification et de dérivation soumises aux budgets d'étape, de projet et d'équipe, leur coût imputé à l'intention (FR-294) ; mesure de GOAL-006 en cas de rétrogradation du rang 11 ; NFR-012 limitée aux journaux détaillés et aux prompts (MUST, MVP) et NFR-066 pour les autres catégories (SHOULD, 1.0) ; motif du statut « en attente » porté par FR-047 et AC-070 ; lignes ajoutées à la matrice des rôles. | Constats de la revue de Finalize ; corrections confirmées par le sponsor lors de l'approbation du 2026-10-19, dont FR-294 et NFR-066. | Sébastien DEGODEZ | 2026-10-19 | FR-047, FR-281 à FR-294, NFR-012, NFR-066, RSK-031, AC-070, AC-443 |
+| DD-033      | Le PRD, jamais utilisé depuis son approbation, est repris en brouillon (1.1.0-draft.1) et modifié directement, à la suite du BRD 1.2.0-draft.1. La restriction des modèles par zone d'hébergement et la qualification des obligations européennes sortent du cadrage de la 1.0 ; l'avertissement de domaine réglementé d'EP-014 est conservé. | Décision du sponsor du 2026-11-14 (BRD_DD-060). | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-060, EP-014 |
 
 ---
 
@@ -2881,7 +2882,7 @@ Statut : rédigé ; arbitrages du sponsor enregistrés dans DD-029.
 
 EP-014 couvre BRD_FR-080, BRD_FR-082, BRD_FR-098 et BRD_FR-099 : déclaration d'un projet comme relevant d'un domaine réglementé et avertissement indiquant que la qualification réglementaire incombe à l'organisation adoptante (BRD_DD-012), puis signal d'adoption facultatif, anonyme, désactivé par défaut, activé par le seul opérateur plateforme après aperçu, limité à trois données et source de mesure de BG-005 et de GOAL-005 (BRD_DD-023, BRD_DD-030).
 Il s'appuie sur les projets et les rôles d'EP-011 (FR-148, FR-155, FR-156), le journal d'audit (FR-168 à FR-171), la page de la livraison et la demande de fusion d'EP-007 (FR-087, FR-088), le dossier de preuves d'EP-006 (FR-072) et les décisions d'acceptation d'EP-008 (FR-113, FR-128, FR-144).
-La nomenclature logicielle (BRD_FR-081), la restriction des modèles par zone d'hébergement (BRD_DD-052) et la qualification juridique d'AI Act, CRA et RGPD (BRD_OQ-005, BRD_OQ-019, reportées avant la 1.0 par BRD_DD-042) restent hors du périmètre MVP d'EP-014 : l'épic n'impose aucune obligation réglementaire au-delà de l'avertissement.
+La nomenclature logicielle (BRD_FR-081) reste hors du périmètre MVP d'EP-014 ; la restriction des modèles par zone d'hébergement et la qualification des obligations européennes sont retirées du produit (BRD_DD-060) : l'épic n'impose aucune obligation réglementaire au-delà de l'avertissement.
 
 * `FR-267` : Lorsque l'opérateur plateforme crée ou modifie un projet, Skwad doit exiger qu'il indique explicitement si le projet relève d'un domaine réglementé et, le cas échéant, lui permettre de saisir un libellé libre du domaine.
   * Acteur : Opérateur plateforme.
@@ -5636,7 +5637,6 @@ Esquisse de la 1.0 par thème :
 * Tableaux de bord opérateur et responsable d'équipe (BRD_FR-052, BRD_FR-053).
 * Mesure de l'effet des améliorations (BRD_FR-063).
 * Processus enchaînés à livrables documentaires et création d'éléments de suivi (BRD_FR-114 à BRD_FR-120, BRD_FR-137, BRD_FR-142).
-* Restriction des modèles par zone d'hébergement (BRD_FR-121, BRD_FR-122, BRD_FR-139).
 * Dépendances exécutoires, contrôles négatifs, contraintes du projet, plan des effets et contrôle de dérive.
 * Configuration de l'usine (DD-027) : outils externes déclarés par étape, appel d'un processus par un autre, étapes parallèles (BRD_FR-020), niveau « instance » de bibliothèques de processus partagées, pause, consignes et retour à une étape antérieure (BRD_FR-023, BRD_FR-025, BRD_FR-026).
 * Exécution (DD-027) : déploiement Kubernetes (NFR-025), bacs à sable distants, autres environnements d'agents branchés par un protocole standard.
@@ -5807,7 +5807,7 @@ Indicateurs de suivi sans cible, livrés au MVP : décomposition du délai par p
 
 ### Hypothèses clés (Key Assumptions)
 
-Les hypothèses A-003, A-004 et A-006 à A-016 du BRD sont à tester pendant le MVP (BRD_RES-005) ; A-007 est partiellement contredite (C84).
+Les hypothèses A-003, A-004 et A-006 à A-015 du BRD sont à tester pendant le MVP (BRD_RES-005) ; A-007 est partiellement contredite (C84).
 
 | ID  | Hypothèse | Statut de preuve | Impact si fausse | Mitigation | Source |
 |-----|-----------|------------------|------------------|------------|--------|
@@ -5823,7 +5823,6 @@ Les hypothèses A-003, A-004 et A-006 à A-016 du BRD sont à tester pendant le 
 | BRD A-013 | En mode fusion par l'équipe, la protection de branche exige le statut de validation humaine publié par Skwad. | Untested | Fusion possible avant l'acceptation, contournant BRD_BR-002. | Statut publié dans les deux modes (FR-115) ; signalement de la protection de branche (FR-119) ; audit des fusions sans acceptation (FR-118) ; exclusion du délai (FR-248) ; RSK-008. | BRD_DD-046 |
 | BRD A-014 | Des adoptants volontaires communiquent leurs indicateurs ; les pilotes totalisent au moins 30 livraisons par fenêtre. | Untested | GOAL-001, GOAL-003 et GOAL-006 mesurables sur la seule instance du sponsor. | Export des indicateurs (FR-266) recalculable hors Skwad (NFR-049) ; signal d'adoption et données des pilotes (FR-276, GOAL-005) ; fenêtres prolongées (BRD_DD-043) ; recrutement des pilotes avant le MVP ; RSK-023, RSK-024. | BRD_DD-043 |
 | BRD A-015 | Les équipes exécutent une intégration continue sur les demandes de fusion et en exposent le résultat. | Partially supported | FR-102 sans objet ; la confiance repose sur les seuls gates de l'usine. | Gates de l'usine obligatoires (FR-063) ; absence de vérification signalée au dossier de preuves (FR-103) ; attente bornée et signalée (FR-104, DD-013) ; aucune modification du pipeline (NFR-064). | BRD (A-001, C90) |
-| BRD A-016 | La zone d'hébergement de chaque modèle peut être connue et déclarée de façon fiable par l'équipe. | Untested | La restriction par zone de la 1.0 reposerait sur une déclaration inexacte. | Pas de restriction par zone au MVP. Modèles locaux possibles (FR-175, NFR-038). Restriction à la 1.0 (BRD_FR-121, BRD_FR-122, BRD_FR-139). Qualification juridique avant la 1.0 (BRD_OQ-005, BRD_DD-042). RSK-026. | BRD (C70, C96) |
 
 ### Éléments ouverts hérités du BRD
 
@@ -5838,8 +5837,8 @@ Les hypothèses A-003, A-004 et A-006 à A-016 du BRD sont à tester pendant le 
 | BRD_OQ-018  | Configuration de référence des mesures de performance                                         | PRD            | Résolu (DD-011)                                 |
 | BRD_OQ-030  | Déclaration de la priorité d'une intention                                                    | PRD            | Esquisse 1.0 (BRD_FR-104 est SHOULD)            |
 | BRD_RES-006 | Détails de conception issus de `verify-01` | PRD | EP-001 à EP-014 rédigés ; arbitrages enregistrés dans DD-028 et DD-029 |
-| BRD_OQ-005 | Obligations réglementaires attendues par les adoptants européens | PRD | Qualification juridique au plus tard le 2027-03-26 (BRD_DD-042) ; contraintes `CON-###` ajoutées selon l'avis ; au MVP, avertissement d'EP-014 (FR-267 à FR-271) (DD-031) |
-| BRD_OQ-019 | Qualification CRA de Skwad et de ses livraisons | PRD | Qualification juridique au plus tard le 2027-03-26 (BRD_DD-042) ; contraintes `CON-###` ajoutées selon l'avis ; au MVP, avertissement d'EP-014 (FR-267 à FR-271) (DD-031) |
+| BRD_OQ-005 | Obligations réglementaires attendues par les adoptants européens | – | Close par BRD_DD-060 : hors périmètre ; l'avertissement d'EP-014 (FR-267 à FR-271) reste livré au MVP |
+| BRD_OQ-019 | Qualification CRA de Skwad et de ses livraisons | – | Close par BRD_DD-060 : hors périmètre |
 | BRD_OQ-024 | Liste de repli des MUST (échéance 2026-11-15) | Implementation | Résolu : liste de repli et critère de déclenchement dans le cadrage de release (DD-029) |
 | BRD_OQ-001  | Relecteurs du BRD                                                                             | Future-Release | Suivi                                           |
 | BRD_OQ-006  | Cible définitive de BG-005                                                                    | Operations     | Suivi via GOAL-005                              |

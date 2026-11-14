@@ -1,12 +1,12 @@
 ---
 brd_id: "BRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome (dark factory)"
-status: "approved"
-version: "1.1.0"
+status: "draft"
+version: "1.2.0-draft.1"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs avant la 1.0)"]
 created_date: "2026-09-27"
-last_updated: "2026-09-30"
+last_updated: "2026-11-14"
 business_goal_ids: ["BG-001", "BG-002", "BG-003", "BG-004", "BG-005", "BG-006"]
 business_goal_smart_status: "pass"
 fr_to_ac_coverage_threshold_pct: 80.0
@@ -24,7 +24,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **BRD-2026-Q3-001** | Statut : approved | Version : 1.1.0 | Dernière mise à jour : 2026-09-30
+> **BRD-2026-Q3-001** | Statut : draft | Version : 1.2.0-draft.1 | Dernière mise à jour : 2026-11-14
 
 ## Résumé exécutif (Executive Summary)
 
@@ -40,7 +40,7 @@ Comme aucun humain ne relit le code, la confiance repose sur trois piliers. Le p
 Le troisième est une boucle d'apprentissage qui exploite les validations, les rejets et les incidents pour améliorer l'usine au fil du temps.
 Les objectifs secondaires portent sur l'autonomie (BG-002), la qualité (BG-003), la maîtrise des coûts d'IA (BG-004), l'adoption open source (BG-005) et l'amélioration continue (BG-006).
 
-Le BRD est approuvé en version 1.1.0 (DD-059), révision de la 1.0.0 (DD-048) issue de la vérification de couverture `verify-01` (DD-049) ; ses exigences sont fondées sur la recherche comparative `discover-01` et sur cette vérification. Le calendrier est fixe : MVP le 2027-01-26 et version 1.0 le 2027-04-26 (CON-004) ; le périmètre s'ajuste selon la priorisation de DD-015.
+Le BRD est en brouillon 1.2.0 (DD-060) : jamais utilisé depuis son approbation, il est modifié directement et retire toute exigence liée à la réglementation européenne et à la zone d'hébergement des modèles. Il avait été approuvé en version 1.1.0 (DD-059), révision de la 1.0.0 (DD-048) issue de la vérification de couverture `verify-01` (DD-049) ; ses exigences sont fondées sur la recherche comparative `discover-01` et sur cette vérification. Le calendrier est fixe : MVP le 2027-01-26 et version 1.0 le 2027-04-26 (CON-004) ; le périmètre s'ajuste selon la priorisation de DD-015.
 
 ---
 
@@ -83,11 +83,8 @@ Le référentiel skraft-plugin (dépôt `sebastiendegodez/skraft-plugin`, versio
 
 Il couvre entièrement .NET, mais ne propose pas encore de profil TypeScript ni Java et ne fixe pas de seuils de sécurité, d'accessibilité ou de performance du code livré (C43, C44).
 
-### Cadre réglementaire et licences
+### Licences
 
-* L'AI Act qualifie les obligations selon le rôle et la finalité ; ses échéances pour les systèmes à haut risque sont fixées au 2027-12-02 (annexe III) et au 2028-08-02 (annexe I), et la supervision humaine y est requise pour ces systèmes (C68).
-* Le CRA impose des notifications depuis le 2026-09-11 et ses obligations principales au 2027-12-11, dont la nomenclature logicielle (SBOM) et la gestion des vulnérabilités, pour les produits mis sur le marché (C69).
-* Le RGPD exige une responsabilité démontrable, y compris pour les flux vers les fournisseurs de modèles (C70).
 * Les licences des solutions du domaine sont hétérogènes ; skraft-plugin, sous GPL-3.0-or-later, peut être combiné avec l'AGPL-3.0 en conservant ses notices (C48, C72).
 
 ### Éléments établis
@@ -139,7 +136,7 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-009      | L'usine intègre une boucle d'apprentissage qui exploite ses résultats pour progresser.                                               | L'autonomie complète exige une amélioration continue sans intervention sur le code. | Sébastien DEGODEZ | 2026-09-27 | BG-006          |
 | DD-010      | L'usine traite les nouveaux projets et les bases de code existantes.                                                                  | La majorité des équipes adoptantes font évoluer des logiciels existants.        | Sébastien DEGODEZ | 2026-09-27 | BG-001          |
 | DD-011      | Une instance sert plusieurs équipes et projets, avec des rôles et une séparation des responsabilités.                                 | Adoption à l'échelle d'une organisation ; différenciation identifiée.           | Sébastien DEGODEZ | 2026-09-27 | BG-005          |
-| DD-012      | Aucun domaine d'application n'est exclu ; l'usine signale que les domaines réglementés demandent une qualification par l'adoptant.   | Responsabilité réglementaire portée par l'organisation adoptante.               | Sébastien DEGODEZ | 2026-09-27 | OQ-005          |
+| DD-012      | Aucun domaine d'application n'est exclu ; l'usine signale que les domaines réglementés demandent une qualification par l'adoptant.   | Responsabilité réglementaire portée par l'organisation adoptante.               | Sébastien DEGODEZ | 2026-09-27 | FR-080          |
 | DD-013      | Les échéances de CON-004 sont fixes ; le périmètre s'ajuste pour les tenir.                                                          | Priorité au respect du calendrier du MVP et de la 1.0.                           | Sébastien DEGODEZ | 2026-09-27 | CON-004         |
 | DD-014      | Écosystèmes du code produit : .NET (backend) et TypeScript (frontend) au MVP, Java à la 1.0, Python dans une version ultérieure.     | Aligné sur la couverture du référentiel de qualité et sur le calendrier.         | Sébastien DEGODEZ | 2026-09-27 | BG-003, CON-004 |
 | DD-015      | La priorité MoSCoW est rapportée aux jalons de CON-004 : MUST = requis au MVP (2027-01-26) ; SHOULD = requis à la 1.0 (2027-04-26) ; COULD = après la 1.0 selon la capacité ; WON'T = hors 1.0, réexaminé à la revue de feuille de route qui suit la 1.0. | Rend la priorisation opérationnelle pour un calendrier fixe dont le périmètre s'ajuste (DD-013). | Sébastien DEGODEZ | 2026-09-27 | DD-004, DD-013, CON-004 |
@@ -160,7 +157,7 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-030      | BG-005 reçoit une cible provisoire : au moins 5 organisations adoptantes actives (au moins une intention validée dans le mois) au 2027-04-26, mesurées par le signal d'adoption (FR-082) ; la cible est révisée au plus tard le 2027-02-26 à partir des données du MVP (OQ-006). | Rendre BG-005 mesurable dès la sortie de Define sans attendre les données du MVP. | Sébastien DEGODEZ | 2026-09-28 | BG-005, FR-082, OQ-006, A-012 |
 | DD-031      | Un rôle « responsable d'équipe » est ajouté (FR-069) : il enregistre la référence de délai de son équipe (FR-075) et consulte les indicateurs de son équipe, affichés au MVP dans la page Indicateurs de l'équipe (FR-075 à FR-079) puis, à la 1.0, dans le tableau de bord direction (FR-053). | Donner un rôle, des droits et une surface d'affichage aux acteurs qui mesurent BG-001 à BG-004. | Sébastien DEGODEZ | 2026-09-28 | FR-053, FR-069, FR-075, FR-076, FR-077, FR-078, FR-079, SH-11 |
 | DD-032      | BG-003 est réécrit : taux de validation au premier essai d'au moins 70 % sur les livraisons des 30 jours qui suivent le MVP (2027-01-26), puis d'au moins 85 % sur celles des 30 jours qui suivent la 1.0 (2027-04-26) ; la qualité comparable à skraft-plugin est mesurée par la conformité de 100 % des livraisons proposées à la validation aux NFR du référentiel de qualité (NFR-001, NFR-002, NFR-003) ; ce KPI de qualité est remplacé par un contrôle indépendant sur échantillon (DD-043). | Rendre BG-003 mesurable et rattacher la qualité à des indicateurs vérifiables (DD-007). | Sébastien DEGODEZ | 2026-09-28 | BG-003, DD-007, NFR-001, NFR-002, NFR-003, FR-078 |
-| DD-033      | L'usine est agnostique vis-à-vis des fournisseurs d'IA : l'équipe fournit ses fournisseurs, ses clés et ses modèles, cloud ou locaux (confirmation de la décision prise pendant Discover). | Souveraineté des adoptants et indépendance vis-à-vis des fournisseurs. | Sébastien DEGODEZ | 2026-09-28 | CON-003, NFR-015 |
+| DD-033      | L'usine est agnostique vis-à-vis des fournisseurs d'IA : l'équipe fournit ses fournisseurs, ses clés et ses modèles, cloud ou locaux (confirmation de la décision prise pendant Discover). | Indépendance vis-à-vis des fournisseurs. | Sébastien DEGODEZ | 2026-09-28 | CON-003, NFR-015 |
 | DD-034      | Au lancement, les intentions sont soumises au minimum depuis GitHub et Slack, qui servent aussi de canaux de retour (confirmation de la décision prise pendant Discover). | L'usine s'insère dans les outils déjà utilisés par les équipes cibles. | Sébastien DEGODEZ | 2026-09-28 | CON-005, NFR-013 |
 | DD-035      | Au lancement, l'usine exécute ses agents au moins avec GitHub Copilot SDK et Claude Agent SDK, sans que l'un des deux soit obligatoire (confirmation de la décision prise pendant Discover). | Couvrir les environnements d'exécution d'agents retenus pour le lancement tout en préservant l'agnosticisme (DD-033). | Sébastien DEGODEZ | 2026-09-28 | CON-006, NFR-014 |
 | DD-036      | Les exigences composées relevées par la revue qualité sont découpées en exigences singulières : l'ID d'origine garde le comportement principal ; les comportements supplémentaires reçoivent FR-085 à FR-102 et NFR-039 à NFR-045, avec la priorité de l'exigence d'origine ; chaque AC existant est réaffecté à l'exigence dont il vérifie le comportement et chaque nouvelle FR reçoit au moins un AC. | Satisfaire l'attribut singulier d'ISO/IEC/IEEE 29148 sans renumérotation. | Sébastien DEGODEZ | 2026-09-28 | DD-028, R-005 |
@@ -169,7 +166,7 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-039      | Mesures précisées : BG-001 compare la médiane des 90 jours précédant l'adoption à la médiane du 3e mois suivant l'adoption (au moins 10 intentions, sinon report d'un mois) ; BG-004 vise l'absence de requête après atteinte du budget et un coût entièrement mesuré pour 100 % des livraisons ; BG-006 exige au moins 10 livraisons décidées par mois et attribue la progression à la boucle d'apprentissage lorsqu'une amélioration approuvée a été appliquée. Population de mesure et KPI de BG-004 précisés par DD-043 et DD-044. | Rendre les objectifs mesurables sans ambiguïté (revue qualité du 2026-09-28). Résout OQ-021, OQ-022 et OQ-023. | Sébastien DEGODEZ | 2026-09-28 | BG-001, BG-004, BG-006, FR-058, FR-063, FR-075, FR-079, DD-043, DD-044 |
 | DD-040      | GitHub Enterprise Server est pris en charge à la 1.0. | Nombre d'organisations adoptantes auto-hébergent aussi leur forge (CON-002). Résout OQ-026. | Sébastien DEGODEZ | 2026-09-28 | NFR-013, NFR-047, CON-005 |
 | DD-041      | Les seuils techniques (profil TypeScript, analyse statique de sécurité, durées de conservation, configuration de référence) sont reportés au PRD ; la liste ordonnée des MUST à rétrograder en cas de menace sur le jalon est reportée à l'implémentation. Les identifiants de parties prenantes gardent le format SH-## (famille adjacente non configurée, non renumérotée). | Un BRD décrit le besoin ; ces seuils relèvent de la conception produit et de la planification. Résout OQ-025 ; reporte OQ-008, OQ-011, OQ-014, OQ-018 et OQ-024. | Sébastien DEGODEZ | 2026-09-28 | OQ-008, OQ-011, OQ-014, OQ-018, OQ-024, OQ-025 |
-| DD-042      | La qualification juridique de Skwad et de ses livraisons (AI Act, CRA, RGPD) est reportée au PRD et sera obtenue auprès d'un conseil avant la 1.0 ; OQ-005 et OQ-019 passent en Deferred (PRD, 2027-03-26). | Les obligations principales du CRA ne s'appliquent qu'à partir du 2027-12-11 ; la qualification ne conditionne pas le MVP. | Sébastien DEGODEZ | 2026-09-28 | OQ-005, OQ-019, DD-012, FR-080, FR-081, A-004 |
+| DD-042      | **Retirée par DD-060.** La qualification juridique de Skwad et de ses livraisons (AI Act, CRA, RGPD) est reportée au PRD et sera obtenue auprès d'un conseil avant la 1.0 ; OQ-005 et OQ-019 passent en Deferred (PRD, 2027-03-26). | Les obligations principales du CRA ne s'appliquent qu'à partir du 2027-12-11 ; la qualification ne conditionne pas le MVP. | Sébastien DEGODEZ | 2026-09-28 | OQ-005, OQ-019, DD-012, FR-080, FR-081, A-004 |
 | DD-043      | Population de mesure de BG-001, BG-003 et BG-006 : les instances pilotes (instance du sponsor et instances des adoptants volontaires qui communiquent leurs indicateurs, FR-078) ; chaque fenêtre de mesure compte au moins 30 livraisons sur l'ensemble des pilotes, en plus des effectifs minimaux par équipe (au moins 10 intentions ou livraisons) ; une cible est atteinte si au moins 60 % des équipes pilotes mesurées l'atteignent. Le KPI de qualité de BG-003 devient un contrôle indépendant, hors usine, d'un échantillon de livraisons contre le référentiel skraft-plugin ; l'attribution de BG-006 utilise FR-063 dès la 1.0. | Rendre ces objectifs mesurables au niveau du produit alors que les décisions de validation restent locales aux instances auto-hébergées ; le contrôle de conformité interne est déjà garanti par BR-005. | Sébastien DEGODEZ | 2026-09-28 | BG-001, BG-003, BG-006, DD-032, DD-039, FR-063, FR-078, A-014 |
 | DD-044      | Le KPI de BG-004 est aligné sur sa cible : (1) nombre de requêtes vers un modèle émises après l'atteinte d'un budget applicable ; (2) part des livraisons dont le coût est entièrement mesuré, la cible de 100 % portant sur les livraisons produites avec un environnement d'exécution d'agents qui reporte les coûts, toute livraison au coût non mesuré étant signalée. | Concilier la cible de BG-004 avec la prise en charge d'environnements qui ne reportent pas les coûts (CON-006, FR-051, A-007). | Sébastien DEGODEZ | 2026-09-28 | BG-004, DD-039, FR-051, FR-058, FR-079, A-007 |
 | DD-045      | Les exigences à double jalon sont scindées selon DD-036 : NFR-013 (GitHub.com et Slack, MUST) et NFR-047 (GitHub Enterprise Server, SHOULD) ; NFR-029 (OWASP ASVS niveau 1, MUST) et NFR-048 (niveau 2, SHOULD) ; NFR-038 limitée à l'orchestrateur de conteneurs, l'hôte unique relevant de NFR-036 ; FR-065 (tri par échéance) et FR-104 (tri par risque). | Une exigence ne porte qu'une priorité et un jalon (ISO/IEC/IEEE 29148, attribut singulier). | Sébastien DEGODEZ | 2026-09-28 | NFR-013, NFR-029, NFR-038, NFR-047, NFR-048, FR-065, FR-104, DD-036 |
@@ -179,14 +176,15 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-049      | Le BRD approuvé en 1.0.0 est rouvert en révision sous le même identifiant, à la suite de la vérification de couverture `verify-01` (trois solutions comparables et l'artefact de conception du sponsor). Il repasse au statut « draft » (version 1.1.0-draft.N), puis « in-review » pendant les revues, jusqu'à une nouvelle approbation, en 1.1.0 ou en 2.0.0 si le périmètre change. Le transfert vers le PRD de la 1.0.0, non consommé, est archivé ; la 1.0.0 reste dans l'historique Git. Une révision d'un BRD approuvé porte le suffixe « -draft.N » jusqu'à son approbation ; aucun transfert n'est émis sur une pré-version, et la version approuvée ne porte pas de suffixe. | Le PRD n'a pas commencé : corriger le BRD maintenant évite de propager des lacunes (fusion d'une révision non validée, budgets inapplicables) et des affirmations de marché inexactes. | Sébastien DEGODEZ | 2026-09-29 | DD-048, F60 à F78 |
 | DD-050      | Un processus peut produire un livrable non-code : documents versionnés ou plan d'éléments de suivi. Ce livrable est le résultat validé par le porteur au sens de BR-001, et l'intégration à la branche cible du livrable accepté peut démarrer le processus suivant déclaré, rattaché à la même intention d'origine. Chaque étape d'une chaîne de spécification (cadrage, exigences métier, exigences produit, découpage, création d'éléments de suivi) peut ainsi être un processus à part entière. DD-016 est inchangée ; BR-001 est étendue aux livrables documentaires par DD-057 (précisions du 2026-09-29 : DD-051, DD-057). Priorité SHOULD (1.0) ; le MVP reste centré sur les livraisons de code (DD-018). | L'artefact de conception du sponsor décrit une chaîne de spécification que le concepteur d'usine doit pouvoir définir et exécuter ; la traiter comme une suite de résultats validés préserve le principe des deux interventions humaines. | Sébastien DEGODEZ | 2026-09-29 | FR-114 à FR-119, BR-001, BR-014, DD-016, DD-018 |
 | DD-051      | La relecture « Approuver » de la demande de fusion d'une livraison vaut acceptation lorsqu'elle émane du porteur de l'intention ou d'un délégué désigné et porte sur la révision prête à valider (FR-120). En mode fusion par l'équipe, le statut FR-103 passe alors en succès, puis la fusion suit selon le mode du projet. La fusion elle-même ne vaut jamais acceptation : une fusion antérieure à l'acceptation reste une « fusion sans acceptation » (FR-089) et ne démarre pas le processus suivant (FR-115). | L'approbation de la demande de fusion prévue par l'artefact de conception doit rester compatible avec BR-004, FR-048, FR-089, DD-037 et DD-046, où la protection de branche exige le statut de Skwad avant toute fusion (constat req-qual-001 de la revue Define du 2026-09-29). | Sébastien DEGODEZ | 2026-09-29 | FR-120, FR-048, FR-089, FR-103, FR-115, BR-004, BR-013, DD-022, DD-037, DD-046 |
-| DD-052      | Skwad permet de restreindre les modèles utilisables selon leur zone d'hébergement déclarée, par équipe ou par projet (SHOULD, 1.0). La qualification juridique des obligations de résidence des données reste reportée (OQ-005, DD-042). | Les adoptants européens peuvent exiger que le code et les prompts restent dans une zone donnée (R-015) ; l'artefact de conception affecte ses étapes à des modèles hébergés dans l'Union européenne. | Sébastien DEGODEZ | 2026-09-29 | FR-121, FR-122, OQ-005, R-015, DD-042 |
+| DD-052      | **Retirée par DD-060.** Skwad permet de restreindre les modèles utilisables selon leur zone d'hébergement déclarée, par équipe ou par projet (SHOULD, 1.0). La qualification juridique des obligations de résidence des données reste reportée (OQ-005, DD-042). | Les adoptants européens peuvent exiger que le code et les prompts restent dans une zone donnée (R-015) ; l'artefact de conception affecte ses étapes à des modèles hébergés dans l'Union européenne. | Sébastien DEGODEZ | 2026-09-29 | FR-121, FR-122, OQ-005, R-015, DD-042 |
 | DD-053      | Intégrité de la fusion (MUST, MVP) : l'usine ne sollicite la validation humaine qu'après la réussite des vérifications d'intégration continue de l'équipe, et ne fusionne que la révision acceptée. Si la branche cible a évolué, la livraison est mise à jour, vérifiée de nouveau et soumise à une nouvelle validation (BR-013), en mode fusion par l'usine comme en mode fusion par l'équipe, où toute évolution de la branche cible après la validation automatisée maintient le statut FR-103 en échec (FR-141). | Sans cette règle, FR-088 (MUST) peut fusionner une révision différente de celle validée, ce qui contredit BR-002 ; lacune relevée indépendamment pour les trois solutions comparées (C90). | Sébastien DEGODEZ | 2026-09-29 | FR-106 à FR-110, FR-136, FR-141, FR-088, BR-002, BR-013, R-020 |
 | DD-054      | Priorités des autres lacunes de `verify-01`. MUST (MVP) : coût estimé et échec fermé des budgets (FR-111, FR-112), agents juges sans droit d'écriture (FR-123, FR-124), accès restreint aux démonstrations (NFR-050, NFR-053), prise en charge unique d'une demande (FR-127), fin de vie des environnements d'exécution (FR-128, NFR-051). SHOULD (1.0) : dépendances exécutoires (FR-113), contrôles négatifs (FR-125), politique de signalement des vulnérabilités (NFR-049), contraintes du projet (FR-129, FR-130), taux de réussite automatisée au premier passage (FR-131), plan d'effets et dérive (FR-132, FR-133, NFR-052), contrôle des entrées (FR-134, FR-135). COULD : évaluation des améliorations sur un corpus rejoué (FR-126). WON'T : livraison couvrant plusieurs dépôts. | Aligner chaque priorité sur celle des exigences voisines (DD-015) et préserver le jalon du MVP (DD-013). | Sébastien DEGODEZ | 2026-09-29 | DD-013, DD-015, F62 à F77 |
 | DD-055      | La révision ajoute 37 FR (14 MUST, 22 SHOULD, 1 COULD) et 5 NFR (3 MUST, 2 SHOULD) : le MVP compte 85 MUST sur 142 FR (59,9 %) et 35 NFR MUST sur 53 (66,0 %). La charge du MVP augmente de 14 FR et 3 NFR MUST, dont six garantissent BR-013 (FR-106, FR-108, FR-109, FR-110, FR-136, FR-141) ; R-005 passe en probabilité élevée ; DD-028 et le critère de rétrogradation DD-047 restent applicables, et les MUST ajoutées entrent dans le périmètre de la liste de repli OQ-024. | Rendre visible l'effet de la révision sur le calendrier fixe (CON-004, R-005). | Sébastien DEGODEZ | 2026-09-29 | DD-028, DD-047, R-005, OQ-024, CON-004 |
 | DD-056      | Le contexte métier et les preuves C03, C21, C23, C31, C32, C58, C66 et C77 de `discover-01` sont corrigés d'après `verify-01` : formulations bornées à la date et au corpus étudiés, sans exclusivité non vérifiable ; les passages proches du texte d'une source sont reformulés (CON-008). | Trois affirmations étaient contredites (fusion outillée, revue humaine retirée par une seule approche, verdict uniquement déterministe) et plusieurs trop absolues ; DD-002 est respectée. | Sébastien DEGODEZ | 2026-09-29 | DD-002, CON-008, F61 |
 | DD-057      | Un processus enchaîné ne produit jamais de changement de code : ses livrables sont des documents versionnés ou des éléments de suivi, et toute production de code exige une nouvelle intention humaine (FR-142, BR-014). Aucun humain ne modifie un livrable de l'usine, code ou document : les demandes de changement passent par une relecture demandant des changements (FR-119) ou un rejet motivé (FR-046), et un commit humain bloque la sollicitation (FR-097) ; BR-001 est étendue aux livrables documentaires. Les livrables documentaires sont livrés sans environnement de démonstration : FR-035, FR-043 et FR-087 visent les livraisons de code. | Préserver DD-016 et FR-010 (approbation de la spécification avant la production, COULD après la 1.0) et le principe d'un résultat validé sans intervention humaine sur son contenu (constats req-qual-004 et req-qual-008 de la revue Define du 2026-09-29). | Sébastien DEGODEZ | 2026-09-29 | DD-016, DD-050, FR-010, FR-035, FR-043, FR-087, FR-097, FR-114, FR-115, FR-142, BR-001, BR-014 |
-| DD-058      | Corrections des revues qualité Define des 2026-09-29 et 2026-09-30 et de la revue Govern du 2026-09-30 : exigences composées scindées selon DD-036 en conservant la priorité d'origine (FR-109 et FR-136, FR-116 et FR-137, FR-111 et FR-138, FR-122 et FR-139, FR-130 et FR-140, NFR-050 et NFR-053) ; critères composés scindés et critères manquants ajoutés (AC-169 à AC-200) ; AC-047, AC-056, AC-139, AC-145, AC-146, AC-148, AC-149, AC-150, AC-153, AC-156, AC-160, AC-165, AC-166 et AC-168 réécrits, AC-089, AC-119 et AC-196 précisés, AC-150, AC-151, AC-152 et AC-184 déplacés ; FR-141 alignée sur FR-108, FR-119 étendue à toute livraison et déplacée, FR-118 déclenchée à l'intégration du plan accepté ; FR-079 et BG-004 précisent qu'un coût estimé n'est pas un coût mesuré ; la déclaration de la priorité d'une intention (FR-104) est reportée au PRD (OQ-030). | Satisfaire les attributs singulier, non ambigu et vérifiable d'ISO/IEC/IEEE 29148 sans renumérotation (constats req-qual-002, 003, 006, 011, 012, 014 et 015 de la revue de la draft.1, req-qual-037 à 042 de la revue de la draft.2, req-qual-019 et 043 à 045 de la revue Govern). | Sébastien DEGODEZ | 2026-09-29 | DD-036, FR-079, FR-103, FR-104, FR-109 à FR-111, FR-116 à FR-119, FR-122, FR-130, FR-136 à FR-141, NFR-050, NFR-053, BG-004, OQ-030 |
+| DD-058      | Corrections des revues qualité Define des 2026-09-29 et 2026-09-30 et de la revue Govern du 2026-09-30 : exigences composées scindées selon DD-036 en conservant la priorité d'origine (FR-109 et FR-136, FR-116 et FR-137, FR-111 et FR-138, FR-122 et FR-139, retirées depuis par DD-060, FR-130 et FR-140, NFR-050 et NFR-053) ; critères composés scindés et critères manquants ajoutés (AC-169 à AC-200) ; AC-047, AC-056, AC-139, AC-145, AC-146, AC-148, AC-149, AC-150, AC-153, AC-156, AC-160, AC-165, AC-166 et AC-168 réécrits, AC-089, AC-119 et AC-196 précisés, AC-150, AC-151, AC-152 et AC-184 déplacés ; FR-141 alignée sur FR-108, FR-119 étendue à toute livraison et déplacée, FR-118 déclenchée à l'intégration du plan accepté ; FR-079 et BG-004 précisent qu'un coût estimé n'est pas un coût mesuré ; la déclaration de la priorité d'une intention (FR-104) est reportée au PRD (OQ-030). | Satisfaire les attributs singulier, non ambigu et vérifiable d'ISO/IEC/IEEE 29148 sans renumérotation (constats req-qual-002, 003, 006, 011, 012, 014 et 015 de la revue de la draft.1, req-qual-037 à 042 de la revue de la draft.2, req-qual-019 et 043 à 045 de la revue Govern). | Sébastien DEGODEZ | 2026-09-29 | DD-036, FR-079, FR-103, FR-104, FR-109 à FR-111, FR-116 à FR-119, FR-122, FR-130, FR-136 à FR-141, NFR-050, NFR-053, BG-004, OQ-030 |
 | DD-059      | Le BRD est approuvé par le sponsor, unique relecteur jusqu'à la 1.0, et passe en version 1.1.0 au statut « approved ». Le transfert vers le PRD de la 1.1.0 remplace celui de la 1.0.0, archivé. | Clôture de la phase Govern de la révision (revues Define du 2026-09-29 et du 2026-09-30, revue Govern du 2026-09-30 APPROVED_WITH_COMMENTS ; constats résiduels corrigés avant la signature). | Sébastien DEGODEZ | 2026-09-30 | DD-048, DD-049, DD-055, DD-058 |
+| DD-060      | Le BRD, jamais utilisé depuis son approbation, est repris en brouillon (1.2.0-draft.1) et modifié directement. Toute exigence liée à la réglementation européenne ou à la zone d'hébergement des modèles est retirée : DD-042 et DD-052 sont retirées ; FR-121, FR-122, FR-139, leurs critères AC-153, AC-154, AC-173, AC-185, AC-195 et l'hypothèse A-016 sont supprimés ; OQ-005 et OQ-019 sont closes. L'avertissement de domaine réglementé (FR-080, DD-012) et la nomenclature logicielle (FR-081) sont conservés, car ils ne dépendent d'aucune réglementation particulière. Le BRD compte 139 FR : 85 MUST, 49 SHOULD, 5 COULD. | Décision du sponsor du 2026-11-14 : Skwad se positionne comme un harness de processus agentiques, sans promesse de conformité ni de résidence des données ; l'équipe reste libre de ses fournisseurs et de ses modèles (DD-033). | Sébastien DEGODEZ | 2026-11-14 | DD-012, DD-033, DD-042, DD-052, FR-080, FR-081, OQ-005, OQ-019 |
 
 ---
 
@@ -367,7 +365,7 @@ Non applicable : aucun transfert `OUTCOME_HYPOTHESIS_TO_BRD_HANDOFF_V1` n'a ét�
 
 Les exigences sont regroupées par domaine de capacité. La priorité suit DD-015 : MUST = requis au MVP (2027-01-26), SHOULD = requis à la 1.0 (2027-04-26), COULD = après la 1.0 selon la capacité.
 
-Répartition : 85 MUST (59,9 %), 52 SHOULD, 5 COULD sur 142 exigences. La révision 1.1.0 ajoute FR-106 à FR-142 (14 MUST, 22 SHOULD, 1 COULD ; DD-053 à DD-055, DD-057, DD-058) ; le taux de MUST, qui dépassait le repère d'environ 60 % à la suite des arbitrages DD-017 à DD-029 et du découpage des exigences composées (DD-036), passe sous ce repère, mais la charge du MVP augmente de 14 MUST (DD-055). Les preuves `Cxx` renvoient aux artefacts de recherche `discover-01` (C01 à C78) et `verify-01` (C79 à C96).
+Répartition : 85 MUST (61,2 %), 49 SHOULD, 5 COULD sur 139 exigences, après le retrait de FR-121, FR-122 et FR-139 (DD-060). La révision 1.1.0 ajoute FR-106 à FR-142 (14 MUST, 22 SHOULD, 1 COULD ; DD-053 à DD-055, DD-057, DD-058) ; le taux de MUST, qui dépassait le repère d'environ 60 % à la suite des arbitrages DD-017 à DD-029 et du découpage des exigences composées (DD-036), passe sous ce repère, mais la charge du MVP augmente de 14 MUST (DD-055). Les preuves `Cxx` renvoient aux artefacts de recherche `discover-01` (C01 à C78) et `verify-01` (C79 à C96).
 
 ### Soumission et suivi des intentions
 
@@ -1502,30 +1500,6 @@ Ces exigences permettent au concepteur d'usine de définir des processus dont le
   * Critères d'acceptation : AC-079.
   * Objectifs métier : BG-004.
   * Preuves : C64.
-* `FR-121` : Skwad doit permettre à l'opérateur plateforme de fixer, par équipe ou par projet, les zones d'hébergement autorisées pour les modèles, la zone de chaque modèle étant déclarée lors de sa configuration (FR-071).
-  * Acteur : Opérateur plateforme ; concepteur d'usine.
-  * Déclencheur : Configuration d'une équipe, d'un projet ou d'un modèle.
-  * Résultat attendu : Zones autorisées enregistrées ; tout modèle configuré porte une zone d'hébergement déclarée (glossaire).
-  * Priorité : SHOULD (1.0).
-  * Critères d'acceptation : AC-153, AC-185.
-  * Objectifs métier : BG-005.
-  * Preuves : C70, C96.
-* `FR-122` : Skwad doit refuser l'activation d'un processus qui affecte une étape à un modèle, principal ou de repli, dont la zone d'hébergement n'est pas autorisée pour le projet, en nommant l'étape et le modèle.
-  * Acteur : Usine, au bénéfice du concepteur d'usine.
-  * Déclencheur : Demande d'activation d'un processus.
-  * Résultat attendu : Activation refusée avec l'étape et le modèle en cause.
-  * Priorité : SHOULD (1.0).
-  * Critères d'acceptation : AC-154.
-  * Objectifs métier : BG-005.
-  * Preuves : C70, C96.
-* `FR-139` : L'usine doit refuser d'exécuter une étape avec un modèle dont la zone d'hébergement n'est plus autorisée pour le projet à la suite d'une restriction des zones autorisées.
-  * Acteur : Usine, au bénéfice du concepteur d'usine.
-  * Déclencheur : Restriction des zones autorisées d'un projet dont un processus actif affecte une étape à un modèle hors zone.
-  * Résultat attendu : Aucune nouvelle étape exécutée avec ce modèle ; exécutions concernées suspendues et concepteur d'usine notifié avec l'étape et le modèle en cause.
-  * Priorité : SHOULD (1.0).
-  * Critères d'acceptation : AC-173, AC-195.
-  * Objectifs métier : BG-005.
-  * Preuves : C70, C96.
 
 ### Mesure des indicateurs clés
 
@@ -2000,7 +1974,7 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
 * `NFR-049` : Le projet Skwad doit publier une politique de signalement coordonné des vulnérabilités de Skwad et traiter chaque signalement dans des délais définis.
   * Mesure : Délai d'accusé de réception ; délai d'évaluation initiale ; correctifs publiés avec un avis de sécurité.
   * Seuil : Canal de signalement privé publié ; accusé de réception sous 2 jours ouvrés ; évaluation initiale sous 5 jours ouvrés ; 100 % des vulnérabilités corrigées accompagnées d'un avis de sécurité.
-  * Condition : Chaque signalement reçu, indépendamment de la qualification réglementaire reportée (DD-042).
+  * Condition : Chaque signalement reçu.
   * Vérification : Revue de la politique publiée et du registre des signalements à chaque version.
   * Priorité : SHOULD (1.0).
   * Preuves : C69.
@@ -2083,7 +2057,7 @@ NFR-001 à NFR-007 et NFR-039 portent sur le logiciel livré par l'usine (profil
 * `CON-003` : L'usine est agnostique vis-à-vis des fournisseurs d'IA ; l'équipe adoptante fournit ses propres fournisseurs, clés d'accès et modèles, qu'ils soient dans le cloud ou exécutés localement.
   * Source imposante : décision du sponsor (DD-033).
   * Frontière affectée : intégration, technologie.
-  * Non-négociabilité : engagement de lancement du sponsor et souveraineté des adoptants ; toute modification exige une nouvelle décision DD du sponsor.
+  * Non-négociabilité : engagement de lancement du sponsor ; toute modification exige une nouvelle décision DD du sponsor.
   * Catégorie : Technique.
   * Impact : aucun fournisseur d'IA ne peut être requis pour faire fonctionner l'usine.
 * `CON-004` : Un MVP utilisable est disponible au plus tard le 2027-01-26 et une version 1.0 au plus tard le 2027-04-26 (dates révisées par DD-028).
@@ -2851,21 +2825,6 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-109` : Étant donné un environnement d'exécution d'agents qui ne reporte pas les coûts, Quand le concepteur d'usine consulte ses capacités, Alors la capacité « report des coûts » est indiquée comme absente.
   * Couvre : FR-074.
   * Statut : Not Started.
-* `AC-153` : Étant donné un projet dont les zones d'hébergement autorisées sont limitées à une zone Z, Quand le concepteur d'usine configure un modèle sans déclarer sa zone d'hébergement, Alors Skwad refuse d'enregistrer le modèle.
-  * Couvre : FR-121.
-  * Statut : Not Started.
-* `AC-154` : Étant donné un projet limité à la zone Z et un processus dont le modèle de repli d'une étape est hébergé hors de Z, Quand le concepteur d'usine demande l'activation du processus, Alors l'activation est refusée en nommant l'étape et le modèle de repli.
-  * Couvre : FR-122.
-  * Statut : Not Started.
-* `AC-185` : Étant donné un projet dont les zones d'hébergement autorisées sont limitées à une zone Z, Quand le concepteur d'usine configure un modèle hébergé hors de Z, Alors Skwad indique que ce modèle n'est pas autorisé pour le projet.
-  * Couvre : FR-121.
-  * Statut : Not Started.
-* `AC-173` : Étant donné un processus actif dont une étape utilise un modèle hébergé dans la zone Z, Quand l'opérateur plateforme retire Z des zones autorisées du projet, Alors aucune nouvelle étape n'est exécutée avec ce modèle.
-  * Couvre : FR-139.
-  * Statut : Not Started.
-* `AC-195` : Étant donné une exécution en cours dont l'étape suivante utilise un modèle devenu hors zone après une restriction, Quand l'usine atteint cette étape, Alors l'exécution est suspendue et le concepteur d'usine est notifié avec l'étape et le modèle en cause.
-  * Couvre : FR-139.
-  * Statut : Not Started.
 
 ### Critères : mesure des indicateurs clés
 
@@ -3049,8 +3008,6 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 | FR-118 | Création des éléments de suivi | AC-149, AC-168, AC-197, AC-199, AC-200 | 5 |
 | FR-119 | Relecture « changements demandés » comme rejet | AC-150, AC-184, AC-198 | 3 |
 | FR-120 | Approbation de la demande de fusion comme acceptation | AC-151, AC-152, AC-176, AC-177 | 4 |
-| FR-121 | Zones d'hébergement autorisées | AC-153, AC-185 | 2 |
-| FR-122 | Refus d'activation hors zone | AC-154 | 1 |
 | FR-123 | Agents juges sans droit d'écriture | AC-155 | 1 |
 | FR-124 | Verdict invalidé en cas de modification | AC-165, AC-182 | 2 |
 | FR-125 | Contrôles négatifs de la validation | AC-166, AC-183 | 2 |
@@ -3067,7 +3024,6 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 | FR-136 | Nouvelle vérification et validation après mise à jour | AC-169, AC-170 | 2 |
 | FR-137 | Revue des livrables documentaires | AC-171, AC-194 | 2 |
 | FR-138 | Budgets appliqués au coût estimé | AC-172 | 1 |
-| FR-139 | Arrêt des modèles devenus hors zone | AC-173, AC-195 | 2 |
 | FR-140 | Transmission des contraintes du projet | AC-174 | 1 |
 | FR-141 | Statut réinitialisé sur évolution de la branche cible | AC-175, AC-189 | 2 |
 | FR-142 | Enchaînement sans production de code | AC-179 | 1 |
@@ -3198,8 +3154,6 @@ Couverture FR → AC : 139 FR sur 142 reliés à au moins un AC, soit 97,9 % (se
 | FR-118 | Création des éléments de suivi | BG-001 | 1 |
 | FR-119 | Relecture « changements demandés » comme rejet | BG-001, BG-006 | 2 |
 | FR-120 | Approbation de la demande de fusion comme acceptation | BG-001 | 1 |
-| FR-121 | Zones d'hébergement autorisées | BG-005 | 1 |
-| FR-122 | Refus d'activation hors zone | BG-005 | 1 |
 | FR-123 | Agents juges sans droit d'écriture | BG-003 | 1 |
 | FR-124 | Verdict invalidé en cas de modification | BG-003 | 1 |
 | FR-125 | Contrôles négatifs de la validation | BG-003 | 1 |
@@ -3216,7 +3170,6 @@ Couverture FR → AC : 139 FR sur 142 reliés à au moins un AC, soit 97,9 % (se
 | FR-136 | Nouvelle vérification et validation après mise à jour | BG-003 | 1 |
 | FR-137 | Revue des livrables documentaires | BG-003 | 1 |
 | FR-138 | Budgets appliqués au coût estimé | BG-004 | 1 |
-| FR-139 | Arrêt des modèles devenus hors zone | BG-005 | 1 |
 | FR-140 | Transmission des contraintes du projet | BG-003 | 1 |
 | FR-141 | Statut réinitialisé sur évolution de la branche cible | BG-003 | 1 |
 | FR-142 | Enchaînement sans production de code | BG-003 | 1 |
@@ -3265,7 +3218,6 @@ Alignement FR → BG : 142 FR sur 142 reliés à au moins un BG, soit 100,0 % (c
 | A-013 | En mode fusion par l'équipe, la protection de branche de l'équipe exige le statut de validation humaine publié par Skwad (prérequis d'adoption). | Untested | Une fusion avant l'acceptation du porteur reste possible, ce qui contourne BR-002. | Avertissement du concepteur d'usine (FR-105) et consignation des fusions sans acceptation (FR-089). | DD-046 |
 | A-014 | Des adoptants volontaires acceptent de communiquer leurs indicateurs au mainteneur, de sorte que les instances pilotes totalisent au moins 30 livraisons par fenêtre de mesure. | Untested | BG-001, BG-003 et BG-006 ne sont mesurables au niveau du produit que sur l'instance du sponsor. | Prolongation des fenêtres de mesure (DD-043) ; recrutement d'équipes pilotes avant le MVP. | DD-043 |
 | A-015 | Les équipes adoptantes exécutent des vérifications d'intégration continue sur les demandes de fusion et en exposent le résultat à l'usine. | Partially supported | FR-106 n'a rien à attendre ; la confiance repose sur les seuls gates de l'usine. | Gates de l'usine obligatoires (FR-031) ; absence de vérification de l'équipe signalée dans le dossier de preuves. | A-001 ; C90 |
-| A-016 | La zone d'hébergement de chaque modèle peut être connue et déclarée de façon fiable par l'équipe. | Untested | La restriction par zone (FR-121, FR-122, FR-139) repose sur une déclaration inexacte. | Zone déclarée à la configuration et affichée ; qualification juridique des obligations de résidence (OQ-005). | C70, C96 |
 
 ### Dispositions des constats de recherche (Research Finding Dispositions)
 
@@ -3321,8 +3273,8 @@ Vérification bornée `verify-01` (gap `GAP-V01-coverage-verification`, 2026-09-
 | F42 (GAP-D01) | C63, C65 | FR-071, FR-072, FR-073, NFR-015 | Incorporated | Multi-fournisseurs, affectation par étape, repli et modèles locaux. CON-003 et CON-006. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F43 (GAP-D01) | C64 | FR-074, FR-096, NFR-014 | Incorporated | Capacités inégales des environnements d'exécution d'agents. Évite l'échec silencieux d'une capacité. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F44 (GAP-D01) | C66, C67 | FR-075 à FR-079, FR-097, A-003, A-005 | Retained-assumption | Aucun gain mesuré par rapport à une référence n'est publié, même si des métriques opérationnelles le sont (C87, corrigé par F61) ; aucun gain universel démontré. A-005 reste à démontrer par la mesure ; la mesure est intégrée au produit. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F45 (GAP-D01) | C68, C69, C70 | FR-080, FR-081, OQ-005, OQ-019, DD-042 | Incorporated | Obligations européennes à qualifier par cas. Avertissement et SBOM retenus ; qualification juridique reportée. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
-| F46 (GAP-D01) | C71 | OQ-005 | Deferred | Propriété intellectuelle des sorties générées incertaine. Relève de la qualification juridique de l'adoptant. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F45 (GAP-D01) | C68, C69, C70 | FR-080, FR-081, DD-060 | Incorporated | Avertissement de domaine réglementé et SBOM retenus ; la qualification des obligations européennes sort du périmètre (DD-060). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
+| F46 (GAP-D01) | C71 | DD-060 | Rejected | Propriété intellectuelle des sorties générées incertaine. Relève de l'adoptant ; hors périmètre (DD-060). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F47 (GAP-D01) | C48, C72 | CON-007, CON-008 | Incorporated | Licences hétérogènes ; skraft-plugin combinable avec l'AGPL. Inspiration sans copie ; conservation des notices GPL. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F48 (GAP-D01) | C73 | NFR-036, NFR-037, NFR-038 | Incorporated | Distribution auto-hébergée ; instance unique sans haute disponibilité ailleurs. CON-002. | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
 | F49 (GAP-D01) | C70 | FR-082, FR-098, FR-099, BG-005, DD-023, DD-030 | Revised | Télémétrie activée par défaut observée. Signal d'adoption uniquement sur consentement explicite, disponible dès le MVP et source de mesure de BG-005 (DD-023). | `.copilot-tracking/brd-sessions/skwad/research/discover-01-synthesis.md` |
@@ -3341,11 +3293,11 @@ Vérification bornée `verify-01` (gap `GAP-V01-coverage-verification`, 2026-09-
 | F62 (GAP-V01) | C84 | FR-051, FR-111, FR-112, FR-138, A-007, R-023 | Incorporated | Un environnement de lancement ne rapporte que les tokens. Coût estimé à partir d'un barème et échec fermé sinon (MUST) ; A-007 partiellement étayée. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F63 (GAP-V01) | C89 | FR-113 | Incorporated | Les dépendances entre unités de travail n'étaient pas exécutoires. Démarrage conditionné à l'intégration effective des prérequis (SHOULD, comme FR-009). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F64 (GAP-V01) | C96 | FR-114 à FR-120, FR-137, FR-142, BR-001, BR-014, DD-050, DD-051, DD-057 | Incorporated | L'artefact de conception du sponsor décrit une chaîne de spécification. Processus à livrables non-code, enchaînés sur l'intégration du livrable accepté et rattachés à l'intention d'origine ; BR-001 étendue aux livrables documentaires (DD-057), DD-016 inchangée (SHOULD). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
-| F65 (GAP-V01) | C70, C96 | FR-121, FR-122, FR-139, A-016, DD-052 | Incorporated | Aucune restriction des modèles par zone d'hébergement. Zones autorisées par équipe ou projet et refus d'activation hors zone (SHOULD) ; qualification juridique reportée (OQ-005). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F65 (GAP-V01) | C70, C96 | DD-060 | Rejected | Aucune restriction des modèles par zone d'hébergement. Capacité retirée du périmètre : l'équipe choisit ses fournisseurs et ses modèles (DD-033, DD-060). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F66 (GAP-V01) | C92 | BR-012, FR-123, FR-124 | Incorporated | Un juge qui peut modifier ce qu'il juge perd son indépendance. Agents juges sans droit d'écriture et verdict invalidé en cas de modification (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F67 (GAP-V01) | C39, C95 | FR-125 | Incorporated | Le dispositif de validation n'était jamais éprouvé par des défauts connus. Contrôles négatifs périodiques par processus (SHOULD) ; atténue R-001 et R-009. | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F68 (GAP-V01) | C60, C86 | FR-126 | Incorporated | Les propositions d'amélioration n'étaient pas évaluées avant approbation. Évaluation sur corpus rejoué avec effectif (COULD, après la mesure avant/après de FR-063). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
-| F69 (GAP-V01) | C69 | NFR-049 | Incorporated | Aucune politique de signalement des vulnérabilités de Skwad. Politique publiée et délais de traitement (SHOULD), indépendamment de la qualification CRA reportée (DD-042). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
+| F69 (GAP-V01) | C69 | NFR-049 | Incorporated | Aucune politique de signalement des vulnérabilités de Skwad. Politique publiée et délais de traitement (SHOULD). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F70 (GAP-V01) | C04, C94 | NFR-050, NFR-053 | Incorporated | L'accès à la démonstration était un simple lien. Accès réservé au porteur, aux délégués et aux membres habilités (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F71 (GAP-V01) | C91 | FR-127 | Incorporated | Un événement reçu plusieurs fois pouvait ouvrir plusieurs intentions. Prise en charge unique par demande source (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
 | F72 (GAP-V01) | C91 | FR-128, NFR-051 | Incorporated | La fin de vie des environnements d'exécution n'était pas définie. Libération et révocation des accès en fin d'exécution, orphelins détectés après panne (MUST). | `.copilot-tracking/brd-sessions/skwad/research/verify-01-coverage.md` |
@@ -3374,7 +3326,7 @@ Vérification bornée `verify-01` (gap `GAP-V01-coverage-verification`, 2026-09-
 | R-012 | Des retours d'échec trop détaillés vers les agents producteurs rendent progressivement les scénarios de validation moins indépendants. | Moyenne | Élevé | Retours limités aux constats, renouvellement des scénarios, audit des accès (BR-003, FR-033). |
 | R-013 | Les capacités de supervision riches (éditeur visuel, vue de la flotte) détournent l'effort du flux intention → livraison validée. | Élevée | Moyen | Priorisation DD-015 : ces capacités sont SHOULD (1.0). |
 | R-014 | Des sollicitations humaines trop nombreuses ou trop tardives allongent le délai et lassent les porteurs. | Moyenne | Moyen | Deux points d'intervention humaine seulement (DD-003) ; dans les processus enchaînés, une validation par livrable et non par étape interne (DD-050) ; relances et file des décisions (FR-047, FR-064, FR-090). |
-| R-015 | Le code source, les prompts et d'éventuelles données personnelles transitent par les journaux et les fournisseurs d'IA. | Moyenne | Élevé | Masquage, rétention configurable (NFR-032), modèles locaux (NFR-015), qualification RGPD par l'adoptant (OQ-005). |
+| R-015 | Le code source, les prompts et d'éventuelles données personnelles transitent par les journaux et les fournisseurs d'IA. | Moyenne | Élevé | Masquage, rétention configurable (NFR-032), modèles locaux (NFR-015). |
 | R-016 | Le projet repose sur un mainteneur unique. | Élevée | Moyen | Documentation vérifiée (NFR-035), qualité skraft-plugin (NFR-033), gouvernance ouverte aux contributeurs (SH-05). |
 | R-017 | Des garde-fous désactivables sont désactivés par une mauvaise configuration. | Moyenne | Élevé | Sécurité par défaut et tests de non-régression des réglages par défaut (NFR-027, NFR-029). |
 | R-018 | La durée et le coût des quality gates (mutation à 100 % du cœur) allongent le délai de livraison. | Moyenne | Moyen | Mutation différentielle pendant les boucles de correction, complète sur la livraison candidate proposée à la validation (NFR-001, NFR-002) ; suivi de la durée des gates. |
@@ -3394,7 +3346,7 @@ Vérification bornée `verify-01` (gap `GAP-V01-coverage-verification`, 2026-09-
 | OQ-002 | Quels objectifs métier secondaires retenir (adoption, autonomie, qualité, coûts) ?                   | Complète la mesure de valeur au-delà du délai. | Sébastien DEGODEZ | 2026-09-27 | Resolved | –                     | –           | BRD discovery |
 | OQ-003 | Quelle échéance, quelle source de mesure et quel responsable pour BG-001 ?                           | Rend BG-001 SMART.                           | Sébastien DEGODEZ | 2026-09-27 | Resolved | –                     | –           | BRD discovery |
 | OQ-004 | Les dates de CON-004 sont-elles fixes ou indicatives ?                                              | Détermine la rigueur du découpage MVP.       | Sébastien DEGODEZ | 2026-09-27 | Resolved | –                     | –           | BRD discovery |
-| OQ-005 | Quelles obligations réglementaires ou de gouvernance les adoptants européens attendent-ils ?        | Conditionne l'acceptabilité (A-004).         | Sébastien DEGODEZ | 2027-03-26 | Deferred | Qualification juridique (AI Act, CRA, RGPD) à obtenir auprès d'un conseil avant la 1.0, les obligations principales du CRA ne s'appliquant qu'à partir du 2027-12-11 (DD-042). | PRD | BRD discovery |
+| OQ-005 | Quelles obligations réglementaires ou de gouvernance les adoptants européens attendent-ils ?        | Conditionne l'acceptabilité (A-004).         | Sébastien DEGODEZ | 2027-03-26 | Resolved | Hors périmètre : Skwad ne porte aucune exigence liée à la réglementation européenne (DD-060). | – | BRD discovery |
 | OQ-006 | Quelle cible définitive retenir pour BG-005, et faut-il ajuster la méthode de comptage des organisations (A-012) ? | La cible de BG-005 (au moins 5 organisations au 2027-04-26) est provisoire (DD-030). | Sébastien DEGODEZ | 2027-02-26 | Deferred | Révision de la cible provisoire à partir des données du MVP. | Operations | BRD discovery |
 | OQ-007 | Comment mesurer l'adoption d'un produit auto-hébergé tout en respectant la vie privée des adoptants ? | Conditionne la source de mesure de BG-005.   | Sébastien DEGODEZ | 2026-09-27 | Resolved | – | – | BRD discovery |
 | OQ-008 | Quel profil de qualité TypeScript retenir (cartographie cœur et frontières, seuils de mutation et de couverture, contrôles de typage et de lint) ? | Condition de NFR-002, donc du MVP (F31). | Sébastien DEGODEZ | 2026-10-31 | Deferred | Seuil technique relevant de la conception produit (DD-041). | PRD | discover-01 |
@@ -3403,12 +3355,12 @@ Vérification bornée `verify-01` (gap `GAP-V01-coverage-verification`, 2026-09-
 | OQ-011 | Quel profil d'analyse statique de sécurité appliquer au code livré (catégories et seuils de sévérité) ? Les seuils de vulnérabilités des dépendances et d'accessibilité sont fixés par DD-024. | Le référentiel de qualité ne fixe pas ce seuil (F32) ; conditionne NFR-006. | Sébastien DEGODEZ | 2026-10-31 | Deferred | Seuil technique relevant de la conception produit (DD-041). | PRD | discover-01 |
 | OQ-012 | Les décisions d'architecture significatives d'une livraison sont-elles ratifiées par l'usine seule ou soumises, en option, au concepteur d'usine ? | Le référentiel de qualité prévoit une ratification humaine, en tension avec DD-003 (F34). | Sébastien DEGODEZ | 2026-09-27 | Resolved | – | – | discover-01 |
 | OQ-013 | Les propositions d'amélioration issues de la boucle d'apprentissage peuvent-elles être appliquées sans approbation du concepteur d'usine ? | Conditionne FR-062 et le rythme de BG-006. | Sébastien DEGODEZ | 2026-09-27 | Resolved | – | – | discover-01 |
-| OQ-014 | Quelles durées de conservation par défaut pour les journaux détaillés, les prompts, les dossiers de preuves et l'audit ? | Conditionne NFR-032 et NFR-045 et la conformité RGPD. | Sébastien DEGODEZ | 2026-10-31 | Deferred | Seuil technique relevant de la conception produit (DD-041). | PRD | discover-01 |
+| OQ-014 | Quelles durées de conservation par défaut pour les journaux détaillés, les prompts, les dossiers de preuves et l'audit ? | Conditionne NFR-032 et NFR-045. | Sébastien DEGODEZ | 2026-10-31 | Deferred | Seuil technique relevant de la conception produit (DD-041). | PRD | discover-01 |
 | OQ-015 | Sur quelle infrastructure les environnements de démonstration sont-ils provisionnés (hôte Skwad, infrastructure de l'équipe) et avec quelle durée de vie par défaut ? | Conditionne FR-043, NFR-011 et A-006. | Sébastien DEGODEZ | 2026-09-27 | Resolved | – | – | discover-01 |
 | OQ-016 | Le processus de référence de correction d'anomalie doit-il être disponible dès le MVP ou le processus d'évolution suffit-il ? | Arbitrage de périmètre MVP (FR-016). | Sébastien DEGODEZ | 2026-09-27 | Resolved | – | – | discover-01 |
 | OQ-017 | Comment dater la mise en production lorsque le pipeline de l'équipe n'expose pas d'événement de déploiement (la fusion est-elle une approximation acceptable) ? | Conditionne la mesure de BG-001 (FR-076). | Sébastien DEGODEZ | 2026-09-27 | Resolved | – | – | discover-01 |
 | OQ-018 | Quelle configuration de référence (processeurs, mémoire, stockage, taille de l'application de référence) retenir pour mesurer NFR-008, NFR-010, NFR-011 et NFR-046 ? | Les seuils de capacité sont fixés (DD-038) ; leur mesure dépend de cette configuration. | Sébastien DEGODEZ | 2026-10-31 | Deferred | Seuil technique relevant de la conception produit (DD-041). | PRD | discover-01 |
-| OQ-019 | Skwad et ses livraisons sont-ils mis à disposition sur le marché au sens du CRA, et quel rôle y joue le projet open source ? | Conditionne les obligations de notification et de nomenclature logicielle (F45). | Sébastien DEGODEZ | 2027-03-26 | Deferred | Qualification juridique (AI Act, CRA, RGPD) à obtenir auprès d'un conseil avant la 1.0, les obligations principales du CRA ne s'appliquant qu'à partir du 2027-12-11 (DD-042). | PRD | discover-01 |
+| OQ-019 | Skwad et ses livraisons sont-ils mis à disposition sur le marché au sens du CRA, et quel rôle y joue le projet open source ? | Conditionne les obligations de notification et de nomenclature logicielle (F45). | Sébastien DEGODEZ | 2027-03-26 | Resolved | Hors périmètre : Skwad ne porte aucune exigence liée à la réglementation européenne (DD-060). | – | discover-01 |
 | OQ-020 | Le signal d'adoption sur consentement (FR-082) doit-il être disponible dès le MVP pour permettre de fixer la cible de BG-005 au 2027-02-26 ? | FR-082 est SHOULD (1.0) alors que la cible de BG-005 dépend des données du MVP. | Sébastien DEGODEZ | 2026-09-27 | Resolved | – | – | discover-01 |
 | OQ-021 | Quelle fenêtre de mesure (mois, effectif minimal de livraisons) et quelle période de référence retenir pour BG-001, et quelle justification de la cible de 50 % au regard de A-005 et A-011 ? | BG-001 est SMART mais sa mesure reste imprécise. | Sébastien DEGODEZ | 2026-09-28 | Resolved | – | – | Revue qualité 2026-09-28 |
 | OQ-022 | Faut-il reformuler la cible de BG-004 en « aucune requête vers un modèle après l'atteinte du budget (FR-058) » et « coût entièrement mesuré pour 100 % des livraisons (FR-079) » ? | Aligne BG-004 sur FR-058 et FR-079. | Sébastien DEGODEZ | 2026-09-28 | Resolved | – | – | Revue qualité 2026-09-28 |
@@ -3492,7 +3444,6 @@ Vérification bornée `verify-01` (gap `GAP-V01-coverage-verification`, 2026-09-
 | Action à effet externe irréversible | Action de l'usine hors du dépôt dont l'effet ne peut pas être annulé par un rejet (création d'éléments de suivi, publication) ; elle est précédée d'un plan des effets validé (BR-011, FR-132). |
 | Plan des effets | Liste des effets qu'une action irréversible produira, validée avec le livrable qui la prépare, puis recalculée au moment de l'application (FR-132, FR-133). |
 | Dérive de plan | Différence entre le plan des effets validé et le plan recalculé au moment de l'application ; elle exige une décision explicite du porteur de l'intention ou d'un délégué désigné (FR-133). |
-| Zone d'hébergement | Zone géographique ou juridique déclarée pour un modèle, dans laquelle sont traitées les données qui lui sont envoyées (FR-121, FR-122). |
 | Coût estimé | Coût d'une étape calculé par Skwad à partir des volumes consommés rapportés et du barème de prix de l'équipe, lorsque l'environnement d'exécution d'agents ne rapporte pas le coût (FR-111). |
 | Barème de prix | Prix unitaires par modèle (par exemple par million de tokens) configurés par l'équipe pour estimer les coûts (FR-111). |
 | Taux de réussite automatisée au premier passage | Part des livraisons candidates déclarées conformes sans aucune boucle de correction, distincte du taux de validation humaine au premier essai (FR-131, FR-078). |
@@ -3532,11 +3483,11 @@ Liste de préparation du transfert vers le PRD :
   * NFR-006 : profil d'analyse statique de sécurité du code livré (OQ-011)
   * NFR-008, NFR-010, NFR-011 et NFR-046 : configuration de référence (OQ-018)
   * NFR-032 : durées de conservation par défaut (OQ-014)
-* Questions reportées au PRD : OQ-005 et OQ-019 (qualification juridique, 2027-03-26, DD-042), OQ-008, OQ-011, OQ-014, OQ-018, OQ-027, OQ-029 et OQ-030 (2026-10-31, DD-041)
+* Questions reportées au PRD : OQ-008, OQ-011, OQ-014, OQ-018, OQ-027, OQ-029 et OQ-030 (2026-10-31, DD-041)
 * Question reportée à l'implémentation : OQ-024 (liste ordonnée des MUST à rétrograder, 2026-11-15 ; critère de déclenchement fixé par DD-047)
 * Questions reportées aux opérations : OQ-006 (révision de la cible de BG-005, 2027-02-26) et OQ-028 (nouvelle validation après une mise à jour sans conflit, 2027-02-26)
 * Question reportée à une version ultérieure : OQ-001 (désignation d'autres relecteurs avant la 1.0)
-* Hypothèses à valider pendant le MVP : A-003, A-004, A-006 à A-016 (A-007 et A-015 partiellement étayées)
+* Hypothèses à valider pendant le MVP : A-003, A-004, A-006 à A-015 (A-007 et A-015 partiellement étayées)
 * Détails de conception transmis au PRD par `verify-01` : branche et chemins paramétrés par exécution pour les processus enchaînés (FR-027), profils d'outils par type d'étape, quotas et plafonds par fournisseur, déduplication des événements de canal, commits signés et méthode de fusion imposés par la protection de branche, niveaux de modèles et effort de raisonnement par étape
 * Dispositions de recherche : les 78 constats sont confirmés ; `discover-01` (F01 à F59) : 45 intégrés, 5 révisés, 6 reportés, 2 rejetés et 1 conservé comme hypothèse ; `verify-01` (F60 à F78) : 17 intégrés, 1 révisé et 1 reporté
 * Approbation : version 1.1.0 APPROVED le 2026-09-30 (DD-059) ; version 1.0.0 APPROVED le 2026-09-28 (DD-048) ; aucune dérogation
