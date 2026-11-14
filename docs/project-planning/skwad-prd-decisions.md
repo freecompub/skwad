@@ -9,9 +9,9 @@ last_updated: "2026-10-19"
 Ce registre rend traçable chaque arbitrage adopté en bloc par les décisions DD-028, DD-029, DD-030 et DD-031 du [PRD de Skwad](./skwad-prd.md). Ces quatre décisions ont été prises le 2026-10-19 par Sébastien DEGODEZ, sponsor, qui a adopté sans exception les recommandations des questions 13.a à 23.d ; la décision DD-031 (questions 24.a à 24.l) est ajoutée en fin de registre.
 Pour chaque question, le tableau indique l'option recommandée et retenue, les options écartées et les exigences du PRD concernées. Le PRD reste la référence : en cas d'écart, son texte prévaut.
 
-## DD-028 : arbitrages d'EP-007, EP-008, EP-011 et EP-012
+## DD-028 : arbitrages d'EP-013 à EP-015, EP-017, EP-001 et EP-008
 
-### EP-007 : demande de fusion, démonstration, CI de l'équipe et fusion
+### EP-013 à EP-015 : demande de fusion, démonstration, CI de l'équipe et fusion
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|
@@ -36,7 +36,7 @@ Pour chaque question, le tableau indique l'option recommandée et retenue, les o
 | 13.s : livraison fusionnée par l'équipe sans acceptation | Audit et notifications ; décision du porteur toujours sollicitée et enregistrée « après fusion » ; démonstration conservée jusqu'à cette décision | Sollicitation close, intention considérée comme livrée | FR-118 |
 | 13.t : fusion refusée par la forge pour une livraison acceptée | Livraison laissée « acceptée », motif publié, concepteur d'usine signalé, nouvelle tentative sur son action ou dès que la cause disparaît | Exécution déclarée en échec | FR-114 |
 
-### EP-008 : décision humaine, relances et file
+### EP-017 : décision humaine, relances et file
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|
@@ -56,7 +56,7 @@ Pour chaque question, le tableau indique l'option recommandée et retenue, les o
 | 14.n : tentatives de décision inscrites au journal d'audit | Décisions enregistrées et tentatives refusées pour défaut d'habilitation ; messages ambigus, révisions périmées et motifs incomplets dans l'historique de l'intention | Toute tentative refusée, quel qu'en soit le motif | FR-146 |
 | 14.o : seuils de confirmation et de relance | Confirmation p95 ≤ 30 s et relance ≤ 15 min après l'échéance, alignés sur NFR-002 et sur la granularité en jours | Seuils plus stricts (10 s et 1 min) | NFR-029, NFR-030 |
 
-### EP-011 : identités, rôles, rattachements et audit
+### EP-001 : identités, rôles, rattachements et audit
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|
@@ -78,7 +78,7 @@ Pour chaque question, le tableau indique l'option recommandée et retenue, les o
 | 15.p : départ d'un utilisateur | Désactivation sans suppression ; pseudonymisation de ses données d'identification à l'échéance de conservation du journal d'audit (1 an, DD-019) | Suppression sur demande avec pseudonymisation immédiate des entrées d'audit | FR-153 |
 | 15.q : détection de l'altération du stockage du journal d'audit | Chaînage des entrées par empreinte, vérifié chaque jour et à chaque export | Copie continue vers un stockage externe en écriture unique ; les deux | NFR-035 |
 
-### EP-012 : fournisseurs de modèles, comptes et quotas
+### EP-008 : fournisseurs de modèles, comptes et quotas
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|
@@ -94,9 +94,9 @@ Pour chaque question, le tableau indique l'option recommandée et retenue, les o
 | 16.j : action de test d'un modèle déclaré | Oui : étape agent de test imputée au budget de l'équipe et inscrite à l'audit | Non : validation connectée (FR-027) seule, sans requête au modèle | FR-191 |
 | 16.k : déclaration des quotas | Par compte, par groupe de comptes partageant une limite et par fournisseur, en requêtes ou tokens par minute, jour ou mois, plus un plafond d'étapes simultanées | Par compte seulement ; plafond d'étapes simultanées seul | FR-181 |
 
-## DD-029 : arbitrages d'EP-009, EP-010, EP-013, EP-014, NFR et repli
+## DD-029 : arbitrages d'EP-009 à EP-011, EP-021, EP-018 à EP-020, EP-016, NFR et repli
 
-### EP-009 : budgets, coûts et observabilité des exécutions
+### EP-009 à EP-011 : budgets, coûts et observabilité des exécutions
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|
@@ -117,7 +117,7 @@ Pour chaque question, le tableau indique l'option recommandée et retenue, les o
 | 17.o : destinataires de la notification de budget atteint | Porteur, opérateurs plateforme et concepteurs d'usine de l'équipe | Porteur et opérateurs seulement ; destinataires selon le niveau du budget | FR-211 |
 | 17.p : exécution démarrant avec un budget de projet ou d'équipe déjà atteint | Démarrage puis suspension au début de la première étape agent, sans requête | Maintien « en attente » jusqu'au relèvement ou à la période suivante ; demande refusée | FR-209 |
 
-### EP-010 : boucle d'amélioration de l'usine
+### EP-021 : boucle d'amélioration de l'usine
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|
@@ -138,7 +138,7 @@ Pour chaque question, le tableau indique l'option recommandée et retenue, les o
 | 18.o : conservation des données d'apprentissage et des propositions | 1 an par défaut comme les dossiers de preuves, jamais moins de 3 mois | 7 jours comme les journaux détaillés ; sans limite | NFR-047 |
 | 18.p : délai entre le rejet de seuil et la soumission de la proposition | p90 ≤ 30 min hors attente de capacité | p90 ≤ 4 h ; aucun engagement au MVP | NFR-045 |
 
-### EP-013 : mesure de la valeur et provenance
+### EP-018 à EP-020 : mesure de la valeur et provenance
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|
@@ -159,7 +159,7 @@ Pour chaque question, le tableau indique l'option recommandée et retenue, les o
 | 19.o : conservation des données de mesure et du registre de provenance | Au moins 1 an comme les dossiers de preuves (DD-019), modifiable à la hausse | 13 mois ; aussi longtemps que l'équipe existe | NFR-051 |
 | 19.p : délai de prise en compte des événements dans les indicateurs | 15 min au plus au 95e centile, calcul en différé | Temps réel avec la latence de NFR-001 ; calcul quotidien | NFR-048 |
 
-### EP-014 : domaine réglementé et signal d'adoption
+### EP-016 : domaine réglementé et signal d'adoption
 
 | Question | Arbitrage retenu | Alternatives écartées | Exigences liées |
 |----------|------------------|-----------------------|-----------------|

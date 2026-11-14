@@ -1,16 +1,16 @@
 ---
 title: "Skwad – Modèle de domaine du PRD : contextes bornés, commandes et requêtes"
 status: "draft"
-version: "0.1.0"
+version: "0.2.0"
 owners: ["Sébastien DEGODEZ"]
 created_date: "2026-11-14"
 last_updated: "2026-11-14"
 source_prd_id: "PRD-2026-Q3-001"
-source_prd_version: "1.1.0-draft.3"
+source_prd_version: "1.1.0-draft.7"
 diagram_format: "mermaid"
 ---
 
-> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.1.0 | Dernière mise à jour : 2026-11-14
+> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.2.0 | Dernière mise à jour : 2026-11-14
 
 ## Objet
 
@@ -35,22 +35,22 @@ flowchart TB
     end
 
     subgraph CORE["Cœur"]
-        INT["Intentions<br/>EP-001, EP-002"]
-        USI["Usine<br/>EP-003"]
-        EXE["Exécution<br/>EP-004, EP-005"]
-        VAL["Validation automatisée<br/>EP-006"]
-        DEC["Décisions humaines<br/>EP-008"]
+        INT["Intentions<br/>EP-004, EP-006"]
+        USI["Usine<br/>EP-002, EP-003"]
+        EXE["Exécution<br/>EP-007, EP-005"]
+        VAL["Validation automatisée<br/>EP-012"]
+        DEC["Décisions humaines<br/>EP-017"]
     end
 
     subgraph SUP["Support"]
-        LIV["Livraison<br/>EP-007"]
-        MOD["Modèles et coûts<br/>EP-009, EP-012"]
-        APP["Apprentissage<br/>EP-010"]
-        OBS["Observabilité et mesure<br/>EP-009, EP-013"]
+        LIV["Livraison<br/>EP-013 à EP-015"]
+        MOD["Modèles et coûts<br/>EP-008, EP-010, EP-011"]
+        APP["Apprentissage<br/>EP-021"]
+        OBS["Observabilité et mesure<br/>EP-009, EP-018 à EP-020"]
     end
 
     subgraph GEN["Générique"]
-        ADM["Identité et audit<br/>EP-011, EP-014"]
+        ADM["Identité et audit<br/>EP-001, EP-016"]
         CAN["Canaux<br/>couche anticorruption"]
     end
 
@@ -112,102 +112,102 @@ Une commande est refusée si son auteur n'est pas habilité (contexte Identité 
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `SoumettreIntention` | Porteur d'intention, via un canal ou le web | Intention | Intention créée et rattachée à un projet | EP-001 |
-| `RefuserIntention` | Moteur | Intention | Demande d'un auteur non habilité refusée avec un motif publié | EP-001 |
-| `DemanderClarification` | Moteur | Intention | Question posée au porteur, tour de clarification ouvert | EP-002 |
-| `RépondreClarification` | Porteur d'intention | Intention | Réponse enregistrée, tour clos | EP-002 |
-| `DériverSpécification` | Moteur | Spécification | Critères d'acceptation et scénarios de validation dérivés, critères sans source écartés | EP-002 |
-| `FigerSpécification` | Moteur | Spécification | Spécification rendue immuable pour l'exécution | EP-002 |
-| `ArrêterIntention` | Porteur, concepteur d'usine, opérateur plateforme | Intention | Intention arrêtée, exécution en cours arrêtée | EP-001 |
-| `RelancerIntention` | Porteur d'intention | Intention | Nouvelle intention liée à une intention terminée | EP-001 |
+| `SoumettreIntention` | Porteur d'intention, via un canal ou le web | Intention | Intention créée et rattachée à un projet | EP-004 |
+| `RefuserIntention` | Moteur | Intention | Demande d'un auteur non habilité refusée avec un motif publié | EP-004 |
+| `DemanderClarification` | Moteur | Intention | Question posée au porteur, tour de clarification ouvert | EP-006 |
+| `RépondreClarification` | Porteur d'intention | Intention | Réponse enregistrée, tour clos | EP-006 |
+| `DériverSpécification` | Moteur | Spécification | Critères d'acceptation et scénarios de validation dérivés, critères sans source écartés | EP-006 |
+| `FigerSpécification` | Moteur | Spécification | Spécification rendue immuable pour l'exécution | EP-006 |
+| `ArrêterIntention` | Porteur, concepteur d'usine, opérateur plateforme | Intention | Intention arrêtée, exécution en cours arrêtée | EP-004 |
+| `RelancerIntention` | Porteur d'intention | Intention | Nouvelle intention liée à une intention terminée | EP-004 |
 
 ### Usine
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `DéclarerDépôtUsine` | Opérateur plateforme | Définition de l'usine | Dépôt d'usine rattaché à l'équipe | EP-003 |
-| `ValiderDéfinition` | Concepteur d'usine, hors instance ou sur l'instance | Définition de l'usine | Rapport de validation, sans effet sur la version active | EP-003 |
-| `ActiverVersion` | Moteur, à l'intégration d'un changement du dépôt d'usine | Version de processus | Nouvelle version active, identifiée par l'empreinte de son contenu assemblé | EP-003 |
-| `RefuserActivation` | Moteur | Version de processus | Version invalide refusée, version précédente conservée | EP-003 |
-| `DésignerDélégué` | Concepteur d'usine, dans la définition | Définition de l'usine | Délégué désigné pour un projet | EP-008 |
+| `DéclarerDépôtUsine` | Opérateur plateforme | Définition de l'usine | Dépôt d'usine rattaché à l'équipe | EP-002 |
+| `ValiderDéfinition` | Concepteur d'usine, hors instance ou sur l'instance | Définition de l'usine | Rapport de validation, sans effet sur la version active | EP-002 |
+| `ActiverVersion` | Moteur, à l'intégration d'un changement du dépôt d'usine | Version de processus | Nouvelle version active, identifiée par l'empreinte de son contenu assemblé | EP-002 |
+| `RefuserActivation` | Moteur | Version de processus | Version invalide refusée, version précédente conservée | EP-002 |
+| `DésignerDélégué` | Concepteur d'usine, dans la définition | Définition de l'usine | Délégué désigné pour un projet | EP-017 |
 
 ### Exécution
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `DémarrerExécution` | Moteur, sur une spécification figée | Exécution | Exécution créée avec sa version de processus figée, ou placée en file | EP-004 |
+| `DémarrerExécution` | Moteur, sur une spécification figée | Exécution | Exécution créée avec sa version de processus figée, ou placée en file | EP-007 |
 | `ProvisionnerEnvironnement` | Moteur | Exécution | Environnement isolé créé, secrets injectés par leur nom | EP-005 |
-| `ExécuterÉtape` | Moteur | Exécution | Étape lancée : tour d'agent, commande déterministe ou attente d'une décision | EP-004 |
-| `EnregistrerRésultatÉtape` | Moteur | Exécution | Résultat conforme au schéma ajouté au journal ; réponse hors schéma refusée (DD-038) | EP-004 |
-| `SuivreTransition` | Moteur | Exécution | Étape suivante choisie d'après le résultat ; borne de boucle vérifiée | EP-004 |
-| `SuspendreExécution` | Moteur | Exécution | Exécution suspendue (budget, secret manquant), environnement libéré | EP-004, EP-005 |
-| `ReprendreExécution` | Concepteur d'usine, opérateur plateforme | Exécution | Reprise depuis le journal, étapes terminées non réexécutées (DD-036) | EP-004 |
-| `ArrêterExécution` | Porteur, concepteur d'usine, opérateur plateforme | Exécution | Exécution arrêtée, statut terminal | EP-004 |
-| `DéclarerÉchec` | Moteur | Exécution | Échec véridique enregistré et publié | EP-004 |
+| `ExécuterÉtape` | Moteur | Exécution | Étape lancée : tour d'agent, commande déterministe ou attente d'une décision | EP-007 |
+| `EnregistrerRésultatÉtape` | Moteur | Exécution | Résultat conforme au schéma ajouté au journal ; réponse hors schéma refusée (DD-038) | EP-007 |
+| `SuivreTransition` | Moteur | Exécution | Étape suivante choisie d'après le résultat ; borne de boucle vérifiée | EP-007 |
+| `SuspendreExécution` | Moteur | Exécution | Exécution suspendue (budget, secret manquant), environnement libéré | EP-007, EP-005 |
+| `ReprendreExécution` | Concepteur d'usine, opérateur plateforme | Exécution | Reprise depuis le journal, étapes terminées non réexécutées (DD-036) | EP-007 |
+| `ArrêterExécution` | Porteur, concepteur d'usine, opérateur plateforme | Exécution | Exécution arrêtée, statut terminal | EP-007 |
+| `DéclarerÉchec` | Moteur | Exécution | Échec véridique enregistré et publié | EP-007 |
 | `EnregistrerSecret` | Concepteur d'usine | Projet ou équipe | Valeur enregistrée, jamais réaffichée | EP-005 |
 
 ### Validation automatisée
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `ExécuterQualityGates` | Moteur | Dossier de preuves | Contrôles déterministes exécutés, résultats classés (régression ou échec hérité) | EP-006 |
-| `LancerRevue` | Moteur | Revue | Relecteurs indépendants lancés, sans droit d'écriture | EP-006 |
-| `EnregistrerConstat` | Moteur, pour un relecteur | Revue | Constat enregistré avec sa sévérité et son emplacement | EP-006 |
-| `VérifierConstat` | Moteur, pour un agent vérificateur distinct | Revue | Constat confirmé, réfuté ou invérifiable | EP-006 |
-| `CalculerVerdict` | Moteur | Revue | Verdict calculé à partir des constats non réfutés ; aucun agent ne le prononce (DD-038) | EP-006 |
-| `ProduireDossierDePreuves` | Moteur | Dossier de preuves | Dossier assemblé et figé pour la révision | EP-006 |
+| `ExécuterQualityGates` | Moteur | Dossier de preuves | Contrôles déterministes exécutés, résultats classés (régression ou échec hérité) | EP-012 |
+| `LancerRevue` | Moteur | Revue | Relecteurs indépendants lancés, sans droit d'écriture | EP-012 |
+| `EnregistrerConstat` | Moteur, pour un relecteur | Revue | Constat enregistré avec sa sévérité et son emplacement | EP-012 |
+| `VérifierConstat` | Moteur, pour un agent vérificateur distinct | Revue | Constat confirmé, réfuté ou invérifiable | EP-012 |
+| `CalculerVerdict` | Moteur | Revue | Verdict calculé à partir des constats non réfutés ; aucun agent ne le prononce (DD-038) | EP-012 |
+| `ProduireDossierDePreuves` | Moteur | Dossier de preuves | Dossier assemblé et figé pour la révision | EP-012 |
 
 ### Livraison
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `OuvrirDemandeDeFusion` | Moteur | Livraison | Demande de fusion ouverte en brouillon au premier commit | EP-007 |
-| `DéployerDémonstration` | Moteur | Livraison | Démonstration à accès restreint mise à disposition | EP-007 |
-| `RedéployerDémonstration` | Porteur d'intention | Livraison | Démonstration expirée redéployée sur la même révision | EP-007 |
-| `MarquerPrêteÀValider` | Moteur, après la réussite de l'intégration continue de l'équipe | Livraison | Livraison proposée à la validation humaine | EP-007 |
-| `MettreÀJourLivraison` | Moteur, quand la branche cible a évolué | Livraison | Révision mise à jour, vérifiée de nouveau, validation à refaire | EP-007 |
-| `FusionnerRévisionAcceptée` | Moteur | Livraison | Seule la révision acceptée est fusionnée (DD-037) | EP-007 |
-| `DétruireDémonstration` | Moteur | Livraison | Démonstration détruite après la décision ou à l'expiration | EP-007 |
+| `OuvrirDemandeDeFusion` | Moteur | Livraison | Demande de fusion ouverte en brouillon au premier commit | EP-013 |
+| `DéployerDémonstration` | Moteur | Livraison | Démonstration à accès restreint mise à disposition | EP-013 |
+| `RedéployerDémonstration` | Porteur d'intention | Livraison | Démonstration expirée redéployée sur la même révision | EP-013 |
+| `MarquerPrêteÀValider` | Moteur, après la réussite de l'intégration continue de l'équipe | Livraison | Livraison proposée à la validation humaine | EP-014 |
+| `MettreÀJourLivraison` | Moteur, quand la branche cible a évolué | Livraison | Révision mise à jour, vérifiée de nouveau, validation à refaire | EP-014 |
+| `FusionnerRévisionAcceptée` | Moteur | Livraison | Seule la révision acceptée est fusionnée (DD-037) | EP-014 |
+| `DétruireDémonstration` | Moteur | Livraison | Démonstration détruite après la décision ou à l'expiration | EP-013 |
 
 ### Décisions humaines
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `OuvrirDemandeDeValidation` | Moteur | Demande de validation | Demande ouverte sur une révision précise | EP-008 |
-| `AccepterLivraison` | Porteur ou délégué désigné | Demande de validation | Acceptation enregistrée pour la révision ouverte, non modifiable | EP-008 |
-| `RejeterLivraison` | Porteur ou délégué désigné | Demande de validation | Rejet enregistré avec catégorie et motif obligatoires | EP-008 |
-| `RelancerDécision` | Moteur, à l'expiration du délai de relance | Demande de validation | Relance publiée sur le canal d'origine | EP-008 |
-| `RemplacerDemande` | Moteur, quand la révision change | Demande de validation | Demande close, nouvelle demande ouverte sur la nouvelle révision | EP-008 |
+| `OuvrirDemandeDeValidation` | Moteur | Demande de validation | Demande ouverte sur une révision précise | EP-017 |
+| `AccepterLivraison` | Porteur ou délégué désigné | Demande de validation | Acceptation enregistrée pour la révision ouverte, non modifiable | EP-017 |
+| `RejeterLivraison` | Porteur ou délégué désigné | Demande de validation | Rejet enregistré avec catégorie et motif obligatoires | EP-017 |
+| `RelancerDécision` | Moteur, à l'expiration du délai de relance | Demande de validation | Relance publiée sur le canal d'origine | EP-017 |
+| `RemplacerDemande` | Moteur, quand la révision change | Demande de validation | Demande close, nouvelle demande ouverte sur la nouvelle révision | EP-017 |
 
 ### Modèles et coûts
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `ConfigurerFournisseur` | Concepteur d'usine | Fournisseur | Fournisseur, modèles et clé nommée enregistrés | EP-012 |
-| `DéclarerEnvironnementAgents` | Concepteur d'usine | Fournisseur | Environnement d'exécution d'agents déclaré avec ses capacités | EP-012 |
-| `FixerBudget` | Opérateur plateforme (équipe), concepteur d'usine (projet, exécution) | Budget | Budget bloquant enregistré | EP-009 |
-| `ImputerCoût` | Moteur | Budget | Coût mesuré ou estimé imputé à l'étape, à l'exécution, au projet et à l'équipe | EP-009 |
-| `BloquerSurBudget` | Moteur | Budget | Aucune requête émise après l'atteinte d'un budget ; exécution suspendue | EP-009 |
-| `BasculerSurModèleDeRepli` | Moteur | Fournisseur | Modèle de repli utilisé, sans jamais élargir les droits de l'étape | EP-012 |
+| `ConfigurerFournisseur` | Concepteur d'usine | Fournisseur | Fournisseur, modèles et clé nommée enregistrés | EP-008 |
+| `DéclarerEnvironnementAgents` | Concepteur d'usine | Fournisseur | Environnement d'exécution d'agents déclaré avec ses capacités | EP-008 |
+| `FixerBudget` | Opérateur plateforme (équipe), concepteur d'usine (projet, exécution) | Budget | Budget bloquant enregistré | EP-010 |
+| `ImputerCoût` | Moteur | Budget | Coût mesuré ou estimé imputé à l'étape, à l'exécution, au projet et à l'équipe | EP-010 |
+| `BloquerSurBudget` | Moteur | Budget | Aucune requête émise après l'atteinte d'un budget ; exécution suspendue | EP-011 |
+| `BasculerSurModèleDeRepli` | Moteur | Fournisseur | Modèle de repli utilisé, sans jamais élargir les droits de l'étape | EP-008 |
 
 ### Apprentissage
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `ProposerAmélioration` | Moteur, à partir des motifs de rejet | Proposition d'amélioration | Proposition de nouvelle version de la définition | EP-010 |
-| `ApprouverAmélioration` | Concepteur d'usine | Proposition d'amélioration | Changement intégré au dépôt d'usine, puis activé comme toute version | EP-010 |
-| `ÉcarterAmélioration` | Concepteur d'usine | Proposition d'amélioration | Proposition close sans effet | EP-010 |
+| `ProposerAmélioration` | Moteur, à partir des motifs de rejet | Proposition d'amélioration | Proposition de nouvelle version de la définition | EP-021 |
+| `ApprouverAmélioration` | Concepteur d'usine | Proposition d'amélioration | Changement intégré au dépôt d'usine, puis activé comme toute version | EP-021 |
+| `ÉcarterAmélioration` | Concepteur d'usine | Proposition d'amélioration | Proposition close sans effet | EP-021 |
 
 ### Identité et audit
 
 | Commande | Acteur | Agrégat | Effet | Épic |
 |----------|--------|---------|-------|------|
-| `CréerÉquipe`, `CréerProjet` | Opérateur plateforme | Équipe, Projet | Équipe ou projet créé, dépôt rattaché | EP-011 |
-| `AttribuerRôle`, `RetirerRôle` | Opérateur plateforme | Utilisateur | Habilitation modifiée, inscrite à l'audit | EP-011 |
-| `LierCanal` | Opérateur plateforme | Équipe | Organisation GitHub ou espace Slack lié | EP-011 |
-| `DéclarerDomaineRéglementé` | Opérateur plateforme | Projet | Avertissement activé ou retiré pour le projet | EP-014 |
-| `ActiverSignalAdoption`, `DésactiverSignalAdoption` | Opérateur plateforme, depuis l'aperçu | Instance | Signal mensuel anonyme activé ou arrêté | EP-014 |
-| `EnregistrerRéférenceDeDélai` | Responsable d'équipe | Équipe | Référence de délai enregistrée avec sa période et sa méthode | EP-013 |
+| `CréerÉquipe`, `CréerProjet` | Opérateur plateforme | Équipe, Projet | Équipe ou projet créé, dépôt rattaché | EP-001 |
+| `AttribuerRôle`, `RetirerRôle` | Opérateur plateforme | Utilisateur | Habilitation modifiée, inscrite à l'audit | EP-001 |
+| `LierCanal` | Opérateur plateforme | Équipe | Organisation GitHub ou espace Slack lié | EP-001 |
+| `DéclarerDomaineRéglementé` | Opérateur plateforme | Projet | Avertissement activé ou retiré pour le projet | EP-016 |
+| `ActiverSignalAdoption`, `DésactiverSignalAdoption` | Opérateur plateforme, depuis l'aperçu | Instance | Signal mensuel anonyme activé ou arrêté | EP-016 |
+| `EnregistrerRéférenceDeDélai` | Responsable d'équipe | Équipe | Référence de délai enregistrée avec sa période et sa méthode | EP-018 |
 
 ## Requêtes
 
@@ -215,29 +215,29 @@ Chaque requête lit une projection. La colonne « Source » nomme les événemen
 
 | Requête | Demandeur | Résultat | Source | Épic |
 |---------|-----------|----------|--------|------|
-| `ObtenirIntention` | Porteur, concepteur d'usine | État, historique, clarifications, critères écartés, liens vers l'exécution et la livraison | Intentions, Exécution, Livraison | EP-001 |
-| `ListerIntentions` | Tout utilisateur du projet | Intentions filtrées par projet, état et porteur | Intentions | EP-001 |
-| `ObtenirSpécification` | Porteur, concepteur d'usine | Critères d'acceptation et leur source ; scénarios jamais exposés aux agents producteurs | Intentions | EP-002 |
-| `ObtenirDéfinitionActive` | Concepteur d'usine | Définition assemblée d'un projet et origine de chaque élément (Skwad, équipe, projet) | Usine | EP-003 |
-| `ObtenirGrapheProcessus` | Concepteur d'usine | Graphe d'une version : étapes typées, transitions, bornes | Usine | EP-003 |
-| `ListerVersionsProcessus` | Concepteur d'usine | Versions, empreintes et dates d'activation | Usine | EP-003 |
-| `ObtenirExécution` | Porteur, concepteur d'usine, opérateur plateforme | Statut, version de processus, étape en cours, visites par étape | Journal d'exécution | EP-004 |
-| `ObtenirGrapheExécution` | Idem | Graphe du processus avec les étapes terminées, en cours et à venir | Journal d'exécution | EP-004, EP-009 |
+| `ObtenirIntention` | Porteur, concepteur d'usine | État, historique, clarifications, critères écartés, liens vers l'exécution et la livraison | Intentions, Exécution, Livraison | EP-004 |
+| `ListerIntentions` | Tout utilisateur du projet | Intentions filtrées par projet, état et porteur | Intentions | EP-004 |
+| `ObtenirSpécification` | Porteur, concepteur d'usine | Critères d'acceptation et leur source ; scénarios jamais exposés aux agents producteurs | Intentions | EP-006 |
+| `ObtenirDéfinitionActive` | Concepteur d'usine | Définition assemblée d'un projet et origine de chaque élément (Skwad, équipe, projet) | Usine | EP-002 |
+| `ObtenirGrapheProcessus` | Concepteur d'usine | Graphe d'une version : étapes typées, transitions, bornes | Usine | EP-002 |
+| `ListerVersionsProcessus` | Concepteur d'usine | Versions, empreintes et dates d'activation | Usine | EP-002 |
+| `ObtenirExécution` | Porteur, concepteur d'usine, opérateur plateforme | Statut, version de processus, étape en cours, visites par étape | Journal d'exécution | EP-007 |
+| `ObtenirGrapheExécution` | Idem | Graphe du processus avec les étapes terminées, en cours et à venir | Journal d'exécution | EP-007, EP-009 |
 | `ObtenirChronologie` | Idem | Événements d'une exécution dans l'ordre, en temps réel | Journal d'exécution | EP-009 |
 | `ObtenirJournalÉtape` | Concepteur d'usine | Entrée, résultat, sortie détaillée et coût d'une étape | Journal d'exécution | EP-009 |
-| `ListerExécutions` | Opérateur plateforme, concepteur d'usine | Exécutions par statut, projet et file d'attente | Journal d'exécution | EP-004 |
-| `ObtenirDossierDePreuves` | Porteur, concepteur d'usine | Quality gates, revues, constats et leur vérification, verdict | Validation automatisée | EP-006 |
-| `ObtenirRevue` | Concepteur d'usine | Constats par relecteur, verdict de chaque vérification, constats retenus | Validation automatisée | EP-006 |
-| `ObtenirLivraison` | Porteur ou délégué | Révision livrée, demande de fusion, démonstration, état de l'intégration continue | Livraison | EP-007 |
-| `ObtenirFileDesDécisions` | Tout utilisateur | Clarifications et validations qui l'attendent, par ancienneté | Intentions, Décisions humaines | EP-008 |
-| `ObtenirHistoriqueDécisions` | Porteur, concepteur d'usine | Décisions, auteurs, motifs et tentatives refusées d'une intention | Décisions humaines | EP-008 |
-| `ObtenirCoûts` | Concepteur d'usine, responsable d'équipe | Coût mesuré, estimé ou incomplet par étape, exécution, livraison, projet et équipe | Modèles et coûts | EP-009 |
-| `ObtenirConsommationBudget` | Concepteur d'usine, opérateur plateforme | Consommé et restant de chaque budget applicable | Modèles et coûts | EP-009 |
-| `ListerFournisseurs` | Concepteur d'usine | Fournisseurs, modèles, comptes d'IA et capacités des environnements d'agents | Modèles et coûts | EP-012 |
-| `ListerPropositionsAmélioration` | Concepteur d'usine | Propositions ouvertes et leurs motifs d'origine | Apprentissage | EP-010 |
-| `ObtenirIndicateurs` | Responsable d'équipe | Délai médian, validation au premier essai, provenance, coût par livraison | Intentions, Décisions humaines, Livraison, Modèles et coûts | EP-013 |
-| `ConsulterJournalAudit` | Opérateur plateforme | Actions d'administration, décisions et refus d'habilitation | Identité et audit | EP-011 |
-| `ObtenirAperçuSignalAdoption` | Opérateur plateforme | Contenu exact du prochain signal, sans transmission | Identité et audit | EP-014 |
+| `ListerExécutions` | Opérateur plateforme, concepteur d'usine | Exécutions par statut, projet et file d'attente | Journal d'exécution | EP-007 |
+| `ObtenirDossierDePreuves` | Porteur, concepteur d'usine | Quality gates, revues, constats et leur vérification, verdict | Validation automatisée | EP-012 |
+| `ObtenirRevue` | Concepteur d'usine | Constats par relecteur, verdict de chaque vérification, constats retenus | Validation automatisée | EP-012 |
+| `ObtenirLivraison` | Porteur ou délégué | Révision livrée, demande de fusion, démonstration, état de l'intégration continue | Livraison | EP-013 |
+| `ObtenirFileDesDécisions` | Tout utilisateur | Clarifications et validations qui l'attendent, par ancienneté | Intentions, Décisions humaines | EP-017 |
+| `ObtenirHistoriqueDécisions` | Porteur, concepteur d'usine | Décisions, auteurs, motifs et tentatives refusées d'une intention | Décisions humaines | EP-017 |
+| `ObtenirCoûts` | Concepteur d'usine, responsable d'équipe | Coût mesuré, estimé ou incomplet par étape, exécution, livraison, projet et équipe | Modèles et coûts | EP-010 |
+| `ObtenirConsommationBudget` | Concepteur d'usine, opérateur plateforme | Consommé et restant de chaque budget applicable | Modèles et coûts | EP-010 |
+| `ListerFournisseurs` | Concepteur d'usine | Fournisseurs, modèles, comptes d'IA et capacités des environnements d'agents | Modèles et coûts | EP-008 |
+| `ListerPropositionsAmélioration` | Concepteur d'usine | Propositions ouvertes et leurs motifs d'origine | Apprentissage | EP-021 |
+| `ObtenirIndicateurs` | Responsable d'équipe | Délai médian, validation au premier essai, provenance, coût par livraison | Intentions, Décisions humaines, Livraison, Modèles et coûts | EP-020 |
+| `ConsulterJournalAudit` | Opérateur plateforme | Actions d'administration, décisions et refus d'habilitation | Identité et audit | EP-001 |
+| `ObtenirAperçuSignalAdoption` | Opérateur plateforme | Contenu exact du prochain signal, sans transmission | Identité et audit | EP-016 |
 
 ## Événements de domaine
 
