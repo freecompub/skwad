@@ -2,7 +2,7 @@
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
 status: "draft"
-version: "1.1.0-draft.2"
+version: "1.1.0-draft.3"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
@@ -40,7 +40,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.2 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
+> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.3 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
 
 ## Résumé exécutif (Executive Summary)
 
@@ -188,6 +188,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-037      | Les garanties sont portées par le moteur, pas par le graphe. Chaque action d'un agent traverse, dans cet ordre : les contrôles déclarés par la définition de l'usine, les garde-fous du moteur, la permission, puis l'isolation. Un contrôle déclaré peut refuser une action ou en restreindre les arguments, jamais accorder ce qu'un garde-fou refuse. Les actions à effet externe (poussée, demande de fusion, fusion) sont des opérations du moteur, qui vérifie lui-même le verdict et la décision humaine requis. | Décision du sponsor du 2026-11-14 (BRD_DD-061). Une copie modifiée d'un processus ne peut contourner aucune règle métier. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-061, BRD_BR-011, FR-081, FR-281, EP-005, EP-007 |
 | DD-038      | Le résultat de chaque étape agent est contraint par un schéma déclaré (FR-082) et le moteur refuse une réponse hors schéma ; aucune transition ne dépend d'un texte libre. Le verdict d'une revue par lectures indépendantes est calculé par le moteur à partir des constats des relecteurs et de leur vérification par un agent distinct ; aucun agent ne le prononce. | Décision du sponsor du 2026-11-14, reprise de la règle de verdict du référentiel de craft. Le flux reste déterministe même quand le contenu ne l'est pas. | Sébastien DEGODEZ | 2026-11-14 | FR-082, EP-006, BRD_DD-019 |
 | DD-039      | Le référentiel skraft-plugin s'exécute nativement sur le moteur : ses agents, ses skills et leur enchaînement sont repris tels quels dans la définition fournie par Skwad (FR-015) ; ses scripts d'état, son serveur d'outils et son intégration aux orchestrations d'outils hôtes ne le sont pas. | Décision du sponsor du 2026-11-14 (BRD_DD-061) : Skwad devient la base d'exécution du référentiel. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-061, BRD_DD-007, FR-015, FR-030 |
+| DD-040      | Le découpage du MVP en contextes bornés, avec leurs agrégats, commandes, requêtes et événements, est tenu dans un document compagnon, `skwad-prd-domain-model.md`. Ce document ne crée aucune exigence : chaque élément renvoie à un épic, et le PRD fait foi en cas d'écart. | Demande du sponsor du 2026-11-14 : préparer le découpage en modules et la séparation des commandes et des requêtes sans alourdir le PRD. | Sébastien DEGODEZ | 2026-11-14 | DD-034, DD-036, EP-001 à EP-014 |
 
 ---
 
