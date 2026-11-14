@@ -2,7 +2,7 @@
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
 status: "draft"
-version: "1.1.0-draft.9"
+version: "1.1.0-draft.10"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
@@ -16,8 +16,8 @@ lineage:
   supersedes: []
   superseded_by: []
 source_brd_id: "BRD-2026-Q3-001"
-source_brd_version: "1.2.0-draft.3"
-source_brd_sha256: "c413fa4eb7951fe9025f08a33b79f00cb505dda335a152d4cfebab785248ca56"
+source_brd_version: "1.2.0-draft.4"
+source_brd_sha256: "bb6d512f17928759eeabf19ec2d65e1867efaa8f8b80e1447c6daae87a8ff796"
 source_brd_handoff: ".copilot-tracking/brd-sessions/skwad.handoff.yml"
 requirement_id_prefixes:
   fr: "FR"
@@ -40,13 +40,13 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.9 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.3
+> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.10 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.4
 
 ## Résumé exécutif (Executive Summary)
 
 Skwad est un produit open source (AGPL-3.0), auto-hébergé, qui permet à une équipe de développement d'opérer une « dark factory » logicielle : des agents d'IA transforment une intention exprimée par un humain en changements livrés, testés et démontrables, sans qu'aucun humain n'écrive ni ne modifie le code. L'humain formule l'intention, puis valide le résultat observable (BRD_DD-003, BRD_BR-001).
 
-Ce PRD traduit le BRD BRD-2026-Q3-001 v1.2.0-draft.3 en capacités produit ; comme le BRD, il est repris en brouillon et modifié directement (DD-033). Il détaille le MVP livrable au plus tard le 2027-01-26 (BRD_CON-004), soit les 87 exigences fonctionnelles MUST et les 35 exigences non fonctionnelles MUST du BRD, regroupées en 21 épics, précédés du socle EP-000. La version 1.0 (2027-04-26) n'est qu'esquissée dans le cadrage de release (DD-002).
+Ce PRD traduit le BRD BRD-2026-Q3-001 v1.2.0-draft.4 en capacités produit ; comme le BRD, il est repris en brouillon et modifié directement (DD-033). Il détaille le MVP livrable au plus tard le 2027-01-26 (BRD_CON-004), soit les 87 exigences fonctionnelles MUST et les 35 exigences non fonctionnelles MUST du BRD, regroupées en 21 épics, précédés du socle EP-000. La version 1.0 (2027-04-26) n'est qu'esquissée dans le cadrage de release (DD-002).
 
 Le MVP couvre le flux de bout en bout : intention reçue depuis GitHub, Slack ou l'interface web → clarification → production par des agents isolés → quality gates dérivés du référentiel skraft-plugin (.NET, TypeScript) → démonstration à accès restreint → attente de l'intégration continue de l'équipe → validation humaine → fusion de la seule révision validée.
 Il inclut l'observabilité, les budgets d'IA bloquants appliqués aux coûts mesurés ou estimés, les agents juges sans droit d'écriture, une première boucle d'apprentissage et l'administration multi-équipes.
@@ -198,6 +198,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-047      | Toute vue de visualisation de Skwad (graphe d'un processus, graphe et chronologie d'une exécution, file des décisions, page d'une livraison, indicateurs) est construite pour s'afficher à deux endroits : dans l'interface web de Skwad et comme canvas de l'application GitHub Copilot. Une vue ne dépend que de l'API publique (NFR-023). EP-000 livre la coquille commune aux deux. Les exigences correspondantes restent à écrire (QC-08). | Demande du sponsor du 2026-11-14 : les utilisateurs de l'application GitHub Copilot visualisent l'usine sans quitter leur outil. | Sébastien DEGODEZ | 2026-11-14 | EP-000, NFR-023, DD-045 |
 | DD-048      | DD-035 à DD-038 sont précisées après relecture, le 2026-11-14, de la documentation et du code publics de trois solutions open source de référence dans leur état du 2026-11-13 : types de nœuds complets, conditions d'arête et porte de fin (DD-035) ; point de reprise lié à une révision du code, identifiant d'exécution d'étape et étape toujours réexécutée (DD-036) ; permission sans question à un humain et limite des contrôles sur les environnements qui exécutent leurs propres outils (DD-037) ; tours de correction d'un résultat hors schéma (DD-038). Le calcul du verdict de revue par le moteur ne vient d'aucune des trois : il est propre à Skwad et à son référentiel de craft. Deux écarts restent à arbitrer (QC-09, QC-10). | Demande du sponsor du 2026-11-14 de vérifier la proposition sur ces références. Aucune n'est nommée et aucun élément n'en est repris (BRD_DD-002, DD-006, BRD_CON-008). | Sébastien DEGODEZ | 2026-11-14 | DD-035, DD-036, DD-037, DD-038, DD-026, NFR-037 |
 | DD-049      | Les étapes parallèles et l'appel d'un processus par un autre sont livrés au MVP (FR-295 à FR-298, AC-444 à AC-451), dans EP-002 pour leur déclaration et EP-007 pour leur exécution, au lot L2 ; DD-027, qui les plaçait à la 1.0, est révisée sur ces deux points. Deux limites au MVP : les branches parallèles sont en lecture seule, et un processus appelé n'en appelle aucun autre ; les branches en écriture et les appels sur plusieurs niveaux restent à la 1.0. Le MVP couvre 87 exigences BRD MUST. Les différenciateurs rappelés dans le contexte produit suivent le BRD 1.2.0-draft.3. Tranche QC-09 et QC-10. | Décision du sponsor du 2026-11-14 (BRD_DD-062). L'enchaînement du référentiel de craft (DD-039) lance ses relecteurs en parallèle et appelle sa revue comme un processus à part ; ses relecteurs ne modifient rien, ce qui rend la limite en lecture seule sans effet sur lui. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-062, BRD_FR-020, BRD_FR-143, DD-027, DD-038, DD-039, FR-084, FR-295 à FR-298 |
+| DD-050      | La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global des exécutions avec blocage des démarrages (FR-302, FR-303) sont spécifiés pour la 1.0 dans EP-007, sans changer le périmètre ni les lots du MVP. La pause libère la place de concurrence et prend effet à la fin de l'étape en cours ; sa reprise redemande une place comme un démarrage. Une consigne n'est remise qu'aux agents producteurs : dérivation des scénarios, relecteurs et commandes déterministes n'en reçoivent jamais. Les plafonds de concurrence, la file et les blocages sont portés par un seul agrégat `RunAdmission` par instance ; l'arrêt global est un processus qui émet un `StopRun` par exécution ; la portée « hôte d'exécution » remplace « nœud » (DD-035). Commandes et événements ajoutés au [modèle de domaine](./skwad-prd-domain-model.md) (DM-05 tranché). | Besoins issus des maquettes des écrans Exécution et Flotte (2026-11-14) ; l'arrêt global s'appuie sur BRD_FR-144 (BRD_DD-063). L'indépendance des relecteurs protège la valeur de preuve du verdict (FR-029). | Sébastien DEGODEZ | 2026-11-14 | BRD_FR-023, BRD_FR-026, BRD_FR-144, EP-007 |
 
 ---
 
@@ -1188,6 +1189,7 @@ Statut : rédigé ; arbitrages du sponsor enregistrés dans DD-022 et DD-023. Le
 ### EP-007 : Orchestration des exécutions
 
 Statut : rédigé ; arbitrages du sponsor enregistrés dans DD-024. Le MVP couvre BRD_FR-021, BRD_FR-022, BRD_FR-024 et BRD_FR-027 ; la pause (BRD_FR-023), la relance depuis une étape choisie (BRD_FR-025), les consignes de pilotage (BRD_FR-026), l'arrêt pour absence de progrès (BRD_FR-028), les dépendances entre unités (BRD_FR-113) et le refus faute d'entrée (BRD_FR-135) relèvent de la 1.0.
+La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global des exécutions (FR-302, FR-303) sont spécifiés pour la 1.0 (DD-050).
 
 * `FR-046` : Lorsque la production d'une intention démarre, l'usine doit créer une exécution identifiée, rattachée à cette intention, dont chaque changement de statut est horodaté.
   * Acteur : Usine (système).
@@ -1201,7 +1203,7 @@ Statut : rédigé ; arbitrages du sponsor enregistrés dans DD-024. Le MVP couvr
   * Acteur : Usine (système), au bénéfice des membres de l'équipe.
   * Déclencheur : Consultation de l'exécution ou de l'intention.
   * Résultat attendu : Une exécution « terminée » n'est jamais présentée comme conforme si son verdict ne l'est pas (BRD_BR-009).
-  * Décision : DD-024 ; le statut « en attente » est toujours affiché avec son motif, « file de concurrence » (FR-053) ou « compte d'IA » avec le motif « quota » ou « limite de débit » (FR-185), et complète la liste du glossaire du BRD, dont « en pause » et « refusée » arrivent à la 1.0.
+  * Décision : DD-024 ; le statut « en attente » est toujours affiché avec son motif, « file de concurrence » (FR-053), « démarrages bloqués » (FR-303, 1.0) ou « compte d'IA » avec le motif « quota » ou « limite de débit » (FR-185), et complète la liste du glossaire du BRD, dont « en pause » et « refusée » arrivent à la 1.0.
   * Priorité : MUST (MVP).
   * Critères d'acceptation : AC-062.
   * Objectifs produit : GOAL-001, GOAL-003.
@@ -1283,6 +1285,52 @@ Statut : rédigé ; arbitrages du sponsor enregistrés dans DD-024. Le MVP couvr
   * Critères d'acceptation : AC-450, AC-451.
   * Objectifs produit : GOAL-003.
   * BRD couverts : BRD_FR-143.
+
+* `FR-299` : Lorsqu'un opérateur plateforme ou un concepteur d'usine de l'équipe met en pause une exécution en cours, l'usine doit la laisser terminer l'étape en cours, puis la passer au statut « en pause » sans démarrer de nouvelle étape, en libérant son environnement et sa place dans le plafond de concurrence.
+  * Acteur : Opérateur plateforme, concepteur d'usine.
+  * Déclencheur : Demande de pause depuis la page de l'exécution, l'écran Flotte ou l'API.
+  * Résultat attendu : La pause prend effet au point de reprise de fin d'étape (FR-060) : aucun travail n'est perdu et aucune requête n'est émise après la fin de l'étape. À la reprise, l'exécution redemande une place comme un démarrage : si le plafond du projet ou de l'instance est atteint (FR-053, FR-054) ou si les démarrages sont bloqués (FR-303), elle passe « en attente » avec le motif correspondant et repart, dans un environnement recréé, à la première étape non terminée dès qu'une place est accordée. La pause, la demande de reprise et le redémarrage effectif, avec leur auteur, figurent dans la chronologie (FR-192) et au journal d'audit (FR-168) ; la durée de la pause est comptée comme attente humaine dans le délai de l'intention. Une attente de décision humaine n'est pas mise en pause.
+  * Décision : DD-050.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-452, AC-453.
+  * Objectifs produit : GOAL-004.
+  * BRD couverts : BRD_FR-023.
+* `FR-300` : Lorsqu'un concepteur d'usine de l'équipe adresse une consigne de pilotage à une exécution en cours, l'usine doit la remettre à l'agent producteur de l'étape en cours avant sa prochaine action ou, si l'auteur le demande, interrompre l'étape et la reprendre avec la consigne, puis afficher dans la chronologie les accusés « reçue » et « appliquée ».
+  * Acteur : Concepteur d'usine.
+  * Déclencheur : Envoi d'une consigne depuis la page de l'exécution, l'écran Flotte ou l'API.
+  * Résultat attendu : La consigne, son auteur, son destinataire et son mode de remise figurent dans la chronologie (FR-192) et au journal d'audit (FR-168). Si l'étape en cours n'est pas une étape d'agent producteur, la consigne attend la prochaine étape d'agent producteur de l'exécution ; si l'exécution se termine avant, elle est classée « sans effet ». Une consigne ne modifie ni la spécification ni les critères : changer ce qui est attendu passe par une nouvelle révision de la spécification (EP-006). Aucun code n'est écrit par l'humain (BRD_BR-001).
+  * Décision : DD-050.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-454, AC-455.
+  * Objectifs produit : GOAL-003.
+  * BRD couverts : BRD_FR-026.
+* `FR-301` : Skwad doit refuser toute consigne de pilotage adressée à une étape de dérivation des scénarios, à un relecteur d'une revue ou à une commande déterministe.
+  * Acteur : Usine (système).
+  * Déclencheur : Consigne visant l'une de ces étapes, depuis l'interface web ou l'API.
+  * Résultat attendu : L'interface ne propose aucune action de consigne sur ces étapes ; l'API rejette la demande avec un motif. L'indépendance des scénarios et des relecteurs vis-à-vis des agents producteurs (FR-029) n'est pas contournable par un humain : leur verdict reste une preuve.
+  * Décision : DD-050.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-456.
+  * Objectifs produit : GOAL-003.
+  * BRD couverts : BRD_FR-026.
+* `FR-302` : Lorsque l'opérateur plateforme arrête toutes les exécutions d'une portée (instance, projet ou hôte d'exécution) en confirmant par la saisie du nom de l'instance et en saisissant un motif, l'usine doit passer chaque exécution en cours de cette portée au statut définitif « arrêtée » comme dans FR-052.
+  * Acteur : Opérateur plateforme.
+  * Déclencheur : Demande d'arrêt global depuis l'écran Flotte ou l'API.
+  * Résultat attendu : Aucune nouvelle requête vers un modèle ; chaque arrêt est publié sur le canal d'origine avec le motif ; les demandes de validation ouvertes et les démonstrations sont conservées ; le travail non commité des environnements détruits est perdu, ce que l'interface annonce avant confirmation ; l'action et la liste des exécutions arrêtées sont inscrites au journal d'audit (FR-168). La portée « hôte d'exécution » suppose le déploiement Kubernetes (NFR-025) ; le terme évite toute confusion avec les nœuds d'un graphe de processus (DD-035).
+  * Décision : DD-050.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-457.
+  * Objectifs produit : GOAL-004.
+  * BRD couverts : BRD_FR-144.
+* `FR-303` : Lorsque l'opérateur plateforme bloque les démarrages d'une portée, l'usine doit placer en file toute nouvelle exécution de cette portée avec le motif « démarrages bloqués », jusqu'à ce qu'il les rouvre.
+  * Acteur : Opérateur plateforme.
+  * Déclencheur : Option cochée lors d'un arrêt global (FR-302) ou action dédiée ; réouverture explicite.
+  * Résultat attendu : Les intentions reçues restent enregistrées et clarifiées ; seules les exécutions attendent. Le blocage vaut aussi pour la reprise d'une exécution suspendue (FR-049) ou en pause (FR-299), qui ont libéré leur place. Le blocage et la réouverture sont inscrits au journal d'audit et visibles sur l'écran Flotte et sur la page des intentions concernées.
+  * Décision : DD-050.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-457, AC-458.
+  * Objectifs produit : GOAL-004.
+  * BRD couverts : BRD_FR-144.
 
 ### EP-008 : Fournisseurs et environnements d'exécution d'agents
 
@@ -4348,6 +4396,31 @@ Rédigés au format Gherkin (Étant donné / Quand / Alors), comme dans le BRD ;
   * Couvre : FR-298.
   * Statut : Not Started.
 
+* `AC-452` : Étant donné une exécution dont une étape agent est en cours, Quand un concepteur d'usine la met en pause, Alors l'étape se termine, aucune étape suivante ne démarre, l'exécution affiche « en pause », son environnement est libéré et sa place dans le plafond de concurrence est rendue à la file.
+  * Couvre : FR-299.
+  * Reprend : BRD_AC-024.
+  * Statut : Not Started.
+* `AC-453` : Étant donné une exécution en pause dans un projet dont le plafond de concurrence est atteint, Quand l'opérateur plateforme la reprend, Alors elle passe « en attente » avec le motif « file de concurrence », puis repart à la première étape non terminée dès qu'une place se libère, et la chronologie affiche la pause, la demande de reprise et le redémarrage avec leur auteur et leur horodatage.
+  * Couvre : FR-299.
+  * Statut : Not Started.
+* `AC-454` : Étant donné une exécution dont l'étape d'implémentation est en cours, Quand un concepteur d'usine envoie une consigne « au prochain tour », Alors la chronologie affiche l'accusé « reçue » puis l'accusé « appliquée » avant la prochaine action de l'agent, et le journal d'audit contient la consigne avec son auteur.
+  * Couvre : FR-300.
+  * Reprend : BRD_AC-027.
+  * Statut : Not Started.
+* `AC-455` : Étant donné une exécution dont l'étape en cours exécute les scénarios et dont aucune boucle de correction ne suit, Quand un concepteur d'usine envoie une consigne puis que l'exécution se termine, Alors la consigne est affichée « sans effet » dans la chronologie.
+  * Couvre : FR-300.
+  * Statut : Not Started.
+* `AC-456` : Étant donné une exécution dont une revue est en cours, Quand un client de l'API adresse une consigne à l'un de ses relecteurs, Alors la demande est rejetée avec un motif et aucune consigne n'atteint le relecteur.
+  * Couvre : FR-301.
+  * Statut : Not Started.
+* `AC-457` : Étant donné 12 exécutions en cours sur l'instance, dont 3 attendent une décision humaine, Quand l'opérateur plateforme arrête toutes les exécutions de l'instance avec un motif et le blocage des démarrages, Alors les 12 exécutions passent à l'état « arrêtée » en 60 secondes au plus sans nouvelle requête vers un modèle, les démonstrations restent accessibles et l'arrêt figure au journal d'audit.
+  * Couvre : FR-302, FR-303.
+  * Reprend : BRD_AC-205.
+  * Statut : Not Started.
+* `AC-458` : Étant donné des démarrages bloqués sur l'instance, Quand une intention est étiquetée puis que l'opérateur rouvre les démarrages, Alors l'exécution reste « en attente » avec le motif « démarrages bloqués » jusqu'à la réouverture, puis démarre.
+  * Couvre : FR-303.
+  * Statut : Not Started.
+
 ### Critères : EP-008 Fournisseurs et environnements d'exécution d'agents
 
 * `AC-257` : Étant donné une équipe dont la définition ne déclare que Claude Agent SDK, Quand une intention d'un projet .NET suit le processus de référence d'évolution (FR-032), Alors toutes ses étapes agent s'exécutent avec Claude Agent SDK et l'exécution atteint la décision humaine sans erreur liée à l'absence de GitHub Copilot SDK.
@@ -5372,7 +5445,7 @@ Sans objet : aucun handoff de faisabilité n'a été fourni.
 
 ### Couverture FR → AC
 
-Formule : `(FR avec au moins un AC / FR) × 100`. Seuil : 80,0 %. État après EP-001 à EP-021 et la revue de Validate : 298 FR sur 298 couvertes, soit 100,0 %.
+Formule : `(FR avec au moins un AC / FR) × 100`. Seuil : 80,0 %. État après EP-001 à EP-021 et la revue de Validate : 303 FR sur 303 couvertes, soit 100,0 %.
 
 | FR     | Titre court                            | AC                                 | Nombre |
 |--------|----------------------------------------|------------------------------------|--------|
@@ -5674,10 +5747,15 @@ Formule : `(FR avec au moins un AC / FR) × 100`. Seuil : 80,0 %. État après E
 | FR-296 | Exécution des étapes parallèles | AC-446, AC-447 | 2 |
 | FR-297 | Déclaration d'un appel de processus | AC-448, AC-449 | 2 |
 | FR-298 | Exécution d'un processus appelé | AC-450, AC-451 | 2 |
+| FR-299 | Pause d'une exécution | AC-452, AC-453 | 2 |
+| FR-300 | Consigne de pilotage | AC-454, AC-455 | 2 |
+| FR-301 | Indépendance des relecteurs | AC-456 | 1 |
+| FR-302 | Arrêt global des exécutions | AC-457 | 1 |
+| FR-303 | Blocage des démarrages | AC-457, AC-458 | 2 |
 
 ### Alignement FR → GOAL
 
-Formule : `(FR avec au moins un GOAL / FR) × 100`. Cible : 100,0 %. État après EP-001 à EP-021 et la revue de Validate : 298 FR sur 298 alignées, soit 100,0 %.
+Formule : `(FR avec au moins un GOAL / FR) × 100`. Cible : 100,0 %. État après EP-001 à EP-021 et la revue de Validate : 303 FR sur 303 alignées, soit 100,0 %.
 
 | FR                                                   | GOAL               |
 |------------------------------------------------------|--------------------|
@@ -5744,6 +5822,9 @@ Formule : `(FR avec au moins un GOAL / FR) × 100`. Cible : 100,0 %. État aprè
 | FR-295, FR-296 | GOAL-001, GOAL-003 |
 | FR-297 | GOAL-003, GOAL-006 |
 | FR-298 | GOAL-003 |
+| FR-299 | GOAL-004 |
+| FR-300, FR-301 | GOAL-003 |
+| FR-302, FR-303 | GOAL-004 |
 
 ### Couverture BRD_FR → FR
 
@@ -5857,7 +5938,8 @@ Esquisse de la 1.0 par thème :
 * Mesure de l'effet des améliorations (BRD_FR-063).
 * Processus enchaînés à livrables documentaires et création d'éléments de suivi (BRD_FR-114 à BRD_FR-120, BRD_FR-137, BRD_FR-142).
 * Dépendances exécutoires, contrôles négatifs, contraintes du projet, plan des effets et contrôle de dérive.
-* Configuration de l'usine (DD-027) : outils externes déclarés par étape, branches parallèles en écriture et appels de processus sur plusieurs niveaux (DD-049), niveau « instance » de bibliothèques de processus partagées, pause, consignes et retour à une étape antérieure (BRD_FR-023, BRD_FR-025, BRD_FR-026).
+* Configuration de l'usine (DD-027) : outils externes déclarés par étape, branches parallèles en écriture et appels de processus sur plusieurs niveaux (DD-049), niveau « instance » de bibliothèques de processus partagées, pause, consignes et retour à une étape antérieure (BRD_FR-023, BRD_FR-025, BRD_FR-026 ; FR-299 à FR-301, DD-050).
+* Arrêt global des exécutions par l'opérateur plateforme, par instance, projet ou hôte d'exécution, et blocage des démarrages (BRD_FR-144 ; FR-302, FR-303, DD-050).
 * Exécution (DD-027) : déploiement Kubernetes (NFR-025), bacs à sable distants, autres environnements d'agents branchés par un protocole standard.
 * Accessibilité WCAG 2.2 AA de l'interface web (BRD_NFR-018).
 * Observabilité : export des traces, métriques et journaux vers un collecteur de l'adoptant (BRD_NFR-017).
@@ -6231,7 +6313,7 @@ Date d'approbation : 2026-10-19, sur la base du rapport qualité de Finalize (`f
 * Rapport qualité de Validate : `.copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.validate-v0.16.0.yml` (`validate_exit` : APPROVED_WITH_COMMENTS ; 26 constats CAUTION résolus en v0.17.0, DD-031, dispositions dans le fichier d'état).
 * Rapport qualité de Finalize : `.copilot-tracking/prd-sessions/skwad-prd/quality/prd-quality-report-v1.finalize-v0.18.0.yml` (`finalize_exit` : APPROVED_WITH_COMMENTS, condition levée par l'approbation du 2026-10-19 ; contrôle de dérive 26/26 ; 0 RISK, 8 CAUTION corrigés en v0.19.0, DD-032).
 * Empreinte SHA-256 : celle de l'artefact approuvé en version 1.0.0 est consignée dans le fichier d'état de la session PRD (`.copilot-tracking/prd-sessions/skwad-prd.state.json`, clé `approval.prdSha256`), le PRD ne pouvant contenir sa propre empreinte.
-* Identifiants : 298 FR, 451 AC, 66 NFR, 2 CON, 6 GOAL, 49 DD, 31 RSK, 22 épics.
+* Identifiants : 303 FR, 458 AC, 66 NFR, 2 CON, 6 GOAL, 50 DD, 31 RSK, 22 épics.
 * Traçabilité : FR → AC 100 % (seuil 80 %) ; FR → GOAL 100 % (cible 100 %) ; 87 BRD_FR MUST sur 87 couvertes ; 35 BRD_NFR MUST sur 35 couvertes ; BRD_AC des exigences MUST reprises ; évaluation SMART des objectifs : pass.
 * Dérogations : W-001 active ; aucune dérogation de couverture.
 * Éléments transférés à l'aval : qualification juridique avant la 1.0 (BRD_OQ-005, BRD_OQ-019) ; cible définitive de BG-005 au 2027-02-26 (BRD_OQ-006) ; hypothèses du BRD à tester pendant le MVP (BRD_RES-005, section Hypothèses clés) ; revues de la liste de repli les 2026-12-01, 2026-12-15 et 2027-01-05 (BRD_DD-047, DD-029).

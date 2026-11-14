@@ -2,7 +2,7 @@
 brd_id: "BRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome (dark factory)"
 status: "draft"
-version: "1.2.0-draft.3"
+version: "1.2.0-draft.4"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs avant la 1.0)"]
 created_date: "2026-09-27"
@@ -24,7 +24,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **BRD-2026-Q3-001** | Statut : draft | Version : 1.2.0-draft.3 | Dernière mise à jour : 2026-11-14
+> **BRD-2026-Q3-001** | Statut : draft | Version : 1.2.0-draft.4 | Dernière mise à jour : 2026-11-14
 
 ## Résumé exécutif (Executive Summary)
 
@@ -188,6 +188,7 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-060      | Le BRD, jamais utilisé depuis son approbation, est repris en brouillon (1.2.0-draft.1) et modifié directement. Toute exigence liée à la réglementation européenne ou à la zone d'hébergement des modèles est retirée : DD-042 et DD-052 sont retirées ; FR-121, FR-122, FR-139, leurs critères AC-153, AC-154, AC-173, AC-185, AC-195 et l'hypothèse A-016 sont supprimés ; OQ-005 et OQ-019 sont closes. L'avertissement de domaine réglementé (FR-080, DD-012) et la nomenclature logicielle (FR-081) sont conservés, car ils ne dépendent d'aucune réglementation particulière. Le BRD compte 139 FR : 85 MUST, 49 SHOULD, 5 COULD. | Décision du sponsor du 2026-11-14 : Skwad se positionne comme un harness de processus agentiques, sans promesse de conformité ni de résidence des données ; l'équipe reste libre de ses fournisseurs et de ses modèles (DD-033). | Sébastien DEGODEZ | 2026-11-14 | DD-012, DD-033, DD-042, DD-052, FR-080, FR-081, OQ-005, OQ-019 |
 | DD-061      | L'usine s'exécute sur un moteur d'exécution propre à Skwad, qui applique quatre principes. (1) Le journal d'une exécution, en ajout seul, fait foi : statuts, graphe d'exécution (FR-067), coûts et dossier de preuves en sont dérivés. (2) Une exécution interrompue reprend sans réexécuter les étapes terminées, dont le résultat enregistré est réutilisé. (3) Les règles métier sont appliquées par le moteur et non par la définition du processus (FR-011) : une définition modifiée par une équipe peut durcir un contrôle, jamais le lever. (4) Le référentiel skraft-plugin (DD-007) s'exécute directement sur ce moteur : seuls ses agents, ses skills et leur enchaînement sont repris. | Décision du sponsor du 2026-11-14. La confiance sans relecture humaine du code (BR-001) exige que la preuve et les garde-fous ne dépendent ni d'un outil hôte tiers ni du contenu d'un processus modifiable. | Sébastien DEGODEZ | 2026-11-14 | DD-002, DD-007, DD-008, BR-001, FR-011, FR-067 |
 | DD-062      | À la suite de la relecture `verify-02` de trois solutions de référence, le contexte métier est mis à jour (C97 à C103, F79 à F83) : trois lacunes du marché sont reformulées. Les étapes parallèles (FR-020) passent de COULD à MUST et l'appel d'un processus par un autre (FR-143) est ajouté en MUST, avec AC-201 à AC-204. Le BRD compte 140 FR : 87 MUST, 49 SHOULD, 4 COULD. | Décision du sponsor du 2026-11-14. Les trois solutions relues offrent ces deux capacités et l'enchaînement du référentiel de craft, repris par l'usine (DD-061), lance ses relecteurs en parallèle et appelle sa revue comme un processus à part. | Sébastien DEGODEZ | 2026-11-14 | FR-020, FR-143, DD-061, R-005, R-024 |
+| DD-063      | Ajout de FR-144 (SHOULD, 1.0) : arrêt global des exécutions par l'opérateur plateforme, par instance, projet ou hôte d'exécution, avec blocage des nouveaux démarrages, et de son critère AC-205. Le BRD compte 141 FR : 87 MUST, 50 SHOULD, 4 COULD. | Besoin issu des maquettes de l'écran Flotte : un incident ou une dépense anormale doit pouvoir être contenu en une action, sans arrêter les exécutions une à une (FR-024). | Sébastien DEGODEZ | 2026-11-14 | FR-024, FR-144 |
 
 ---
 
@@ -368,7 +369,7 @@ Non applicable : aucun transfert `OUTCOME_HYPOTHESIS_TO_BRD_HANDOFF_V1` n'a ét�
 
 Les exigences sont regroupées par domaine de capacité. La priorité suit DD-015 : MUST = requis au MVP (2027-01-26), SHOULD = requis à la 1.0 (2027-04-26), COULD = après la 1.0 selon la capacité.
 
-Répartition : 87 MUST (62,1 %), 49 SHOULD, 4 COULD sur 140 exigences, après le retrait de FR-121, FR-122 et FR-139 (DD-060), le passage de FR-020 en MUST et l'ajout de FR-143 (DD-062). La révision 1.1.0 ajoute FR-106 à FR-142 (14 MUST, 22 SHOULD, 1 COULD ; DD-053 à DD-055, DD-057, DD-058) ; le taux de MUST, qui dépassait le repère d'environ 60 % à la suite des arbitrages DD-017 à DD-029 et du découpage des exigences composées (DD-036), passe sous ce repère, mais la charge du MVP augmente de 14 MUST (DD-055). Les preuves `Cxx` renvoient aux artefacts de recherche `discover-01` (C01 à C78) et `verify-01` (C79 à C96).
+Répartition : 87 MUST (61,7 %), 50 SHOULD, 4 COULD sur 141 exigences, après le retrait de FR-121, FR-122 et FR-139 (DD-060), le passage de FR-020 en MUST, l'ajout de FR-143 (DD-062) et celui de FR-144 (DD-063). La révision 1.1.0 ajoute FR-106 à FR-142 (14 MUST, 22 SHOULD, 1 COULD ; DD-053 à DD-055, DD-057, DD-058) ; le taux de MUST, qui dépassait le repère d'environ 60 % à la suite des arbitrages DD-017 à DD-029 et du découpage des exigences composées (DD-036), passe sous ce repère, mais la charge du MVP augmente de 14 MUST (DD-055). Les preuves `Cxx` renvoient aux artefacts de recherche `discover-01` (C01 à C78) et `verify-01` (C79 à C96).
 
 ### Soumission et suivi des intentions
 
@@ -662,6 +663,14 @@ Répartition : 87 MUST (62,1 %), 49 SHOULD, 4 COULD sur 140 exigences, après le
   * Critères d'acceptation : AC-029, AC-113, AC-123.
   * Objectifs métier : BG-004.
   * Preuves : C16.
+* `FR-144` : Skwad doit permettre à l'opérateur plateforme d'arrêter en une seule action toutes les exécutions en cours d'une portée choisie (instance, projet ou hôte d'exécution) et de bloquer les nouveaux démarrages jusqu'à leur réouverture.
+  * Acteur : Opérateur plateforme.
+  * Déclencheur : Incident, dépense anormale ou maintenance de l'infrastructure.
+  * Résultat attendu : Chaque exécution de la portée passe à l'état terminal « arrêtée » sans nouvelle requête vers un modèle, comme par FR-024 ; les demandes de validation ouvertes et les démonstrations sont conservées ; l'action est inscrite au journal d'audit.
+  * Priorité : SHOULD (1.0).
+  * Critères d'acceptation : AC-205.
+  * Objectifs métier : BG-004.
+  * Preuves : C15.
 * `FR-133` : L'usine doit recalculer le plan des effets d'une étape irréversible (FR-132) au moment de l'appliquer et, si ce plan diffère du plan validé, n'appliquer l'action qu'après la décision explicite du porteur de l'intention ou d'un délégué désigné (FR-048).
   * Acteur : Usine ; porteur d'intention ou délégué désigné.
   * Déclencheur : Atteinte d'une étape irréversible.
@@ -2389,6 +2398,9 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 * `AC-027` : Étant donné une exécution dont une étape agent est en cours, Quand le concepteur envoie une consigne de pilotage, Alors la chronologie affiche l'accusé « reçue » puis l'accusé « appliquée » avant la prochaine action de l'agent.
   * Couvre : FR-026.
   * Statut : Not Started.
+* `AC-205` : Étant donné 12 exécutions en cours sur l'instance, dont 3 attendent une décision humaine, Quand l'opérateur plateforme arrête toutes les exécutions de l'instance et bloque les démarrages, Alors les 12 exécutions passent à l'état « arrêtée » en 60 secondes au plus sans nouvelle requête vers un modèle, les démonstrations restent accessibles, et une intention étiquetée ensuite reste en file jusqu'à la réouverture des démarrages.
+  * Couvre : FR-144.
+  * Statut : Not Started.
 * `AC-028` : Étant donné un projet dont le plafond de concurrence est de 3, Quand 5 intentions qualifiées sont en attente, Alors 3 exécutions se déroulent simultanément dans des espaces de travail distincts et les 2 autres restent en file jusqu'à libération d'une place.
   * Couvre : FR-027.
   * Statut : Not Started.
@@ -3051,8 +3063,9 @@ Critères rédigés au format Gherkin (Étant donné / Quand / Alors). Statut in
 | FR-141 | Statut réinitialisé sur évolution de la branche cible | AC-175, AC-189 | 2 |
 | FR-142 | Enchaînement sans production de code | AC-179 | 1 |
 | FR-143 | Appel d'un processus par un autre | AC-203, AC-204 | 2 |
+| FR-144 | Arrêt global des exécutions | AC-205 | 1 |
 
-Couverture FR → AC : 138 FR sur 140 reliés à au moins un AC, soit 98,6 % (seuil : 80,0 % ; cible visée : 90,0 %). Les FR sans AC sont des COULD (FR-041, FR-055).
+Couverture FR → AC : 139 FR sur 141 reliés à au moins un AC, soit 98,6 % (seuil : 80,0 % ; cible visée : 90,0 %). Les FR sans AC sont des COULD (FR-041, FR-055).
 
 ### Alignement FR → BG
 
@@ -3198,8 +3211,9 @@ Couverture FR → AC : 138 FR sur 140 reliés à au moins un AC, soit 98,6 % (se
 | FR-141 | Statut réinitialisé sur évolution de la branche cible | BG-003 | 1 |
 | FR-142 | Enchaînement sans production de code | BG-003 | 1 |
 | FR-143 | Appel d'un processus par un autre | BG-003 | 1 |
+| FR-144 | Arrêt global des exécutions | BG-004 | 1 |
 
-Alignement FR → BG : 140 FR sur 140 reliés à au moins un BG, soit 100,0 % (cible : 100,0 %).
+Alignement FR → BG : 141 FR sur 141 reliés à au moins un BG, soit 100,0 % (cible : 100,0 %).
 
 ### Application BR → FR
 
