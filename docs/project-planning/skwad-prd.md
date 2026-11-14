@@ -2,7 +2,7 @@
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
 status: "draft"
-version: "1.1.0-draft.5"
+version: "1.1.0-draft.6"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
@@ -40,7 +40,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.5 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
+> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.6 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
 
 ## Résumé exécutif (Executive Summary)
 
@@ -191,6 +191,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-040      | Le découpage du MVP en contextes bornés, avec leurs agrégats, commandes, requêtes et événements, est tenu dans un document compagnon, `skwad-prd-domain-model.md`. Ce document ne crée aucune exigence : chaque élément renvoie à un épic, et le PRD fait foi en cas d'écart. | Demande du sponsor du 2026-11-14 : préparer le découpage en modules et la séparation des commandes et des requêtes sans alourdir le PRD. | Sébastien DEGODEZ | 2026-11-14 | DD-034, DD-036, EP-001 à EP-014 |
 | DD-041      | Le découpage des épics en stories suit les skills `backlog-slicing` et `story-elaboration` du référentiel skraft. Le PRD prépare ce découpage dans la section « Préparation du découpage des épics » : résultat, contrôles de fin et fil traceur de chaque épic, tranches des épics denses et questions de cadrage (QC-01 à QC-06). | Demande du sponsor du 2026-11-14 : préparer le découpage dès le PRD pour que la carte des stories soit vérifiable mécaniquement (couverture de chaque FR, un fil traceur par épic, dépendances réelles seulement). | Sébastien DEGODEZ | 2026-11-14 | EP-001 à EP-014, DD-039 |
 | DD-042      | Un épic EP-000 « Socle de la plateforme et moteur d'exécution » est créé et construit avant tous les autres : il réalise CON-001, CON-002, NFR-009, NFR-023 et DD-034 à DD-037, sans exigence BRD MUST. Pour le découpage, seul l'ordre des lots L1 à L6 est repris : leurs dates sont indicatives et les jalons du backlog n'ont pas d'échéance. Tranche QC-01 et QC-02. | Réponses du sponsor du 2026-11-14 : le socle mérite son épic, et les dates des lots, déjà dépassées pour L1, ne pilotent pas le découpage. Les échéances de BRD_CON-004 ne sont pas modifiées par cette décision. | Sébastien DEGODEZ | 2026-11-14 | EP-000, DD-034 à DD-037, DD-041, CON-001, CON-002, NFR-009, NFR-023 |
+| DD-043      | Chaque NFR du PRD est rattachée à un seul épic, celui dont les stories la vérifient ; les NFR transverses (qualité du code de Skwad, résilience, API, installation, authentification, observabilité, bilinguisme, accessibilité, capacité) sont rattachées à EP-000. La table figure dans « Préparation du découpage des épics ». Tranche QC-04. | Réponse du sponsor du 2026-11-14. La couverture de chaque épic doit lister les NFR et les contraintes qui le lient avant le découpage en stories. | Sébastien DEGODEZ | 2026-11-14 | EP-000 à EP-014, DD-041, DD-042 |
 
 ---
 
@@ -246,7 +247,7 @@ Les exigences produit `FR-###` sont rédigées par épic pendant la phase Build.
 
 | Épic  | Titre                                                  | Exigences BRD couvertes (MUST)                                                                                                                                                         | Objectifs      |
 |-------|--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
-| EP-000 | Socle de la plateforme et moteur d'exécution           | Aucune : réalise CON-001, CON-002, NFR-009, NFR-023 et DD-034 à DD-037 |
+| EP-000 | Socle de la plateforme et moteur d'exécution           | Aucune : réalise CON-001, CON-002, les NFR transverses (DD-043) et DD-034 à DD-037 |
 | EP-001 | Réception et suivi des intentions                     | BRD_FR-001, BRD_FR-002, BRD_FR-003, BRD_FR-004, BRD_FR-127                                                                                                                             | GOAL-001       |
 | EP-002 | Clarification et dérivation de la spécification       | BRD_FR-005, BRD_FR-006, BRD_FR-007                                                                                                                                                     | GOAL-001, GOAL-003 |
 | EP-003 | Conception des processus et processus de référence    | BRD_FR-011, BRD_FR-012, BRD_FR-014, BRD_FR-015, BRD_FR-016                                                                                                                             | GOAL-003, GOAL-006 |
@@ -314,16 +315,38 @@ Un épic de plus de 30 FR dépasse 12 stories dès que ses stories couvrent 2 à
 
 Les dix autres épics comptent de 8 à 26 FR et tiennent en 12 stories au plus ; EP-008 (26 FR) et EP-011 (25 FR) sont à surveiller au premier découpage.
 
+#### Exigences non fonctionnelles et contraintes par épic
+
+Chacune des 66 NFR du PRD est rattachée à un seul épic, celui dont les stories la vérifient ; les NFR transverses vont à EP-000, qui en fournit le mécanisme une fois pour tous les épics. CON-002 lie trois épics. Ce rattachement alimente la couverture de chaque épic dans la carte des stories (DD-043) ; il ne change ni le texte ni la priorité d'une NFR, et les NFR de la 1.0 (NFR-006, NFR-025) restent hors du MVP.
+
+| Épic | NFR liées | Contraintes | Ce qu'elles imposent à l'épic |
+|------|-----------|-------------|-------------------------------|
+| EP-000 | NFR-004, NFR-006, NFR-009, NFR-014, NFR-015, NFR-023, NFR-024, NFR-025, NFR-032, NFR-054, NFR-057, NFR-058, NFR-059, NFR-060, NFR-061, NFR-065 | CON-001, CON-002 | Qualité du code de Skwad, résilience de l'instance, API publique, installation, authentification, sécurité applicative, événements, métriques, traces, santé, bilinguisme, accessibilité, capacité de l'instance |
+| EP-001 | NFR-002, NFR-036, NFR-062, NFR-063 | – | Accusé de réception, signature des événements de canal, langue des contenus publiés, parcours GitHub et Slack |
+| EP-002 | NFR-055 | – | Aucun contenu entrant n'étend le mandat des agents |
+| EP-003 | NFR-010 | – | Compatibilité d'une définition avec les versions du schéma |
+| EP-004 | NFR-005, NFR-016 | – | Exécutions simultanées d'un projet, libération des environnements orphelins |
+| EP-005 | NFR-017, NFR-018, NFR-019, NFR-020, NFR-056 | CON-002 | Isolation, secrets chiffrés, réseau sortant refusé par défaut, aucun identifiant d'écriture dans les environnements, aucune révision contenant un secret |
+| EP-006 | NFR-007, NFR-008, NFR-011, NFR-021, NFR-022 | – | Profils de qualité .NET et TypeScript, analyse statique de sécurité, dossier de preuves complet, dépendances sans vulnérabilité élevée |
+| EP-007 | NFR-003, NFR-026, NFR-027, NFR-028, NFR-064 | CON-002 | Délai et accès de la démonstration, destruction automatique, fusion de la seule révision acceptée, pipeline de l'équipe inchangé |
+| EP-008 | NFR-029, NFR-030, NFR-031 | – | Confirmation d'une décision, ponctualité des relances, refus des réponses non habilitées ou ambiguës |
+| EP-009 | NFR-001, NFR-012, NFR-041, NFR-042, NFR-043, NFR-044, NFR-066 | – | Latence de la chronologie et des journaux d'étape, aucun dépassement de budget, exactitude des coûts, purge des données d'exécution |
+| EP-010 | NFR-045, NFR-046, NFR-047 | – | Délai de soumission d'une proposition, aucune perte de donnée d'apprentissage, conservation |
+| EP-011 | NFR-013, NFR-033, NFR-034, NFR-035 | – | Cloisonnement des équipes, journal d'audit non modifiable, détection d'altération, conservation de l'audit |
+| EP-012 | NFR-037, NFR-038, NFR-039, NFR-040 | – | Deux environnements d'agents, modèles locaux, répartition entre comptes d'IA, respect des quotas |
+| EP-013 | NFR-048, NFR-049, NFR-050, NFR-051 | – | Fraîcheur et exactitude des indicateurs, blocage des commits externes, conservation des mesures |
+| EP-014 | NFR-052, NFR-053 | – | Aucune donnée transmise hors du signal d'adoption, conservation minimale côté réception |
+
 #### Questions de cadrage
 
-QC-01 et QC-02 sont tranchées par DD-042 ; QC-03 à QC-06 restent à trancher avant le découpage.
+QC-01 et QC-02 sont tranchées par DD-042 et QC-04 par DD-043 ; QC-03, QC-05 et QC-06 restent à trancher avant le découpage.
 
 | ID | Question | Options | Recommandation ou décision |
 |----|----------|---------|----------------------------|
 | QC-01 | Où placer le socle de la plateforme (mise en place du dépôt, intégration continue, déploiement de l'instance, cœur du moteur d'exécution de DD-034 et DD-036) ? Aucun épic ne le porte. | (1) Premières stories d'EP-011 ; (2) nouvel épic placé avant EP-011 | **Tranchée : option 2.** EP-000 est créé avant EP-011 (DD-042) |
 | QC-02 | Les dates des lots sont-elles recalées ? L1 couvrait le 2026-11-02 au 2026-11-13 et le PRD n'a pas encore servi. | (1) Garder les six lots et leur ordre, décaler leurs dates, MVP inchangé au 2027-01-26 ; (2) décaler aussi le MVP ; (3) réduire le périmètre par la liste de repli | **Tranchée : les dates des lots ne comptent pas.** Seul leur ordre est repris ; les jalons n'ont pas d'échéance (DD-042) |
 | QC-03 | Les quatre épics denses sont-ils découpés en tranches ou en nouveaux épics ? | (1) Tranches nommées dans l'épic ; (2) nouveaux épics numérotés | Option 1 : chaque tranche commence par sa propre story démontrable, sans renumérotation |
-| QC-04 | À quel épic rattacher chaque NFR et chaque contrainte ? Les lots les citent, les épics non. | (1) Ajouter au PRD une table NFR et CON par épic avant l'inventaire ; (2) laisser l'agent de découpage les répartir | Option 1 : la couverture de chaque épic doit lister les NFR et CON qui le lient |
+| QC-04 | À quel épic rattacher chaque NFR et chaque contrainte ? Les lots les citent, les épics non. | (1) Ajouter au PRD une table NFR et CON par épic avant l'inventaire ; (2) laisser l'agent de découpage les répartir | **Tranchée : option 1.** Table ajoutée ci-dessus (DD-043) |
 | QC-05 | Une story par canal ? EP-001 et EP-008 servent GitHub, Slack et l'interface web. | (1) Partie commune d'abord, puis une story par canal ; (2) une story par parcours, tous canaux | Option 1 : chaque canal fonctionne et se vérifie sans les autres |
 | QC-06 | Une story par environnement d'agents dans EP-012 ? | (1) Contrat d'adaptateur d'abord, puis une story par environnement ; (2) les deux ensemble | Option 1 : le squelette de L1 n'en utilise qu'un (FR-172) |
 
