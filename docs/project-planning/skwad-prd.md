@@ -2,7 +2,7 @@
 prd_id: "PRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome : PRD du MVP"
 status: "draft"
-version: "1.1.0-draft.4"
+version: "1.1.0-draft.5"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs, BRD_OQ-001)"]
 created_date: "2026-09-30"
@@ -40,7 +40,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.4 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
+> **PRD-2026-Q3-001** | Statut : draft | Version : 1.1.0-draft.5 | Dernière mise à jour : 2026-11-14 | Source : BRD-2026-Q3-001 v1.2.0-draft.2
 
 ## Résumé exécutif (Executive Summary)
 
@@ -190,6 +190,7 @@ Les décisions du BRD sont référencées sous la forme `BRD_DD-###` ; les déci
 | DD-039      | Le référentiel skraft-plugin s'exécute nativement sur le moteur : ses agents, ses skills et leur enchaînement sont repris tels quels dans la définition fournie par Skwad (FR-015) ; ses scripts d'état, son serveur d'outils et son intégration aux orchestrations d'outils hôtes ne le sont pas. | Décision du sponsor du 2026-11-14 (BRD_DD-061) : Skwad devient la base d'exécution du référentiel. | Sébastien DEGODEZ | 2026-11-14 | BRD_DD-061, BRD_DD-007, FR-015, FR-030 |
 | DD-040      | Le découpage du MVP en contextes bornés, avec leurs agrégats, commandes, requêtes et événements, est tenu dans un document compagnon, `skwad-prd-domain-model.md`. Ce document ne crée aucune exigence : chaque élément renvoie à un épic, et le PRD fait foi en cas d'écart. | Demande du sponsor du 2026-11-14 : préparer le découpage en modules et la séparation des commandes et des requêtes sans alourdir le PRD. | Sébastien DEGODEZ | 2026-11-14 | DD-034, DD-036, EP-001 à EP-014 |
 | DD-041      | Le découpage des épics en stories suit les skills `backlog-slicing` et `story-elaboration` du référentiel skraft. Le PRD prépare ce découpage dans la section « Préparation du découpage des épics » : résultat, contrôles de fin et fil traceur de chaque épic, tranches des épics denses et questions de cadrage (QC-01 à QC-06). | Demande du sponsor du 2026-11-14 : préparer le découpage dès le PRD pour que la carte des stories soit vérifiable mécaniquement (couverture de chaque FR, un fil traceur par épic, dépendances réelles seulement). | Sébastien DEGODEZ | 2026-11-14 | EP-001 à EP-014, DD-039 |
+| DD-042      | Un épic EP-000 « Socle de la plateforme et moteur d'exécution » est créé et construit avant tous les autres : il réalise CON-001, CON-002, NFR-009, NFR-023 et DD-034 à DD-037, sans exigence BRD MUST. Pour le découpage, seul l'ordre des lots L1 à L6 est repris : leurs dates sont indicatives et les jalons du backlog n'ont pas d'échéance. Tranche QC-01 et QC-02. | Réponses du sponsor du 2026-11-14 : le socle mérite son épic, et les dates des lots, déjà dépassées pour L1, ne pilotent pas le découpage. Les échéances de BRD_CON-004 ne sont pas modifiées par cette décision. | Sébastien DEGODEZ | 2026-11-14 | EP-000, DD-034 à DD-037, DD-041, CON-001, CON-002, NFR-009, NFR-023 |
 
 ---
 
@@ -245,6 +246,7 @@ Les exigences produit `FR-###` sont rédigées par épic pendant la phase Build.
 
 | Épic  | Titre                                                  | Exigences BRD couvertes (MUST)                                                                                                                                                         | Objectifs      |
 |-------|--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| EP-000 | Socle de la plateforme et moteur d'exécution           | Aucune : réalise CON-001, CON-002, NFR-009, NFR-023 et DD-034 à DD-037 |
 | EP-001 | Réception et suivi des intentions                     | BRD_FR-001, BRD_FR-002, BRD_FR-003, BRD_FR-004, BRD_FR-127                                                                                                                             | GOAL-001       |
 | EP-002 | Clarification et dérivation de la spécification       | BRD_FR-005, BRD_FR-006, BRD_FR-007                                                                                                                                                     | GOAL-001, GOAL-003 |
 | EP-003 | Conception des processus et processus de référence    | BRD_FR-011, BRD_FR-012, BRD_FR-014, BRD_FR-015, BRD_FR-016                                                                                                                             | GOAL-003, GOAL-006 |
@@ -260,11 +262,11 @@ Les exigences produit `FR-###` sont rédigées par épic pendant la phase Build.
 | EP-013 | Mesure des indicateurs clés                           | BRD_FR-075, BRD_FR-076, BRD_FR-077, BRD_FR-078, BRD_FR-079, BRD_FR-097                                                                                                                 | GOAL-001 à GOAL-004 |
 | EP-014 | Domaines réglementés et signal d'adoption             | BRD_FR-080, BRD_FR-082, BRD_FR-098, BRD_FR-099                                                                                                                                         | GOAL-005       |
 
-Total : 85 exigences BRD MUST réparties sur 14 épics, chacune dans un seul épic.
+Total : 85 exigences BRD MUST réparties sur 14 épics (EP-001 à EP-014), chacune dans un seul épic. EP-000 n'en porte aucune : il livre le socle sur lequel les 14 autres sont construits (DD-042).
 
 ### Préparation du découpage des épics
 
-Cette section prépare les 14 épics pour leur découpage en stories selon les skills `backlog-slicing` et `story-elaboration` du référentiel skraft (DD-041). Elle ne crée aucune exigence et ne remplace ni les épics ni les lots : elle ajoute à chaque épic ce que la carte des stories attend de lui, puis liste les questions de cadrage à trancher avant le premier découpage.
+Cette section prépare les 15 épics pour leur découpage en stories selon les skills `backlog-slicing` et `story-elaboration` du référentiel skraft (DD-041). Elle ne crée aucune exigence et ne remplace ni les épics ni les lots : elle ajoute à chaque épic ce que la carte des stories attend de lui, puis liste les questions de cadrage à trancher avant le premier découpage.
 
 Règles reprises du skill, appliquées ici :
 
@@ -273,14 +275,15 @@ Règles reprises du skill, appliquées ici :
 * La première story de chaque épic est son fil traceur : le chemin le plus mince à travers toutes les couches que l'épic touche, démontrable une fois terminé.
 * Une story couvre au plus 4 FR et ne descend pas sous une demi-journée ; un épic compte en général 8 à 12 stories, et au-delà de 12 un découpage de l'épic est proposé.
 * Une dépendance entre stories n'existe que pour un prérequis réel (donnée, décision ou code produit par une autre story), jamais pour redire l'ordre de construction.
-* Un jalon par lot du PRD (L1 à L6) ; une story n'attend jamais une story d'un jalon ultérieur.
+* Un jalon par lot du PRD (L1 à L6), sans date d'échéance (DD-042) ; une story n'attend jamais une story d'un jalon ultérieur.
 
 #### Résultat, contrôles de fin et fil traceur de chaque épic
 
-Les épics sont listés dans leur ordre de construction (principe d'ordonnancement du cadrage de release). « Lots » indique le premier lot où l'épic apparaît, puis ceux où il se poursuit.
+Les épics sont listés dans leur ordre de construction (principe d'ordonnancement du cadrage de release). « Lots » indique le premier lot où l'épic apparaît, puis ceux où il se poursuit. Seul l'ordre des lots compte pour le découpage : leurs dates sont indicatives et ne sont pas reportées dans les jalons (DD-042).
 
 | Ordre | Épic | Lots | Résultat (pour qui, ce qui change) | Terminé quand | Fil traceur proposé |
 |-------|------|------|------------------------------------|---------------|---------------------|
+| 0 | EP-000 | L1 | L'équipe qui développe Skwad dispose d'une instance déployée et d'un moteur d'exécution sur lesquels chaque épic se branche. | Le dépôt se construit et passe le profil de qualité en intégration continue ; une instance se déploie sur un hôte à conteneurs ; une exécution écrit son journal et se relit après un redémarrage ; livré avant tout autre épic. | Un processus à une étape déterministe, lancé par l'API sur une instance déployée, s'exécute et son journal se relit après un redémarrage. |
 | 1 | EP-011 | L1, L6 | L'opérateur plateforme ouvre l'instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe. | Une équipe, un projet et leurs rôles sont créés et appliqués ; l'auteur d'un événement GitHub ou Slack est résolu ; le journal d'audit se consulte ; livré sur l'instance pilote avec L1. | Un opérateur crée une équipe et un projet rattaché à un dépôt, attribue un rôle, et l'action paraît au journal d'audit. |
 | 2 | EP-003 | L1, L5 | Le concepteur d'usine décrit son usine dans des fichiers versionnés et dispose d'un processus de référence sans rien écrire. | Une définition du dépôt d'usine est lue, assemblée sur trois niveaux, validée puis activée ; un processus invalide est refusé ; le processus d'évolution de référence s'applique par défaut ; livré avec L1. | Un fichier de processus à une étape est lu depuis le dépôt d'usine, validé, activé et affiché avec son graphe (FR-014 à FR-016). |
 | 3 | EP-001 | L1, L6 | Le porteur d'intention soumet son besoin depuis GitHub ou Slack et suit son avancement sur le même canal. | Une issue étiquetée et une mention Slack créent chacune une intention ; un auteur non habilité est refusé avec un motif ; l'état est publié sur le canal d'origine ; livré avec L1. | Une issue GitHub étiquetée devient une intention visible sur sa page (FR-001). |
@@ -311,16 +314,26 @@ Un épic de plus de 30 FR dépasse 12 stories dès que ses stories couvrent 2 à
 
 Les dix autres épics comptent de 8 à 26 FR et tiennent en 12 stories au plus ; EP-008 (26 FR) et EP-011 (25 FR) sont à surveiller au premier découpage.
 
-#### Questions de cadrage à trancher avant le découpage
+#### Questions de cadrage
 
-| ID | Question | Options | Recommandation |
-|----|----------|---------|----------------|
-| QC-01 | Où placer le socle de la plateforme (mise en place du dépôt, intégration continue, déploiement de l'instance, cœur du moteur d'exécution de DD-034 et DD-036) ? Aucun épic ne le porte. | (1) Premières stories d'EP-011, premier épic construit ; (2) nouvel épic placé avant EP-011 | Option 1 : aucun identifiant ne change et la traçabilité reste intacte |
-| QC-02 | Les dates des lots sont-elles recalées ? L1 couvrait le 2026-11-02 au 2026-11-13 et le PRD n'a pas encore servi. | (1) Garder les six lots et leur ordre, décaler leurs dates, MVP inchangé au 2027-01-26 ; (2) décaler aussi le MVP ; (3) réduire le périmètre par la liste de repli | À décider par le sponsor : l'option 1 retire deux semaines sur dix au calendrier, BRD_CON-004 fixe les échéances |
+QC-01 et QC-02 sont tranchées par DD-042 ; QC-03 à QC-06 restent à trancher avant le découpage.
+
+| ID | Question | Options | Recommandation ou décision |
+|----|----------|---------|----------------------------|
+| QC-01 | Où placer le socle de la plateforme (mise en place du dépôt, intégration continue, déploiement de l'instance, cœur du moteur d'exécution de DD-034 et DD-036) ? Aucun épic ne le porte. | (1) Premières stories d'EP-011 ; (2) nouvel épic placé avant EP-011 | **Tranchée : option 2.** EP-000 est créé avant EP-011 (DD-042) |
+| QC-02 | Les dates des lots sont-elles recalées ? L1 couvrait le 2026-11-02 au 2026-11-13 et le PRD n'a pas encore servi. | (1) Garder les six lots et leur ordre, décaler leurs dates, MVP inchangé au 2027-01-26 ; (2) décaler aussi le MVP ; (3) réduire le périmètre par la liste de repli | **Tranchée : les dates des lots ne comptent pas.** Seul leur ordre est repris ; les jalons n'ont pas d'échéance (DD-042) |
 | QC-03 | Les quatre épics denses sont-ils découpés en tranches ou en nouveaux épics ? | (1) Tranches nommées dans l'épic ; (2) nouveaux épics numérotés | Option 1 : chaque tranche commence par sa propre story démontrable, sans renumérotation |
 | QC-04 | À quel épic rattacher chaque NFR et chaque contrainte ? Les lots les citent, les épics non. | (1) Ajouter au PRD une table NFR et CON par épic avant l'inventaire ; (2) laisser l'agent de découpage les répartir | Option 1 : la couverture de chaque épic doit lister les NFR et CON qui le lient |
 | QC-05 | Une story par canal ? EP-001 et EP-008 servent GitHub, Slack et l'interface web. | (1) Partie commune d'abord, puis une story par canal ; (2) une story par parcours, tous canaux | Option 1 : chaque canal fonctionne et se vérifie sans les autres |
 | QC-06 | Une story par environnement d'agents dans EP-012 ? | (1) Contrat d'adaptateur d'abord, puis une story par environnement ; (2) les deux ensemble | Option 1 : le squelette de L1 n'en utilise qu'un (FR-172) |
+
+### EP-000 : Socle de la plateforme et moteur d'exécution
+
+Statut : cadré par DD-042 ; aucune exigence `FR-###` propre à ce stade.
+
+EP-000 est le premier épic construit. Il livre ce dont tous les autres dépendent et qu'aucun ne porte : le dépôt et sa structure en .NET (CON-001), l'intégration continue soumise au profil de qualité de Skwad (NFR-009), le déploiement d'une instance sur un hôte doté d'un moteur de conteneurs (CON-002), le squelette de l'API publique (NFR-023) et le cœur du moteur d'exécution : lecture d'un graphe de processus (DD-035), journal d'exécution en ajout seul et projection (DD-036), contrat d'adaptateur d'un environnement d'agents (DD-034) et chaîne des contrôles (DD-037).
+Il ne livre aucune capacité visible d'un porteur d'intention : son fil traceur est une exécution d'un processus à une étape déterministe, lancée par l'API sur une instance déployée, dont le journal se relit après un redémarrage.
+Les exigences testables de la reprise par étape et de l'ordre des contrôles, si elles sont ajoutées, le seront dans cet épic.
 
 ### EP-001 : Réception et suivi des intentions
 
@@ -3708,6 +3721,8 @@ flowchart LR
     EP012[EP-012 Fournisseurs] -.-> EP004
     EP013[EP-013 Indicateurs] -.-> EP008
     EP014[EP-014 Conformité et adoption] -.-> EP001
+    EP000[EP-000 Socle et moteur] -.-> EP011
+    EP000 -.-> EP004
 ```
 
 ---
