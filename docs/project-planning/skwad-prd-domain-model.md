@@ -1,16 +1,16 @@
 ---
 title: "Skwad – Modèle de domaine du PRD : contextes bornés, commandes et requêtes"
 status: "draft"
-version: "0.4.0"
+version: "0.5.0"
 owners: ["Sébastien DEGODEZ"]
 created_date: "2026-11-14"
 last_updated: "2026-11-14"
 source_prd_id: "PRD-2026-Q3-001"
-source_prd_version: "1.1.0-draft.9"
+source_prd_version: "1.1.0-draft.10"
 diagram_format: "mermaid"
 ---
 
-> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.4.0 | Dernière mise à jour : 2026-11-14
+> Compagnon du PRD **PRD-2026-Q3-001** | Statut : draft | Version : 0.5.0 | Dernière mise à jour : 2026-11-14
 
 ## Objet
 
@@ -96,7 +96,7 @@ flowchart TB
 |----------|------|----------|----------------|
 | Intentions | Cœur | `Intent` ; `Specification` | Porteur, clarification, tour de clarification, critère d'acceptation, critère écarté, scénario de validation |
 | Usine | Cœur | `FactoryDefinition` ; `ProcessVersion` | Dépôt d'usine, graphe de processus, étape typée, instruction, skill, profil de qualité, affectation des modèles |
-| Exécution | Cœur | `Run` | Étape, exécution d'étape, visite, tentative, journal, résultat d'étape, point de reprise, porte de fin, branche parallèle, jonction, processus appelé, boucle bornée, suspension, reprise, environnement isolé, secret |
+| Exécution | Cœur | `Run` ; `RunQueue` | Étape, exécution d'étape, visite, tentative, journal, résultat d'étape, point de reprise, porte de fin, branche parallèle, jonction, processus appelé, boucle bornée, suspension, reprise, pause, consigne de pilotage, agent producteur, démarrages bloqués, environnement isolé, secret |
 | Validation automatisée | Cœur | `Review` ; `EvidenceFile` | Quality gate, contrôle déterministe, relecteur, constat, vérification d'un constat, verdict, échec hérité |
 | Décisions humaines | Cœur | `ValidationRequest` | Décision, acceptation, rejet, motif, délégué désigné, relance, file des décisions |
 | Livraison | Support | `Delivery` | Branche dédiée, révision livrée, demande de fusion, démonstration, mode de fusion |
@@ -146,6 +146,12 @@ Une commande est refusée si son auteur n'est pas habilité (contexte Identité 
 | `SuspendRun` | Moteur | `Run` | Exécution suspendue (budget, secret manquant), environnement libéré | EP-007, EP-005 |
 | `ResumeRun` | Concepteur d'usine, opérateur plateforme | `Run` | Espace de travail remis au dernier point de reprise, étapes terminées non réexécutées, nouvelle exécution de l'étape interrompue (DD-036) | EP-007 |
 | `StopRun` | Porteur, concepteur d'usine, opérateur plateforme | `Run` | Exécution arrêtée, statut terminal | EP-007 |
+| `PauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Exécution « en pause » après la requête ou la commande en cours ; environnement et place de concurrence conservés (1.0) | EP-007 |
+| `UnpauseRun` | Concepteur d'usine, opérateur plateforme | `Run` | Exécution reprise à l'état exact de la pause, sans revenir au dernier point de reprise (1.0) | EP-007 |
+| `SendSteeringInstruction` | Concepteur d'usine | `Run` | Consigne remise à l'agent producteur, au prochain tour ou en interrompant l'étape ; refusée pour la dérivation des scénarios, un relecteur ou une commande déterministe (1.0) | EP-007 |
+| `StopRuns` | Opérateur plateforme | `Run` | Toutes les exécutions en cours d'une portée (instance, projet, nœud) arrêtées comme par `StopRun` (1.0) | EP-007 |
+| `BlockRunStarts` | Opérateur plateforme | `RunQueue` | Nouvelles exécutions de la portée retenues en file avec le motif « démarrages bloqués » (1.0) | EP-007 |
+| `ReopenRunStarts` | Opérateur plateforme | `RunQueue` | Démarrages rouverts, file reprise dans l'ordre d'enregistrement (1.0) | EP-007 |
 | `FailRun` | Moteur | `Run` | Échec véridique enregistré et publié | EP-007 |
 | `StoreSecret` | Concepteur d'usine | `Project`, `Team` | Valeur enregistrée, jamais réaffichée | EP-005 |
 
@@ -229,6 +235,7 @@ Chaque requête lit une projection. La colonne « Source » nomme les événemen
 | `GetRunTimeline` | Idem | Événements d'une exécution dans l'ordre, en temps réel | Journal d'exécution | EP-009 |
 | `GetStepLog` | Concepteur d'usine | Entrée, résultat, sortie détaillée et coût d'une étape | Journal d'exécution | EP-009 |
 | `ListRuns` | Opérateur plateforme, concepteur d'usine | Exécutions par statut, projet et file d'attente | Journal d'exécution | EP-007 |
+| `GetFleet` | Opérateur plateforme, concepteur d'usine | Exécutions en cours de l'instance groupées par acteur (agent, contrôle, humain) ou par nœud, activité récente, capacité, coût et état des démarrages | Journal d'exécution, Modèles et coûts | EP-007 |
 | `GetEvidenceFile` | Porteur, concepteur d'usine | Quality gates, revues, constats et leur vérification, verdict | Validation automatisée | EP-012 |
 | `GetReview` | Concepteur d'usine | Constats par relecteur, verdict de chaque vérification, constats retenus | Validation automatisée | EP-012 |
 | `GetDelivery` | Porteur ou délégué | Révision livrée, demande de fusion, démonstration, état de l'intégration continue | Livraison | EP-013 |
@@ -250,7 +257,7 @@ Les événements sont au passé et immuables. Ceux du contexte Exécution formen
 |----------|------------|---------------|
 | Intentions | `IntentSubmitted`, `IntentRefused`, `ClarificationRequested`, `ClarificationAnswered`, `SpecificationFrozen`, `IntentStopped` | Exécution, Canaux, Observabilité et mesure |
 | Usine | `VersionActivated`, `ActivationRefused` | Exécution, Apprentissage |
-| Exécution | `RunStarted`, `StepStarted`, `StepResultRecorded`, `CheckpointRecorded`, `TransitionFollowed`, `RunSuspended`, `RunResumed`, `RunStopped`, `RunFailed`, `RunCompleted` | Validation automatisée, Livraison, Modèles et coûts, Observabilité et mesure |
+| Exécution | `RunStarted`, `StepStarted`, `StepResultRecorded`, `CheckpointRecorded`, `TransitionFollowed`, `RunSuspended`, `RunResumed`, `RunPaused`, `RunUnpaused`, `SteeringInstructionSent`, `SteeringInstructionAcknowledged`, `SteeringInstructionApplied`, `SteeringInstructionDiscarded`, `SteeringInstructionRefused`, `RunStopped`, `RunStartsBlocked`, `RunStartsReopened`, `RunFailed`, `RunCompleted` | Validation automatisée, Livraison, Modèles et coûts, Observabilité et mesure |
 | Validation automatisée | `QualityGatesRun`, `FindingRecorded`, `FindingChecked`, `VerdictComputed`, `EvidenceFileProduced` | Exécution, Livraison |
 | Livraison | `PullRequestOpened`, `DemoDeployed`, `DeliveryReadyForValidation`, `DeliveryUpdated`, `RevisionMerged`, `DemoDestroyed` | Décisions humaines, Canaux, Observabilité et mesure |
 | Décisions humaines | `ValidationRequestOpened`, `DeliveryAccepted`, `DeliveryRejected`, `DecisionReminded` | Livraison, Exécution, Apprentissage, Observabilité et mesure |
@@ -266,3 +273,4 @@ Les événements sont au passé et immuables. Ceux du contexte Exécution formen
 | DM-02 | Observabilité et Mesure forment-elles un seul contexte ou deux ? Elles sont regroupées ici, car aucune ne possède d'agrégat. | Conditionne le découpage des modules de lecture. |
 | DM-03 | Les environnements d'exécution d'agents imposés au lancement (BRD_CON-006) restent-ils les deux seuls adaptateurs du moteur au MVP ? | Conditionne le contrat d'adaptateur de DD-034. |
 | DM-04 | Le journal d'audit doit-il être chaîné par empreinte, ou l'ajout seul suffit-il ? | Conditionne le stockage du contexte Identité et audit. |
+| DM-05 | Le blocage des démarrages porte-t-il un agrégat propre (`RunQueue`) ou un état de l'instance dans le contexte Identité et audit ? | Conditionne où vit la portée « instance, projet, nœud » de FR-302 et FR-303. |
