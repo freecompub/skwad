@@ -2,7 +2,7 @@
 brd_id: "BRD-2026-Q3-001"
 title: "Skwad – Usine logicielle autonome (dark factory)"
 status: "draft"
-version: "1.2.0-draft.1"
+version: "1.2.0-draft.2"
 owners: ["Sébastien DEGODEZ"]
 reviewers: ["Sébastien DEGODEZ (relecteur unique jusqu'à désignation d'autres relecteurs avant la 1.0)"]
 created_date: "2026-09-27"
@@ -24,7 +24,7 @@ requirement_id_prefixes:
 license: "CC-BY 4.0 (Microsoft HVE-Core)"
 ---
 
-> **BRD-2026-Q3-001** | Statut : draft | Version : 1.2.0-draft.1 | Dernière mise à jour : 2026-11-14
+> **BRD-2026-Q3-001** | Statut : draft | Version : 1.2.0-draft.2 | Dernière mise à jour : 2026-11-14
 
 ## Résumé exécutif (Executive Summary)
 
@@ -185,6 +185,7 @@ Classement selon la grille Pouvoir/Intérêt de Mendelow. Les rôles des organis
 | DD-058      | Corrections des revues qualité Define des 2026-09-29 et 2026-09-30 et de la revue Govern du 2026-09-30 : exigences composées scindées selon DD-036 en conservant la priorité d'origine (FR-109 et FR-136, FR-116 et FR-137, FR-111 et FR-138, FR-122 et FR-139, retirées depuis par DD-060, FR-130 et FR-140, NFR-050 et NFR-053) ; critères composés scindés et critères manquants ajoutés (AC-169 à AC-200) ; AC-047, AC-056, AC-139, AC-145, AC-146, AC-148, AC-149, AC-150, AC-153, AC-156, AC-160, AC-165, AC-166 et AC-168 réécrits, AC-089, AC-119 et AC-196 précisés, AC-150, AC-151, AC-152 et AC-184 déplacés ; FR-141 alignée sur FR-108, FR-119 étendue à toute livraison et déplacée, FR-118 déclenchée à l'intégration du plan accepté ; FR-079 et BG-004 précisent qu'un coût estimé n'est pas un coût mesuré ; la déclaration de la priorité d'une intention (FR-104) est reportée au PRD (OQ-030). | Satisfaire les attributs singulier, non ambigu et vérifiable d'ISO/IEC/IEEE 29148 sans renumérotation (constats req-qual-002, 003, 006, 011, 012, 014 et 015 de la revue de la draft.1, req-qual-037 à 042 de la revue de la draft.2, req-qual-019 et 043 à 045 de la revue Govern). | Sébastien DEGODEZ | 2026-09-29 | DD-036, FR-079, FR-103, FR-104, FR-109 à FR-111, FR-116 à FR-119, FR-122, FR-130, FR-136 à FR-141, NFR-050, NFR-053, BG-004, OQ-030 |
 | DD-059      | Le BRD est approuvé par le sponsor, unique relecteur jusqu'à la 1.0, et passe en version 1.1.0 au statut « approved ». Le transfert vers le PRD de la 1.1.0 remplace celui de la 1.0.0, archivé. | Clôture de la phase Govern de la révision (revues Define du 2026-09-29 et du 2026-09-30, revue Govern du 2026-09-30 APPROVED_WITH_COMMENTS ; constats résiduels corrigés avant la signature). | Sébastien DEGODEZ | 2026-09-30 | DD-048, DD-049, DD-055, DD-058 |
 | DD-060      | Le BRD, jamais utilisé depuis son approbation, est repris en brouillon (1.2.0-draft.1) et modifié directement. Toute exigence liée à la réglementation européenne ou à la zone d'hébergement des modèles est retirée : DD-042 et DD-052 sont retirées ; FR-121, FR-122, FR-139, leurs critères AC-153, AC-154, AC-173, AC-185, AC-195 et l'hypothèse A-016 sont supprimés ; OQ-005 et OQ-019 sont closes. L'avertissement de domaine réglementé (FR-080, DD-012) et la nomenclature logicielle (FR-081) sont conservés, car ils ne dépendent d'aucune réglementation particulière. Le BRD compte 139 FR : 85 MUST, 49 SHOULD, 5 COULD. | Décision du sponsor du 2026-11-14 : Skwad se positionne comme un harness de processus agentiques, sans promesse de conformité ni de résidence des données ; l'équipe reste libre de ses fournisseurs et de ses modèles (DD-033). | Sébastien DEGODEZ | 2026-11-14 | DD-012, DD-033, DD-042, DD-052, FR-080, FR-081, OQ-005, OQ-019 |
+| DD-061      | L'usine s'exécute sur un moteur d'exécution propre à Skwad, qui applique quatre principes. (1) Le journal d'une exécution, en ajout seul, fait foi : statuts, graphe d'exécution (FR-067), coûts et dossier de preuves en sont dérivés. (2) Une exécution interrompue reprend sans réexécuter les étapes terminées, dont le résultat enregistré est réutilisé. (3) Les règles métier sont appliquées par le moteur et non par la définition du processus (FR-011) : une définition modifiée par une équipe peut durcir un contrôle, jamais le lever. (4) Le référentiel skraft-plugin (DD-007) s'exécute directement sur ce moteur : seuls ses agents, ses skills et leur enchaînement sont repris. | Décision du sponsor du 2026-11-14. La confiance sans relecture humaine du code (BR-001) exige que la preuve et les garde-fous ne dépendent ni d'un outil hôte tiers ni du contenu d'un processus modifiable. | Sébastien DEGODEZ | 2026-11-14 | DD-002, DD-007, DD-008, BR-001, FR-011, FR-067 |
 
 ---
 
