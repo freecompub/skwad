@@ -1,0 +1,88 @@
+      <header class="head">
+        <div class="head-main">
+          <div class="title-row"><h1>Exporter les remboursements au format CSV</h1><span class="st st--check">Vérification en cours</span></div>
+          <p class="head-sub">INT-142 · api-remboursements · soumise par Claire Moreau depuis <a href="#">l'issue GitHub #318 {{p-ext}}</a> · processus <span class="mono">feature-dotnet v7</span></p>
+        </div>
+        <div class="head-actions">
+          <a class="btn btn--ghost" href="execution.html">{{p-agent}}Suivre l'exécution</a>
+          <button class="btn btn--ghost" type="button">{{p-stop}}Arrêter</button>
+        </div>
+      </header>
+
+      <section class="fil" aria-labelledby="fil-title">
+        <div class="fil-head">
+          <h2 id="fil-title">Fil de l'intention</h2>
+          <p class="fil-total">Écoulé <b class="num">1 h 34</b>, dont attente humaine <b class="num" style="color:var(--human-text)">12 min</b></p>
+          <p class="fil-legend"><span><i style="background:var(--agent)"></i>Agents</span><span><i style="background:var(--control)"></i>Contrôles</span><span><i style="background:var(--human)"></i>Attente humaine</span></p>
+        </div>
+        <div class="fil-band"><div class="fil-track" role="img" aria-label="Clarification 12 min, spécification 3 min, production 48 min, vérification en cours depuis 31 min"><i class="h" style="--w:12"></i><i class="a" style="--w:3"></i><i class="a" style="--w:48"></i><i class="c n" style="--w:31"></i></div><span class="fil-tail" aria-hidden="true">à venir</span></div>
+        <ol class="fil-steps"><li class="k-h">{{p-human}}<b>Clarification</b><span>12 min · 2 tours</span></li><li class="k-a">{{p-agent}}<b>Spécification</b><span>3 min</span></li><li class="k-a">{{p-agent}}<b>Production</b><span>48 min · 1 boucle</span></li><li class="k-c now">{{p-check}}<b>Vérification</b><span>31 min</span></li><li class="k-t todo">{{p-demo}}<b>Démonstration</b><span>à venir</span></li><li class="k-t todo">{{p-human}}<b>Décision</b><span>à venir</span></li><li class="k-t todo">{{p-merge}}<b>Mise en prod.</b><span>à venir</span></li></ol>
+      </section>
+
+      <div class="cols">
+        <div>
+          <section class="sec" aria-labelledby="ask-title">
+            <h2 id="ask-title">Votre demande</h2>
+            <div class="quote-meta">{{p-human}}Claire Moreau, issue #318, 14/11 à 08:52</div>
+            <blockquote class="quote">
+              Les gestionnaires doivent pouvoir <mark class="src">exporter l'historique des remboursements en CSV<sup>a</sup></mark> pour leurs contrôles mensuels.
+              L'export doit <mark class="src">respecter les filtres déjà appliqués à l'écran<sup>b</sup></mark> (période, statut).
+              Les <mark class="src">montants en euros avec la virgule<sup>c</sup></mark>, sinon Excel les casse.
+              Pas plus de <mark class="src">50 000 lignes, au-delà on prévient<sup>d</sup></mark>.
+            </blockquote>
+          </section>
+
+          <section class="sec" aria-labelledby="spec-title">
+            <h2 id="spec-title">Spécification v2 <small>dérivée à 09:07 · 5 critères retenus, 1 écarté</small></h2>
+            <p class="lede">Chaque critère renvoie aux mots dont il provient. Un critère sans source dans votre demande ou vos réponses est écarté, pas ajouté.</p>
+            <ul class="crit">
+              <li><span class="id">CA-1</span><span class="what">Le bouton « Exporter » de l'historique télécharge un fichier CSV encodé en UTF-8 avec en-tête.</span><span class="from">Depuis <q>exporter l'historique des remboursements en CSV</q><sup>a</sup></span></li>
+              <li><span class="id">CA-2</span><span class="what">Le fichier contient exactement les lignes affichées avec les filtres de période et de statut actifs.</span><span class="from">Depuis <q>respecter les filtres déjà appliqués</q><sup>b</sup></span></li>
+              <li><span class="id">CA-3</span><span class="what">Les montants sont écrits avec une virgule décimale et le séparateur de colonnes est le point-virgule.</span><span class="from">Depuis <q>montants en euros avec la virgule</q><sup>c</sup> et votre réponse du tour 2</span></li>
+              <li><span class="id">CA-4</span><span class="what">Au-delà de 50 000 lignes, l'export est refusé avec un message qui propose de réduire la période.</span><span class="from">Depuis <q>50 000 lignes, au-delà on prévient</q><sup>d</sup></span></li>
+              <li><span class="id">CA-5</span><span class="what">Seuls les gestionnaires ayant le droit de consultation de l'historique voient le bouton.</span><span class="from">Depuis votre réponse du tour 1 : <q>comme la consultation</q></span></li>
+              <li class="out"><span class="id">Écarté</span><span class="what">Le fichier est paginé par tranches de 10 000 lignes.</span><span class="from">Aucune source dans votre demande ni dans vos réponses.</span></li>
+            </ul>
+          </section>
+
+          <section class="sec" aria-labelledby="cl-title">
+            <h2 id="cl-title">Clarification <small>2 tours sur 3 · close</small></h2>
+            <ol class="chrono">
+              <li class="ev ev--agent"><span class="ev-time">08:54</span><span class="ev-node"><span>{{p-agent}}</span></span><div class="ev-body"><p class="ev-title">Qui doit pouvoir exporter ?</p><p class="ev-meta">Question publiée dans l'issue #318</p></div><span class="ev-side"></span></li>
+              <li class="ev ev--human"><span class="ev-time">09:01</span><span class="ev-node"><span>{{p-human}}</span></span><div class="ev-body"><p class="ev-title">« Les gestionnaires, comme la consultation. »</p><p class="ev-meta">Claire Moreau · 7 min d'attente</p></div><span class="ev-side"></span></li>
+              <li class="ev ev--agent"><span class="ev-time">09:02</span><span class="ev-node"><span>{{p-agent}}</span></span><div class="ev-body"><p class="ev-title">Quel séparateur de colonnes : virgule ou point-virgule ?</p><p class="ev-meta">Question publiée dans l'issue #318</p></div><span class="ev-side"></span></li>
+              <li class="ev ev--human"><span class="ev-time">09:06</span><span class="ev-node"><span>{{p-human}}</span></span><div class="ev-body"><p class="ev-title">« Point-virgule, c'est ce qu'ouvre Excel chez nous. »</p><p class="ev-meta">Claire Moreau · 4 min d'attente</p></div><span class="ev-side"></span></li>
+            </ol>
+          </section>
+        </div>
+
+        <aside class="side" aria-label="Contexte de l'intention">
+          <div>
+            <h2>Budgets applicables</h2>
+            <div class="meter meter--warn"><div class="meter-top"><span>Exécution</span><span><b>4,12</b> / 5,00 $</span></div><div class="meter-bar"><i style="--v:82%"></i></div></div>
+            <div class="meter"><div class="meter-top"><span>Projet · novembre</span><span><b>188,40</b> / 600 $</span></div><div class="meter-bar"><i style="--v:31%"></i></div></div>
+            <div class="meter"><div class="meter-top"><span>Équipe · novembre</span><span><b>412,80</b> / 1 500 $</span></div><div class="meter-bar"><i style="--v:27.5%"></i></div></div>
+            <p class="meter-note" style="margin-top:8px">L'exécution s'arrête à 100 %. Le trait marque 80 %.</p>
+          </div>
+          <div>
+            <h2>Références</h2>
+            <dl class="facts">
+              <dt>Canal</dt><dd><a href="#">GitHub #318</a></dd>
+              <dt>Exécution</dt><dd><a href="execution.html" class="mono">EXE-388</a></dd>
+              <dt>Processus</dt><dd class="mono">feature-dotnet v7</dd>
+              <dt>Définition</dt><dd class="mono">usine@4c1e9a0</dd>
+              <dt>Branche</dt><dd class="mono">skwad/int-142</dd>
+              <dt>Fusion</dt><dd><a href="#">PR #417</a> · brouillon</dd>
+            </dl>
+          </div>
+          <div>
+            <h2>Historique</h2>
+            <dl class="facts">
+              <dt class="num">08:52</dt><dd>Reçue</dd>
+              <dt class="num">08:54</dt><dd>Clarification demandée</dd>
+              <dt class="num">09:07</dt><dd>Production démarrée</dd>
+              <dt class="num">10:03</dt><dd>Vérification</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
