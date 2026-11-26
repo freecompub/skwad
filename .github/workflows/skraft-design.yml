@@ -1,0 +1,198 @@
+name: skraft-design
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Numéro de l'issue à concevoir"
+        required: true
+        type: string
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  scope:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.comment.body, '/skraft-answer')
+    runs-on: ubuntu-latest
+    outputs:
+      issue: ${{ steps.scope.outputs.issue }}
+      branch: ${{ steps.scope.outputs.branch }}
+    steps:
+      - name: Identify and authorize the run
+        id: scope
+        env:
+          GH_HOST: byb.ghe.com
+          GH_ENTERPRISE_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          INPUT_ISSUE: ${{ inputs.issue }}
+          COMMENT_ISSUE: ${{ github.event.issue.number }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          IS_PR: ${{ github.event.issue.pull_request && 'yes' || 'no' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_ENTERPRISE_TOKEN" ]; then
+            echo "::error::Missing SKRAFT_FORGE_TOKEN secret."
+            exit 1
+          fi
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            [[ "$INPUT_ISSUE" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Enter a positive issue number without #."; exit 1; }
+            issue="$INPUT_ISSUE"
+            branch=""
+          else
+            permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENT_AUTHOR/permission" --jq .permission)"
+            case "$permission" in admin|maintain|write) ;; *) echo "::error::Only repository writers can resume a run."; exit 1 ;; esac
+            if [ "$IS_PR" = "yes" ]; then
+              pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$COMMENT_ISSUE")"
+              owner="$(printf '%s' "$pr" | jq -r '.head.repo.full_name')"
+              branch="$(printf '%s' "$pr" | jq -r '.head.ref')"
+              [ "$owner" = "$GITHUB_REPOSITORY" ] || { echo "::error::The design branch must belong to this repository."; exit 1; }
+              [[ "$branch" =~ ^design/issue-([1-9][0-9]*)(-run-[1-9][0-9]*)?$ ]] || { echo "::error::Not a skraft-design issue branch."; exit 1; }
+              issue="${BASH_REMATCH[1]}"
+            else
+              issue="$COMMENT_ISSUE"
+              branch="design/issue-$issue"
+              gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --silent
+            fi
+          fi
+          echo "issue=$issue" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+  design:
+    needs: scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: skraft-design-issue-${{ needs.scope.outputs.issue }}
+      cancel-in-progress: false
+    env:
+      GH_HOST: byb.ghe.com
+      GH_ENTERPRISE_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+      SKRAFT_DESIGN_JOURNAL_KEY: ${{ secrets.SKRAFT_DESIGN_JOURNAL_KEY }}
+      ISSUE: ${{ needs.scope.outputs.issue }}
+    steps:
+      - name: Validate required secrets
+        env:
+          COPILOT_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ -n "$GH_ENTERPRISE_TOKEN" ] || { echo "::error::Missing SKRAFT_FORGE_TOKEN."; exit 1; }
+          [ -n "$COPILOT_TOKEN" ] || { echo "::error::Missing COPILOT_GITHUB_TOKEN."; exit 1; }
+          [[ "$SKRAFT_DESIGN_JOURNAL_KEY" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "::error::SKRAFT_DESIGN_JOURNAL_KEY must contain 64 hexadecimal characters."; exit 1; }
+          gh api user --jq '"Forge identity: " + .login'
+
+      - name: Check out skwad
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.scope.outputs.branch || github.event.repository.default_branch }}
+          token: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Install Copilot CLI and skraft-design
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "COPILOT_HOME=$RUNNER_TEMP/copilot-home" >> "$GITHUB_ENV"
+          echo "PLUGIN=$RUNNER_TEMP/skraft-source/plugins/skraft-design" >> "$GITHUB_ENV"
+          npm install --global @github/copilot@1.0.115
+          git clone --quiet --single-branch --branch feat/standalone-design-deliver https://github.com/SebastienDegodez/skraft-plugin.git "$RUNNER_TEMP/skraft-source"
+          COPILOT_HOME="$RUNNER_TEMP/copilot-home" copilot plugin marketplace add "$RUNNER_TEMP/skraft-source"
+          COPILOT_HOME="$RUNNER_TEMP/copilot-home" copilot plugin install skraft-design@skraft
+
+      - name: Restore the paused run
+        if: github.event_name == 'issue_comment'
+        env:
+          BRANCH: ${{ needs.scope.outputs.branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="skraft-design-${BRANCH//\//-}"
+          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=1" --jq '.artifacts[0].id // empty')"
+          [ -n "$id" ] || { echo "::error::No saved run for $BRANCH; retry after the previous run has uploaded its artifact."; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/run.zip"
+          mkdir -p .copilot-tracking/skraft-design-runs
+          unzip -q "$RUNNER_TEMP/run.zip" -d .copilot-tracking/skraft-design-runs
+
+      - name: Record the authorized answer
+        if: github.event_name == 'issue_comment'
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+          AUTHOR: ${{ github.event.comment.user.login }}
+        run: |
+          printf '%s' "$COMMENT" > "$RUNNER_TEMP/comment.md"
+          node "$PLUGIN/engine/drivers/cli/ci-reply.mjs" --author "$AUTHOR" --comment-file "$RUNNER_TEMP/comment.md"
+
+      - name: Prepare publication
+        run: |
+          git config user.name "skwad skraft-design"
+          git config user.email "skraft-design@users.noreply.github.com"
+          node "$PLUGIN/engine/drivers/cli/ci-consent.mjs"
+
+      - name: Start or resume skraft-design
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            branches="$(git ls-remote --heads origin "refs/heads/design/issue-$ISSUE")"
+            if [ -n "$branches" ]; then
+              echo "::error::A design branch already exists for this issue; resume the existing run instead."
+              exit 1
+            fi
+            task="Use the skraft-design skill to design issue #$ISSUE with mode ci."
+          else
+            task="Use the skraft-design skill to resume the active run by calling skraft_design_next."
+          fi
+          copilot -p "$task The workspace is $GITHUB_WORKSPACE. Never answer human questions yourself. When the engine waits, report its result and stop. Run every dispatched agent in the foreground and wait for its final reply." \
+            --no-ask-user --trust-folder --disable-builtin-mcps \
+            --allow-tool='skraft-design' --allow-tool='write' \
+            --allow-tool='shell(git status:*)' --allow-tool='shell(git diff:*)' \
+            --allow-tool='shell(git log:*)' --allow-tool='shell(mkdir:*)'
+
+      - name: Verify the run ended or paused with a published question
+        run: |
+          node "$PLUGIN/engine/drivers/cli/ci-check.mjs"
+          node --input-type=module -e '
+            import { pathToFileURL } from "node:url";
+            const root = process.env.PLUGIN;
+            const { createNodeAdapters } = await import(pathToFileURL(`${root}/engine/infrastructure/node-adapters.mjs`));
+            const { createObserve } = await import(pathToFileURL(`${root}/engine/application/pipeline/observe-usecase.mjs`));
+            const view = await createObserve(createNodeAdapters({ cwd: process.cwd(), pluginRoot: root })).view();
+            console.log(`Design run: ${view.status} — ${view.reason}`);
+            if (!["done", "waiting"].includes(view.status)) process.exitCode = 1;
+          '
+
+      - name: Name the run artifact
+        id: kept
+        if: always()
+        shell: bash
+        run: |
+          branch="$(git branch --show-current)"
+          if [[ "$branch" =~ ^design/issue-[1-9][0-9]*(-run-[1-9][0-9]*)?$ ]]; then
+            echo "name=skraft-design-${branch//\//-}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save the run for a future answer
+        if: always() && steps.kept.outputs.name != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.kept.outputs.name }}
+          path: .copilot-tracking/skraft-design-runs/
+          include-hidden-files: true
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 30
