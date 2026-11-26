@@ -1,0 +1,18 @@
+{
+  "components": [
+    {
+      "name": "backend",
+      "root": "src/backend",
+      "stack": "dotnet",
+      "paths": { "src": ["src"], "tests": ["tests"] },
+      "commands": { "build": "dotnet build", "test": "dotnet test" }
+    },
+    {
+      "name": "web",
+      "root": "src/web",
+      "stack": "react",
+      "paths": { "src": ["src"], "tests": [] },
+      "commands": { "build": "npm run build", "lint": "npm run lint" }
+    }
+  ]
+}

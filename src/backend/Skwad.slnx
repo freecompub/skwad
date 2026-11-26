@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Skwad.Api/Skwad.Api.csproj" />
+    <Project Path="src/Skwad.Application/Skwad.Application.csproj" />
+    <Project Path="src/Skwad.Domain/Skwad.Domain.csproj" />
+    <Project Path="src/Skwad.Infrastructure/Skwad.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Skwad.IntegrationTests/Skwad.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
