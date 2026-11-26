@@ -90,6 +90,10 @@ jobs:
     needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
     concurrency:
       group: skraft-design-${{ needs.scope.outputs.kind }}-${{ needs.scope.outputs.issue }}
       cancel-in-progress: false
@@ -101,13 +105,10 @@ jobs:
       SCOPE: ${{ needs.scope.outputs.kind }}
     steps:
       - name: Validate required secrets
-        env:
-          COPILOT_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
           [ -n "$GH_TOKEN" ] || { echo "::error::Missing SKRAFT_FORGE_TOKEN."; exit 1; }
-          [ -n "$COPILOT_TOKEN" ] || { echo "::error::Missing COPILOT_GITHUB_TOKEN."; exit 1; }
           [[ "$SKRAFT_DESIGN_JOURNAL_KEY" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "::error::SKRAFT_DESIGN_JOURNAL_KEY must contain 64 hexadecimal characters."; exit 1; }
           gh api --hostname "$GH_HOST" user --jq '"Forge identity: " + .login'
 
@@ -166,7 +167,7 @@ jobs:
 
       - name: Start or resume skraft-design
         env:
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
         shell: bash
         run: |
