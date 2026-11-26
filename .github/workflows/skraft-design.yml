@@ -3,10 +3,18 @@ name: skraft-design
 on:
   workflow_dispatch:
     inputs:
-      issue:
-        description: "Numéro de l'issue à concevoir"
+      number:
+        description: "Numéro de la story ou de l'epic à concevoir"
         required: true
         type: string
+      scope:
+        description: "Périmètre de conception"
+        required: true
+        type: choice
+        default: issue
+        options:
+          - issue
+          - epic
   issue_comment:
     types: [created, edited]
 
@@ -22,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       issue: ${{ steps.scope.outputs.issue }}
+      kind: ${{ steps.scope.outputs.kind }}
       branch: ${{ steps.scope.outputs.branch }}
     steps:
       - name: Identify and authorize the run
@@ -30,7 +39,8 @@ jobs:
           GH_HOST: byb.ghe.com
           GH_ENTERPRISE_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
           EVENT: ${{ github.event_name }}
-          INPUT_ISSUE: ${{ inputs.issue }}
+          INPUT_ISSUE: ${{ inputs.number }}
+          INPUT_SCOPE: ${{ inputs.scope }}
           COMMENT_ISSUE: ${{ github.event.issue.number }}
           COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
           IS_PR: ${{ github.event.issue.pull_request && 'yes' || 'no' }}
@@ -43,7 +53,9 @@ jobs:
           fi
           if [ "$EVENT" = "workflow_dispatch" ]; then
             [[ "$INPUT_ISSUE" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Enter a positive issue number without #."; exit 1; }
+            case "$INPUT_SCOPE" in issue|epic) ;; *) echo "::error::Choose issue or epic."; exit 1 ;; esac
             issue="$INPUT_ISSUE"
+            kind="$INPUT_SCOPE"
             branch=""
           else
             permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENT_AUTHOR/permission" --jq .permission)"
@@ -53,15 +65,25 @@ jobs:
               owner="$(printf '%s' "$pr" | jq -r '.head.repo.full_name')"
               branch="$(printf '%s' "$pr" | jq -r '.head.ref')"
               [ "$owner" = "$GITHUB_REPOSITORY" ] || { echo "::error::The design branch must belong to this repository."; exit 1; }
-              [[ "$branch" =~ ^design/issue-([1-9][0-9]*)(-run-[1-9][0-9]*)?$ ]] || { echo "::error::Not a skraft-design issue branch."; exit 1; }
-              issue="${BASH_REMATCH[1]}"
+              [[ "$branch" =~ ^design/(issue|epic)-([1-9][0-9]*)(-run-[1-9][0-9]*)?$ ]] || { echo "::error::Not a skraft-design branch."; exit 1; }
+              kind="${BASH_REMATCH[1]}"
+              issue="${BASH_REMATCH[2]}"
             else
               issue="$COMMENT_ISSUE"
-              branch="design/issue-$issue"
-              gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --silent
+              branch=""
+              for kind_candidate in issue epic; do
+                candidate="design/$kind_candidate-$issue"
+                if gh api "repos/$GITHUB_REPOSITORY/branches/$candidate" --silent 2>/dev/null; then
+                  [ -z "$branch" ] || { echo "::error::More than one design branch matches this issue."; exit 1; }
+                  branch="$candidate"
+                  kind="$kind_candidate"
+                fi
+              done
+              [ -n "$branch" ] || { echo "::error::No design branch found for this issue."; exit 1; }
             fi
           fi
           echo "issue=$issue" >> "$GITHUB_OUTPUT"
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
   design:
@@ -69,13 +91,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     concurrency:
-      group: skraft-design-issue-${{ needs.scope.outputs.issue }}
+      group: skraft-design-${{ needs.scope.outputs.kind }}-${{ needs.scope.outputs.issue }}
       cancel-in-progress: false
     env:
       GH_HOST: byb.ghe.com
       GH_ENTERPRISE_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
       SKRAFT_DESIGN_JOURNAL_KEY: ${{ secrets.SKRAFT_DESIGN_JOURNAL_KEY }}
       ISSUE: ${{ needs.scope.outputs.issue }}
+      SCOPE: ${{ needs.scope.outputs.kind }}
     steps:
       - name: Validate required secrets
         env:
@@ -148,12 +171,12 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            branches="$(git ls-remote --heads origin "refs/heads/design/issue-$ISSUE")"
+            branches="$(git ls-remote --heads origin "refs/heads/design/$SCOPE-$ISSUE")"
             if [ -n "$branches" ]; then
               echo "::error::A design branch already exists for this issue; resume the existing run instead."
               exit 1
             fi
-            task="Use the skraft-design skill to design issue #$ISSUE with mode ci."
+            task="Use the skraft-design skill to design $SCOPE #$ISSUE with mode ci."
           else
             task="Use the skraft-design skill to resume the active run by calling skraft_design_next."
           fi
@@ -182,7 +205,7 @@ jobs:
         shell: bash
         run: |
           branch="$(git branch --show-current)"
-          if [[ "$branch" =~ ^design/issue-[1-9][0-9]*(-run-[1-9][0-9]*)?$ ]]; then
+          if [[ "$branch" =~ ^design/(issue|epic)-[1-9][0-9]*(-run-[1-9][0-9]*)?$ ]]; then
             echo "name=skraft-design-${branch//\//-}" >> "$GITHUB_OUTPUT"
           fi
 
