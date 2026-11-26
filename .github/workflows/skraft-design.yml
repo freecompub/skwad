@@ -37,7 +37,7 @@ jobs:
         id: scope
         env:
           GH_HOST: byb.ghe.com
-          GH_ENTERPRISE_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+          GH_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
           EVENT: ${{ github.event_name }}
           INPUT_ISSUE: ${{ inputs.number }}
           INPUT_SCOPE: ${{ inputs.scope }}
@@ -47,7 +47,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$GH_ENTERPRISE_TOKEN" ]; then
+          if [ -z "$GH_TOKEN" ]; then
             echo "::error::Missing SKRAFT_FORGE_TOKEN secret."
             exit 1
           fi
@@ -95,7 +95,7 @@ jobs:
       cancel-in-progress: false
     env:
       GH_HOST: byb.ghe.com
-      GH_ENTERPRISE_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+      GH_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
       SKRAFT_DESIGN_JOURNAL_KEY: ${{ secrets.SKRAFT_DESIGN_JOURNAL_KEY }}
       ISSUE: ${{ needs.scope.outputs.issue }}
       SCOPE: ${{ needs.scope.outputs.kind }}
@@ -106,12 +106,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [ -n "$GH_ENTERPRISE_TOKEN" ] || { echo "::error::Missing SKRAFT_FORGE_TOKEN."; exit 1; }
+          [ -n "$GH_TOKEN" ] || { echo "::error::Missing SKRAFT_FORGE_TOKEN."; exit 1; }
           [ -n "$COPILOT_TOKEN" ] || { echo "::error::Missing COPILOT_GITHUB_TOKEN."; exit 1; }
           [[ "$SKRAFT_DESIGN_JOURNAL_KEY" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "::error::SKRAFT_DESIGN_JOURNAL_KEY must contain 64 hexadecimal characters."; exit 1; }
-          gh api user --jq '"Forge identity: " + .login'
+          gh api --hostname "$GH_HOST" user --jq '"Forge identity: " + .login'
 
       - name: Check out skwad
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.scope.outputs.branch || github.event.repository.default_branch }}
@@ -201,7 +202,7 @@ jobs:
 
       - name: Name the run artifact
         id: kept
-        if: always()
+        if: always() && steps.checkout.outcome == 'success'
         shell: bash
         run: |
           branch="$(git branch --show-current)"
