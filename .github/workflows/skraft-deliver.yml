@@ -193,7 +193,7 @@ jobs:
             task="Use the skraft-deliver skill to resume the active run by calling skraft_deliver_next."
           fi
           copilot -p "$task The workspace is $GITHUB_WORKSPACE. Never answer human questions yourself. When the engine waits, report its result and stop. Run every dispatched agent in the foreground and wait for its final reply." \
-            --no-ask-user --trust-folder --disable-builtin-mcps \
+            --no-ask-user --trust-folder --add-dir "$PLUGIN" --disable-builtin-mcps \
             --allow-tool='skraft-deliver' --allow-tool='write' \
             --allow-tool='shell(git status:*)' --allow-tool='shell(git diff:*)' \
             --allow-tool='shell(git log:*)' --allow-tool='shell(mkdir:*)'
