@@ -32,6 +32,7 @@ jobs:
       issue: ${{ steps.scope.outputs.issue }}
       kind: ${{ steps.scope.outputs.kind }}
       branch: ${{ steps.scope.outputs.branch }}
+      route: ${{ steps.scope.outputs.route }}
     steps:
       - name: Identify and authorize the run
         id: scope
@@ -44,6 +45,7 @@ jobs:
           COMMENT_ISSUE: ${{ github.event.issue.number }}
           COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
           IS_PR: ${{ github.event.issue.pull_request && 'yes' || 'no' }}
+          COMMENT: ${{ github.event.comment.body }}
         shell: bash
         run: |
           set -euo pipefail
@@ -52,12 +54,18 @@ jobs:
             exit 1
           fi
           if [ "$EVENT" = "workflow_dispatch" ]; then
+            route=design
             [[ "$INPUT_ISSUE" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Enter a positive issue number without #."; exit 1; }
             case "$INPUT_SCOPE" in issue|epic) ;; *) echo "::error::Choose issue or epic."; exit 1 ;; esac
             issue="$INPUT_ISSUE"
             kind="$INPUT_SCOPE"
             branch=""
           else
+            case "$COMMENT" in
+              "/skraft-answer design "*) route=design ;;
+              "/skraft-answer delivery "*) echo "route=delivery" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              *) echo "::error::Prefix every reply with '/skraft-answer design' or '/skraft-answer delivery'."; exit 1 ;;
+            esac
             permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENT_AUTHOR/permission" --jq .permission)"
             case "$permission" in admin|maintain|write) ;; *) echo "::error::Only repository writers can resume a run."; exit 1 ;; esac
             if [ "$IS_PR" = "yes" ]; then
@@ -85,9 +93,11 @@ jobs:
           echo "issue=$issue" >> "$GITHUB_OUTPUT"
           echo "kind=$kind" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "route=$route" >> "$GITHUB_OUTPUT"
 
   design:
     needs: scope
+    if: needs.scope.outputs.route == 'design'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -156,7 +166,8 @@ jobs:
           COMMENT: ${{ github.event.comment.body }}
           AUTHOR: ${{ github.event.comment.user.login }}
         run: |
-          printf '%s' "$COMMENT" > "$RUNNER_TEMP/comment.md"
+          rest="${COMMENT#'/skraft-answer design '}"
+          printf '%s' "/skraft-answer $rest" > "$RUNNER_TEMP/comment.md"
           node "$PLUGIN/engine/drivers/cli/ci-reply.mjs" --author "$AUTHOR" --comment-file "$RUNNER_TEMP/comment.md"
 
       - name: Prepare publication
@@ -221,3 +232,4 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 30
+

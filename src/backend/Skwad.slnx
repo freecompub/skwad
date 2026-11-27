@@ -7,5 +7,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Skwad.IntegrationTests/Skwad.IntegrationTests.csproj" />
+    <Project Path="tests/Skwad.UnitTests/Skwad.UnitTests.csproj" />
   </Folder>
 </Solution>

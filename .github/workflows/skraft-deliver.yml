@@ -1,0 +1,219 @@
+# Delivery CI for one SKWAD story. Replies must be prefixed with "design" or "delivery".
+# The design journal secret is reused as the delivery journal key; no new secret is required.
+
+name: skraft-deliver
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Story issue number
+        required: true
+        type: string
+  issue_comment:
+    types: [created, edited]
+
+concurrency:
+  group: skraft-deliver-${{ github.event.issue.number || github.event.inputs.issue }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  scope:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.comment.body, '/skraft-answer')
+    runs-on: ubuntu-latest
+    outputs:
+      issue: ${{ steps.scope.outputs.issue }}
+      branch: ${{ steps.scope.outputs.branch }}
+      route: ${{ steps.scope.outputs.route }}
+    steps:
+      - name: Identify and authorize the run
+        id: scope
+        env:
+          GH_HOST: byb.ghe.com
+          GH_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          INPUT_ISSUE: ${{ inputs.issue }}
+          COMMENT_ISSUE: ${{ github.event.issue.number }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          COMMENT: ${{ github.event.comment.body }}
+          IS_PR: ${{ github.event.issue.pull_request && 'yes' || 'no' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ -n "$GH_TOKEN" ] || { echo "::error::Missing SKRAFT_FORGE_TOKEN secret."; exit 1; }
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            route=delivery
+            [[ "$INPUT_ISSUE" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Enter a positive issue number without #."; exit 1; }
+            issue="$INPUT_ISSUE"
+            branch=""
+          else
+            case "$COMMENT" in
+              "/skraft-answer delivery "*) route=delivery ;;
+              *) echo "route=skip" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENT_AUTHOR/permission" --jq .permission)"
+            case "$permission" in admin|maintain|write) ;; *) echo "::error::Only repository writers can resume a run."; exit 1 ;; esac
+            if [ "$IS_PR" = "yes" ]; then
+              pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$COMMENT_ISSUE")"
+              owner="$(printf '%s' "$pr" | jq -r '.head.repo.full_name')"
+              branch="$(printf '%s' "$pr" | jq -r '.head.ref')"
+              [ "$owner" = "$GITHUB_REPOSITORY" ] || { echo "::error::The delivery branch must belong to this repository."; exit 1; }
+              [[ "$branch" =~ ^deliver/issue-([1-9][0-9]*)(-run-[1-9][0-9]*)?$ ]] || { echo "::error::Not a skraft-deliver branch."; exit 1; }
+              issue="${BASH_REMATCH[1]}"
+            else
+              issue="$COMMENT_ISSUE"
+              branch="$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --paginate --jq '.[].name' \
+                | grep -E "^deliver/issue-$issue(-run-[1-9][0-9]*)?$" \
+                | awk -F'-run-' '{ print (NF > 1 ? $2 : 1) "\t" $0 }' \
+                | sort -n | tail -1 | cut -f2- || true)"
+              [ -n "$branch" ] || { echo "::error::No delivery branch found for this issue."; exit 1; }
+            fi
+          fi
+          echo "issue=$issue" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "route=$route" >> "$GITHUB_OUTPUT"
+
+  deliver:
+    needs: scope
+    if: needs.scope.outputs.route == 'delivery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    env:
+      GH_HOST: byb.ghe.com
+      GH_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+      SKRAFT_DELIVER_JOURNAL_KEY: ${{ secrets.SKRAFT_DESIGN_JOURNAL_KEY }}
+      ISSUE: ${{ needs.scope.outputs.issue }}
+      PLUGIN: ${{ runner.temp }}/skraft-source/plugins/skraft-deliver
+    steps:
+      - name: Validate required secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ -n "$GH_TOKEN" ] || { echo "::error::Missing SKRAFT_FORGE_TOKEN."; exit 1; }
+          [[ "$SKRAFT_DELIVER_JOURNAL_KEY" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "::error::SKRAFT_DESIGN_JOURNAL_KEY must contain 64 hexadecimal characters."; exit 1; }
+          gh api --hostname "$GH_HOST" user --jq '"Forge identity: " + .login'
+
+      - name: Check out SKWAD
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.scope.outputs.branch || github.event.repository.default_branch }}
+          token: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install web dependencies
+        run: npm ci --prefix src/web
+
+      - name: Install Copilot CLI and skraft-deliver
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "COPILOT_HOME=$RUNNER_TEMP/copilot-home" >> "$GITHUB_ENV"
+          git clone --quiet --single-branch --branch feat/standalone-design-deliver https://github.com/SebastienDegodez/skraft-plugin.git "$RUNNER_TEMP/skraft-source"
+          npm install --global @github/copilot@1.0.115
+          COPILOT_HOME="$RUNNER_TEMP/copilot-home" copilot plugin marketplace add "$RUNNER_TEMP/skraft-source"
+          COPILOT_HOME="$RUNNER_TEMP/copilot-home" copilot plugin install skraft-deliver@skraft
+
+      - name: Restore the paused delivery
+        if: github.event_name == 'issue_comment'
+        env:
+          BRANCH: ${{ needs.scope.outputs.branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="skraft-deliver-${BRANCH#deliver/}"
+          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=1" --jq '.artifacts[0].id // empty')"
+          [ -n "$id" ] || { echo "::error::No saved run for $BRANCH; retry after the previous run has uploaded its artifact."; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/run.zip"
+          mkdir -p .copilot-tracking/skraft-deliver-runs
+          unzip -q "$RUNNER_TEMP/run.zip" -d .copilot-tracking/skraft-deliver-runs
+
+      - name: Record the authorized answer
+        if: github.event_name == 'issue_comment'
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+          AUTHOR: ${{ github.event.comment.user.login }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rest="${COMMENT#'/skraft-answer delivery '}"
+          printf '%s' "/skraft-answer $rest" > "$RUNNER_TEMP/comment.md"
+          node "$PLUGIN/engine/drivers/cli/ci-reply.mjs" --author "$AUTHOR" --comment-file "$RUNNER_TEMP/comment.md"
+
+      - name: Prepare publication
+        run: |
+          git config user.name "skwad skraft-deliver"
+          git config user.email "skraft-deliver@users.noreply.github.com"
+          node "$PLUGIN/engine/drivers/cli/ci-consent.mjs"
+
+      - name: Start or resume skraft-deliver
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            branches="$(git ls-remote --heads origin "refs/heads/deliver/issue-$ISSUE*")"
+            [ -z "$branches" ] || { echo "::error::A delivery branch already exists; resume it with '/skraft-answer delivery <answer>' on its open question."; exit 1; }
+            task="Use the skraft-deliver skill to deliver issue #$ISSUE with mode ci."
+          else
+            task="Use the skraft-deliver skill to resume the active run by calling skraft_deliver_next."
+          fi
+          copilot -p "$task The workspace is $GITHUB_WORKSPACE. Never answer human questions yourself. When the engine waits, report its result and stop. Run every dispatched agent in the foreground and wait for its final reply." \
+            --no-ask-user --trust-folder --disable-builtin-mcps \
+            --allow-tool='skraft-deliver' --allow-tool='write' \
+            --allow-tool='shell(git status:*)' --allow-tool='shell(git diff:*)' \
+            --allow-tool='shell(git log:*)' --allow-tool='shell(mkdir:*)'
+
+      - name: Verify the run ended or paused with a published question
+        run: node "$PLUGIN/engine/drivers/cli/ci-check.mjs"
+
+      - name: Name the run artifact
+        id: kept
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          BRANCH: ${{ needs.scope.outputs.branch }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="$BRANCH"
+          if [ "$EVENT" = "workflow_dispatch" ]; then branch="$(git branch --show-current)"; fi
+          if [[ "$branch" =~ ^deliver/issue-[1-9][0-9]*(-run-[1-9][0-9]*)?$ ]]; then
+            echo "name=skraft-deliver-${branch#deliver/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Cannot name artifact for a non-delivery branch."
+            exit 1
+          fi
+
+      - name: Save the delivery for a future answer
+        if: always() && steps.kept.outputs.name != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.kept.outputs.name }}
+          path: .copilot-tracking/skraft-deliver-runs/
+          include-hidden-files: true
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 30

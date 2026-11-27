@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "name": "backend",
+      "root": "src/backend",
+      "stack": "dotnet",
+      "paths": {
+        "src": ["src"],
+        "tests": ["tests"]
+      },
+      "commands": {
+        "build": "dotnet build",
+        "test": "dotnet test"
+      },
+      "bdd": [
+        {
+          "runner": "reqnroll",
+          "features": "tests/Skwad.UnitTests/Features",
+          "steps": "tests/Skwad.UnitTests/Steps"
+        }
+      ]
+    },
+    {
+      "name": "web",
+      "root": "src/web",
+      "stack": "react",
+      "paths": {
+        "src": ["src"],
+        "tests": ["tests"]
+      },
+      "commands": {
+        "build": "npm run build",
+        "lint": "npm run lint",
+        "test": "npm test"
+      },
+      "bdd": [
+        {
+          "runner": "cucumber-js",
+          "features": "tests/unit/features",
+          "steps": "tests/unit/steps"
+        }
+      ]
+    }
+  ]
+}
