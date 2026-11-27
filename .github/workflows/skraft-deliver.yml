@@ -161,7 +161,12 @@ jobs:
           node "$PLUGIN/engine/drivers/cli/ci-reply.mjs" --author "$AUTHOR" --comment-file "$RUNNER_TEMP/comment.md"
 
       - name: Prepare publication
+        env:
+          BRANCH: ${{ needs.scope.outputs.branch }}
         run: |
+          slug="${BRANCH#deliver/}"
+          [ -n "$slug" ] || slug="issue-$ISSUE"
+          mkdir -p "docs/architecture/runs/$slug"
           git config user.name "skwad skraft-deliver"
           git config user.email "skraft-deliver@users.noreply.github.com"
           node "$PLUGIN/engine/drivers/cli/ci-consent.mjs"
