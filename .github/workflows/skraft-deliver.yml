@@ -93,7 +93,6 @@ jobs:
       GH_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
       SKRAFT_DELIVER_JOURNAL_KEY: ${{ secrets.SKRAFT_DESIGN_JOURNAL_KEY }}
       ISSUE: ${{ needs.scope.outputs.issue }}
-      PLUGIN: ${{ runner.temp }}/skraft-source/plugins/skraft-deliver
     steps:
       - name: Validate required secrets
         shell: bash
@@ -129,6 +128,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "COPILOT_HOME=$RUNNER_TEMP/copilot-home" >> "$GITHUB_ENV"
+          echo "PLUGIN=$RUNNER_TEMP/skraft-source/plugins/skraft-deliver" >> "$GITHUB_ENV"
           git clone --quiet --single-branch --branch feat/standalone-design-deliver https://github.com/SebastienDegodez/skraft-plugin.git "$RUNNER_TEMP/skraft-source"
           npm install --global @github/copilot@1.0.115
           COPILOT_HOME="$RUNNER_TEMP/copilot-home" copilot plugin marketplace add "$RUNNER_TEMP/skraft-source"
@@ -217,3 +217,4 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 30
+
