@@ -58,7 +58,14 @@ jobs:
 
 if: needs.pre_activation.outputs.todo == 'true'
 
-engine: copilot
+engine:
+  id: copilot
+  # GHE.com (data residency): Copilot inference host, and no release-age check
+  # (it calls api.github.com with the GHE token -> 401, github/gh-aw#77115).
+  api-target: copilot-api.byb.ghe.com
+  cooldown: 0
+# engine.cooldown: 0 is rejected in strict mode.
+strict: false
 timeout-minutes: 20
 tracker-id: skraft-refine
 
