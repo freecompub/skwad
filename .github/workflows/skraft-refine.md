@@ -6,7 +6,7 @@ description: |
   and Given/When/Then criteria, checked against the PRD or BRD the issue links under
   docs/. Runs on a new issue, on the `skraft-refine` label, on a comment starting
   with `/skraft-refine`, or by hand. Skips an issue a proposal already covers.
-  Agentic (gh-aw) twin of skraft-refine.yml, adapted from the skraft-backlog workflow.
+  Agentic (gh-aw) workflow, adapted from the skraft-backlog workflow.
 
 on:
   issues:
@@ -69,7 +69,7 @@ engine:
 # engine.cooldown: 0 is rejected in strict mode; restore strict once gh-aw ships github/gh-aw#81456.
 strict: false
 timeout-minutes: 30
-tracker-id: skraft-refine-aw
+tracker-id: skraft-refine
 
 permissions:
   contents: read
