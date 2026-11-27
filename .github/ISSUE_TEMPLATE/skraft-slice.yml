@@ -1,6 +1,6 @@
 name: Découper un PRD en backlog
 description: Lance le workflow skraft-slice — story map, stories et revue de planification dans une pull request ; la fusion publie les issues.
-title: "Découpage en backlog : docs/project-planning/skwad-prd.md"
+title: "Découpage du PRD en backlog"
 labels: [skraft-slice]
 body:
   - type: markdown
@@ -9,15 +9,15 @@ body:
         Le workflow `skraft-slice` lit le PRD, découpe les epics et les stories, les rédige et les fait relire
         par les lentilles de planification, puis ouvre **une pull request** à relire. **Fusionner** cette pull
         request publie les epics et les stories en issues ; la fermer ne publie rien.
-        Pour relancer après une modification, commentez `/skraft-slice` sur cette issue.
+        Pour relancer, commentez `/skraft-slice` sur cette issue, ou `/skraft-slice <chemin>` pour désigner le PRD.
   - type: input
     id: prd
     attributes:
       label: PRD
-      description: Chemin du PRD dans le dépôt (sous `docs/`, fichier `.md`).
-      value: docs/project-planning/skwad-prd.md
+      description: Chemin du PRD dans le dépôt (sous `docs/`, fichier `.md`). Laissez vide pour que le workflow le trouve ; s'il en trouve plusieurs, il vous demande lequel en commentaire.
+      placeholder: docs/project-planning/mon-prd.md
     validations:
-      required: true
+      required: false
   - type: input
     id: slug
     attributes:
