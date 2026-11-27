@@ -165,6 +165,13 @@ jobs:
           git config user.name "skwad skraft-deliver"
           git config user.email "skraft-deliver@users.noreply.github.com"
           node "$PLUGIN/engine/drivers/cli/ci-consent.mjs"
+          node --input-type=module -e '
+            import { pathToFileURL } from "node:url";
+            const { runStandalone } = await import(pathToFileURL(process.argv[1]));
+            const services = { cwd: process.cwd(), pluginFolder: () => process.argv[2] };
+            const output = { out: (line) => console.log(line), err: (line) => console.error(line) };
+            process.exitCode = await runStandalone(["setup", JSON.stringify({ visuals: true })], services, output);
+          ' "$PLUGIN/engine/drivers/cli/standalone-run.mjs" "$PLUGIN"
 
       - name: Start or resume skraft-deliver
         env:
