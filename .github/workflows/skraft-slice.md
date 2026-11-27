@@ -20,8 +20,8 @@ on:
   workflow_dispatch:
     inputs:
       prd:
-        description: Path of the PRD in the repository (under docs/, .md)
-        required: true
+        description: Path of the PRD (under docs/, .md); empty — found in docs/ (the only file defining FR ids)
+        required: false
         type: string
       slug:
         description: Backlog slug, kebab-case (default — the PRD file name)
@@ -34,71 +34,38 @@ on:
   reaction: eyes
   status-comment: false
   skip-bots: [copilot, dependabot, renovate]
+  # issues: write for the pre-activation job only: it asks for the PRD path on the request issue.
   permissions:
     contents: read
-    issues: read
+    issues: write
   steps:
-    # Writers only (gh-aw default roles). Keeps: an issue opened with the label skraft-slice, the
-    # label added later (not the `labeled` event GitHub sends when the form opens the issue — the
-    # `opened` run handles it), a comment starting with /skraft-slice on a labelled issue, or a
-    # dispatch. Reads PRD / Slug / Epics from the issue form, and checks the PRD exists under docs/.
-    - name: Read and validate the slicing request
+    # Writers only (gh-aw default roles). The PRD is found by .github/scripts/skraft-slice-resolve.mjs:
+    # the latest `/skraft-slice <path>` comment of a writer, else the form's PRD field, else the only
+    # docs/**/*.md defining FR ids (the plugin's prd-inventory.mjs). Several, none or a wrong path:
+    # one comment in French on the issue asks for `/skraft-slice <chemin>`, and the run stops cleanly.
+    # Only after gh-aw's membership and bot checks pass: a non-writer never makes the workflow comment.
+    - name: Checkout docs and scripts
+      if: steps.check_membership.outputs.is_team_member == 'true' && steps.check_skip_bots.outputs.skip_bots_ok == 'true'
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        sparse-checkout: |
+          docs
+          .github/scripts
+    - name: Fetch skraft-backlog
+      if: steps.check_membership.outputs.is_team_member == 'true' && steps.check_skip_bots.outputs.skip_bots_ok == 'true'
+      env:
+        SKRAFT_REF: feat/standalone-design-deliver
+      run: >-
+        git clone --quiet --depth 1 --single-branch --branch "$SKRAFT_REF"
+        https://github.com/SebastienDegodez/skraft-plugin.git "$RUNNER_TEMP/skraft-source"
+    - name: Find the PRD to slice
+      if: steps.check_membership.outputs.is_team_member == 'true' && steps.check_skip_bots.outputs.skip_bots_ok == 'true'
       id: slice_args
       env:
         GH_TOKEN: ${{ github.token }}
-        IN_PRD: ${{ inputs.prd }}
-        IN_SLUG: ${{ inputs.slug }}
-        IN_EPICS: ${{ inputs.epics }}
-        ACTION: ${{ github.event.action }}
-        ADDED_LABEL: ${{ github.event.label.name }}
-        ISSUE_NUMBER: ${{ github.event.issue.number }}
-        ISSUE_CREATED: ${{ github.event.issue.created_at }}
-        ISSUE_IS_PR: ${{ github.event.issue.pull_request && 'true' || 'false' }}
-        ISSUE_LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
-        ISSUE_BODY: ${{ github.event.issue.body }}
-        COMMENT: ${{ github.event.comment.body }}
-      run: |
-        set -euo pipefail
-        node --input-type=module -e '
-          import { appendFileSync } from "node:fs"
-          const env = process.env
-          const out = (values) => appendFileSync(env.GITHUB_OUTPUT, Object.entries(values).map(([k, v]) => k + "=" + String(v).replace(/[\r\n]/g, "") + "\n").join(""))
-          const skip = (why) => { console.log("skip: " + why); out({ todo: "false" }); process.exit(0) }
-          const field = (body, label) => {
-            const lines = (body ?? "").split(/\r?\n/)
-            const start = lines.findIndex((line) => line.trim().toLowerCase() === "### " + label.toLowerCase())
-            if (start < 0) return ""
-            const value = (lines.slice(start + 1).find((line) => line.trim() !== "") ?? "").trim()
-            return value.startsWith("###") || value === "_No response_" ? "" : value
-          }
-          const event = env.GITHUB_EVENT_NAME
-          let request
-          if (event === "workflow_dispatch") request = { prd: env.IN_PRD, slug: env.IN_SLUG, epics: env.IN_EPICS, issue: "" }
-          else {
-            if (env.ISSUE_IS_PR === "true") skip("a pull request")
-            const labelled = JSON.parse(env.ISSUE_LABELS || "[]").includes("skraft-slice")
-            if (!labelled) skip("the issue has no skraft-slice label")
-            if (event === "issues" && env.ACTION === "labeled") {
-              if (env.ADDED_LABEL !== "skraft-slice") skip("another label")
-              if (Date.now() - Date.parse(env.ISSUE_CREATED) < 60000) skip("label applied when the issue was opened: the opened run handles it")
-            }
-            if (event === "issue_comment" && !/^\/skraft-slice(\s|$)/.test((env.COMMENT ?? "").trim())) skip("not a /skraft-slice comment")
-            request = { prd: field(env.ISSUE_BODY, "PRD"), slug: field(env.ISSUE_BODY, "Slug"), epics: field(env.ISSUE_BODY, "Epics"), issue: env.ISSUE_NUMBER }
-          }
-          const prd = (request.prd ?? "").trim().replace(/^`|`$/g, "").replace(/^\.\//, "")
-          const slug = (request.slug ?? "").trim()
-          const epics = (request.epics ?? "").replace(/\s+/g, "")
-          const fail = (message) => { console.log(`::error::${message}`); process.exit(1) }
-          if (!/^docs\/[A-Za-z0-9._\/-]+\.md$/.test(prd) || prd.includes("..")) fail(`The PRD must be a .md path under docs/ (got "${prd}").`)
-          if (slug && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(`The slug must be kebab-case (got "${slug}").`)
-          if (epics && !/^EP-\d{3,}(,EP-\d{3,})*$/.test(epics)) fail(`Epics read EP-001,EP-002 (got "${epics}").`)
-          out({ todo: "true", prd, slug, epics, issue: request.issue })
-        '
-        prd="$(sed -n 's/^prd=//p' "$GITHUB_OUTPUT" | tail -n 1)"
-        if grep -q '^todo=true' "$GITHUB_OUTPUT"; then
-          type="$(GH_HOST="${GITHUB_SERVER_URL#https://}" gh api "repos/$GITHUB_REPOSITORY/contents/$prd?ref=$GITHUB_SHA" --jq .type 2>/dev/null || true)"
-          [ "$type" = "file" ] || { echo "::error::$prd does not exist at $GITHUB_SHA."; exit 1; }
-        fi
+        GH_HOST: byb.ghe.com
+      run: node .github/scripts/skraft-slice-resolve.mjs --plugin "$RUNNER_TEMP/skraft-source/plugins/skraft-backlog"
 
 jobs:
   pre-activation:
