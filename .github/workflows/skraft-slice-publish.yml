@@ -1,0 +1,111 @@
+name: skraft-slice-publish
+
+# Publishes the backlog of a merged `skraft-slice` pull request: the plan.json it added to main
+# (only stories that passed their checks and the planning review). Runs the skraft-backlog
+# plugin's publish.mjs, idempotent through its hidden issue markers: a re-run creates nothing twice.
+# When the slice was asked for by an issue (form "Découper un PRD en backlog"), the created epics are
+# commented on that issue (slice-request.json, next to the handoff).
+#
+# Trigger: `push` to main on the plan files, rather than `pull_request: closed`. It fires for any
+# merge method (merge, squash, rebase), only once the plan is actually on main, and the slug is read
+# from the files the push changed rather than from a branch name or a label.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".copilot-tracking/skraft-plans/*/backlog/plan.json"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Backlog slug (.copilot-tracking/skraft-plans/<slug>/backlog/plan.json on the selected branch)"
+        required: true
+        type: string
+      dry-run:
+        description: "Simulate: read GitHub, write nothing"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skraft-slice-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+
+      # Anonymous clone from github.com: no GHE token is sent there.
+      - name: Fetch skraft-backlog
+        env:
+          SKRAFT_REF: feat/standalone-design-deliver
+        run: >-
+          git clone --quiet --depth 1 --single-branch --branch "$SKRAFT_REF"
+          https://github.com/SebastienDegodez/skraft-plugin.git "$RUNNER_TEMP/skraft-source"
+
+      - name: Resolve the backlogs to publish
+        id: slugs
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            [[ "$INPUT_SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "::error::The slug must be kebab-case."; exit 1; }
+            slugs="$INPUT_SLUG"
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then range=(HEAD^ HEAD); else range=("$BEFORE" "$GITHUB_SHA"); fi
+            slugs="$(git diff --name-only --diff-filter=AM "${range[@]}" -- '.copilot-tracking/skraft-plans/*/backlog/plan.json' \
+              | sed -E 's#^\.copilot-tracking/skraft-plans/([a-z0-9-]+)/backlog/plan\.json$#\1#' | sort -u | tr '\n' ' ')"
+          fi
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "Backlogs: ${slugs:-none}"
+
+      - name: Publish
+        if: steps.slugs.outputs.slugs != ''
+        env:
+          GH_HOST: byb.ghe.com
+          GH_TOKEN: ${{ secrets.SKRAFT_FORGE_TOKEN }}
+          SLUGS: ${{ steps.slugs.outputs.slugs }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run && 'true' || 'false' }}
+          SERVER_URL: ${{ github.server_url }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          if [ -z "$GH_TOKEN" ]; then echo "::error::Missing SKRAFT_FORGE_TOKEN secret."; exit 1; fi
+          status=0
+          for slug in $SLUGS; do
+            node .github/scripts/skraft-slice-publish.mjs \
+              --plugin "$RUNNER_TEMP/skraft-source/plugins/skraft-backlog" \
+              --slug "$slug" --repo "$GITHUB_REPOSITORY" --dry-run "$DRY_RUN" --server-url "$SERVER_URL" || status=1
+          done
+          exit "$status"
+
+      # The execution record stays out of main (no write-back): handoff-logs.md and published.json.
+      - name: Upload the publication record
+        if: always() && steps.slugs.outputs.slugs != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # same pin as the gh-aw locks
+        with:
+          name: skraft-slice-publish-${{ github.run_id }}
+          path: |
+            .copilot-tracking/github-issues/prds/*/handoff-logs.md
+            .copilot-tracking/github-issues/prds/*/handoff-dryrun.md
+            .copilot-tracking/skraft-plans/*/backlog/published.json
+          if-no-files-found: ignore
