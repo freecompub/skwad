@@ -142,11 +142,15 @@ jobs:
         run: |
           set -euo pipefail
           name="skraft-deliver-${BRANCH#deliver/}"
-          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=1" --jq '.artifacts[0].id // empty')"
+          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=100" --paginate --slurp | jq -r '[.[].artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .id // empty')"
           [ -n "$id" ] || { echo "::error::No saved run for $BRANCH; retry after the previous run has uploaded its artifact."; exit 1; }
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/run.zip"
           mkdir -p .copilot-tracking/skraft-deliver-runs
           unzip -q "$RUNNER_TEMP/run.zip" -d .copilot-tracking/skraft-deliver-runs
+          saved_head=".copilot-tracking/skraft-deliver-runs/${BRANCH#deliver/}/ci-head"
+          if [ -f "$saved_head" ]; then
+            [ "$(git rev-parse HEAD)" = "$(tr -d '\r\n' < "$saved_head")" ] || { echo "::error::Saved run and delivery branch have different commits; reconcile them before resuming."; exit 1; }
+          fi
 
       - name: Record the authorized answer
         if: github.event_name == 'issue_comment'
@@ -216,6 +220,23 @@ jobs:
             echo "name=skraft-deliver-${branch#deliver/}" >> "$GITHUB_OUTPUT"
           else
             echo "::error::Cannot name artifact for a non-delivery branch."
+            exit 1
+          fi
+
+      - name: Save delivery commits
+        if: always() && steps.kept.outputs.name != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="$(git branch --show-current)"
+          [[ "$branch" =~ ^deliver/issue-$ISSUE(-run-[1-9][0-9]*)?$ ]] || { echo "::error::Not the expected delivery branch."; exit 1; }
+          folder=".copilot-tracking/skraft-deliver-runs/${branch#deliver/}"
+          if [ -d "$folder" ]; then git rev-parse HEAD > "$folder/ci-head"; fi
+          if ! git push origin "HEAD:refs/heads/$branch"; then
+            if [ -d "$folder" ] && [ -n "$(git rev-list "$branch" --not --remotes=origin)" ]; then
+              git bundle create "$folder/ci-commits.bundle" "$branch" --not --remotes=origin
+            fi
+            echo "::error::Delivery commits were not pushed; reconcile the saved run before resuming."
             exit 1
           fi
 
