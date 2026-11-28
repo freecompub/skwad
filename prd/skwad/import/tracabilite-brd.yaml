@@ -1,0 +1,2066 @@
+note: '« BRD couverts » de chaque FR du PRD de skwad. Hors état : Tizi n''a aucun champ pour un identifiant amont étranger.'
+fr:
+  FR-147:
+    brd_fr:
+      - BRD_FR-068
+    brd_nfr: []
+    brd_br: []
+    epic: EP-001
+  FR-148:
+    brd_fr:
+      - BRD_FR-068
+    brd_nfr: []
+    brd_br: []
+    epic: EP-001
+  FR-149:
+    brd_fr:
+      - BRD_FR-068
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-014
+    epic: EP-001
+  FR-150:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-024
+    brd_br: []
+    epic: EP-001
+  FR-151:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr:
+      - BRD_NFR-024
+    brd_br: []
+    epic: EP-001
+  FR-152:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr:
+      - BRD_NFR-024
+    brd_br: []
+    epic: EP-001
+  FR-153:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-154:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-155:
+    brd_fr:
+      - BRD_FR-068
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br: []
+    epic: EP-001
+  FR-156:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr:
+      - BRD_NFR-025
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-157:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-025
+    brd_br: []
+    epic: EP-001
+  FR-158:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr:
+      - BRD_NFR-024
+    brd_br: []
+    epic: EP-001
+  FR-159:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-160:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-161:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+      - BRD_BR-010
+    epic: EP-001
+  FR-162:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-025
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-163:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-164:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr:
+      - BRD_NFR-040
+    brd_br:
+      - BRD_BR-004
+      - BRD_BR-010
+    epic: EP-001
+  FR-165:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr:
+      - BRD_NFR-025
+    brd_br:
+      - BRD_BR-004
+      - BRD_BR-010
+    epic: EP-001
+  FR-166:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+      - BRD_BR-004
+    epic: EP-001
+  FR-167:
+    brd_fr:
+      - BRD_FR-070
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+      - BRD_BR-010
+    epic: EP-001
+  FR-168:
+    brd_fr:
+      - BRD_FR-070
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-169:
+    brd_fr:
+      - BRD_FR-070
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-001
+  FR-170:
+    brd_fr:
+      - BRD_FR-070
+    brd_nfr: []
+    brd_br: []
+    epic: EP-001
+  FR-171:
+    brd_fr:
+      - BRD_FR-095
+    brd_nfr:
+      - BRD_NFR-017
+    brd_br: []
+    epic: EP-001
+  FR-014:
+    brd_fr:
+      - BRD_FR-011
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-002
+  FR-015:
+    brd_fr:
+      - BRD_FR-011
+      - BRD_FR-015
+      - BRD_FR-016
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-016:
+    brd_fr:
+      - BRD_FR-011
+      - BRD_FR-012
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-017:
+    brd_fr:
+      - BRD_FR-011
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-018:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr:
+      - BRD_NFR-026
+    brd_br: []
+    epic: EP-002
+  FR-019:
+    brd_fr:
+      - BRD_FR-011
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-002
+  FR-020:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+      - BRD_BR-004
+    epic: EP-002
+  FR-021:
+    brd_fr:
+      - BRD_FR-013
+      - BRD_FR-012
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-022:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-001
+      - BRD_NFR-002
+    brd_br:
+      - BRD_BR-005
+    epic: EP-002
+  FR-023:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-026
+    brd_br: []
+    epic: EP-002
+  FR-024:
+    brd_fr:
+      - BRD_FR-014
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-025:
+    brd_fr:
+      - BRD_FR-011
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-026:
+    brd_fr:
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-002
+  FR-027:
+    brd_fr:
+      - BRD_FR-013
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-028:
+    brd_fr:
+      - BRD_FR-011
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-029:
+    brd_fr:
+      - BRD_FR-037
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-003
+      - BRD_BR-006
+    epic: EP-002
+  FR-030:
+    brd_fr:
+      - BRD_FR-011
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-081:
+    brd_fr:
+      - BRD_FR-011
+      - BRD_FR-123
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-012
+    epic: EP-002
+  FR-082:
+    brd_fr:
+      - BRD_FR-011
+      - BRD_FR-012
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-002
+  FR-083:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-084:
+    brd_fr:
+      - BRD_FR-011
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-085:
+    brd_fr:
+      - BRD_FR-092
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-002
+  FR-086:
+    brd_fr:
+      - BRD_FR-012
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-002
+  FR-281:
+    brd_fr:
+      - BRD_FR-012
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-011
+    epic: EP-002
+  FR-295:
+    brd_fr:
+      - BRD_FR-020
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-297:
+    brd_fr:
+      - BRD_FR-143
+    brd_nfr: []
+    brd_br: []
+    epic: EP-002
+  FR-032:
+    brd_fr:
+      - BRD_FR-015
+    brd_nfr: []
+    brd_br: []
+    epic: EP-003
+  FR-033:
+    brd_fr:
+      - BRD_FR-016
+    brd_nfr: []
+    brd_br: []
+    epic: EP-003
+  FR-034:
+    brd_fr:
+      - BRD_FR-016
+      - BRD_FR-036
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-006
+    epic: EP-003
+  FR-035:
+    brd_fr:
+      - BRD_FR-016
+      - BRD_FR-005
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-003
+  FR-036:
+    brd_fr:
+      - BRD_FR-015
+      - BRD_FR-016
+    brd_nfr: []
+    brd_br: []
+    epic: EP-003
+  FR-037:
+    brd_fr:
+      - BRD_FR-015
+      - BRD_FR-016
+    brd_nfr: []
+    brd_br: []
+    epic: EP-003
+  FR-001:
+    brd_fr:
+      - BRD_FR-001
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-002:
+    brd_fr:
+      - BRD_FR-002
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-003:
+    brd_fr:
+      - BRD_FR-003
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-004:
+    brd_fr:
+      - BRD_FR-001
+      - BRD_FR-002
+      - BRD_FR-003
+    brd_nfr:
+      - BRD_NFR-009
+    brd_br: []
+    epic: EP-004
+  FR-005:
+    brd_fr:
+      - BRD_FR-069
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+      - BRD_BR-010
+    epic: EP-004
+  FR-006:
+    brd_fr:
+      - BRD_FR-004
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-007:
+    brd_fr:
+      - BRD_FR-004
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-008:
+    brd_fr:
+      - BRD_FR-004
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-009:
+    brd_fr:
+      - BRD_FR-004
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-010:
+    brd_fr:
+      - BRD_FR-127
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-011:
+    brd_fr:
+      - BRD_FR-127
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-012:
+    brd_fr:
+      - BRD_FR-127
+    brd_nfr: []
+    brd_br: []
+    epic: EP-004
+  FR-013:
+    brd_fr:
+      - BRD_FR-004
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-004
+  FR-031:
+    brd_fr:
+      - BRD_FR-127
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-004
+  FR-055:
+    brd_fr:
+      - BRD_FR-029
+    brd_nfr:
+      - BRD_NFR-027
+    brd_br: []
+    epic: EP-005
+  FR-056:
+    brd_fr:
+      - BRD_FR-030
+    brd_nfr: []
+    brd_br: []
+    epic: EP-005
+  FR-057:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr:
+      - BRD_NFR-026
+      - BRD_NFR-041
+    brd_br: []
+    epic: EP-005
+  FR-058:
+    brd_fr:
+      - BRD_FR-030
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-005
+  FR-059:
+    brd_fr:
+      - BRD_FR-128
+    brd_nfr: []
+    brd_br: []
+    epic: EP-005
+  FR-060:
+    brd_fr:
+      - BRD_FR-128
+      - BRD_FR-022
+    brd_nfr: []
+    brd_br: []
+    epic: EP-005
+  FR-061:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-042
+    brd_br: []
+    epic: EP-005
+  FR-062:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-043
+    brd_br:
+      - BRD_BR-010
+    epic: EP-005
+  FR-038:
+    brd_fr:
+      - BRD_FR-005
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-006
+  FR-039:
+    brd_fr:
+      - BRD_FR-005
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+    epic: EP-006
+  FR-040:
+    brd_fr:
+      - BRD_FR-005
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-006
+  FR-041:
+    brd_fr:
+      - BRD_FR-006
+    brd_nfr: []
+    brd_br: []
+    epic: EP-006
+  FR-042:
+    brd_fr:
+      - BRD_FR-006
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-006
+  FR-043:
+    brd_fr:
+      - BRD_FR-007
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-003
+    epic: EP-006
+  FR-044:
+    brd_fr:
+      - BRD_FR-007
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-003
+    epic: EP-006
+  FR-045:
+    brd_fr:
+      - BRD_FR-006
+      - BRD_FR-007
+    brd_nfr: []
+    brd_br: []
+    epic: EP-006
+  FR-046:
+    brd_fr:
+      - BRD_FR-021
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-014
+    epic: EP-007
+  FR-047:
+    brd_fr:
+      - BRD_FR-021
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-007
+  FR-048:
+    brd_fr:
+      - BRD_FR-021
+      - BRD_FR-014
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-049:
+    brd_fr:
+      - BRD_FR-022
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-050:
+    brd_fr:
+      - BRD_FR-022
+      - BRD_FR-024
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-051:
+    brd_fr:
+      - BRD_FR-022
+    brd_nfr:
+      - BRD_NFR-021
+    brd_br: []
+    epic: EP-007
+  FR-052:
+    brd_fr:
+      - BRD_FR-024
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-007
+  FR-053:
+    brd_fr:
+      - BRD_FR-027
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-054:
+    brd_fr:
+      - BRD_FR-027
+    brd_nfr:
+      - BRD_NFR-010
+    brd_br: []
+    epic: EP-007
+  FR-296:
+    brd_fr:
+      - BRD_FR-020
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-298:
+    brd_fr:
+      - BRD_FR-143
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-299:
+    brd_fr:
+      - BRD_FR-023
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-300:
+    brd_fr:
+      - BRD_FR-026
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-301:
+    brd_fr:
+      - BRD_FR-026
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-302:
+    brd_fr:
+      - BRD_FR-144
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-303:
+    brd_fr:
+      - BRD_FR-144
+    brd_nfr: []
+    brd_br: []
+    epic: EP-007
+  FR-172:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr:
+      - BRD_NFR-014
+    brd_br: []
+    epic: EP-008
+  FR-173:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-174:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-175:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr:
+      - BRD_NFR-015
+    brd_br: []
+    epic: EP-008
+  FR-176:
+    brd_fr:
+      - BRD_FR-071
+      - BRD_FR-015
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-177:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr:
+      - BRD_NFR-010
+    brd_br: []
+    epic: EP-008
+  FR-178:
+    brd_fr: []
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-008
+  FR-179:
+    brd_fr: []
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-180:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-181:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-182:
+    brd_fr:
+      - BRD_FR-071
+      - BRD_FR-027
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-183:
+    brd_fr:
+      - BRD_FR-030
+    brd_nfr:
+      - BRD_NFR-026
+    brd_br: []
+    epic: EP-008
+  FR-184:
+    brd_fr: []
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-008
+  FR-185:
+    brd_fr:
+      - BRD_FR-027
+      - BRD_FR-022
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-186:
+    brd_fr:
+      - BRD_FR-022
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+      - BRD_BR-010
+    epic: EP-008
+  FR-187:
+    brd_fr:
+      - BRD_FR-058
+      - BRD_FR-092
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-008
+  FR-188:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr:
+      - BRD_NFR-026
+    brd_br: []
+    epic: EP-008
+  FR-189:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-190:
+    brd_fr: []
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-191:
+    brd_fr:
+      - BRD_FR-071
+    brd_nfr: []
+    brd_br: []
+    epic: EP-008
+  FR-283:
+    brd_fr:
+      - BRD_FR-022
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+      - BRD_BR-010
+    epic: EP-008
+  FR-284:
+    brd_fr:
+      - BRD_FR-022
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+      - BRD_BR-010
+    epic: EP-008
+  FR-192:
+    brd_fr:
+      - BRD_FR-049
+    brd_nfr: []
+    brd_br: []
+    epic: EP-009
+  FR-193:
+    brd_fr:
+      - BRD_FR-049
+    brd_nfr:
+      - BRD_NFR-008
+    brd_br: []
+    epic: EP-009
+  FR-194:
+    brd_fr:
+      - BRD_FR-049
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-009
+  FR-195:
+    brd_fr:
+      - BRD_FR-050
+    brd_nfr: []
+    brd_br: []
+    epic: EP-009
+  FR-196:
+    brd_fr:
+      - BRD_FR-050
+    brd_nfr:
+      - BRD_NFR-026
+      - BRD_NFR-041
+    brd_br: []
+    epic: EP-009
+  FR-197:
+    brd_fr:
+      - BRD_FR-050
+    brd_nfr:
+      - BRD_NFR-032
+    brd_br: []
+    epic: EP-009
+  FR-198:
+    brd_fr:
+      - BRD_FR-051
+    brd_nfr: []
+    brd_br: []
+    epic: EP-010
+  FR-199:
+    brd_fr:
+      - BRD_FR-051
+      - BRD_FR-111
+    brd_nfr: []
+    brd_br: []
+    epic: EP-010
+  FR-200:
+    brd_fr:
+      - BRD_FR-111
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-010
+  FR-201:
+    brd_fr:
+      - BRD_FR-111
+    brd_nfr: []
+    brd_br: []
+    epic: EP-010
+  FR-202:
+    brd_fr:
+      - BRD_FR-112
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-010
+  FR-203:
+    brd_fr:
+      - BRD_FR-056
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-010
+  FR-204:
+    brd_fr:
+      - BRD_FR-091
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-010
+  FR-205:
+    brd_fr:
+      - BRD_FR-092
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-010
+  FR-206:
+    brd_fr:
+      - BRD_FR-092
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-010
+  FR-207:
+    brd_fr:
+      - BRD_FR-058
+      - BRD_FR-022
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-010
+  FR-208:
+    brd_fr:
+      - BRD_FR-138
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-209:
+    brd_fr:
+      - BRD_FR-058
+      - BRD_FR-138
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-210:
+    brd_fr: []
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-211:
+    brd_fr:
+      - BRD_FR-058
+    brd_nfr: []
+    brd_br: []
+    epic: EP-011
+  FR-212:
+    brd_fr:
+      - BRD_FR-112
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-213:
+    brd_fr:
+      - BRD_FR-112
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-214:
+    brd_fr:
+      - BRD_FR-112
+    brd_nfr: []
+    brd_br: []
+    epic: EP-011
+  FR-215:
+    brd_fr:
+      - BRD_FR-022
+      - BRD_FR-058
+      - BRD_FR-112
+    brd_nfr: []
+    brd_br: []
+    epic: EP-011
+  FR-216:
+    brd_fr:
+      - BRD_FR-058
+      - BRD_FR-112
+    brd_nfr: []
+    brd_br: []
+    epic: EP-011
+  FR-285:
+    brd_fr:
+      - BRD_FR-058
+      - BRD_FR-138
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-286:
+    brd_fr:
+      - BRD_FR-058
+      - BRD_FR-138
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-287:
+    brd_fr:
+      - BRD_FR-058
+      - BRD_FR-138
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-294:
+    brd_fr:
+      - BRD_FR-058
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-011
+  FR-063:
+    brd_fr:
+      - BRD_FR-031
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-012
+  FR-064:
+    brd_fr:
+      - BRD_FR-040
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-012
+  FR-065:
+    brd_fr:
+      - BRD_FR-085
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-012
+  FR-066:
+    brd_fr:
+      - BRD_FR-033
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-003
+    epic: EP-012
+  FR-067:
+    brd_fr:
+      - BRD_FR-034
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-003
+    epic: EP-012
+  FR-068:
+    brd_fr:
+      - BRD_FR-034
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-012
+  FR-069:
+    brd_fr:
+      - BRD_FR-035
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-012
+  FR-070:
+    brd_fr:
+      - BRD_FR-036
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-006
+    epic: EP-012
+  FR-071:
+    brd_fr:
+      - BRD_FR-037
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-003
+      - BRD_BR-006
+    epic: EP-012
+  FR-072:
+    brd_fr:
+      - BRD_FR-038
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-012
+  FR-073:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-004
+    brd_br:
+      - BRD_BR-005
+    epic: EP-012
+  FR-074:
+    brd_fr:
+      - BRD_FR-083
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-012
+  FR-075:
+    brd_fr:
+      - BRD_FR-100
+    brd_nfr: []
+    brd_br: []
+    epic: EP-012
+  FR-076:
+    brd_fr:
+      - BRD_FR-084
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-014
+    epic: EP-012
+  FR-077:
+    brd_fr:
+      - BRD_FR-101
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-012
+  FR-078:
+    brd_fr:
+      - BRD_FR-102
+    brd_nfr: []
+    brd_br: []
+    epic: EP-012
+  FR-079:
+    brd_fr:
+      - BRD_FR-123
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-012
+    epic: EP-012
+  FR-080:
+    brd_fr:
+      - BRD_FR-124
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-012
+    epic: EP-012
+  FR-087:
+    brd_fr:
+      - BRD_FR-042
+    brd_nfr:
+      - BRD_NFR-043
+    brd_br: []
+    epic: EP-013
+  FR-088:
+    brd_fr:
+      - BRD_FR-042
+    brd_nfr: []
+    brd_br: []
+    epic: EP-013
+  FR-089:
+    brd_fr:
+      - BRD_FR-042
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-013
+  FR-090:
+    brd_fr:
+      - BRD_FR-042
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-013
+  FR-091:
+    brd_fr:
+      - BRD_FR-042
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-013
+  FR-092:
+    brd_fr:
+      - BRD_FR-042
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-013
+  FR-093:
+    brd_fr:
+      - BRD_FR-087
+      - BRD_FR-106
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+      - BRD_BR-013
+    epic: EP-013
+  FR-094:
+    brd_fr:
+      - BRD_FR-043
+    brd_nfr:
+      - BRD_NFR-011
+    brd_br:
+      - BRD_BR-002
+    epic: EP-013
+  FR-095:
+    brd_fr:
+      - BRD_FR-086
+    brd_nfr: []
+    brd_br: []
+    epic: EP-013
+  FR-096:
+    brd_fr:
+      - BRD_FR-086
+      - BRD_FR-043
+    brd_nfr: []
+    brd_br: []
+    epic: EP-013
+  FR-097:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-050
+    brd_br: []
+    epic: EP-013
+  FR-098:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-053
+    brd_br: []
+    epic: EP-013
+  FR-099:
+    brd_fr:
+      - BRD_FR-087
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-013
+  FR-100:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-012
+    brd_br: []
+    epic: EP-013
+  FR-101:
+    brd_fr: []
+    brd_nfr:
+      - BRD_NFR-011
+    brd_br: []
+    epic: EP-013
+  FR-102:
+    brd_fr:
+      - BRD_FR-106
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-014
+  FR-103:
+    brd_fr:
+      - BRD_FR-106
+    brd_nfr: []
+    brd_br: []
+    epic: EP-014
+  FR-104:
+    brd_fr:
+      - BRD_FR-106
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-014
+  FR-105:
+    brd_fr:
+      - BRD_FR-107
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-014
+  FR-106:
+    brd_fr:
+      - BRD_FR-107
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-014
+  FR-107:
+    brd_fr:
+      - BRD_FR-044
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+    epic: EP-014
+  FR-108:
+    brd_fr:
+      - BRD_FR-088
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-014
+  FR-109:
+    brd_fr:
+      - BRD_FR-088
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+    epic: EP-014
+  FR-110:
+    brd_fr:
+      - BRD_FR-108
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+      - BRD_BR-013
+    epic: EP-014
+  FR-111:
+    brd_fr:
+      - BRD_FR-109
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+      - BRD_BR-013
+    epic: EP-014
+  FR-112:
+    brd_fr:
+      - BRD_FR-136
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-014
+  FR-113:
+    brd_fr:
+      - BRD_FR-136
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-014
+  FR-114:
+    brd_fr:
+      - BRD_FR-088
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-014
+  FR-115:
+    brd_fr:
+      - BRD_FR-103
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+    epic: EP-015
+  FR-116:
+    brd_fr:
+      - BRD_FR-110
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-015
+  FR-117:
+    brd_fr:
+      - BRD_FR-141
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-015
+  FR-118:
+    brd_fr:
+      - BRD_FR-089
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+      - BRD_BR-010
+    epic: EP-015
+  FR-119:
+    brd_fr:
+      - BRD_FR-103
+      - BRD_FR-141
+    brd_nfr: []
+    brd_br: []
+    epic: EP-015
+  FR-120:
+    brd_fr:
+      - BRD_FR-044
+    brd_nfr: []
+    brd_br: []
+    epic: EP-015
+  FR-282:
+    brd_fr:
+      - BRD_FR-043
+      - BRD_FR-090
+    brd_nfr:
+      - BRD_NFR-012
+    brd_br: []
+    epic: EP-015
+  FR-267:
+    brd_fr:
+      - BRD_FR-080
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-268:
+    brd_fr:
+      - BRD_FR-080
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-269:
+    brd_fr:
+      - BRD_FR-080
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-270:
+    brd_fr:
+      - BRD_FR-080
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-271:
+    brd_fr:
+      - BRD_FR-080
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-272:
+    brd_fr:
+      - BRD_FR-082
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-273:
+    brd_fr:
+      - BRD_FR-082
+      - BRD_FR-098
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-274:
+    brd_fr:
+      - BRD_FR-098
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-275:
+    brd_fr:
+      - BRD_FR-082
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-276:
+    brd_fr:
+      - BRD_FR-099
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-277:
+    brd_fr:
+      - BRD_FR-099
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-278:
+    brd_fr:
+      - BRD_FR-099
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-279:
+    brd_fr:
+      - BRD_FR-099
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-280:
+    brd_fr:
+      - BRD_FR-098
+      - BRD_FR-099
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-293:
+    brd_fr:
+      - BRD_FR-099
+    brd_nfr: []
+    brd_br: []
+    epic: EP-016
+  FR-121:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+      - BRD_BR-013
+    epic: EP-017
+  FR-122:
+    brd_fr:
+      - BRD_FR-045
+      - BRD_FR-046
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-123:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-124:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+    epic: EP-017
+  FR-125:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-126:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-127:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+    epic: EP-017
+  FR-128:
+    brd_fr:
+      - BRD_FR-048
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+      - BRD_BR-010
+    epic: EP-017
+  FR-129:
+    brd_fr:
+      - BRD_FR-048
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+      - BRD_BR-010
+    epic: EP-017
+  FR-130:
+    brd_fr:
+      - BRD_FR-048
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-131:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-017
+  FR-132:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+      - BRD_BR-013
+    epic: EP-017
+  FR-133:
+    brd_fr:
+      - BRD_FR-046
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-134:
+    brd_fr:
+      - BRD_FR-046
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-135:
+    brd_fr:
+      - BRD_FR-046
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+    epic: EP-017
+  FR-136:
+    brd_fr:
+      - BRD_FR-046
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+    epic: EP-017
+  FR-137:
+    brd_fr:
+      - BRD_FR-047
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+      - BRD_BR-004
+    epic: EP-017
+  FR-138:
+    brd_fr:
+      - BRD_FR-047
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+      - BRD_BR-013
+    epic: EP-017
+  FR-139:
+    brd_fr:
+      - BRD_FR-090
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-004
+    epic: EP-017
+  FR-140:
+    brd_fr:
+      - BRD_FR-090
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-141:
+    brd_fr:
+      - BRD_FR-064
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-142:
+    brd_fr:
+      - BRD_FR-064
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-143:
+    brd_fr:
+      - BRD_FR-064
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-144:
+    brd_fr:
+      - BRD_FR-045
+    brd_nfr:
+      - BRD_NFR-021
+    brd_br: []
+    epic: EP-017
+  FR-145:
+    brd_fr:
+      - BRD_FR-045
+      - BRD_FR-046
+    brd_nfr: []
+    brd_br: []
+    epic: EP-017
+  FR-146:
+    brd_fr:
+      - BRD_FR-048
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-017
+  FR-240:
+    brd_fr:
+      - BRD_FR-075
+    brd_nfr: []
+    brd_br: []
+    epic: EP-018
+  FR-241:
+    brd_fr:
+      - BRD_FR-075
+    brd_nfr: []
+    brd_br: []
+    epic: EP-018
+  FR-242:
+    brd_fr:
+      - BRD_FR-075
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-010
+    epic: EP-018
+  FR-243:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr:
+      - BRD_NFR-016
+    brd_br: []
+    epic: EP-018
+  FR-244:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr:
+      - BRD_NFR-016
+    brd_br: []
+    epic: EP-018
+  FR-245:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br: []
+    epic: EP-018
+  FR-246:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-009
+    epic: EP-018
+  FR-247:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br: []
+    epic: EP-018
+  FR-248:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-002
+    epic: EP-018
+  FR-249:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br: []
+    epic: EP-018
+  FR-250:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br: []
+    epic: EP-018
+  FR-251:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-013
+    epic: EP-018
+  FR-252:
+    brd_fr:
+      - BRD_FR-077
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-019
+  FR-253:
+    brd_fr:
+      - BRD_FR-077
+    brd_nfr: []
+    brd_br: []
+    epic: EP-019
+  FR-254:
+    brd_fr:
+      - BRD_FR-097
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-019
+  FR-255:
+    brd_fr:
+      - BRD_FR-097
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+      - BRD_BR-002
+    epic: EP-019
+  FR-256:
+    brd_fr:
+      - BRD_FR-097
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-019
+  FR-257:
+    brd_fr:
+      - BRD_FR-097
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+      - BRD_BR-010
+    epic: EP-019
+  FR-258:
+    brd_fr:
+      - BRD_FR-077
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-019
+  FR-259:
+    brd_fr:
+      - BRD_FR-097
+    brd_nfr: []
+    brd_br: []
+    epic: EP-019
+  FR-260:
+    brd_fr:
+      - BRD_FR-078
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-261:
+    brd_fr:
+      - BRD_FR-079
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-262:
+    brd_fr:
+      - BRD_FR-079
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-263:
+    brd_fr:
+      - BRD_FR-079
+      - BRD_FR-051
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-264:
+    brd_fr:
+      - BRD_FR-075
+      - BRD_FR-076
+      - BRD_FR-078
+      - BRD_FR-079
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-265:
+    brd_fr:
+      - BRD_FR-076
+      - BRD_FR-078
+      - BRD_FR-079
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-266:
+    brd_fr:
+      - BRD_FR-078
+    brd_nfr:
+      - BRD_NFR-017
+    brd_br: []
+    epic: EP-020
+  FR-288:
+    brd_fr:
+      - BRD_FR-076
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-289:
+    brd_fr:
+      - BRD_FR-077
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-001
+    epic: EP-020
+  FR-290:
+    brd_fr:
+      - BRD_FR-078
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-291:
+    brd_fr:
+      - BRD_FR-078
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-292:
+    brd_fr:
+      - BRD_FR-079
+    brd_nfr: []
+    brd_br: []
+    epic: EP-020
+  FR-217:
+    brd_fr:
+      - BRD_FR-059
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-218:
+    brd_fr:
+      - BRD_FR-059
+      - BRD_FR-046
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-219:
+    brd_fr:
+      - BRD_FR-059
+      - BRD_FR-014
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-021
+  FR-220:
+    brd_fr:
+      - BRD_FR-059
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-221:
+    brd_fr:
+      - BRD_FR-059
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-222:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-223:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-224:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-225:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-226:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-003
+      - BRD_BR-006
+      - BRD_BR-014
+    epic: EP-021
+  FR-227:
+    brd_fr: []
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-007
+      - BRD_BR-014
+    epic: EP-021
+  FR-228:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-229:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+      - BRD_BR-008
+    epic: EP-021
+  FR-230:
+    brd_fr:
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-021
+  FR-231:
+    brd_fr:
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-005
+    epic: EP-021
+  FR-232:
+    brd_fr:
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-021
+  FR-233:
+    brd_fr:
+      - BRD_FR-061
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-234:
+    brd_fr:
+      - BRD_FR-062
+    brd_nfr:
+      - BRD_NFR-043
+    brd_br:
+      - BRD_BR-008
+      - BRD_BR-010
+    epic: EP-021
+  FR-235:
+    brd_fr:
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-021
+  FR-236:
+    brd_fr:
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+    epic: EP-021
+  FR-237:
+    brd_fr:
+      - BRD_FR-070
+    brd_nfr: []
+    brd_br:
+      - BRD_BR-008
+      - BRD_BR-010
+    epic: EP-021
+  FR-238:
+    brd_fr:
+      - BRD_FR-062
+      - BRD_FR-063
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021
+  FR-239:
+    brd_fr:
+      - BRD_FR-061
+      - BRD_FR-062
+    brd_nfr: []
+    brd_br: []
+    epic: EP-021

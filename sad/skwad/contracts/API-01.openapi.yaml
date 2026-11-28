@@ -1,0 +1,141 @@
+# Squelette généré à partir de state.yaml le 2026-11-28 (API-01). À compléter à l'implémentation ;
+# les extensions x-requirements et x-data préservent la traçabilité vers le PRD et le SAD.
+openapi: 3.1.0
+info:
+  title: API publique de Skwad — commandes
+  version: '0.1'
+  description: 'Fournisseur : API et application'
+paths: {}
+x-unmapped-operations:
+  - id: OP-001
+    name: SubmitIntent
+  - id: OP-002
+    name: RefuseIntent
+  - id: OP-003
+    name: RequestClarification
+  - id: OP-004
+    name: AnswerClarification
+  - id: OP-005
+    name: DeriveSpecification
+  - id: OP-006
+    name: FreezeSpecification
+  - id: OP-007
+    name: StopIntent
+  - id: OP-008
+    name: ResubmitIntent
+  - id: OP-009
+    name: DeclareFactoryRepository
+  - id: OP-010
+    name: ValidateDefinition
+  - id: OP-011
+    name: ActivateVersion
+  - id: OP-012
+    name: RefuseActivation
+  - id: OP-013
+    name: DesignateDelegate
+  - id: OP-014
+    name: StartRun
+  - id: OP-015
+    name: RequestRunAdmission
+  - id: OP-016
+    name: ReleaseRunSlot
+  - id: OP-017
+    name: SetInstanceConcurrencyCap
+  - id: OP-018
+    name: ProvisionEnvironment
+  - id: OP-019
+    name: ExecuteStep
+  - id: OP-020
+    name: RecordStepResult
+  - id: OP-021
+    name: RecordCheckpoint
+  - id: OP-022
+    name: FollowTransition
+  - id: OP-023
+    name: SuspendRun
+  - id: OP-024
+    name: ResumeRun
+  - id: OP-025
+    name: StopRun
+  - id: OP-026
+    name: PauseRun
+  - id: OP-027
+    name: UnpauseRun
+  - id: OP-028
+    name: SendSteeringInstruction
+  - id: OP-029
+    name: StopRuns
+  - id: OP-030
+    name: BlockRunStarts
+  - id: OP-031
+    name: ReopenRunStarts
+  - id: OP-032
+    name: FailRun
+  - id: OP-033
+    name: StoreSecret
+  - id: OP-034
+    name: RunQualityGates
+  - id: OP-035
+    name: StartReview
+  - id: OP-036
+    name: RecordFinding
+  - id: OP-037
+    name: CheckFinding
+  - id: OP-038
+    name: ComputeVerdict
+  - id: OP-039
+    name: ProduceEvidenceFile
+  - id: OP-040
+    name: OpenPullRequest
+  - id: OP-041
+    name: DeployDemo
+  - id: OP-042
+    name: RedeployDemo
+  - id: OP-043
+    name: MarkReadyForValidation
+  - id: OP-044
+    name: UpdateDelivery
+  - id: OP-045
+    name: MergeAcceptedRevision
+  - id: OP-046
+    name: DestroyDemo
+  - id: OP-047
+    name: OpenValidationRequest
+  - id: OP-048
+    name: AcceptDelivery
+  - id: OP-049
+    name: RejectDelivery
+  - id: OP-050
+    name: RemindDecision
+  - id: OP-051
+    name: ReplaceValidationRequest
+  - id: OP-052
+    name: ConfigureProvider
+  - id: OP-053
+    name: DeclareAgentRuntime
+  - id: OP-054
+    name: SetBudget
+  - id: OP-055
+    name: ChargeCost
+  - id: OP-056
+    name: BlockOnBudget
+  - id: OP-057
+    name: SwitchToFallbackModel
+  - id: OP-058
+    name: ProposeImprovement
+  - id: OP-059
+    name: ApproveImprovement
+  - id: OP-060
+    name: DismissImprovement
+  - id: OP-061
+    name: CreateTeam, CreateProject
+  - id: OP-062
+    name: AssignRole, RevokeRole
+  - id: OP-063
+    name: LinkChannel
+  - id: OP-064
+    name: DeclareRegulatedDomain
+  - id: OP-065
+    name: EnableAdoptionSignal, DisableAdoptionSignal
+  - id: OP-066
+    name: RecordLeadTimeBaseline
