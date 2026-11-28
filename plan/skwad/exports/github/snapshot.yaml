@@ -1,0 +1,17 @@
+# Découverte en lecture seule du tracker — générée par discover-tracker.mjs.
+target: github
+discovered: '2026-11-28'
+destination: freecompub/skwad
+labels:
+  - accessibility
+  - bug
+  - documentation
+  - duplicate
+  - enhancement
+  - good first issue
+  - help wanted
+  - invalid
+  - question
+  - wontfix
+milestones: []
+issues: []

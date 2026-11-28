@@ -1,0 +1,1559 @@
+note: 'Classement nominal/erreur déduit du « Alors » par lexique. À relire : c''est une déduction de l''import.'
+lexique: /(refuse|refus|rejette|aucune? |n'est pas|échec|bloque|interdit|sans que|ne vaut|n'enregistre|empêche|suspend)/i
+ac:
+  AC-212:
+    kind: nominal
+    alors: l'équipe apparaît sans membre ni projet, sa définition de l'usine est lue depuis ce dépôt et le journal d'audit contient la création.
+  AC-213:
+    kind: erreur
+    alors: Skwad refuse l'action et aucune équipe n'est créée.
+  AC-214:
+    kind: nominal
+    alors: les intentions soumises depuis ce dépôt et ce canal sont rattachées à ce projet.
+  AC-215:
+    kind: erreur
+    alors: Skwad refuse le rattachement en désignant le projet A.
+  AC-216:
+    kind: erreur
+    alors: aucune intention n'est enregistrée et l'intention en cours poursuit son traitement.
+  AC-217:
+    kind: erreur
+    alors: Skwad affiche la page de connexion sans aucune donnée de l'intention.
+  AC-218:
+    kind: erreur
+    alors: Skwad refuse la connexion.
+  AC-219:
+    kind: nominal
+    alors: Skwad exige l'enrôlement d'un second facteur avant d'afficher toute autre page.
+  AC-220:
+    kind: erreur
+    alors: >-
+      son compte est créé sans équipe, elle ne voit aucun projet et l'opérateur plateforme la voit dans la liste des utilisateurs sans
+      équipe.
+  AC-221:
+    kind: erreur
+    alors: aucune intention n'est enregistrée, le motif du refus est publié dans le fil et le journal d'audit contient le refus.
+  AC-222:
+    kind: erreur
+    alors: Skwad la refuse.
+  AC-223:
+    kind: nominal
+    alors: seuls les projets de l'équipe A lui sont proposés et il peut consulter les intentions des deux équipes.
+  AC-224:
+    kind: erreur
+    alors: Skwad refuse la requête et le journal d'audit contient le retrait du rôle et le refus.
+  AC-225:
+    kind: erreur
+    alors: Skwad refuse l'action.
+  AC-226:
+    kind: nominal
+    alors: l'exécution passe au statut « arrêtée » et l'arrêt lui est attribué au journal d'audit.
+  AC-227:
+    kind: erreur
+    alors: Skwad refuse l'action.
+  AC-228:
+    kind: erreur
+    alors: Skwad refuse l'action, réservée au responsable d'équipe.
+  AC-229:
+    kind: erreur
+    alors: Skwad refuse la demande comme elle le ferait depuis l'interface web.
+  AC-230:
+    kind: nominal
+    alors: Skwad renvoie la même réponse aux deux demandes.
+  AC-231:
+    kind: erreur
+    alors: Skwad refuse la requête.
+  AC-232:
+    kind: erreur
+    alors: Skwad la refuse et le journal d'audit contient la révocation sans la valeur du jeton.
+  AC-233:
+    kind: nominal
+    alors: la page « Comptes associés » affiche son compte GitHub et le journal d'audit contient l'association.
+  AC-234:
+    kind: erreur
+    alors: aucun compte GitHub ne lui est associé.
+  AC-235:
+    kind: nominal
+    alors: les deux intentions lui sont attribuées.
+  AC-236:
+    kind: nominal
+    alors: l'identité Git affichée contient les deux adresses vérifiées et l'adresse de non-réponse GitHub, mais pas l'adresse non vérifiée.
+  AC-237:
+    kind: erreur
+    alors: Skwad refuse l'association, l'association de B est inchangée et le journal d'audit contient le refus.
+  AC-238:
+    kind: erreur
+    alors: l'adresse n'est pas ajoutée à son identité Git et les opérateurs plateforme sont alertés.
+  AC-239:
+    kind: erreur
+    alors: aucune intention n'est enregistrée et le motif du refus est publié dans l'issue.
+  AC-240:
+    kind: nominal
+    alors: l'intention est enregistrée et sa page le désigne comme porteur.
+  AC-241:
+    kind: erreur
+    alors: aucune intention n'est enregistrée.
+  AC-242:
+    kind: nominal
+    alors: l'intention est enregistrée et ce porteur en est l'auteur.
+  AC-243:
+    kind: erreur
+    alors: >-
+      aucune intention n'est enregistrée, le motif publié dans le fil invite à associer son compte et le journal d'audit contient
+      l'événement avec les identifiants de l'espace de travail et du compte Slack.
+  AC-244:
+    kind: nominal
+    alors: la réponse est consignée dans l'historique et l'intention reste à l'état « clarification demandée » sans nouvelle vérification.
+  AC-245:
+    kind: nominal
+    alors: Skwad active la nouvelle version.
+  AC-246:
+    kind: erreur
+    alors: la version active reste inchangée et le journal d'audit contient le refus attribué à l'usine.
+  AC-247:
+    kind: nominal
+    alors: l'entrée d'audit attribue le premier commit à ce concepteur et marque le second « auteur non associé ».
+  AC-248:
+    kind: nominal
+    alors: >-
+      le journal d'audit contient une entrée indiquant l'opérateur, l'horodatage, l'équipe, l'utilisateur, le rôle attribué et le résultat «
+      réussie ».
+  AC-249:
+    kind: erreur
+    alors: une entrée attribuée à cet observateur indique l'exécution, l'action « arrêt » et le résultat « refusée ».
+  AC-250:
+    kind: erreur
+    alors: il y trouve trois entrées de connexion refusée pour ce compte, sans le mot de passe saisi.
+  AC-251:
+    kind: nominal
+    alors: une entrée attribuée à l'usine indique la livraison, la règle appliquée et le résultat.
+  AC-252:
+    kind: erreur
+    alors: une entrée attribuée à l'usine indique l'agent, le scénario et le refus.
+  AC-253:
+    kind: nominal
+    alors: seules les entrées de cette exécution s'affichent, dans l'ordre chronologique.
+  AC-254:
+    kind: erreur
+    alors: le responsable ne voit que les entrées de l'équipe A et l'accès de l'observateur est refusé.
+  AC-255:
+    kind: nominal
+    alors: l'export contient l'auteur, l'horodatage, l'exécution concernée et le motif de l'arrêt.
+  AC-256:
+    kind: erreur
+    alors: >-
+      chaque ligne du fichier est un objet JSON valide, aucune ligne ne contient la valeur du secret et le journal d'audit contient
+      l'export.
+  AC-018:
+    kind: nominal
+    alors: Skwad active une nouvelle version identifiée par la révision Git intégrée et le processus apparaît dans la configuration de l'équipe.
+  AC-019:
+    kind: nominal
+    alors: la définition affichée est identique pour les deux.
+  AC-020:
+    kind: nominal
+    alors: l'exécution utilise le processus de référence fourni par Skwad.
+  AC-021:
+    kind: nominal
+    alors: le projet A affiche 45 min avec le niveau projet comme origine et le projet B affiche 30 min avec le niveau équipe comme origine.
+  AC-022:
+    kind: nominal
+    alors: la vue du processus affiche le type de chaque étape, la condition de la transition et la borne de 3 itérations.
+  AC-023:
+    kind: nominal
+    alors: les exécutions démarrées ensuite par l'un ou l'autre processus utilisent les nouvelles instructions.
+  AC-024:
+    kind: nominal
+    alors: >-
+      l'étape utilise ce modèle avec l'effort de raisonnement déclaré et la page de l'exécution affiche le fournisseur, le modèle et
+      l'effort.
+  AC-025:
+    kind: nominal
+    alors: Skwad active une nouvelle version dont le contenu est identique à la version précédant R2.
+  AC-026:
+    kind: erreur
+    alors: la version active reste inchangée, les concepteurs d'usine de l'équipe sont notifiés et le journal d'audit contient le refus.
+  AC-027:
+    kind: erreur
+    alors: Skwad refuse l'activation, la version active reste inchangée et le message désigne le fichier, la ligne de la boucle et le motif.
+  AC-028:
+    kind: erreur
+    alors: Skwad refuse l'activation et désigne l'étape et la référence en cause.
+  AC-029:
+    kind: erreur
+    alors: Skwad refuse l'activation et désigne le seuil et la valeur minimale de 100 % (NFR-007).
+  AC-030:
+    kind: erreur
+    alors: Skwad refuse l'activation et le message d'erreur désigne le fichier et le champ sans contenir la valeur.
+  AC-031:
+    kind: nominal
+    alors: l'exécution termine avec R1 et sa page affiche R1.
+  AC-032:
+    kind: nominal
+    alors: Skwad affiche la définition active sans proposer de la modifier.
+  AC-033:
+    kind: nominal
+    alors: >-
+      une demande de fusion existe dans le dépôt d'usine avec sa justification, et la version active reste inchangée tant qu'un concepteur
+      d'usine ne l'a pas intégrée.
+  AC-034:
+    kind: erreur
+    alors: la commande signale la même erreur que celle d'AC-027 et se termine en échec.
+  AC-035:
+    kind: nominal
+    alors: chaque type de fichier et chaque champ du schéma sont documentés, et chaque exemple complet est activé sans erreur.
+  AC-036:
+    kind: erreur
+    alors: l'accès est refusé et l'environnement ne contient aucun fichier du dépôt d'usine autre que les instructions de l'étape en cours.
+  AC-037:
+    kind: nominal
+    alors: l'agent dispose de la skill et la page de l'exécution liste la skill et la révision du dépôt d'usine dont elle provient.
+  AC-038:
+    kind: nominal
+    alors: son environnement ne contient pas cette skill.
+  AC-039:
+    kind: erreur
+    alors: Skwad refuse l'activation et désigne les deux erreurs avec leur fichier et leur motif.
+  AC-112:
+    kind: erreur
+    alors: la commande signale le secret manquant et se termine en échec ; en mode hors ligne, elle ne signale pas cette erreur.
+  AC-113:
+    kind: erreur
+    alors: la modification est refusée et consignée dans le journal de l'exécution.
+  AC-114:
+    kind: erreur
+    alors: Skwad refuse l'activation et désigne l'étape et le profil en cause.
+  AC-115:
+    kind: nominal
+    alors: l'exécution passe à l'étape de correction.
+  AC-116:
+    kind: erreur
+    alors: l'étape est en échec et aucune transition de succès n'est empruntée.
+  AC-117:
+    kind: nominal
+    alors: la première utilise M2 et la seconde M1.
+  AC-118:
+    kind: nominal
+    alors: l'étape affiche le modèle de l'affectation explicite et indique qu'elle l'emporte sur la règle d'équipe.
+  AC-119:
+    kind: nominal
+    alors: les deux processus sont activés dans une nouvelle version contenant la modification.
+  AC-120:
+    kind: erreur
+    alors: Skwad refuse l'activation et désigne l'import circulaire.
+  AC-121:
+    kind: erreur
+    alors: aucune nouvelle requête n'est émise pour cette étape et l'exécution est suspendue avec ce motif.
+  AC-122:
+    kind: nominal
+    alors: l'exécution passe à l'étape « diagnostic ».
+  AC-123:
+    kind: erreur
+    alors: l'échec suit la boucle de correction du processus et aucune transition de succès n'est empruntée.
+  AC-426:
+    kind: erreur
+    alors: Skwad refuse d'activer la nouvelle version en nommant l'étape et l'action.
+  AC-444:
+    kind: nominal
+    alors: elle est valide et le graphe affiché montre les trois branches entre le départ et la jonction.
+  AC-445:
+    kind: nominal
+    alors: elle est invalide et le message nomme la branche.
+  AC-448:
+    kind: nominal
+    alors: elle est valide et la version du processus appelant change lorsque le processus de revue est modifié.
+  AC-449:
+    kind: nominal
+    alors: elle est invalide et le message nomme l'étape d'appel en cause.
+  AC-041:
+    kind: nominal
+    alors: >-
+      l'usine applique le processus d'évolution de référence et produit une demande de fusion sur une branche dédiée, avec son dossier de
+      preuves.
+  AC-042:
+    kind: nominal
+    alors: la vue affiche dans l'ordre les étapes de FR-032 avec leur type, et une boucle de correction bornée à 3 itérations.
+  AC-043:
+    kind: erreur
+    alors: >-
+      le dossier de preuves contient un test reproduisant l'anomalie, en échec sur la révision d'origine et en succès sur la révision
+      livrée.
+  AC-044:
+    kind: erreur
+    alors: l'usine rejette la livraison candidate et désigne le test modifié.
+  AC-045:
+    kind: erreur
+    alors: >-
+      l'intention passe à l'état « clarification demandée », le canal d'origine reçoit la liste des informations manquantes et aucune
+      demande de fusion n'est créée.
+  AC-046:
+    kind: nominal
+    alors: l'usine applique le processus de correction et le message « production démarrée » indique ce processus et sa version.
+  AC-047:
+    kind: nominal
+    alors: l'usine applique le processus d'évolution de référence et la page de l'intention l'indique.
+  AC-048:
+    kind: nominal
+    alors: les exécutions de l'équipe A utilisent la borne de 5 et celles de l'équipe B la borne de 3.
+  AC-001:
+    kind: nominal
+    alors: >-
+      Skwad enregistre une intention à l'état « reçue » et publie dans l'issue un accusé de réception contenant l'identifiant et le lien de
+      la page de l'intention, dans le délai de NFR-002.
+  AC-002:
+    kind: nominal
+    alors: Skwad enregistre une intention rattachée à cette issue.
+  AC-003:
+    kind: erreur
+    alors: aucune intention n'est enregistrée et Skwad ne publie aucun message dans l'issue.
+  AC-004:
+    kind: nominal
+    alors: >-
+      Skwad enregistre une intention et répond dans le fil du message avec l'identifiant et le lien de la page de l'intention, dans le délai
+      de NFR-002.
+  AC-005:
+    kind: erreur
+    alors: aucune nouvelle intention n'est enregistrée et le message apparaît dans l'historique de l'intention existante.
+  AC-006:
+    kind: nominal
+    alors: l'interface affiche la page de l'intention créée avec son identifiant et l'état « reçue ».
+  AC-007:
+    kind: erreur
+    alors: le formulaire ne propose que le projet A et Skwad refuse la requête sans enregistrer d'intention.
+  AC-008:
+    kind: erreur
+    alors: aucune intention n'est enregistrée, Skwad publie dans l'issue le motif du refus et le journal d'audit contient le refus.
+  AC-009:
+    kind: nominal
+    alors: Skwad publie sur le canal d'origine un message par transition, indiquant le nouvel état et le lien de la page de l'intention.
+  AC-010:
+    kind: nominal
+    alors: Skwad publie dans le fil d'origine un message contenant le lien de l'environnement de démonstration et le lien du dossier de preuves.
+  AC-011:
+    kind: erreur
+    alors: >-
+      Skwad publie dans l'issue d'origine un commentaire indiquant l'échec, l'étape en échec, la cause catégorisée, le constat ouvert
+      principal et le lien de la page de l'exécution.
+  AC-012:
+    kind: nominal
+    alors: la page de l'intention affiche ce nouvel état et l'ajoute à l'historique.
+  AC-013:
+    kind: nominal
+    alors: la page affiche l'état courant, le projet, le lien vers l'issue et les deux changements d'état horodatés.
+  AC-421:
+    kind: erreur
+    alors: Skwad refuse l'accès.
+  AC-014:
+    kind: nominal
+    alors: une seule intention et au plus une exécution existent pour cette issue.
+  AC-015:
+    kind: nominal
+    alors: l'historique de l'intention contient l'événement répété avec son horodatage de réception.
+  AC-016:
+    kind: nominal
+    alors: Skwad enregistre une nouvelle intention dont la page renvoie à l'intention précédente.
+  AC-017:
+    kind: erreur
+    alors: l'intention et son exécution sont à l'état « production démarrée » et la page de l'intention signale l'échec de publication.
+  AC-040:
+    kind: nominal
+    alors: l'intention et son exécution restent à l'état « production démarrée » et l'historique de l'intention contient la fermeture horodatée.
+  AC-073:
+    kind: nominal
+    alors: la lecture échoue.
+  AC-074:
+    kind: nominal
+    alors: la tentative y figure.
+  AC-075:
+    kind: nominal
+    alors: ce secret n'y figure pas.
+  AC-076:
+    kind: nominal
+    alors: le secret n'est plus accessible.
+  AC-077:
+    kind: nominal
+    alors: seul le nom du secret apparaît, jamais sa valeur.
+  AC-078:
+    kind: erreur
+    alors: l'exécution passe au statut « suspendue » avec un motif nommant « cle-registre », sans requête vers un modèle.
+  AC-422:
+    kind: nominal
+    alors: l'étape démarre.
+  AC-079:
+    kind: erreur
+    alors: en 60 s au plus son environnement isolé est libéré et ses accès temporaires ne permettent plus aucune opération.
+  AC-080:
+    kind: erreur
+    alors: aucun environnement isolé ni accès temporaire ne subsiste pour cette exécution.
+  AC-081:
+    kind: erreur
+    alors: aucun environnement isolé n'existe pour elle.
+  AC-423:
+    kind: nominal
+    alors: la 4e étape démarre dans un nouvel environnement contenant les résultats des étapes 1 à 3.
+  AC-082:
+    kind: nominal
+    alors: la connexion échoue et la tentative figure dans le journal de l'exécution.
+  AC-083:
+    kind: erreur
+    alors: >-
+      il ne contient aucun identifiant permettant d'écrire sur la forge ou de publier sur un canal, et le commit produit par l'étape est
+      envoyé par Skwad avec la référence de l'exécution et de l'étape.
+  AC-049:
+    kind: erreur
+    alors: >-
+      l'intention passe à l'état « clarification demandée », le porteur reçoit sur le canal d'origine une question portant sur ce
+      comportement, et aucune étape de production n'a démarré.
+  AC-050:
+    kind: erreur
+    alors: aucune question n'est publiée et la dérivation de la spécification démarre.
+  AC-051:
+    kind: nominal
+    alors: la réponse apparaît dans l'historique de l'intention et l'usine vérifie de nouveau sa complétude.
+  AC-052:
+    kind: nominal
+    alors: le commentaire est consigné dans l'historique mais l'intention reste à l'état « clarification demandée » sans nouvelle vérification.
+  AC-053:
+    kind: erreur
+    alors: l'intention passe à l'état « en échec » et le canal d'origine reçoit la liste des éléments encore manquants.
+  AC-054:
+    kind: nominal
+    alors: >-
+      la page de l'intention affiche une spécification versionnée comportant le résultat attendu, le périmètre, le comportement en cas
+      d'erreur et au moins un critère d'acceptation identifié.
+  AC-055:
+    kind: nominal
+    alors: chaque critère d'acceptation affiche le passage de l'intention ou de la réponse dont il découle.
+  AC-056:
+    kind: erreur
+    alors: >-
+      chaque critère est relié à au moins un scénario versionné et l'étape de dérivation n'est pas une étape productrice de la même
+      exécution.
+  AC-057:
+    kind: erreur
+    alors: son environnement contient la spécification et ne contient aucun scénario de validation, et le dépôt du projet n'en contient aucun.
+  AC-058:
+    kind: erreur
+    alors: aucune étape de production ne démarre et le porteur reçoit une question portant sur ce critère.
+  AC-059:
+    kind: nominal
+    alors: ce critère est absent de la spécification et la page de l'intention l'affiche comme « critère écarté ».
+  AC-060:
+    kind: nominal
+    alors: >-
+      une exécution identifiée rattachée à l'intention est créée et chacun de ses changements de statut apparaît horodaté dans l'ordre
+      chronologique.
+  AC-061:
+    kind: erreur
+    alors: aucune exécution n'est créée.
+  AC-062:
+    kind: nominal
+    alors: le statut « terminée » et le verdict « non conforme » sont affichés séparément.
+  AC-063:
+    kind: nominal
+    alors: >-
+      la page affiche le statut, l'absence de verdict, le processus et la révision de la définition, l'étape en cours, et le type, le statut
+      et la durée de chaque étape.
+  AC-064:
+    kind: nominal
+    alors: l'exécution reprend à la 5e étape avec la même révision de la définition, sans réexécuter les étapes 1 à 4.
+  AC-065:
+    kind: nominal
+    alors: l'usine dispose de nouveau de 3 boucles de correction et le journal d'audit contient la reprise et son auteur.
+  AC-066:
+    kind: erreur
+    alors: Skwad refuse la demande en indiquant que le statut est définitif et aucune étape ne redémarre.
+  AC-067:
+    kind: nominal
+    alors: chacune reprend automatiquement à sa première étape non terminée, sans intervention humaine.
+  AC-068:
+    kind: nominal
+    alors: >-
+      l'exécution passe au statut « arrêtée » en 60 s au plus sans nouvelle requête vers un modèle, l'intention passe à l'état « arrêtée »
+      et le canal d'origine reçoit le motif.
+  AC-069:
+    kind: erreur
+    alors: Skwad refuse la demande et l'exécution reste en cours.
+  AC-070:
+    kind: nominal
+    alors: >-
+      3 exécutions se déroulent simultanément dans des espaces de travail distincts et les 2 autres restent « en attente » avec le motif «
+      file de concurrence » jusqu'à libération d'une place.
+  AC-071:
+    kind: nominal
+    alors: l'exécution de I1 démarre, et la page de I2 affiche la position 1 dans la file.
+  AC-072:
+    kind: nominal
+    alors: 4 exécutions se déroulent simultanément sur l'instance et 2 restent « en attente ».
+  AC-446:
+    kind: nominal
+    alors: la troisième démarre avant la fin de la première et l'étape de jonction ne démarre qu'après la fin des trois.
+  AC-447:
+    kind: erreur
+    alors: elle reçoit l'échec avec les deux autres résultats et son résultat agrégé n'est pas un succès.
+  AC-450:
+    kind: nominal
+    alors: >-
+      les deux étapes de la revue figurent au journal et sur la page de l'exécution sous l'étape appelante, et le processus appelant suit la
+      transition correspondant à l'issue renvoyée.
+  AC-451:
+    kind: nominal
+    alors: l'exécution repart de cette seconde étape sans réexécuter la première.
+  AC-452:
+    kind: erreur
+    alors: >-
+      l'étape se termine, aucune étape suivante ne démarre, l'exécution affiche « en pause », son environnement est libéré et sa place dans
+      le plafond de concurrence est rendue à la file.
+  AC-453:
+    kind: nominal
+    alors: >-
+      elle passe « en attente » avec le motif « file de concurrence », puis repart à la première étape non terminée dès qu'une place se
+      libère, et la chronologie affiche la pause, la demande de reprise et le redémarrage avec leur auteur et leur horodatage.
+  AC-454:
+    kind: nominal
+    alors: >-
+      la chronologie affiche l'accusé « reçue » puis l'accusé « appliquée » avant la prochaine action de l'agent, et le journal d'audit
+      contient la consigne avec son auteur.
+  AC-455:
+    kind: nominal
+    alors: la consigne est affichée « sans effet » dans la chronologie.
+  AC-456:
+    kind: erreur
+    alors: la demande est rejetée avec un motif et aucune consigne n'atteint le relecteur.
+  AC-457:
+    kind: nominal
+    alors: >-
+      les 12 exécutions passent à l'état « arrêtée » en 60 secondes au plus sans nouvelle requête vers un modèle, les démonstrations restent
+      accessibles et l'arrêt figure au journal d'audit.
+  AC-458:
+    kind: nominal
+    alors: l'exécution reste « en attente » avec le motif « démarrages bloqués » jusqu'à la réouverture, puis démarre.
+  AC-257:
+    kind: nominal
+    alors: >-
+      toutes ses étapes agent s'exécutent avec Claude Agent SDK et l'exécution atteint la décision humaine sans erreur liée à l'absence de
+      GitHub Copilot SDK.
+  AC-258:
+    kind: nominal
+    alors: >-
+      toutes ses étapes agent s'exécutent avec GitHub Copilot SDK et l'exécution atteint la décision humaine sans erreur liée à l'absence de
+      Claude Agent SDK.
+  AC-259:
+    kind: erreur
+    alors: Skwad refuse d'activer la définition en indiquant le fichier, l'emplacement et le fournisseur inconnu.
+  AC-260:
+    kind: erreur
+    alors: Skwad refuse d'activer la définition de P2 en nommant le fournisseur.
+  AC-261:
+    kind: erreur
+    alors: Skwad refuse d'activer la définition en nommant l'étape, le modèle et l'effort.
+  AC-262:
+    kind: nominal
+    alors: une étape agent de test utilisant ce modèle se termine avec succès.
+  AC-263:
+    kind: erreur
+    alors: l'étape se termine sans aucune requête vers un fournisseur cloud.
+  AC-264:
+    kind: nominal
+    alors: l'étape utilise M3 et la page de l'exécution affiche le niveau « avancé » et le modèle M3.
+  AC-265:
+    kind: erreur
+    alors: Skwad refuse de l'activer en nommant le niveau et le processus.
+  AC-266:
+    kind: nominal
+    alors: l'une utilise A, l'autre B, et la chronologie de chacune nomme son compte.
+  AC-267:
+    kind: erreur
+    alors: Skwad refuse d'activer la définition en nommant le compte et l'attestation manquante.
+  AC-268:
+    kind: erreur
+    alors: Skwad refuse d'activer la définition en nommant ce compte.
+  AC-269:
+    kind: nominal
+    alors: >-
+      le journal d'audit contient l'attestation avec le nom du compte, sa date de vérification et le concepteur d'usine qui a approuvé le
+      changement.
+  AC-270:
+    kind: erreur
+    alors: Skwad refuse d'activer la définition en nommant le compte et son type.
+  AC-271:
+    kind: erreur
+    alors: le compte de T2 n'est pas utilisé et l'exécution passe « en attente ».
+  AC-272:
+    kind: erreur
+    alors: aucune requête n'est émise avec le compte de P1.
+  AC-273:
+    kind: erreur
+    alors: aucune nouvelle étape n'est attribuée à l'un ou l'autre avant le renouvellement de la fenêtre.
+  AC-274:
+    kind: erreur
+    alors: elle est attribuée à B et aucune requête n'est émise avec A.
+  AC-275:
+    kind: nominal
+    alors: seule la clé de A y est disponible.
+  AC-276:
+    kind: erreur
+    alors: >-
+      la chronologie consigne le refus et l'échéance, aucune requête refusée n'est renvoyée avec un autre compte et aucune nouvelle étape
+      n'est attribuée à A avant 120 s.
+  AC-277:
+    kind: nominal
+    alors: l'exécution passe « en attente » et sa page affiche le fournisseur, le motif « quota » et l'échéance prévue.
+  AC-424:
+    kind: nominal
+    alors: l'étape démarre sans intervention.
+  AC-278:
+    kind: erreur
+    alors: >-
+      elle passe « suspendue », son environnement est libéré et les concepteurs d'usine sont notifiés avec le fournisseur, les comptes
+      limités et l'échéance.
+  AC-425:
+    kind: nominal
+    alors: elle reprend à la première étape non terminée.
+  AC-279:
+    kind: erreur
+    alors: l'exécution reste « suspendue ».
+  AC-280:
+    kind: erreur
+    alors: aucune nouvelle requête n'est émise et l'exécution est suspendue pour budget atteint.
+  AC-281:
+    kind: nominal
+    alors: la page affiche pour A son type, 40 %, 2 étapes en cours et l'état « disponible », sans la valeur de sa clé.
+  AC-282:
+    kind: nominal
+    alors: >-
+      la chronologie indique pour chaque étape l'environnement d'exécution d'agents, le fournisseur, le niveau, le modèle et le compte
+      utilisés, conformes à l'affectation.
+  AC-283:
+    kind: nominal
+    alors: >-
+      elle décrit, pour GitHub Copilot SDK et Claude Agent SDK, les comptes et abonnements requis, les obligations de l'adoptant et les
+      points des conditions d'utilisation à vérifier avant l'usage automatisé et avant l'usage conjoint de plusieurs comptes.
+  AC-284:
+    kind: erreur
+    alors: Skwad affiche l'échec avec le motif rapporté par le fournisseur, sans la valeur de la clé, et le journal d'audit contient le test.
+  AC-429:
+    kind: erreur
+    alors: les trois exécutions restent « suspendues » et aucune étape ne démarre avant une demande de reprise.
+  AC-430:
+    kind: erreur
+    alors: elle passe « suspendue ».
+  AC-431:
+    kind: erreur
+    alors: elle est toujours « en attente » après 90 min et passe « suspendue » à 120 min.
+  AC-285:
+    kind: nominal
+    alors: la chronologie affiche, sans action de l'utilisateur, la fin de l'étape avec son statut, sa durée, son agent, son modèle et son coût.
+  AC-286:
+    kind: nominal
+    alors: >-
+      il voit dans l'ordre la réponse du porteur, la suspension avec son motif et le budget en cause, puis la reprise avec son auteur,
+      chacune horodatée.
+  AC-287:
+    kind: nominal
+    alors: >-
+      il reçoit dans le délai de NFR-001 un événement portant le statut, la durée, l'agent, le modèle, le coût et sa qualification de
+      l'étape.
+  AC-288:
+    kind: nominal
+    alors: il voit pour chacun de ces budgets et pour celui de l'équipe le montant, la consommation et le montant restant.
+  AC-289:
+    kind: nominal
+    alors: >-
+      le journal de l'étape agent présente les instructions, les messages, les appels d'outils et leurs résultats, et celui de la commande
+      présente la commande et sa sortie.
+  AC-290:
+    kind: nominal
+    alors: les nouveaux messages et appels d'outils s'y ajoutent sans action de sa part dans le délai de NFR-042.
+  AC-291:
+    kind: nominal
+    alors: la valeur du secret est masquée.
+  AC-292:
+    kind: erreur
+    alors: >-
+      aucune de ces sorties ni le stockage des journaux ne contient la valeur de la clé et chacune affiche à sa place le masque portant le
+      nom du secret.
+  AC-293:
+    kind: nominal
+    alors: les échanges de l'agent, les commandes et leurs sorties sont affichés.
+  AC-294:
+    kind: nominal
+    alors: Skwad affiche un coût d'IA égal à la somme des coûts des deux exécutions.
+  AC-295:
+    kind: nominal
+    alors: il voit 2,00 USD pour le modèle A, 0,50 USD pour le modèle B et 2,50 USD pour l'exécution.
+  AC-296:
+    kind: nominal
+    alors: son coût est affiché « non mesuré » et non comme nul.
+  AC-297:
+    kind: nominal
+    alors: le total affiché est 1,40 USD avec les mentions « estimé » et « incomplet (1 étape non mesurée) ».
+  AC-298:
+    kind: nominal
+    alors: son coût, calculé à partir des tokens et du barème, est affiché avec la mention « estimé ».
+  AC-299:
+    kind: nominal
+    alors: l'étape affiche 1,00 USD « mesuré » et la consommation des budgets applicables est corrigée de 0,10 USD.
+  AC-300:
+    kind: nominal
+    alors: son coût est affiché 2,00 USD « estimé ».
+  AC-301:
+    kind: erreur
+    alors: l'activation est refusée avec le fichier, l'emplacement et le motif, et la version active est conservée.
+  AC-302:
+    kind: erreur
+    alors: l'activation est refusée en nommant l'étape et le modèle.
+  AC-303:
+    kind: nominal
+    alors: le budget et la consommation courante de l'équipe s'affichent dans les paramètres de l'équipe.
+  AC-304:
+    kind: erreur
+    alors: la consommation affichée est celle de novembre seule et la requête n'est pas bloquée par le budget d'octobre.
+  AC-305:
+    kind: nominal
+    alors: le budget et la consommation courante du projet s'affichent dans les paramètres du projet.
+  AC-306:
+    kind: nominal
+    alors: le budget affiché pour cette exécution est de 20 unités monétaires.
+  AC-307:
+    kind: erreur
+    alors: l'activation est refusée en nommant le projet.
+  AC-308:
+    kind: nominal
+    alors: l'exécution reprend avec la version de la définition qu'elle utilisait et un budget de 30 USD.
+  AC-309:
+    kind: erreur
+    alors: l'exécution est suspendue sans requête vers un modèle.
+  AC-310:
+    kind: nominal
+    alors: la consommation du projet affichée augmente de 0,30 USD avec la mention « estimé » avant la fin de l'étape.
+  AC-311:
+    kind: erreur
+    alors: l'exécution est suspendue sans émettre la requête.
+  AC-312:
+    kind: erreur
+    alors: B est suspendue sans émettre la requête et C conserve son statut.
+  AC-313:
+    kind: erreur
+    alors: >-
+      l'exécution est suspendue avant toute autre requête et sa page, sa chronologie et la notification de suspension indiquent un
+      dépassement de 0,20 USD.
+  AC-314:
+    kind: nominal
+    alors: l'opérateur plateforme reçoit une notification désignant l'exécution et le budget atteint.
+  AC-315:
+    kind: nominal
+    alors: le porteur d'intention reçoit une notification désignant l'exécution et le budget atteint.
+  AC-316:
+    kind: erreur
+    alors: l'étape ne démarre pas, aucune requête n'est émise vers un modèle et l'exécution est suspendue avec le motif « coût non mesurable ».
+  AC-317:
+    kind: erreur
+    alors: >-
+      l'usine n'émet plus de requête, l'exécution passe « suspendue » avec le motif « coût non mesurable » et le coût de la requête est
+      affiché « non mesuré ».
+  AC-318:
+    kind: nominal
+    alors: le porteur et le concepteur d'usine reçoivent une notification portant le motif « coût non mesurable ».
+  AC-319:
+    kind: erreur
+    alors: la reprise est refusée en nommant le budget de l'équipe, l'exécution reste « suspendue » et le refus figure au journal d'audit.
+  AC-320:
+    kind: nominal
+    alors: l'étape démarre et son coût est affiché « estimé ».
+  AC-321:
+    kind: nominal
+    alors: >-
+      il reçoit un message direct Slack et la notification figure dans sa liste de notifications de l'interface web avec un lien vers
+      l'exécution.
+  AC-432:
+    kind: nominal
+    alors: >-
+      la page de l'exécution affiche le motif « budget atteint » avec le niveau « projet », le montant de 500 USD et la consommation de 500
+      USD.
+  AC-433:
+    kind: erreur
+    alors: >-
+      la commande se termine, l'exécution reste « en cours » jusqu'au démarrage de son étape agent suivante et elle est alors suspendue sans
+      émettre de requête.
+  AC-434:
+    kind: erreur
+    alors: la décision est enregistrée et l'exécution n'est suspendue qu'au démarrage de sa prochaine étape agent.
+  AC-435:
+    kind: erreur
+    alors: >-
+      elle passe « en cours » sans être placée en file, puis passe « suspendue » avec le motif « budget atteint » au démarrage de sa
+      première étape agent, sans requête vers un modèle.
+  AC-443:
+    kind: erreur
+    alors: >-
+      l'étape ne démarre pas, aucune requête n'est émise vers un modèle et le porteur ainsi que les concepteurs d'usine sont notifiés du
+      budget atteint.
+  AC-084:
+    kind: nominal
+    alors: la livraison est déclarée non conforme et renvoyée en correction.
+  AC-085:
+    kind: nominal
+    alors: la livraison est déclarée non conforme.
+  AC-086:
+    kind: erreur
+    alors: le dossier de preuves classe cet échec « hérité » et la livraison n'est pas bloquée pour ce motif.
+  AC-087:
+    kind: erreur
+    alors: l'échec est classé « dû à l'environnement » dans le dossier de preuves.
+  AC-088:
+    kind: erreur
+    alors: la vulnérabilité est classée héritée dans le dossier de preuves et la livraison n'est pas bloquée pour ce motif.
+  AC-089:
+    kind: nominal
+    alors: le gate est exécuté de nouveau au plus 3 fois sans consommer de boucle de correction.
+  AC-090:
+    kind: erreur
+    alors: le résultat du gate est « non vérifiable » et la livraison n'est pas proposée à la validation humaine.
+  AC-091:
+    kind: erreur
+    alors: le dossier de preuves identifie les étapes ou commandes exécutantes, dont aucune n'a participé à la production de la livraison.
+  AC-092:
+    kind: erreur
+    alors: l'accès est refusé.
+  AC-093:
+    kind: erreur
+    alors: la livraison est renvoyée en correction avec le constat d'échec.
+  AC-094:
+    kind: erreur
+    alors: l'exécution est déclarée en échec avec la liste des constats ouverts.
+  AC-095:
+    kind: erreur
+    alors: aucune demande de fusion n'est marquée prête pour cette livraison.
+  AC-096:
+    kind: nominal
+    alors: l'étape productrice reçoit ce critère, le résultat attendu et le résultat observé, et son environnement ne contient pas le scénario.
+  AC-097:
+    kind: erreur
+    alors: la livraison n'est pas proposée à la validation tant que ce constat reste ouvert.
+  AC-098:
+    kind: nominal
+    alors: >-
+      le dossier de preuves comporte une conclusion pour chacun des axes intégrité des tests, frontières d'architecture et lisibilité
+      métier.
+  AC-099:
+    kind: erreur
+    alors: l'usine rejette la livraison et désigne le test concerné.
+  AC-100:
+    kind: erreur
+    alors: la livraison n'est pas rejetée pour ce motif.
+  AC-101:
+    kind: erreur
+    alors: l'usine rejette la livraison et désigne le fichier hors périmètre.
+  AC-102:
+    kind: nominal
+    alors: >-
+      chaque critère d'acceptation y apparaît avec ses scénarios, ses résultats de tests, la révision Git et un verdict parmi conforme, non
+      conforme ou non vérifiable, et le dossier est téléchargeable.
+  AC-103:
+    kind: erreur
+    alors: la livraison est déclarée non vérifiable, n'est pas proposée à la validation et la page de l'exécution désigne la pièce manquante.
+  AC-104:
+    kind: erreur
+    alors: elle est ratifiée ou refusée par un agent distinct de l'agent producteur, sans qu'aucune ratification humaine ne soit demandée.
+  AC-105:
+    kind: nominal
+    alors: la décision y figure avec son contexte, ses alternatives, ses conséquences et l'identité de l'agent ratificateur.
+  AC-106:
+    kind: nominal
+    alors: une seule intention de correction existe pour cette vulnérabilité dans le projet.
+  AC-107:
+    kind: nominal
+    alors: son porteur est ce concepteur d'usine.
+  AC-108:
+    kind: nominal
+    alors: elle comporte un lien vers la livraison sur laquelle la vulnérabilité a été détectée, et cette livraison renvoie vers l'intention.
+  AC-109:
+    kind: erreur
+    alors: l'écriture est refusée et consignée dans le journal de l'exécution.
+  AC-110:
+    kind: nominal
+    alors: son verdict est marqué invalidé et la revue est reprise sur la révision courante.
+  AC-111:
+    kind: nominal
+    alors: le journal d'audit contient une entrée décrivant cette modification.
+  AC-124:
+    kind: nominal
+    alors: >-
+      ce commit se trouve sur une branche dédiée à l'intention et une demande de fusion en brouillon de cette branche vers la branche cible
+      du projet existe.
+  AC-125:
+    kind: nominal
+    alors: l'usine les pousse sur la même branche dédiée, attribués à l'exécution et à l'étape, et la demande reste en brouillon.
+  AC-126:
+    kind: erreur
+    alors: elle contient le lien de la page de l'intention et le lien du dossier de preuves de R, et d'aucune autre révision.
+  AC-127:
+    kind: nominal
+    alors: >-
+      une demande de fusion prête (non brouillon) existe sur une branche dédiée du dépôt de l'équipe et sa description contient le lien du
+      dossier de preuves.
+  AC-128:
+    kind: nominal
+    alors: sa demande de fusion est toujours en brouillon.
+  AC-129:
+    kind: nominal
+    alors: la demande repasse en brouillon et n'est de nouveau prête que lorsque cette révision est prête à valider.
+  AC-130:
+    kind: nominal
+    alors: la demande est fermée sans fusion et porte un commentaire indiquant ce motif.
+  AC-131:
+    kind: erreur
+    alors: elle est ouverte en brouillon et porte un commentaire indiquant le motif de l'échec et le lien de la page de l'intention.
+  AC-132:
+    kind: nominal
+    alors: >-
+      l'intention passe à l'état « livraison prête à valider » et le message de FR-006 contient le lien de la démonstration et celui du
+      dossier de preuves.
+  AC-133:
+    kind: nominal
+    alors: l'intention ne passe pas à l'état « livraison prête à valider ».
+  AC-134:
+    kind: nominal
+    alors: la révision exposée par cet environnement est R.
+  AC-135:
+    kind: nominal
+    alors: elle affiche le lien de la démonstration et l'identifiant de R.
+  AC-136:
+    kind: nominal
+    alors: l'environnement est provisionné sur l'hôte Skwad.
+  AC-137:
+    kind: nominal
+    alors: l'environnement est provisionné sur cette infrastructure.
+  AC-138:
+    kind: nominal
+    alors: la validation échoue en nommant ce projet.
+  AC-139:
+    kind: erreur
+    alors: l'accès est refusé.
+  AC-140:
+    kind: nominal
+    alors: il accède à la démonstration.
+  AC-141:
+    kind: erreur
+    alors: l'accès est refusé.
+  AC-142:
+    kind: nominal
+    alors: la validation humaine n'est sollicitée que si tous les scénarios réussissent sur cet environnement.
+  AC-143:
+    kind: erreur
+    alors: la livraison est renvoyée en correction en consommant une boucle et aucune sollicitation humaine n'est émise.
+  AC-144:
+    kind: erreur
+    alors: la démonstration est détruite et ses liens refusés dans le délai de NFR-027.
+  AC-145:
+    kind: nominal
+    alors: la démonstration est détruite et la destruction figure dans l'historique de l'intention.
+  AC-146:
+    kind: nominal
+    alors: la démonstration de R est détruite.
+  AC-147:
+    kind: nominal
+    alors: elle est placée en file et la chronologie de l'exécution affiche l'attente.
+  AC-148:
+    kind: erreur
+    alors: aucune sollicitation n'est émise avant la conclusion de ces vérifications et la chronologie affiche l'attente.
+  AC-149:
+    kind: nominal
+    alors: la sollicitation est émise et le dossier de preuves signale l'absence de vérification.
+  AC-150:
+    kind: nominal
+    alors: le concepteur d'usine reçoit un signalement nommant la livraison.
+  AC-151:
+    kind: erreur
+    alors: aucun signalement n'est émis.
+  AC-152:
+    kind: nominal
+    alors: l'étape n'est ni interrompue ni signalée au titre de ce délai.
+  AC-153:
+    kind: erreur
+    alors: la livraison n'est pas proposée à la validation humaine et l'exécution reste en cours.
+  AC-154:
+    kind: nominal
+    alors: il est classé « introduit » et la livraison est renvoyée en correction sans sollicitation humaine.
+  AC-155:
+    kind: nominal
+    alors: il est classé « introduit ».
+  AC-156:
+    kind: erreur
+    alors: il est classé « hérité », consigné dans le dossier de preuves et ne bloque pas la proposition à la validation.
+  AC-157:
+    kind: erreur
+    alors: aucune boucle de correction n'a été consommée et le résultat est déclaré non vérifiable.
+  AC-158:
+    kind: nominal
+    alors: l'usine ne fusionne pas la demande de fusion et marque la livraison « acceptée, en attente de fusion par l'équipe ».
+  AC-159:
+    kind: nominal
+    alors: l'usine fusionne la demande de fusion.
+  AC-160:
+    kind: nominal
+    alors: l'arborescence intégrée à la branche cible est identique à celle de R et la méthode utilisée figure dans le dossier de preuves.
+  AC-161:
+    kind: nominal
+    alors: l'usine fusionne la demande de fusion dans la branche cible, ce qui déclenche le pipeline de déploiement de l'équipe.
+  AC-162:
+    kind: nominal
+    alors: elle ne fusionne pas la demande de fusion.
+  AC-163:
+    kind: nominal
+    alors: elle ne fusionne pas la demande de fusion.
+  AC-164:
+    kind: nominal
+    alors: elle produit une nouvelle révision de la livraison qui intègre ce commit.
+  AC-165:
+    kind: erreur
+    alors: l'exécution passe en échec avec le conflit parmi les constats ouverts.
+  AC-166:
+    kind: nominal
+    alors: >-
+      les quality gates, les vérifications d'intégration continue de l'équipe, les scénarios de validation et la démonstration sont rejoués
+      sur cette révision avant toute sollicitation humaine.
+  AC-167:
+    kind: nominal
+    alors: une nouvelle validation du porteur est sollicitée et l'acceptation précédente est marquée invalidée.
+  AC-168:
+    kind: erreur
+    alors: >-
+      la livraison reste « acceptée », le motif figure sur la page de l'intention, le concepteur d'usine est signalé et l'intention n'est
+      pas présentée comme mise en production.
+  AC-169:
+    kind: erreur
+    alors: la demande de fusion porte un statut de validation humaine en échec.
+  AC-170:
+    kind: nominal
+    alors: ce statut passe en succès.
+  AC-171:
+    kind: erreur
+    alors: le statut repasse en échec.
+  AC-172:
+    kind: erreur
+    alors: le statut de validation humaine de sa demande de fusion repasse en échec.
+  AC-173:
+    kind: erreur
+    alors: le statut de validation humaine reste en échec.
+  AC-174:
+    kind: nominal
+    alors: le journal d'audit contient une entrée « fusion sans acceptation » indiquant l'auteur et l'horodatage de la fusion.
+  AC-175:
+    kind: nominal
+    alors: le concepteur d'usine reçoit un signalement nommant le projet, la branche et le statut attendu.
+  AC-176:
+    kind: nominal
+    alors: l'historique de l'intention indique la fusion, son auteur et la révision fusionnée.
+  AC-427:
+    kind: nominal
+    alors: elle indique que la démonstration a expiré et donne le lien pour la redéployer.
+  AC-428:
+    kind: nominal
+    alors: une nouvelle démonstration exposant R est disponible et la demande de validation reste ouverte.
+  AC-399:
+    kind: erreur
+    alors: >-
+      la création est refusée avec le motif « indiquez si le projet relève d'un domaine réglementé » et, une fois la réponse « oui » et le
+      libellé « santé » saisis, le projet est créé et une entrée d'audit nomme l'opérateur, le projet et la déclaration.
+  AC-400:
+    kind: nominal
+    alors: >-
+      une entrée d'audit nomme l'opérateur et la modification, les pages du projet n'affichent plus l'avertissement et le dossier de preuves
+      déjà produit le contient toujours.
+  AC-401:
+    kind: nominal
+    alors: >-
+      un avertissement indiquant que la qualification réglementaire incombe à l'organisation adoptante est affiché avec le libellé « santé
+      ».
+  AC-402:
+    kind: erreur
+    alors: aucun avertissement de domaine réglementé n'est affiché.
+  AC-403:
+    kind: nominal
+    alors: un avertissement indiquant que la qualification réglementaire incombe à l'organisation adoptante est affiché.
+  AC-404:
+    kind: nominal
+    alors: l'archive contient l'avertissement, le libellé « finance » et la date de la déclaration.
+  AC-405:
+    kind: nominal
+    alors: sa description contient l'avertissement à côté du lien de la page de l'intention.
+  AC-406:
+    kind: erreur
+    alors: aucune donnée d'adoption n'est transmise hors de l'instance.
+  AC-407:
+    kind: erreur
+    alors: le signal est toujours désactivé et aucune donnée d'adoption n'est transmise hors de l'instance.
+  AC-408:
+    kind: erreur
+    alors: la demande est refusée, le signal reste désactivé et une entrée d'audit nomme l'auteur et le refus.
+  AC-409:
+    kind: erreur
+    alors: >-
+      le signal est activé, une entrée d'audit nomme l'opérateur et l'horodatage, et aucune donnée n'est transmise avant la fin du mois
+      calendaire en cours.
+  AC-410:
+    kind: nominal
+    alors: Skwad affiche le contenu exact du prochain signal sans rien transmettre hors de l'instance.
+  AC-411:
+    kind: nominal
+    alors: >-
+      l'aperçu présente l'identifiant anonyme de l'instance, la version « 1.0.0 », le nombre 4 avec la mention qu'il sera arrêté à la fin du
+      mois, l'adresse du service de réception et la fréquence mensuelle.
+  AC-412:
+    kind: erreur
+    alors: aucune tentative n'est plus effectuée, une entrée d'audit nomme l'opérateur et l'historique indique le signal comme abandonné.
+  AC-413:
+    kind: nominal
+    alors: >-
+      le signal transmis ne contient qu'un identifiant anonyme d'instance, la version de Skwad et le nombre d'intentions validées dans le
+      mois.
+  AC-414:
+    kind: nominal
+    alors: >-
+      un signal portant le nombre 0 est transmis dans les 24 h, sans cookie ni en-tête contenant le nom d'hôte, le domaine ou un utilisateur
+      de l'instance.
+  AC-415:
+    kind: erreur
+    alors: les deux identifiants anonymes diffèrent et aucun ne contient le nom d'hôte, le domaine ou le nom d'une équipe.
+  AC-416:
+    kind: nominal
+    alors: l'aperçu présente le nouvel identifiant, le prochain signal le porte et une entrée d'audit nomme l'opérateur et la régénération.
+  AC-417:
+    kind: nominal
+    alors: il porte le nombre 2.
+  AC-418:
+    kind: erreur
+    alors: >-
+      aucune exécution n'est retardée, l'historique indique le signal de mars abandonné après 7 jours et le signal d'avril ne porte que le
+      nombre d'avril.
+  AC-419:
+    kind: nominal
+    alors: chaque signal est présenté avec sa date, son contenu exact et le résultat « transmis ».
+  AC-420:
+    kind: erreur
+    alors: l'accès est refusé.
+  AC-442:
+    kind: erreur
+    alors: >-
+      chaque intervalle entre deux tentatives reçues par le service est supérieur au précédent et aucune tentative n'intervient plus de 7
+      jours après la première.
+  AC-177:
+    kind: nominal
+    alors: >-
+      Skwad ouvre une demande de validation portant sur R1, affiche l'identifiant de R1 dans le message du canal d'origine et sur la page de
+      la livraison, et présente la livraison comme « non acceptée ».
+  AC-178:
+    kind: nominal
+    alors: Skwad enregistre la décision d'acceptation et la confirme dans le fil.
+  AC-179:
+    kind: nominal
+    alors: Skwad enregistre le rejet avec ce motif et le confirme dans le fil.
+  AC-180:
+    kind: nominal
+    alors: Skwad enregistre l'acceptation et la confirme dans le fil.
+  AC-181:
+    kind: nominal
+    alors: Skwad enregistre la décision d'acceptation et la confirme dans l'issue.
+  AC-182:
+    kind: erreur
+    alors: Skwad n'enregistre aucune décision et la livraison reste « non acceptée ».
+  AC-183:
+    kind: nominal
+    alors: Skwad enregistre la décision de rejet et l'affiche sur la page de la livraison.
+  AC-184:
+    kind: nominal
+    alors: Skwad enregistre l'acceptation avec les mêmes contrôles et la même confirmation qu'une acceptation depuis l'interface web.
+  AC-185:
+    kind: nominal
+    alors: Skwad publie dans le fil d'origine une confirmation indiquant l'acceptation, son auteur et la révision acceptée.
+  AC-186:
+    kind: erreur
+    alors: Skwad n'enregistre aucune décision et demande une confirmation explicite.
+  AC-187:
+    kind: erreur
+    alors: Skwad n'enregistre aucune décision et répond dans l'issue en rappelant les commandes « /skwad accepter » et « /skwad rejeter ».
+  AC-188:
+    kind: nominal
+    alors: Skwad enregistre l'acceptation en l'attribuant à ce délégué.
+  AC-189:
+    kind: erreur
+    alors: Skwad n'enregistre aucune décision et lui indique qu'il n'est pas habilité.
+  AC-190:
+    kind: erreur
+    alors: Skwad n'enregistre aucune décision, répond dans l'issue que l'auteur n'est pas habilité et inscrit la tentative au journal d'audit.
+  AC-191:
+    kind: erreur
+    alors: Skwad n'enregistre aucune décision et lui indique qu'il n'est pas habilité.
+  AC-192:
+    kind: nominal
+    alors: l'acceptation enregistrée, affichée sur la page de la livraison et restituée par l'API, désigne la révision R1.
+  AC-193:
+    kind: erreur
+    alors: Skwad n'enregistre aucune décision et lui indique que la révision R2 attend sa décision.
+  AC-194:
+    kind: erreur
+    alors: Skwad n'enregistre pas le rejet et lui indique l'acceptation déjà enregistrée, son auteur et son horodatage.
+  AC-195:
+    kind: erreur
+    alors: Skwad n'enregistre pas le rejet et demande un motif.
+  AC-196:
+    kind: erreur
+    alors: Skwad n'enregistre pas le rejet et répond en listant les catégories du projet.
+  AC-197:
+    kind: nominal
+    alors: le formulaire propose exactement ces deux catégories.
+  AC-198:
+    kind: nominal
+    alors: l'usine démarre une nouvelle production de la même intention dont le contexte contient ce motif.
+  AC-199:
+    kind: nominal
+    alors: la nouvelle exécution dispose de 3 boucles de correction.
+  AC-200:
+    kind: erreur
+    alors: la livraison est « non acceptée » et sa demande de fusion n'est pas fusionnée par l'usine.
+  AC-201:
+    kind: nominal
+    alors: Skwad enregistre l'acceptation.
+  AC-202:
+    kind: nominal
+    alors: Skwad relance le porteur sur le canal d'origine.
+  AC-203:
+    kind: nominal
+    alors: Skwad a publié deux relances sur le canal d'origine et la livraison est toujours « non acceptée ».
+  AC-204:
+    kind: nominal
+    alors: la première relance est publiée le lundi suivant à 10 h et non le samedi.
+  AC-205:
+    kind: nominal
+    alors: les deux validations apparaissent de la plus ancienne à la plus récente.
+  AC-206:
+    kind: nominal
+    alors: la clarification précède la validation, dans le même ordre que dans l'interface web.
+  AC-207:
+    kind: nominal
+    alors: >-
+      l'entrée indique le type « validation », le projet, l'intention, la date d'ouverture, une relance et le lien vers la page de la
+      livraison.
+  AC-208:
+    kind: nominal
+    alors: l'entrée disparaît de la file du porteur et de celle du délégué.
+  AC-209:
+    kind: erreur
+    alors: >-
+      l'acceptation est toujours enregistrée pour la même révision et aucune nouvelle demande de validation n'est ouverte pour cette
+      révision.
+  AC-210:
+    kind: nominal
+    alors: un seul rejet est enregistré et une seule nouvelle exécution démarre.
+  AC-211:
+    kind: nominal
+    alors: l'entrée du rejet indique son auteur, le canal, la révision rejetée, l'horodatage et le motif.
+  AC-359:
+    kind: nominal
+    alors: la référence, sa méthode et sa période apparaissent dans la page Indicateurs de l'équipe.
+  AC-360:
+    kind: erreur
+    alors: Skwad refuse l'action et inscrit la tentative au journal d'audit.
+  AC-361:
+    kind: erreur
+    alors: Skwad refuse l'enregistrement en désignant le champ « méthode » et aucune référence n'est enregistrée.
+  AC-362:
+    kind: nominal
+    alors: >-
+      le responsable d'équipe a été signalé et la page affiche le délai médian avec la mention « référence manquante » à la place de
+      l'écart.
+  AC-363:
+    kind: nominal
+    alors: >-
+      l'écart de janvier est calculé sur 240 heures, celui de février sur 200 heures, l'historique affiche les deux versions et le
+      remplacement figure au journal d'audit.
+  AC-364:
+    kind: nominal
+    alors: la page du projet indique que la mise en production est datée par les déploiements réussis vers « production ».
+  AC-365:
+    kind: nominal
+    alors: >-
+      la mise en production est datée de 11 h 30, l'intention passe à l'état « mise en production » et ce changement d'état est publié sur
+      le canal d'origine.
+  AC-366:
+    kind: erreur
+    alors: aucune mise en production n'est datée et la page de l'intention affiche « fusionnée, déploiement attendu ».
+  AC-367:
+    kind: nominal
+    alors: >-
+      la mise en production est datée par la fusion, l'intention passe à l'état « mise en production » et sa page porte la mention «
+      approximation par la fusion ».
+  AC-368:
+    kind: nominal
+    alors: >-
+      la mise en production est datée par la fusion avec la mention « approximation par la fusion (déploiement non observé) » et le
+      concepteur d'usine et le responsable d'équipe sont signalés.
+  AC-369:
+    kind: nominal
+    alors: Skwad affiche un délai médian de 110 heures et un écart de −54 % par rapport à la référence.
+  AC-370:
+    kind: nominal
+    alors: le délai médian est calculé à partir des dates de fusion et l'indicateur porte la mention « approximation par la fusion ».
+  AC-371:
+    kind: nominal
+    alors: >-
+      Skwad affiche le délai médian des 8 intentions avec les mentions « effectif insuffisant » et « approximation par la fusion : 3 délais
+      sur 8 ».
+  AC-372:
+    kind: nominal
+    alors: le délai médian porte sur 8 intentions et Skwad affiche le nombre de chacune des deux catégories exclues.
+  AC-373:
+    kind: nominal
+    alors: le délai principal de l'intention est de 168 heures et les délais secondaires des éléments sont de 48 et 120 heures.
+  AC-374:
+    kind: nominal
+    alors: Skwad affiche ces durées par phase et leur somme est égale au délai de 36 heures.
+  AC-375:
+    kind: nominal
+    alors: Skwad affiche 2 demandes de validation en moyenne par livraison, un maximum de 4 et 2 acceptations invalidées.
+  AC-376:
+    kind: nominal
+    alors: >-
+      le registre de provenance contient l'identifiant de ce commit avec l'exécution, l'étape, l'agent, le modèle et l'environnement
+      d'exécution d'agents.
+  AC-377:
+    kind: nominal
+    alors: Skwad affiche l'exécution, l'étape et l'agent qui l'ont produit.
+  AC-378:
+    kind: nominal
+    alors: l'usine le tient pour commit externe.
+  AC-379:
+    kind: nominal
+    alors: ni les commits de la branche cible ni le commit de fusion de l'usine ne sont tenus pour commits externes.
+  AC-380:
+    kind: nominal
+    alors: la livraison est bloquée pour la validation et le commit est signalé sur la page de la livraison.
+  AC-381:
+    kind: nominal
+    alors: la sollicitation est bloquée et le commit en cause est désigné.
+  AC-382:
+    kind: nominal
+    alors: >-
+      le commit de fusion produit par la forge est désigné comme commit externe, la demande de validation est retirée de la file des
+      décisions et la demande de fusion repasse en brouillon.
+  AC-383:
+    kind: erreur
+    alors: >-
+      l'exécution passe à « suspendue » avec le motif « commit externe » nommant le commit, sans nouvelle requête vers un modèle ni nouvelle
+      poussée.
+  AC-384:
+    kind: nominal
+    alors: >-
+      la tête de la branche dédiée redevient la dernière révision inscrite au registre, le commit retiré reste désigné dans l'historique de
+      l'intention, la restauration figure au journal d'audit et la révision repasse par le cycle complet de vérification.
+  AC-385:
+    kind: nominal
+    alors: Skwad affiche 95 % de lignes livrées par des agents et liste cette livraison avec son commit externe.
+  AC-386:
+    kind: nominal
+    alors: Skwad affiche 2 commits externes détectés et 0 livraison proposée à la validation avec un commit externe.
+  AC-387:
+    kind: nominal
+    alors: Skwad affiche un taux de validation au premier essai de 70 %.
+  AC-388:
+    kind: nominal
+    alors: cette livraison est comptée une seule fois, comme non validée au premier essai.
+  AC-389:
+    kind: nominal
+    alors: cette livraison est comptée comme validée au premier essai.
+  AC-390:
+    kind: nominal
+    alors: Skwad affiche 95 % d'exécutions dans le budget.
+  AC-391:
+    kind: nominal
+    alors: Skwad affiche 90 % de livraisons au coût entièrement mesuré.
+  AC-392:
+    kind: nominal
+    alors: >-
+      Skwad affiche 90 % de livraisons au coût entièrement mesuré sur la population de la cible et liste les 3 livraisons au coût estimé ou
+      non mesuré.
+  AC-393:
+    kind: nominal
+    alors: Skwad affiche un coût total de 20 €, un coût médian de 6 € par livraison et une part estimée de 5 %.
+  AC-394:
+    kind: nominal
+    alors: la page Indicateurs présente les indicateurs des seules livraisons rattachées à cette période dans le fuseau horaire de l'équipe.
+  AC-395:
+    kind: erreur
+    alors: la première s'affiche et l'accès à la seconde est refusé.
+  AC-396:
+    kind: nominal
+    alors: >-
+      Skwad liste les 10 livraisons avec, pour chacune, ses décisions, son statut au regard du premier essai et le lien de la page de
+      l'intention.
+  AC-397:
+    kind: nominal
+    alors: >-
+      Skwad produit un fichier JSON Lines comportant une ligne par indicateur et une ligne par livraison, sans description d'intention,
+      motif de rejet, nom ni adresse d'utilisateur, et l'export figure au journal d'audit.
+  AC-398:
+    kind: erreur
+    alors: Skwad refuse l'export et inscrit la tentative au journal d'audit.
+  AC-436:
+    kind: nominal
+    alors: il retient 72 heures.
+  AC-437:
+    kind: nominal
+    alors: il retient 64 heures.
+  AC-438:
+    kind: nominal
+    alors: Skwad compte 100 lignes livrées et affiche 96 % de lignes livrées par des agents.
+  AC-439:
+    kind: nominal
+    alors: Skwad affiche un taux de validation au premier essai de 100 % sur un effectif de 10 livraisons.
+  AC-440:
+    kind: nominal
+    alors: Skwad affiche un taux de 75 % avec un effectif de 8 livraisons et la mention « effectif insuffisant ».
+  AC-441:
+    kind: nominal
+    alors: Skwad retient pour cette livraison un coût de 8 USD qualifié « estimé » et la liste parmi les livraisons au coût estimé ou non mesuré.
+  AC-322:
+    kind: erreur
+    alors: >-
+      il voit le statut « en échec », les 3 boucles, le constat ouvert, le coût de l'exécution avec sa qualité de mesure et la version de
+      processus utilisée.
+  AC-323:
+    kind: nominal
+    alors: il voit le statut « arrêtée », le motif d'arrêt et un coût d'exécution signalé « estimé ».
+  AC-324:
+    kind: nominal
+    alors: >-
+      il voit les deux décisions dans l'ordre chronologique, la catégorie et le texte du motif du rejet, le nombre de boucles de correction
+      de chaque exécution et la version de processus utilisée par chacune.
+  AC-325:
+    kind: nominal
+    alors: les données d'apprentissage imputent le rejet à V1 et l'acceptation à V2.
+  AC-326:
+    kind: nominal
+    alors: la version de P reste la même et Q affiche une nouvelle version associée à R2.
+  AC-327:
+    kind: nominal
+    alors: P affiche une nouvelle version à chacune de ces deux activations.
+  AC-328:
+    kind: erreur
+    alors: Skwad refuse l'accès et n'affiche aucune donnée.
+  AC-329:
+    kind: erreur
+    alors: >-
+      la synthèse affiche 5 livraisons décidées, 3 acceptations au premier essai, 2 rejets `comportement-incorrect`, 1 échec, le nombre
+      moyen de boucles, le coût moyen par livraison et la part des coûts estimés.
+  AC-330:
+    kind: nominal
+    alors: au moins une proposition cite ces rejets comme justification.
+  AC-331:
+    kind: erreur
+    alors: l'usine ne démarre aucune analyse d'amélioration.
+  AC-332:
+    kind: erreur
+    alors: l'usine ne démarre aucune analyse tant que 3 nouveaux rejets `qualite-insuffisante` non cités ne sont pas enregistrés sur V.
+  AC-333:
+    kind: nominal
+    alors: l'usine démarre une analyse d'amélioration.
+  AC-334:
+    kind: erreur
+    alors: l'activation est refusée en désignant le fichier, l'emplacement et le motif.
+  AC-335:
+    kind: nominal
+    alors: l'usine démarre une analyse et la proposition qui en résulte cite ce rejet et les exécutions dont elle tire sa justification.
+  AC-336:
+    kind: erreur
+    alors: Skwad refuse la demande, ne démarre aucune analyse et inscrit le refus au journal d'audit.
+  AC-337:
+    kind: erreur
+    alors: >-
+      aucune nouvelle analyse ne démarre, le rejet est ajouté aux preuves de la proposition et l'usine le signale par un commentaire sur la
+      demande de fusion.
+  AC-338:
+    kind: erreur
+    alors: >-
+      il ne contient ni le dépôt d'usine, ni identifiant d'écriture sur la forge, ni scénario de validation, ni journal détaillé
+      d'exécution, mais seulement l'extrait des données d'apprentissage et la copie des fichiers de la version analysée, et toute tentative
+      d'écriture de l'agent est refusée.
+  AC-339:
+    kind: erreur
+    alors: >-
+      aucune requête n'est émise, l'analyse se termine au statut « interrompue : budget atteint » sans proposition, les concepteurs d'usine
+      de l'équipe sont notifiés et la consommation est imputée au budget de l'équipe.
+  AC-340:
+    kind: nominal
+    alors: >-
+      la description présente le constat avec l'effectif, la liste des preuves avec le lien, la catégorie et le texte du motif de chaque
+      rejet, chaque modification avec son fichier et sa justification, et l'effet attendu.
+  AC-341:
+    kind: nominal
+    alors: seule la modification de l'instruction figure dans la demande de fusion et la modification du budget y est mentionnée comme écartée.
+  AC-342:
+    kind: erreur
+    alors: aucune demande de fusion n'est ouverte et l'analyse se termine au statut « sans proposition » avec la modification écartée.
+  AC-343:
+    kind: erreur
+    alors: >-
+      la demande de fusion ajoute au niveau de l'équipe un fichier qui remplace cette instruction et ne modifie aucun fichier fourni par
+      Skwad.
+  AC-344:
+    kind: nominal
+    alors: la modification porte sur le fichier du niveau de ce projet.
+  AC-345:
+    kind: erreur
+    alors: >-
+      aucune demande de fusion n'est ouverte, la proposition passe au statut « invalide » avec le fichier, l'emplacement et le motif de
+      l'erreur, et les concepteurs d'usine de l'équipe sont notifiés.
+  AC-346:
+    kind: erreur
+    alors: aucune demande de fusion n'est ouverte et la proposition passe au statut « invalide » en désignant le gate en cause.
+  AC-347:
+    kind: erreur
+    alors: l'usine n'ouvre aucune demande de fusion, passe la proposition au statut « périmée » et notifie les concepteurs d'usine de l'équipe.
+  AC-348:
+    kind: erreur
+    alors: >-
+      aucune demande de fusion n'est ouverte, la conclusion figure sur la page de la version analysée et les rejets examinés ne sont plus
+      décomptés pour le seuil.
+  AC-349:
+    kind: erreur
+    alors: >-
+      une branche du dépôt d'usine porte ses commits sous l'identité de commit de l'usine, la demande de fusion contient le lien de la page
+      de la proposition, la revue est demandée aux concepteurs d'usine de l'équipe dont le compte GitHub est associé et aucun environnement
+      d'agent n'a reçu d'identifiant d'écriture sur la forge.
+  AC-350:
+    kind: nominal
+    alors: >-
+      une nouvelle version du processus est créée, la proposition passe au statut « appliquée » et les nouvelles exécutions utilisent cette
+      version.
+  AC-351:
+    kind: erreur
+    alors: la proposition passe au statut « refusée » avec ce commentaire comme motif et la version active reste inchangée.
+  AC-352:
+    kind: nominal
+    alors: >-
+      la proposition passe au statut « appliquée », la version activée est indiquée comme issue de la proposition et l'entrée d'audit de
+      l'activation attribue chaque commit à l'usine ou à ce concepteur.
+  AC-353:
+    kind: nominal
+    alors: les nouvelles exécutions utilisent de nouveau la version précédente et la proposition passe au statut « rétablie ».
+  AC-354:
+    kind: erreur
+    alors: l'usine n'ouvre aucune demande de fusion et désigne les fichiers en conflit.
+  AC-355:
+    kind: nominal
+    alors: >-
+      il trouve le démarrage attribué à l'usine avec le seuil, la catégorie et la version, la soumission de la proposition et son
+      application attribuée au concepteur d'usine qui l'a approuvée.
+  AC-356:
+    kind: nominal
+    alors: >-
+      il voit pour chacune des deux versions l'effectif, les acceptations au premier essai, les rejets `comportement-incorrect`, le nombre
+      moyen de boucles et le coût moyen, présentés comme indicatifs.
+  AC-357:
+    kind: nominal
+    alors: la première équipe est comptée, la seconde ne l'est pas et la part affichée pour l'instance est de 50 %.
+  AC-358:
+    kind: erreur
+    alors: cette équipe n'est pas comptée comme ayant appliqué une amélioration.

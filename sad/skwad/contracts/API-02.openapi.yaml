@@ -1,0 +1,57 @@
+# Squelette généré à partir de state.yaml le 2026-11-28 (API-02). À compléter à l'implémentation ;
+# les extensions x-requirements et x-data préservent la traçabilité vers le PRD et le SAD.
+openapi: 3.1.0
+info:
+  title: API publique de Skwad — requêtes et projections
+  version: '0.1'
+  description: 'Fournisseur : API et application'
+paths: {}
+x-unmapped-operations:
+  - id: OP-067
+    name: GetIntent
+  - id: OP-068
+    name: ListIntents
+  - id: OP-069
+    name: GetSpecification
+  - id: OP-070
+    name: GetActiveDefinition
+  - id: OP-071
+    name: GetProcessGraph
+  - id: OP-072
+    name: ListProcessVersions
+  - id: OP-073
+    name: GetRun
+  - id: OP-074
+    name: GetRunGraph
+  - id: OP-075
+    name: GetRunTimeline
+  - id: OP-076
+    name: GetStepLog
+  - id: OP-077
+    name: ListRuns
+  - id: OP-078
+    name: GetFleet
+  - id: OP-079
+    name: GetEvidenceFile
+  - id: OP-080
+    name: GetReview
+  - id: OP-081
+    name: GetDelivery
+  - id: OP-082
+    name: GetDecisionQueue
+  - id: OP-083
+    name: GetDecisionHistory
+  - id: OP-084
+    name: GetCosts
+  - id: OP-085
+    name: GetBudgetUsage
+  - id: OP-086
+    name: ListProviders
+  - id: OP-087
+    name: ListImprovementProposals
+  - id: OP-088
+    name: GetMetrics
+  - id: OP-089
+    name: GetAuditLog
+  - id: OP-090
+    name: GetAdoptionSignalPreview

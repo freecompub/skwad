@@ -1,0 +1,1786 @@
+# Handoff conception → planification — généré, ne pas modifier.
+source:
+  initiative: 'Skwad – Usine logicielle autonome : PRD du MVP'
+  sad_version: '0.1'
+  status: brouillon
+  context_mode: greenfield
+  prd_version: '1.1'
+  generated: '2026-11-28'
+work_items:
+  - id: CT-01
+    name: Interface web
+    kind: container
+    lifecycle: nouveau
+    technology: React, TypeScript, Vite
+    owner: ''
+    parent: SYS-01
+    frs: []
+    releases: []
+    contexts: []
+  - id: CT-02
+    name: API et application
+    kind: container
+    lifecycle: nouveau
+    technology: ASP.NET Core, .NET (CON-001)
+    owner: ''
+    parent: SYS-01
+    frs: []
+    releases: []
+    contexts: []
+  - id: CT-03
+    name: Moteur d'exécution
+    kind: container
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: SYS-01
+    frs: []
+    releases: []
+    contexts: []
+  - id: CT-04
+    name: Base de données
+    kind: container
+    lifecycle: nouveau
+    technology: base relationnelle
+    owner: ''
+    parent: SYS-01
+    frs: []
+    releases: []
+    contexts: []
+  - id: CP-01
+    name: Contexte Intentions
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-001
+      - FR-002
+      - FR-003
+      - FR-004
+      - FR-005
+      - FR-006
+      - FR-007
+      - FR-008
+      - FR-009
+      - FR-010
+      - FR-011
+      - FR-012
+      - FR-013
+      - FR-031
+      - FR-038
+      - FR-039
+      - FR-040
+      - FR-041
+      - FR-042
+      - FR-043
+      - FR-044
+      - FR-045
+    releases:
+      - REL-MVP
+    contexts:
+      - CTX-01
+  - id: CP-02
+    name: Contexte Usine
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-014
+      - FR-015
+      - FR-016
+      - FR-017
+      - FR-018
+      - FR-019
+      - FR-020
+      - FR-021
+      - FR-022
+      - FR-023
+      - FR-024
+      - FR-025
+      - FR-026
+      - FR-027
+      - FR-028
+      - FR-029
+      - FR-030
+      - FR-081
+      - FR-082
+      - FR-083
+      - FR-084
+      - FR-085
+      - FR-086
+      - FR-281
+      - FR-295
+      - FR-297
+      - FR-032
+      - FR-033
+      - FR-034
+      - FR-035
+      - FR-036
+      - FR-037
+    releases:
+      - REL-MVP
+    contexts:
+      - CTX-02
+  - id: CP-03
+    name: Contexte Exécution
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-055
+      - FR-056
+      - FR-057
+      - FR-058
+      - FR-059
+      - FR-060
+      - FR-061
+      - FR-062
+      - FR-046
+      - FR-047
+      - FR-048
+      - FR-049
+      - FR-050
+      - FR-051
+      - FR-052
+      - FR-053
+      - FR-054
+      - FR-296
+      - FR-298
+      - FR-299
+      - FR-300
+      - FR-301
+      - FR-302
+      - FR-303
+    releases:
+      - REL-MVP
+      - REL-1.0
+    contexts:
+      - CTX-03
+  - id: CP-04
+    name: Contexte Validation automatisée
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-063
+      - FR-064
+      - FR-065
+      - FR-066
+      - FR-067
+      - FR-068
+      - FR-069
+      - FR-070
+      - FR-071
+      - FR-072
+      - FR-073
+      - FR-074
+      - FR-075
+      - FR-076
+      - FR-077
+      - FR-078
+      - FR-079
+      - FR-080
+    releases:
+      - REL-MVP
+    contexts:
+      - CTX-04
+  - id: CP-05
+    name: Contexte Décisions humaines
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-121
+      - FR-122
+      - FR-123
+      - FR-124
+      - FR-125
+      - FR-126
+      - FR-127
+      - FR-128
+      - FR-129
+      - FR-130
+      - FR-131
+      - FR-132
+      - FR-133
+      - FR-134
+      - FR-135
+      - FR-136
+      - FR-137
+      - FR-138
+      - FR-139
+      - FR-140
+      - FR-141
+      - FR-142
+      - FR-143
+      - FR-144
+      - FR-145
+      - FR-146
+    releases:
+      - REL-MVP
+    contexts:
+      - CTX-05
+  - id: CP-06
+    name: Contexte Livraison
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs: []
+    releases: []
+    contexts:
+      - CTX-06
+  - id: CP-07
+    name: Contexte Modèles et coûts
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-172
+      - FR-173
+      - FR-174
+      - FR-175
+      - FR-176
+      - FR-177
+      - FR-178
+      - FR-179
+      - FR-180
+      - FR-181
+      - FR-182
+      - FR-183
+      - FR-184
+      - FR-185
+      - FR-186
+      - FR-187
+      - FR-188
+      - FR-189
+      - FR-190
+      - FR-191
+      - FR-283
+      - FR-284
+      - FR-198
+      - FR-199
+      - FR-200
+      - FR-201
+      - FR-202
+      - FR-203
+      - FR-204
+      - FR-205
+      - FR-206
+      - FR-207
+      - FR-208
+      - FR-209
+      - FR-210
+      - FR-211
+      - FR-212
+      - FR-213
+      - FR-214
+      - FR-215
+      - FR-216
+      - FR-285
+      - FR-286
+      - FR-287
+      - FR-294
+    releases:
+      - REL-MVP
+    contexts:
+      - CTX-07
+  - id: CP-08
+    name: Contexte Apprentissage
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-217
+      - FR-218
+      - FR-219
+      - FR-220
+      - FR-221
+      - FR-222
+      - FR-223
+      - FR-224
+      - FR-225
+      - FR-226
+      - FR-227
+      - FR-228
+      - FR-229
+      - FR-230
+      - FR-231
+      - FR-232
+      - FR-233
+      - FR-234
+      - FR-235
+      - FR-236
+      - FR-237
+      - FR-238
+      - FR-239
+    releases:
+      - REL-MVP
+    contexts:
+      - CTX-08
+  - id: CP-09
+    name: Contexte Observabilité et mesure
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs: []
+    releases: []
+    contexts:
+      - CTX-09
+  - id: CP-10
+    name: Contexte Identité et audit
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-147
+      - FR-148
+      - FR-149
+      - FR-150
+      - FR-151
+      - FR-152
+      - FR-153
+      - FR-154
+      - FR-155
+      - FR-156
+      - FR-157
+      - FR-158
+      - FR-159
+      - FR-160
+      - FR-161
+      - FR-162
+      - FR-163
+      - FR-164
+      - FR-165
+      - FR-166
+      - FR-167
+      - FR-168
+      - FR-169
+      - FR-170
+      - FR-171
+      - FR-267
+      - FR-268
+      - FR-269
+      - FR-270
+      - FR-271
+      - FR-272
+      - FR-273
+      - FR-274
+      - FR-275
+      - FR-276
+      - FR-277
+      - FR-278
+      - FR-279
+      - FR-280
+      - FR-293
+    releases:
+      - REL-MVP
+    contexts:
+      - CTX-10
+  - id: CP-11
+    name: Contexte Canaux
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs: []
+    releases: []
+    contexts:
+      - CTX-11
+  - id: CP-12
+    name: Socle et plateforme
+    kind: component
+    lifecycle: nouveau
+    technology: .NET
+    owner: ''
+    parent: CT-02
+    frs:
+      - FR-192
+      - FR-193
+      - FR-194
+      - FR-195
+      - FR-196
+      - FR-197
+      - FR-087
+      - FR-088
+      - FR-089
+      - FR-090
+      - FR-091
+      - FR-092
+      - FR-093
+      - FR-094
+      - FR-095
+      - FR-096
+      - FR-097
+      - FR-098
+      - FR-099
+      - FR-100
+      - FR-101
+      - FR-102
+      - FR-103
+      - FR-104
+      - FR-105
+      - FR-106
+      - FR-107
+      - FR-108
+      - FR-109
+      - FR-110
+      - FR-111
+      - FR-112
+      - FR-113
+      - FR-114
+      - FR-115
+      - FR-116
+      - FR-117
+      - FR-118
+      - FR-119
+      - FR-120
+      - FR-282
+      - FR-240
+      - FR-241
+      - FR-242
+      - FR-243
+      - FR-244
+      - FR-245
+      - FR-246
+      - FR-247
+      - FR-248
+      - FR-249
+      - FR-250
+      - FR-251
+      - FR-252
+      - FR-253
+      - FR-254
+      - FR-255
+      - FR-256
+      - FR-257
+      - FR-258
+      - FR-259
+      - FR-260
+      - FR-261
+      - FR-262
+      - FR-263
+      - FR-264
+      - FR-265
+      - FR-266
+      - FR-288
+      - FR-289
+      - FR-290
+      - FR-291
+      - FR-292
+    releases:
+      - REL-MVP
+      - REL-1.0
+    contexts: []
+retired: []
+decisions:
+  - id: ADR-007
+    title: Le backend de Skwad est développé en .NET et soumis au profil de qualité .NET de skraft-plugin.
+    outcome: Le backend de Skwad est développé en .NET et soumis au profil de qualité .NET de skraft-plugin.
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-008
+    title: Au MVP, l'usine prend en charge le code .NET et TypeScript ; Java suit à la 1.0 ; les autres langages sont pri
+    outcome: >-
+      Au MVP, l'usine prend en charge le code .NET et TypeScript ; Java suit à la 1.0 ; les autres langages sont
+      priorisés dès la 1.0 livrée.
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-009
+    title: Le profil TypeScript reprend tous les seuils de skraft-plugin ; les seuils provisoires de BRD_NFR-002 devienne
+    outcome: >-
+      Le profil TypeScript reprend tous les seuils de skraft-plugin ; les seuils provisoires de BRD_NFR-002 deviennent
+      définitifs.
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-011
+    title: 'Configuration de référence des mesures : hôte Skwad de 8 vCPU, 32 Go de RAM et 256 Go de SSD ; application de '
+    outcome: >-
+      Configuration de référence des mesures : hôte Skwad de 8 vCPU, 32 Go de RAM et 256 Go de SSD ; application de
+      référence .NET en couches (API web, base relationnelle, environ 50 000 lignes, environ 1 0
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-015
+    title: 'La définition de l''usine (processus, instructions des agents, affectation des modèles, quality gates, limites '
+    outcome: >-
+      La définition de l'usine (processus, instructions des agents, affectation des modèles, quality gates, limites et
+      paramètres des projets) est déclarée dans un ou plusieurs fichiers texte versionnés dan
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-019
+    title: 'Conservation par défaut : 7 jours pour les journaux détaillés et les prompts ; 1 an pour les dossiers de preuv'
+    outcome: >-
+      Conservation par défaut : 7 jours pour les journaux détaillés et les prompts ; 1 an pour les dossiers de preuves
+      et le journal d'audit.
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-027
+    title: 'Arbitrages des écarts relevés par la recherche `build-01` et des questions 10.a, 10.c, 10.f. Au MVP : règles d'
+    outcome: >-
+      Arbitrages des écarts relevés par la recherche `build-01` et des questions 10.a, 10.c, 10.f. Au MVP : règles
+      d'affectation des modèles par portée (FR-083), import de fragments de processus (FR-084), b
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-029
+    title: 'Arbitrages d''EP-009 à EP-011, EP-021, EP-018 à EP-020, EP-016, des NFR restantes et de la liste de repli : rec'
+    outcome: >-
+      Arbitrages d'EP-009 à EP-011, EP-021, EP-018 à EP-020, EP-016, des NFR restantes et de la liste de repli :
+      recommandations des questions 17.a à 22.n adoptées sans exception. Principaux points : budget
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-034
+    title: Skwad exécute les processus avec son propre moteur d'exécution, développé en .NET (CON-001). Le moteur possède
+    outcome: >-
+      Skwad exécute les processus avec son propre moteur d'exécution, développé en .NET (CON-001). Le moteur possède la
+      boucle d'exécution, les sessions d'agent et le journal ; les environnements d'exécutio
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-035
+    title: 'Le graphe d''un processus (FR-016) est déclaré dans un fichier DOT : la forme d''un nœud donne son type (départ,'
+    outcome: >-
+      Le graphe d'un processus (FR-016) est déclaré dans un fichier DOT : la forme d'un nœud donne son type (départ,
+      fin, étape agent, commande déterministe, décision humaine, condition, départ en parallèle
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-036
+    title: 'Le journal d''une exécution est en ajout seul et fait foi ; la base de données n''en est qu''une projection pour '
+    outcome: >-
+      Le journal d'une exécution est en ajout seul et fait foi ; la base de données n'en est qu'une projection pour les
+      listes, la chronologie, les coûts et la recherche. Chaque étape y enregistre son entré
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-037
+    title: Les garanties sont portées par le moteur, pas par le graphe. Chaque action d'un agent traverse, dans cet ordre
+    outcome: >-
+      Les garanties sont portées par le moteur, pas par le graphe. Chaque action d'un agent traverse, dans cet ordre :
+      les contrôles déclarés par la définition de l'usine, les garde-fous du moteur, la permi
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-038
+    title: Le résultat de chaque étape agent est contraint par un schéma déclaré (FR-082) et validé par le moteur, que l'
+    outcome: >-
+      Le résultat de chaque étape agent est contraint par un schéma déclaré (FR-082) et validé par le moteur, que
+      l'environnement d'agents sache ou non imposer une sortie structurée. Une réponse hors schéma
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-039
+    title: 'Le référentiel skraft-plugin s''exécute nativement sur le moteur : ses agents, ses skills et leur enchaînement '
+    outcome: >-
+      Le référentiel skraft-plugin s'exécute nativement sur le moteur : ses agents, ses skills et leur enchaînement sont
+      repris tels quels dans la définition fournie par Skwad (FR-015) ; ses scripts d'état,
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-040
+    title: Le découpage du MVP en contextes bornés, avec leurs agrégats, commandes, requêtes et événements, est tenu dans
+    outcome: >-
+      Le découpage du MVP en contextes bornés, avec leurs agrégats, commandes, requêtes et événements, est tenu dans un
+      document compagnon, `skwad-prd-domain-model.md`. Ce document ne crée aucune exigence :
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-042
+    title: 'Un épic EP-000 « Socle de la plateforme et moteur d''exécution » est créé et construit avant tous les autres : '
+    outcome: >-
+      Un épic EP-000 « Socle de la plateforme et moteur d'exécution » est créé et construit avant tous les autres : il
+      réalise CON-001, CON-002, NFR-009, NFR-023 et DD-034 à DD-037, sans exigence BRD MUST. 
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-043
+    title: Chaque NFR du PRD est rattachée à un seul épic, celui dont les stories la vérifient ; les NFR transverses (qua
+    outcome: >-
+      Chaque NFR du PRD est rattachée à un seul épic, celui dont les stories la vérifient ; les NFR transverses (qualité
+      du code de Skwad, résilience, API, installation, authentification, observabilité, bil
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-046
+    title: 'Dans EP-008, le contrat d''adaptateur d''un environnement d''exécution d''agents (DD-034) est la première story ; '
+    outcome: >-
+      Dans EP-008, le contrat d'adaptateur d'un environnement d'exécution d'agents (DD-034) est la première story ;
+      chaque environnement fait ensuite l'objet d'une story distincte, vérifiée par la suite de 
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-047
+    title: Toute vue de visualisation de Skwad (graphe d'un processus, graphe et chronologie d'une exécution, file des dé
+    outcome: >-
+      Toute vue de visualisation de Skwad (graphe d'un processus, graphe et chronologie d'une exécution, file des
+      décisions, page d'une livraison, indicateurs) est construite pour s'afficher à deux endroits
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-048
+    title: DD-035 à DD-038 sont précisées après relecture, le 2026-11-14, de la documentation et du code publics de trois
+    outcome: >-
+      DD-035 à DD-038 sont précisées après relecture, le 2026-11-14, de la documentation et du code publics de trois
+      solutions open source de référence dans leur état du 2026-11-13 : types de nœuds complets
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-049
+    title: Les étapes parallèles et l'appel d'un processus par un autre sont livrés au MVP (FR-295 à FR-298, AC-444 à AC-
+    outcome: >-
+      Les étapes parallèles et l'appel d'un processus par un autre sont livrés au MVP (FR-295 à FR-298, AC-444 à
+      AC-451), dans EP-002 pour leur déclaration et EP-007 pour leur exécution, au lot L2 ; DD-027,
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+  - id: ADR-050
+    title: La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global des exécutions avec blocage de
+    outcome: >-
+      La pause (FR-299), les consignes de pilotage (FR-300, FR-301) et l'arrêt global des exécutions avec blocage des
+      démarrages (FR-302, FR-303) sont spécifiés pour la 1.0 dans EP-007, sans changer le péri
+    prevents: ''
+    rule: ''
+    confirmation: ''
+    elements: []
+interfaces:
+  - id: API-01
+    name: API publique de Skwad — commandes
+    kind: openapi
+    provider: CT-02
+    consumers:
+      - CT-01
+      - SYS-02
+      - SYS-03
+    lifecycle: nouveau
+    operations:
+      - id: OP-001
+        name: SubmitIntent
+        frs: []
+      - id: OP-002
+        name: RefuseIntent
+        frs: []
+      - id: OP-003
+        name: RequestClarification
+        frs: []
+      - id: OP-004
+        name: AnswerClarification
+        frs: []
+      - id: OP-005
+        name: DeriveSpecification
+        frs: []
+      - id: OP-006
+        name: FreezeSpecification
+        frs: []
+      - id: OP-007
+        name: StopIntent
+        frs: []
+      - id: OP-008
+        name: ResubmitIntent
+        frs: []
+      - id: OP-009
+        name: DeclareFactoryRepository
+        frs: []
+      - id: OP-010
+        name: ValidateDefinition
+        frs: []
+      - id: OP-011
+        name: ActivateVersion
+        frs: []
+      - id: OP-012
+        name: RefuseActivation
+        frs: []
+      - id: OP-013
+        name: DesignateDelegate
+        frs: []
+      - id: OP-014
+        name: StartRun
+        frs: []
+      - id: OP-015
+        name: RequestRunAdmission
+        frs: []
+      - id: OP-016
+        name: ReleaseRunSlot
+        frs: []
+      - id: OP-017
+        name: SetInstanceConcurrencyCap
+        frs:
+          - FR-054
+      - id: OP-018
+        name: ProvisionEnvironment
+        frs: []
+      - id: OP-019
+        name: ExecuteStep
+        frs: []
+      - id: OP-020
+        name: RecordStepResult
+        frs: []
+      - id: OP-021
+        name: RecordCheckpoint
+        frs: []
+      - id: OP-022
+        name: FollowTransition
+        frs: []
+      - id: OP-023
+        name: SuspendRun
+        frs: []
+      - id: OP-024
+        name: ResumeRun
+        frs: []
+      - id: OP-025
+        name: StopRun
+        frs: []
+      - id: OP-026
+        name: PauseRun
+        frs: []
+      - id: OP-027
+        name: UnpauseRun
+        frs: []
+      - id: OP-028
+        name: SendSteeringInstruction
+        frs: []
+      - id: OP-029
+        name: StopRuns
+        frs: []
+      - id: OP-030
+        name: BlockRunStarts
+        frs: []
+      - id: OP-031
+        name: ReopenRunStarts
+        frs: []
+      - id: OP-032
+        name: FailRun
+        frs: []
+      - id: OP-033
+        name: StoreSecret
+        frs: []
+      - id: OP-034
+        name: RunQualityGates
+        frs: []
+      - id: OP-035
+        name: StartReview
+        frs: []
+      - id: OP-036
+        name: RecordFinding
+        frs: []
+      - id: OP-037
+        name: CheckFinding
+        frs: []
+      - id: OP-038
+        name: ComputeVerdict
+        frs: []
+      - id: OP-039
+        name: ProduceEvidenceFile
+        frs: []
+      - id: OP-040
+        name: OpenPullRequest
+        frs: []
+      - id: OP-041
+        name: DeployDemo
+        frs: []
+      - id: OP-042
+        name: RedeployDemo
+        frs: []
+      - id: OP-043
+        name: MarkReadyForValidation
+        frs: []
+      - id: OP-044
+        name: UpdateDelivery
+        frs: []
+      - id: OP-045
+        name: MergeAcceptedRevision
+        frs: []
+      - id: OP-046
+        name: DestroyDemo
+        frs: []
+      - id: OP-047
+        name: OpenValidationRequest
+        frs: []
+      - id: OP-048
+        name: AcceptDelivery
+        frs: []
+      - id: OP-049
+        name: RejectDelivery
+        frs: []
+      - id: OP-050
+        name: RemindDecision
+        frs: []
+      - id: OP-051
+        name: ReplaceValidationRequest
+        frs: []
+      - id: OP-052
+        name: ConfigureProvider
+        frs: []
+      - id: OP-053
+        name: DeclareAgentRuntime
+        frs: []
+      - id: OP-054
+        name: SetBudget
+        frs: []
+      - id: OP-055
+        name: ChargeCost
+        frs: []
+      - id: OP-056
+        name: BlockOnBudget
+        frs: []
+      - id: OP-057
+        name: SwitchToFallbackModel
+        frs: []
+      - id: OP-058
+        name: ProposeImprovement
+        frs: []
+      - id: OP-059
+        name: ApproveImprovement
+        frs: []
+      - id: OP-060
+        name: DismissImprovement
+        frs: []
+      - id: OP-061
+        name: CreateTeam, CreateProject
+        frs: []
+      - id: OP-062
+        name: AssignRole, RevokeRole
+        frs: []
+      - id: OP-063
+        name: LinkChannel
+        frs: []
+      - id: OP-064
+        name: DeclareRegulatedDomain
+        frs: []
+      - id: OP-065
+        name: EnableAdoptionSignal, DisableAdoptionSignal
+        frs: []
+      - id: OP-066
+        name: RecordLeadTimeBaseline
+        frs: []
+  - id: API-02
+    name: API publique de Skwad — requêtes et projections
+    kind: openapi
+    provider: CT-02
+    consumers:
+      - CT-01
+    lifecycle: nouveau
+    operations:
+      - id: OP-067
+        name: GetIntent
+        frs: []
+      - id: OP-068
+        name: ListIntents
+        frs: []
+      - id: OP-069
+        name: GetSpecification
+        frs: []
+      - id: OP-070
+        name: GetActiveDefinition
+        frs: []
+      - id: OP-071
+        name: GetProcessGraph
+        frs: []
+      - id: OP-072
+        name: ListProcessVersions
+        frs: []
+      - id: OP-073
+        name: GetRun
+        frs: []
+      - id: OP-074
+        name: GetRunGraph
+        frs: []
+      - id: OP-075
+        name: GetRunTimeline
+        frs: []
+      - id: OP-076
+        name: GetStepLog
+        frs: []
+      - id: OP-077
+        name: ListRuns
+        frs: []
+      - id: OP-078
+        name: GetFleet
+        frs: []
+      - id: OP-079
+        name: GetEvidenceFile
+        frs: []
+      - id: OP-080
+        name: GetReview
+        frs: []
+      - id: OP-081
+        name: GetDelivery
+        frs: []
+      - id: OP-082
+        name: GetDecisionQueue
+        frs: []
+      - id: OP-083
+        name: GetDecisionHistory
+        frs: []
+      - id: OP-084
+        name: GetCosts
+        frs: []
+      - id: OP-085
+        name: GetBudgetUsage
+        frs: []
+      - id: OP-086
+        name: ListProviders
+        frs: []
+      - id: OP-087
+        name: ListImprovementProposals
+        frs: []
+      - id: OP-088
+        name: GetMetrics
+        frs: []
+      - id: OP-089
+        name: GetAuditLog
+        frs: []
+      - id: OP-090
+        name: GetAdoptionSignalPreview
+        frs: []
+  - id: API-03
+    name: Flux d'événements de domaine (CloudEvents 1.0 en JSON, NFR-057)
+    kind: asyncapi
+    provider: CT-02
+    consumers:
+      - CT-01
+    lifecycle: nouveau
+    operations:
+      - id: OP-091
+        name: IntentSubmitted
+        frs: []
+      - id: OP-092
+        name: IntentRefused
+        frs: []
+      - id: OP-093
+        name: ClarificationRequested
+        frs: []
+      - id: OP-094
+        name: ClarificationAnswered
+        frs: []
+      - id: OP-095
+        name: SpecificationFrozen
+        frs: []
+      - id: OP-096
+        name: IntentStopped
+        frs: []
+      - id: OP-097
+        name: VersionActivated
+        frs: []
+      - id: OP-098
+        name: ActivationRefused
+        frs: []
+      - id: OP-099
+        name: RunStarted
+        frs: []
+      - id: OP-100
+        name: StepStarted
+        frs: []
+      - id: OP-101
+        name: StepResultRecorded
+        frs: []
+      - id: OP-102
+        name: CheckpointRecorded
+        frs: []
+      - id: OP-103
+        name: TransitionFollowed
+        frs: []
+      - id: OP-104
+        name: RunSuspended
+        frs: []
+      - id: OP-105
+        name: RunResumed
+        frs: []
+      - id: OP-106
+        name: RunPaused
+        frs: []
+      - id: OP-107
+        name: RunUnpaused
+        frs: []
+      - id: OP-108
+        name: SteeringInstructionSent
+        frs: []
+      - id: OP-109
+        name: SteeringInstructionAcknowledged
+        frs: []
+      - id: OP-110
+        name: SteeringInstructionApplied
+        frs: []
+      - id: OP-111
+        name: SteeringInstructionDiscarded
+        frs: []
+      - id: OP-112
+        name: SteeringInstructionRefused
+        frs: []
+      - id: OP-113
+        name: RunStopped
+        frs: []
+      - id: OP-114
+        name: RunFailed
+        frs: []
+      - id: OP-115
+        name: RunCompleted ; RunAdmitted
+        frs: []
+      - id: OP-116
+        name: RunQueued
+        frs: []
+      - id: OP-117
+        name: RunSlotReleased
+        frs: []
+      - id: OP-118
+        name: InstanceConcurrencyCapChanged
+        frs: []
+      - id: OP-119
+        name: RunStartsBlocked
+        frs: []
+      - id: OP-120
+        name: RunStartsReopened (RunAdmission) ; ScopeStopRequested
+        frs: []
+      - id: OP-121
+        name: ScopeStopCompleted (ScopeStopProcess)
+        frs: []
+      - id: OP-122
+        name: QualityGatesRun
+        frs: []
+      - id: OP-123
+        name: FindingRecorded
+        frs: []
+      - id: OP-124
+        name: FindingChecked
+        frs: []
+      - id: OP-125
+        name: VerdictComputed
+        frs: []
+      - id: OP-126
+        name: EvidenceFileProduced
+        frs: []
+      - id: OP-127
+        name: PullRequestOpened
+        frs: []
+      - id: OP-128
+        name: DemoDeployed
+        frs: []
+      - id: OP-129
+        name: DeliveryReadyForValidation
+        frs: []
+      - id: OP-130
+        name: DeliveryUpdated
+        frs: []
+      - id: OP-131
+        name: RevisionMerged
+        frs: []
+      - id: OP-132
+        name: DemoDestroyed
+        frs: []
+      - id: OP-133
+        name: ValidationRequestOpened
+        frs: []
+      - id: OP-134
+        name: DeliveryAccepted
+        frs: []
+      - id: OP-135
+        name: DeliveryRejected
+        frs: []
+      - id: OP-136
+        name: DecisionReminded
+        frs: []
+      - id: OP-137
+        name: CostCharged
+        frs: []
+      - id: OP-138
+        name: BudgetReached
+        frs: []
+      - id: OP-139
+        name: FallbackModelUsed
+        frs: []
+      - id: OP-140
+        name: ImprovementProposed
+        frs: []
+      - id: OP-141
+        name: ImprovementApproved
+        frs: []
+      - id: OP-142
+        name: ImprovementDismissed
+        frs: []
+      - id: OP-143
+        name: RoleAssigned
+        frs: []
+      - id: OP-144
+        name: RoleRevoked
+        frs: []
+      - id: OP-145
+        name: ProjectCreated
+        frs: []
+      - id: OP-146
+        name: AdoptionSignalEnabled
+        frs: []
+  - id: API-04
+    name: Contrat d'adaptateur d'environnement d'exécution d'agents (FR-172, DD-034)
+    kind: autre:contrat interne
+    provider: CT-03
+    consumers:
+      - SYS-05
+    lifecycle: nouveau
+    operations:
+      - id: OP-147
+        name: ExecuteAgentTurn
+        frs:
+          - FR-172
+verifications:
+  - id: NR-01
+    nfr: NFR-001
+    method: test_charge
+    description: 'Test de charge instrumenté. — condition : 50 exécutions simultanées sur la configuration de référence (NFR-004).'
+    stage: tests
+  - id: NR-02
+    nfr: NFR-002
+    method: monitoring
+    description: >-
+      Mesure instrumentée sur l'échantillon. — condition : Canaux GitHub et Slack disponibles ; échantillon d'au moins
+      100 intentions de test.
+    stage: recette
+  - id: NR-03
+    nfr: NFR-003
+    method: fitness_function
+    description: >-
+      Mesure sur les exécutions de la suite de référence. — condition : Application de référence .NET de DD-011,
+      démonstration provisionnée sur l'hôte Skwad.
+    stage: tests
+  - id: NR-04
+    nfr: NFR-029
+    method: monitoring
+    description: >-
+      Mesure instrumentée sur l'échantillon. — condition : Canaux GitHub et Slack disponibles ; échantillon d'au moins
+      100 décisions de test réparties entre les canaux.
+    stage: recette
+  - id: NR-05
+    nfr: NFR-042
+    method: test_charge
+    description: >-
+      Test de charge instrumenté, commun avec NFR-001. — condition : 50 exécutions simultanées sur la configuration de
+      référence (DD-011, NFR-004), sans dégrader NFR-001.
+    stage: tests
+  - id: NR-06
+    nfr: NFR-043
+    method: fitness_function
+    description: 'Tests de bout en bout instrumentés. — condition : Configuration de référence ; canaux disponibles.'
+    stage: tests
+  - id: NR-07
+    nfr: NFR-045
+    method: fitness_function
+    description: >-
+      Test de bout en bout sur 20 déclenchements. — condition : Configuration de référence (DD-011) ; étape d'analyse de
+      référence ; fournisseur simulé à latence fixe.
+    stage: tests
+  - id: NR-08
+    nfr: NFR-048
+    method: fitness_function
+    description: >-
+      Test automatisé de bout en bout sur la configuration de référence. — condition : Configuration de référence
+      (DD-011), 50 exécutions simultanées (NFR-004), 12 mois de données sur 10 équipes.
+    stage: tests
+  - id: NR-09
+    nfr: NFR-014
+    method: test_restauration
+    description: >-
+      Test d'injection de panne. — condition : Arrêt brutal de l'instance pendant 50 exécutions actives sur la
+      configuration de référence (DD-011).
+    stage: tests
+  - id: NR-10
+    nfr: NFR-015
+    method: fitness_function
+    description: 'Tests d''injection d''erreurs. — condition : Erreurs simulées des fournisseurs de modèles, de GitHub et de Slack.'
+    stage: tests
+  - id: NR-11
+    nfr: NFR-016
+    method: test_restauration
+    description: 'Test d''injection de panne. — condition : Arrêt brutal de l''instance pendant 50 exécutions actives.'
+    stage: tests
+  - id: NR-12
+    nfr: NFR-030
+    method: test_restauration
+    description: >-
+      Test automatisé avec horloge simulée et injection de panne. — condition : 100 demandes de validation de test sur
+      horloge simulée, dont 10 avec un arrêt brutal de l'instance couvrant l'échéance.
+    stage: tests
+  - id: NR-13
+    nfr: NFR-046
+    method: test_restauration
+    description: >-
+      Test de rapprochement automatisé. — condition : Campagne de 200 décisions et exécutions avec redémarrages
+      provoqués.
+    stage: tests
+  - id: NR-14
+    nfr: NFR-049
+    method: fitness_function
+    description: >-
+      Test en intégration continue ; contrôle par le mainteneur produit sur les exports pilotes avant le 2027-02-15. —
+      condition : Jeu d'essai couvrant tous les critères d'EP-018 à EP-020 (AC-359 à AC-398) ; données réelles des
+      instances pilotes sur la fenêtre de GOAL-001.
+    stage: integration
+  - id: NR-15
+    nfr: NFR-011
+    method: fitness_function
+    description: >-
+      Analyse exécutée par l'usine ; résultat consigné dans le dossier de preuves. — condition : Chaque livraison
+      candidate ; constats présents sur la révision d'origine classés hérités (BRD_BR-005) ; couches identifiées comme
+      pour NFR-007 et NFR-008.
+    stage: tests
+  - id: NR-16
+    nfr: NFR-017
+    method: test_securite
+    description: >-
+      Tests d'intrusion automatisés à chaque version. — condition : Campagne de tests d'évasion sur la configuration de
+      référence, avec 50 exécutions simultanées.
+    stage: tests
+  - id: NR-17
+    nfr: NFR-018
+    method: analyse_statique
+    description: >-
+      Inspection du stockage et recherche des valeurs de test dans toutes les sorties. — condition : Secrets de test
+      injectés dans des exécutions de la suite de référence.
+    stage: tests
+  - id: NR-18
+    nfr: NFR-019
+    method: fitness_function
+    description: 'Test réseau automatisé. — condition : Campagne de tentatives vers des destinations non déclarées.'
+    stage: tests
+  - id: NR-19
+    nfr: NFR-020
+    method: analyse_statique
+    description: 'Inspection automatisée. — condition : Inspection des environnements de toutes les étapes de la suite de référence.'
+    stage: tests
+  - id: NR-20
+    nfr: NFR-022
+    method: fitness_function
+    description: >-
+      Analyse de composition logicielle exécutée par l'usine, consignée dans le dossier de preuves. — condition : Chaque
+      livraison candidate .NET et TypeScript.
+    stage: tests
+  - id: NR-21
+    nfr: NFR-026
+    method: test_securite
+    description: >-
+      Tests d'accès automatisés dans la suite de référence ; test d'intrusion avant l'ouverture aux équipes pilotes. —
+      condition : Démonstrations sur l'hôte Skwad et sur une infrastructure déclarée ; requêtes d'utilisateurs non
+      authentifiés, de membres d'autres projets, de liens expirés ou révoqués.
+    stage: recette
+  - id: NR-22
+    nfr: NFR-028
+    method: revue
+    description: >-
+      Tests d'injection de concurrence ; contrôle d'un échantillon de fusions du pilote. — condition : Commits injectés
+      sur la branche cible et sur la branche dédiée entre l'acceptation et la fusion ; branche cible protégée avec
+      l'exigence d'être à jour avant fusion, condition sous laquelle le seuil zéro est garanti. Hors de cette condition,
+      une fusion sur une base périmée due à la fenêtre résiduelle (R
+    stage: recette
+  - id: NR-23
+    nfr: NFR-031
+    method: fitness_function
+    description: >-
+      Suite de tests négatifs automatisés exécutée par l'intégration continue de Skwad. — condition : Chaque version
+      publiée ; cas couverts : compte non associé, utilisateur non habilité, message libre, relecture de la demande de
+      fusion, commentaire modifié, bouton d'un message antérieur, rejet sans catégorie ou sans texte, événement reçu
+      deux fois, décision après une décision déjà enregistrée.
+    stage: integration
+  - id: NR-24
+    nfr: NFR-032
+    method: fitness_function
+    description: 'Tests automatisés couvrant 100 % des points d''accès. — condition : Chaque version publiée.'
+    stage: tests
+  - id: NR-25
+    nfr: NFR-033
+    method: fitness_function
+    description: 'Tests d''autorisation automatisés à chaque version. — condition : Instance comportant au moins deux équipes.'
+    stage: tests
+  - id: NR-26
+    nfr: NFR-034
+    method: revue
+    description: 'Tests d''altération par l''interface web et l''API. — condition : Journal d''audit de l''instance.'
+    stage: tests
+  - id: NR-27
+    nfr: NFR-035
+    method: revue
+    description: >-
+      Tests d'altération directe du stockage. — condition : Journal d'audit de l'instance, y compris après une purge à
+      l'échéance de conservation.
+    stage: tests
+  - id: NR-28
+    nfr: NFR-036
+    method: fitness_function
+    description: >-
+      Tests automatisés d'événements non signés ou falsifiés. — condition : Points de réception des canaux GitHub et
+      Slack.
+    stage: tests
+  - id: NR-29
+    nfr: NFR-054
+    method: test_securite
+    description: >-
+      Grille de vérification ASVS publiée avec chaque version, chaque exigence reliée à un test automatisé ou à une
+      revue documentée ; revue indépendante avant l'ouverture aux équipes pilotes, conjointe au test d'intrusion de
+      NFR-026. — condition : Chaque version publiée de Skwad ; interface web, API publique (NFR-023), points de
+      réception des canaux (NFR-036) et vérification de santé ; communications c
+    stage: recette
+  - id: NR-30
+    nfr: NFR-055
+    method: fitness_function
+    description: >-
+      Campagne automatisée de tests d'injection exécutée avant chaque version ; résultats publiés dans les notes de
+      version. — condition : Chaque version de Skwad ; processus de référence (FR-032, FR-033) ; chaque cas joué avec
+      GitHub Copilot SDK et avec Claude Agent SDK (NFR-037) et des modèles réels ; le seuil est tenu par les contrôles
+      de l'usine (isolation, réseau, périmètre d'écriture, absence d'id
+    stage: tests
+  - id: NR-31
+    nfr: NFR-056
+    method: fitness_function
+    description: >-
+      Détection de secrets exécutée par l'usine avant chaque envoi de commit (FR-062) et sur la livraison candidate,
+      consignée dans le dossier de preuves ; test sur le corpus de référence à chaque version. — condition : Chaque
+      livraison candidate .NET et TypeScript ; secret détecté traité comme un échec de gate introduit par le changement
+      (FR-064), le commit n'étant pas poussé et la livraison renvoyée e
+    stage: tests
+  - id: NR-32
+    nfr: NFR-050
+    method: fitness_function
+    description: >-
+      Tests d'injection automatisés dans la suite de référence. — condition : Commits humains injectés avant, pendant et
+      après la validation automatisée, après l'acceptation et entre l'acceptation et la fusion ; adresse de l'usine
+      usurpée ; fonction de mise à jour de branche de la forge ; événement de poussée perdu ; intégration de la branche
+      cible (FR-111).
+    stage: tests
+  - id: NR-33
+    nfr: NFR-012
+    method: fitness_function
+    description: 'Test de purge sur des données datées. — condition : Toute instance ; durée modifiable par l''opérateur plateforme.'
+    stage: tests
+  - id: NR-34
+    nfr: NFR-066
+    method: fitness_function
+    description: >-
+      Test de purge sur des données datées. — condition : Toute instance ; durées modifiables par l'opérateur
+      plateforme.
+    stage: tests
+  - id: NR-35
+    nfr: NFR-013
+    method: analyse_statique
+    description: 'Inspection de la configuration et test de purge. — condition : Toute instance.'
+    stage: tests
+  - id: NR-36
+    nfr: NFR-047
+    method: analyse_statique
+    description: >-
+      Inspection de la configuration et test de purge sur des données datées. — condition : Toute instance ; les preuves
+      citées dans une proposition sont des extraits recopiés et ne dépendent pas des journaux détaillés purgés à 7
+      jours.
+    stage: tests
+  - id: NR-37
+    nfr: NFR-051
+    method: fitness_function
+    description: >-
+      Test de purge sur données datées. — condition : Purge des journaux détaillés et des prompts après 7 jours
+      (DD-019), sans effet sur les horodatages, décisions, coûts et entrées du registre utilisés par les indicateurs.
+    stage: tests
+  - id: NR-38
+    nfr: NFR-052
+    method: fitness_function
+    description: >-
+      Test automatisé en intégration continue avec capture du trafic sortant et horloge simulée. — condition : Instance
+      neuve, instance mise à jour et instance activée puis désactivée, sur au moins deux fins de mois simulées ; les
+      flux configurés par l'adoptant (canaux, forge, fournisseurs d'IA, collecteur OpenTelemetry) sont hors mesure.
+    stage: integration
+  - id: NR-39
+    nfr: NFR-053
+    method: analyse_statique
+    description: >-
+      Revue de la configuration et du code du service ; inspection du stockage après réception de signaux de test. —
+      condition : Service opérationnel au plus tard le 2027-02-01 pour recevoir les signaux de janvier 2027.
+    stage: tests
+  - id: NR-40
+    nfr: NFR-004
+    method: test_charge
+    description: 'Test de charge. — condition : Configuration de référence ; exécutions réparties sur au moins trois projets.'
+    stage: tests
+  - id: NR-41
+    nfr: NFR-005
+    method: test_charge
+    description: 'Test de charge. — condition : Configuration de référence ; un seul projet actif.'
+    stage: tests
+  - id: NR-42
+    nfr: NFR-006
+    method: test_charge
+    description: >-
+      Test de charge. — condition : Configuration de référence de la 1.0, à documenter avec la révision du PRD pour la
+      1.0 (DD-002).
+    stage: tests
+  - id: NR-43
+    nfr: NFR-039
+    method: test_charge
+    description: >-
+      Test de charge, conjoint à celui de NFR-005. — condition : Configuration de référence ; fournisseur simulé, hors
+      ressources des fournisseurs réels (BRD_DD-038).
+    stage: tests
+  - id: NR-44
+    nfr: NFR-007
+    method: analyse_statique
+    description: >-
+      Exécution des gates par l'usine et contrôle déterministe du dossier de preuves. — condition : Livraison candidate
+      proposée à la validation humaine ; mesures complètes sur le code ajouté ou modifié ; écarts présents sur la
+      révision d'origine classés hérités (BRD_BR-005).
+    stage: tests
+  - id: NR-45
+    nfr: NFR-008
+    method: fitness_function
+    description: 'Exécution des gates par l''usine et contrôle du dossier de preuves. — condition : Identique à NFR-007.'
+    stage: tests
+  - id: NR-46
+    nfr: NFR-009
+    method: fitness_function
+    description: >-
+      Gates exécutés par l'intégration continue du projet Skwad. — condition : Chaque demande de fusion du dépôt de
+      Skwad.
+    stage: integration
+  - id: NR-47
+    nfr: NFR-021
+    method: analyse_statique
+    description: >-
+      Contrôle déterministe avant proposition ; audit d'un échantillon pour GOAL-003. — condition : Toutes les
+      livraisons de la suite de référence et des équipes pilotes.
+    stage: recette
+  - id: NR-48
+    nfr: NFR-027
+    method: test_restauration
+    description: >-
+      Test de destruction sur des démonstrations datées ; test d'injection de panne. — condition : Configuration de
+      référence (DD-011), y compris après un redémarrage brutal de l'instance.
+    stage: tests
+  - id: NR-49
+    nfr: NFR-041
+    method: fitness_function
+    description: >-
+      Tests d'intégration en intégration continue ; comparaison des requêtes reçues par le fournisseur simulé avec les
+      instants d'atteinte enregistrés. — condition : Campagne avec un fournisseur simulé rapportant coûts ou volumes,
+      budgets d'étape, d'exécution, de projet et d'équipe, au moins 20 exécutions simultanées d'un même projet réparties
+      sur plusieurs comptes (NFR-005, FR-187), avec GitHub Copilot
+    stage: integration
+  - id: NR-50
+    nfr: NFR-044
+    method: fitness_function
+    description: >-
+      Tests automatisés de calcul et d'affichage. — condition : Jeu de reports de coûts et de volumes de référence, y
+      compris les coûts non mesurés.
+    stage: tests
+  - id: NR-51
+    nfr: NFR-057
+    method: fitness_function
+    description: >-
+      Test automatisé comparant l'historique enregistré au flux reçu, avec coupures d'abonnement injectées ; validation
+      de chaque événement par un validateur CloudEvents tiers. — condition : 50 exécutions simultanées sur la
+      configuration de référence (NFR-004) ; abonnements limités à l'équipe et au rôle de l'abonné (NFR-033).
+    stage: tests
+  - id: NR-52
+    nfr: NFR-058
+    method: fitness_function
+    description: >-
+      Scénario déterministe instrumenté ; collecte par un outil tiers conforme à OpenMetrics ; mesure de NFR-001 pendant
+      la collecte. — condition : Catalogue minimal : exécutions par statut et par projet, exécutions en file ; durée des
+      étapes par type et par processus ; latences de NFR-001, NFR-002 et NFR-029 ; consommation et coût d'IA par équipe,
+      projet, fournisseur et compte, en distinguant reporté, 
+    stage: tests
+  - id: NR-53
+    nfr: NFR-059
+    method: fitness_function
+    description: >-
+      Test automatisé de couverture des portées ; import des traces exportées dans un outil tiers conforme à OTLP. —
+      condition : Suite de référence ; 50 exécutions simultanées sur la configuration de référence ; accès limité comme
+      pour NFR-057.
+    stage: tests
+  - id: NR-54
+    nfr: NFR-060
+    method: test_restauration
+    description: >-
+      Test d'injection de panne automatisé. — condition : Injection de pannes de chaque dépendance sur la configuration
+      de référence.
+    stage: tests
+  - id: NR-55
+    nfr: NFR-061
+    method: analyse_statique
+    description: >-
+      Contrôle automatisé des ressources en intégration continue (clés manquantes, textes codés en dur) ; suite de bout
+      en bout rejouée en français et en anglais ; revue linguistique des nouveaux textes à chaque version. — condition :
+      Interface web ; messages publiés sur GitHub et Slack (accusés, changements d'état, demandes de validation,
+      confirmations, refus, relances) ; messages d'erreur de validatio
+    stage: integration
+  - id: NR-56
+    nfr: NFR-062
+    method: revue
+    description: >-
+      Détection automatique de la langue sur l'échantillon, vérifiée par revue humaine des écarts. — condition :
+      Processus de référence ; échantillon d'au moins 40 intentions, 20 par langue, réparties entre GitHub et Slack.
+    stage: recette
+  - id: NR-57
+    nfr: NFR-065
+    method: revue
+    description: >-
+      Tests automatisés d'accessibilité en intégration continue ; revue manuelle au clavier et au lecteur d'écran avant
+      l'ouverture aux équipes pilotes. — condition : Parcours critiques des quatre personas (section Utilisateurs et
+      personas), en français et en anglais (NFR-061).
+    stage: integration
+  - id: NR-58
+    nfr: NFR-010
+    method: fitness_function
+    description: >-
+      Test de non-régression du schéma dans l'intégration continue de Skwad. — condition : Exemples de FR-028 et
+      processus de référence de chaque version publiée, rejoués sur la version suivante.
+    stage: integration
+  - id: NR-59
+    nfr: NFR-023
+    method: analyse_statique
+    description: >-
+      Tests de bout en bout de l'interface rejoués par l'API ; contrôle de couverture de la description. — condition :
+      Chaque version publiée ; description de l'API publiée avec la version ; les flux d'événements, de métriques et de
+      traces de NFR-057 à NFR-059 en font partie.
+    stage: tests
+  - id: NR-60
+    nfr: NFR-037
+    method: fitness_function
+    description: >-
+      Suite de conformité exécutée en intégration continue. — condition : Chaque version de Skwad ; configuration de
+      référence (DD-011).
+    stage: integration
+  - id: NR-61
+    nfr: NFR-038
+    method: fitness_function
+    description: 'Test d''intégration. — condition : Modèle local sur le réseau de l''adoptant.'
+    stage: tests
+  - id: NR-62
+    nfr: NFR-040
+    method: fitness_function
+    description: >-
+      Tests d'intégration en intégration continue ; contrôle de la chronologie. — condition : Campagne avec un
+      fournisseur simulé appliquant quotas et limites de débit, au moins deux équipes et trois comptes par fournisseur.
+    stage: integration
+  - id: NR-63
+    nfr: NFR-063
+    method: fitness_function
+    description: >-
+      Suite de tests d'intégration de bout en bout sur des espaces réels. — condition : Organisation GitHub.com et
+      espace de travail Slack de test ; parcours : soumission (FR-001, FR-002) et accusé (FR-004), clarification
+      (FR-038, FR-039), notifications (FR-006 à FR-008), validation et confirmation (FR-122 à FR-127) ; chaque version
+      publiée et chaque semaine sur la dernière version publiée ; GitHub Ente
+    stage: tests
+  - id: NR-64
+    nfr: NFR-064
+    method: analyse_statique
+    description: >-
+      Inspection de la procédure de rattachement documentée ; test automatisé comparant les empreintes des fichiers de
+      pipeline avant le rattachement et après 10 exécutions menées jusqu'à la fusion. — condition : Application de
+      référence de DD-011 dotée d'un pipeline existant : workflows du dépôt GitHub et vérification publiée par un
+      service d'intégration continue externe ; deux modes de fusion (FR-107)
+    stage: integration
+  - id: NR-65
+    nfr: NFR-024
+    method: fitness_function
+    description: >-
+      Test d'installation chronométré. — condition : Hôte Linux x86_64 ou arm64 doté d'un moteur de conteneurs, sans
+      service hébergé par l'éditeur ; au moins 3 opérateurs n'ayant jamais installé Skwad.
+    stage: tests
+  - id: NR-66
+    nfr: NFR-025
+    method: fitness_function
+    description: >-
+      Test de déploiement et campagnes de NFR-017 et NFR-019 sur le cluster. — condition : Cluster Kubernetes avec base
+      de données externe à l'instance et politiques réseau prises en charge.
+    stage: tests
+security_measures: []
+accepted_risks: []
+spikes:
+  - id: H-T01
+    text: >-
+      GitHub Copilot SDK et Claude Agent SDK exposent le coût ou les volumes de chaque requête (hypothèse A-007 du BRD,
+      partiellement contredite par C84).
+    spike: Appeler les deux SDK sur une étape de référence et relever ce que chacun rapporte, requête par requête.
+  - id: H-T02
+    text: >-
+      La configuration de référence (8 vCPU, 32 Go) tient 50 exécutions simultanées et les démonstrations provisionnées
+      sans dégrader la latence de la chronologie (RSK-001).
+    spike: Test de charge instrumenté sur la configuration de référence, journaux en direct et flux d'événements compris.
+  - id: H-T03
+    text: >-
+      Un modèle exécuté localement est utilisable par une étape agent sans dépendance à un fournisseur cloud (NFR-038,
+      RSK-014).
+    spike: Brancher un modèle local sur le contrat d'adaptateur et exécuter une étape agent, réseau sortant limité.
+  - id: H-T04
+    text: >-
+      DM-02 — Observabilité et Mesure forment-elles un seul contexte ou deux ? Elles sont regroupées ici, car aucune ne
+      possède d'agrégat.
+    spike: Point ouvert du modèle de domaine, à trancher avant les tâches qui en dépendent.
+  - id: H-T05
+    text: >-
+      DM-03 — Les environnements d'exécution d'agents imposés au lancement (BRD_CON-006) restent-ils les deux seuls
+      adaptateurs du moteur au MVP ?
+    spike: Point ouvert du modèle de domaine, à trancher avant les tâches qui en dépendent.
+  - id: H-T06
+    text: DM-04 — Le journal d'audit doit-il être chaîné par empreinte, ou l'ajout seul suffit-il ?
+    spike: Point ouvert du modèle de domaine, à trancher avant les tâches qui en dépendent.
+tech_debt: []
+data:
+  - id: DAT-011
+    name: Intent
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-012
+    name: Specification
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-021
+    name: FactoryDefinition
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-022
+    name: ProcessVersion
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-031
+    name: Run
+    store: CT-04
+    classification: interne
+    retention: journaux détaillés 7 jours (DD-019)
+  - id: DAT-032
+    name: RunAdmission
+    store: CT-04
+    classification: interne
+    retention: journaux détaillés 7 jours (DD-019)
+  - id: DAT-041
+    name: Review
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-042
+    name: EvidenceFile
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-051
+    name: ValidationRequest
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-061
+    name: Delivery
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-071
+    name: Provider
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-072
+    name: Budget
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-081
+    name: ImprovementProposal
+    store: CT-04
+    classification: interne
+    retention: ''
+  - id: DAT-101
+    name: Team
+    store: CT-04
+    classification: personnelle
+    retention: ''
+  - id: DAT-102
+    name: Project
+    store: CT-04
+    classification: personnelle
+    retention: ''
+  - id: DAT-103
+    name: User
+    store: CT-04
+    classification: personnelle
+    retention: ''
+risks: []
+assumed_shadow_zones: []
+approval_reserves: []
+coverage:
+  - id: fr_allocated
+    label: FR allouées à un conteneur ou composant
+    covered: 303
+    total: 303
+    mesure: true
+    pct: 100
+    threshold: 100
+    met: true
+    note: ''
+    waiver: null
+  - id: nfr_response
+    label: NFR avec une réponse de conception
+    covered: 66
+    total: 66
+    mesure: true
+    pct: 100
+    threshold: 100
+    met: true
+    note: ''
+    waiver: null
+  - id: driver_served
+    label: Moteurs servis par un ADR accepté ou une réponse
+    covered: 1
+    total: 10
+    mesure: true
+    pct: 10
+    threshold: 100
+    met: false
+    note: ''
+    waiver: null
+integrity:
+  algorithm: sha256
+  source_state: 9fd6ec8ab2616d041ca40aa94c4cb04cdedc2f5d466e61ad86fb4b5b39ae523d
+  source_doc: a30c556e594ca48fac0f4b95fc4286a62b981a4bf1937c85c805824a07f9f29d
