@@ -182,6 +182,19 @@ jobs:
             process.exitCode = await runStandalone(["setup", JSON.stringify({ visuals: true })], services, output);
           ' "$PLUGIN/engine/drivers/cli/standalone-run.mjs" "$PLUGIN"
 
+      - name: Configurer les PR de la CI pour qu’elles soient prêtes après publication
+        run: |
+          node --input-type=module -e '
+            import { readFile, writeFile } from "node:fs/promises";
+            const path = "skraft-deliver-config.local.json";
+            const config = JSON.parse(await readFile(path, "utf8"));
+            if (config.publish === null || typeof config.publish !== "object" || Array.isArray(config.publish)) {
+              throw new Error("La configuration de publication de la CI est invalide.");
+            }
+            config.publish.draft = false;
+            await writeFile(path, `${JSON.stringify(config, null, 2)}\n`);
+          '
+
       - name: Start or resume skraft-deliver
         env:
           COPILOT_GITHUB_TOKEN: ${{ github.token }}
