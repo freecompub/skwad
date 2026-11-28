@@ -6,80 +6,29 @@ plan:
   slug: skwad
   version: '0.1'
   status: brouillon
-  state_sha256: d6c171dcbf12005c036054ed0979e796d1171a24f5c0b0a06a9829cc7bb2d562
+  state_sha256: cafe408eae0fe75784120f04d3f150b7f8b1a1b78df36ecbeee453f74c5b133d
 snapshot:
   discovered: '2026-11-28'
-  sha256: dea7129aff02ae719579886958a17b780794c9d73fb0f4ba0d250407f2b62094
-sync_map_sha256: ''
+  sha256: 20cb74914b3b2c52d404d07550963cd03342f3f3e16d9b768a2b1bb662580995
+sync_map_sha256: 5009b0a34c3d4bcc2edb407dec0928089b2505f5c2ae14d5a9addf64aec7a81c
 generated: '2026-11-28'
 guards: []
 counts:
-  create: 94
-  update: 0
+  create: 0
+  update: 94
   link: 0
-  create_label: 8
-  create_milestone: 1
+  create_label: 0
+  create_milestone: 0
 needs_review: []
 operations:
   - id: EXE-001
     needs_review: ''
-    action: create_label
-    key: story
-    fields:
-      name: story
-  - id: EXE-002
-    needs_review: ''
-    action: create_label
-    key: taille:?
-    fields:
-      name: taille:?
-  - id: EXE-003
-    needs_review: ''
-    action: create_label
-    key: activite:ACT-01
-    fields:
-      name: activite:ACT-01
-  - id: EXE-004
-    needs_review: ''
-    action: create_label
-    key: activite:ACT-02
-    fields:
-      name: activite:ACT-02
-  - id: EXE-005
-    needs_review: ''
-    action: create_label
-    key: walking-skeleton
-    fields:
-      name: walking-skeleton
-  - id: EXE-006
-    needs_review: ''
-    action: create_label
-    key: activite:ACT-04
-    fields:
-      name: activite:ACT-04
-  - id: EXE-007
-    needs_review: ''
-    action: create_label
-    key: activite:ACT-03
-    fields:
-      name: activite:ACT-03
-  - id: EXE-008
-    needs_review: ''
-    action: create_label
-    key: activite:ACT-05
-    fields:
-      name: activite:ACT-05
-  - id: EXE-009
-    needs_review: ''
-    action: create_milestone
-    key: REL-MVP MVP
-    fields:
-      title: REL-MVP MVP
-  - id: EXE-010
-    needs_review: ''
-    action: create
+    action: update
     key: US-001
     kind: story
+    remote: 1
+    changes:
+      - corps
     fields:
       title: '[US-001] EP-001 — enregistrer l''équipe, sans membre ni projet, et lire sa définition de l''usine depuis ce'
       body: >
@@ -89,9 +38,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : enregistrer l'équipe, sans membre ni projet, et lire sa définition
-        de l'usine depuis ce dépôt · **Pourquoi** : L'opérateur plateforme ouvre l'instance à plusieurs équipes : chaque
-        action est rattachée à un utilisateur, un rôle et une équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** enregistrer l'équipe, sans membre ni projet, et lire sa
+        définition de l'usine depuis ce dépôt, **afin d'**ouvrir l'instance à plusieurs équipes : chaque action est
+        rattachée à un utilisateur, un rôle et une équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-001 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -218,12 +167,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-011
+      milestone: 1
+  - id: EXE-002
     needs_review: ''
-    action: create
+    action: update
     key: US-002
     kind: story
+    remote: 2
+    changes:
+      - corps
     fields:
       title: '[US-002] EP-001 — permettre à l''opérateur plateforme de créer un compte local nominatif, dont le titulaire'
       body: >
@@ -233,10 +185,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : permettre à l'opérateur plateforme de créer un compte local
-        nominatif, dont le titulaire doit enrôler un second facteur à sa première connexion avant toute autre action ·
-        **Pourquoi** : L'opérateur plateforme ouvre l'instance à plusieurs équipes : chaque action est rattachée à un
-        utilisateur, un rôle et une équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** créer un compte local nominatif, dont le titulaire doit enrôler
+        un second facteur à sa première connexion avant toute autre action, **afin d'**ouvrir l'instance à plusieurs
+        équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-001 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -358,12 +309,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-012
+      milestone: 1
+  - id: EXE-003
     needs_review: ''
-    action: create
+    action: update
     key: US-003
     kind: story
+    remote: 3
+    changes:
+      - corps
     fields:
       title: '[US-003] EP-001 — conférer le rôle opérateur plateforme au niveau de l''instance, ce rôle valant pour toutes'
       body: >
@@ -373,10 +327,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : conférer le rôle opérateur plateforme au niveau de l'instance, ce
-        rôle valant pour toutes ses équipes, et refuser le retrait ou la désactivation du dernier opérateur plateforme
-        actif · **Pourquoi** : L'opérateur plateforme ouvre l'instance à plusieurs équipes : chaque action est rattachée
-        à un utilisateur, un rôle et une équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** conférer le rôle opérateur plateforme au niveau de l'instance,
+        ce rôle valant pour toutes ses équipes, et refuser le retrait ou la désactivation du dernier opérateur
+        plateforme actif, **afin d'**ouvrir l'instance à plusieurs équipes : chaque action est rattachée à un
+        utilisateur, un rôle et une équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-001 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -513,12 +467,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-013
+      milestone: 1
+  - id: EXE-004
     needs_review: ''
-    action: create
+    action: update
     key: US-004
     kind: story
+    remote: 4
+    changes:
+      - corps
     fields:
       title: '[US-004] EP-001 — exiger la preuve de possession de ce compte par une autorisation OAuth GitHub et'
       body: >
@@ -528,9 +485,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : exiger la preuve de possession de ce compte par une autorisation
-        OAuth GitHub et enregistrer l'identifiant stable du compte · **Pourquoi** : L'opérateur plateforme ouvre
-        l'instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** exiger la preuve de possession de ce compte par une
+        autorisation OAuth GitHub et enregistrer l'identifiant stable du compte, **afin d'**ouvrir l'instance à
+        plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-001 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -652,12 +609,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-014
+      milestone: 1
+  - id: EXE-005
     needs_review: ''
-    action: create
+    action: update
     key: US-005
     kind: story
+    remote: 5
+    changes:
+      - corps
     fields:
       title: '[US-005] EP-001 — permettre à un utilisateur de dissocier ses propres comptes externes, et à l''opérateur'
       body: >
@@ -667,10 +627,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : permettre à un utilisateur de dissocier ses propres comptes
-        externes, et à l'opérateur plateforme de dissocier ceux de tout utilisateur, sans jamais permettre à l'opérateur
-        d'associer un compte externe à la place de son titulaire · **Pourquoi** : L'opérateur plateforme ouvre
-        l'instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** dissocier ses propres comptes externes, et à l'opérateur
+        plateforme de dissocier ceux de tout utilisateur, sans jamais permettre à l'opérateur d'associer un compte
+        externe à la place de son titulaire, **afin d'**ouvrir l'instance à plusieurs équipes : chaque action est
+        rattachée à un utilisateur, un rôle et une équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-001 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -806,12 +766,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-015
+      milestone: 1
+  - id: EXE-006
     needs_review: ''
-    action: create
+    action: update
     key: US-006
     kind: story
+    remote: 6
+    changes:
+      - corps
     fields:
       title: '[US-006] EP-001 — attribuer, dans l''entrée d''audit correspondante, chaque commit intégré à l''utilisateur'
       body: >
@@ -821,10 +784,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : attribuer, dans l'entrée d'audit correspondante, chaque commit
+        **En tant qu'**Opérateur plateforme, **je veux** attribuer, dans l'entrée d'audit correspondante, chaque commit
         intégré à l'utilisateur dont l'identité Git contient l'adresse d'auteur de ce commit, ou le marquer « auteur non
-        associé » · **Pourquoi** : L'opérateur plateforme ouvre l'instance à plusieurs équipes : chaque action est
-        rattachée à un utilisateur, un rôle et une équipe.
+        associé », **afin d'**ouvrir l'instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un
+        rôle et une équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-001 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -954,12 +917,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-016
+      milestone: 1
+  - id: EXE-007
     needs_review: ''
-    action: create
+    action: update
     key: US-007
     kind: story
+    remote: 7
+    changes:
+      - corps
     fields:
       title: '[US-007] EP-001 — produire un fichier au format JSON Lines contenant toutes les entrées qui satisfont les'
       body: >
@@ -969,9 +935,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : produire un fichier au format JSON Lines contenant toutes les
-        entrées qui satisfont les filtres de FR-170 · **Pourquoi** : L'opérateur plateforme ouvre l'instance à plusieurs
-        équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** produire un fichier au format JSON Lines contenant toutes les
+        entrées qui satisfont les filtres de FR-170, **afin d'**ouvrir l'instance à plusieurs équipes : chaque action
+        est rattachée à un utilisateur, un rôle et une équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-001 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1036,12 +1002,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-017
+      milestone: 1
+  - id: EXE-008
     needs_review: ''
-    action: create
+    action: update
     key: US-008
     kind: story
+    remote: 8
+    changes:
+      - corps
     fields:
       title: '[US-008] EP-002 — fil traceur : lire la définition de l''usine d''une équipe depuis un ou plusieurs fichiers'
       body: >
@@ -1051,9 +1020,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : lire la définition de l'usine d'une équipe depuis un ou plusieurs
-        fichiers texte situés dans un dépôt Git déclaré pour cette équipe, le dépôt d'usine · **Pourquoi** : Le
-        concepteur d'usine décrit son usine dans des fichiers versionnés.
+        **En tant que** Concepteur d'usine, **je veux** lire la définition de l'usine d'une équipe depuis un ou
+        plusieurs fichiers texte situés dans un dépôt Git déclaré pour cette équipe, le dépôt d'usine, **afin de**
+        décrire son usine dans des fichiers versionnés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-002 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1137,12 +1106,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-018
+      milestone: 1
+  - id: EXE-009
     needs_review: ''
-    action: create
+    action: update
     key: US-009
     kind: story
+    remote: 9
+    changes:
+      - corps
     fields:
       title: '[US-009] EP-002 — assembler la définition applicable à un projet par niveaux successifs : valeurs fournies'
       body: >
@@ -1152,10 +1124,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : assembler la définition applicable à un projet par niveaux successifs
-        : valeurs fournies par Skwad, dont les processus de référence, puis niveau de l'équipe, puis niveau du projet ;
-        un élément déclaré à un niveau plus précis remplace l'élément de même nom du niveau précédent · **Pourquoi** :
-        Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+        **En tant que** Concepteur d'usine, **je veux** assembler la définition applicable à un projet par niveaux
+        successifs : valeurs fournies par Skwad, dont les processus de référence, puis niveau de l'équipe, puis niveau
+        du projet ; un élément déclaré à un niveau plus précis remplace l'élément de même nom du niveau précédent,
+        **afin de** décrire son usine dans des fichiers versionnés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-002 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1271,12 +1243,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-019
+      milestone: 1
+  - id: EXE-010
     needs_review: ''
-    action: create
+    action: update
     key: US-010
     kind: story
+    remote: 10
+    changes:
+      - corps
     fields:
       title: '[US-010] EP-002 — un changement intégré au dépôt d''usine n''a pas été approuvé par un utilisateur ayant le'
       body: >
@@ -1286,10 +1261,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : un changement intégré au dépôt d'usine n'a pas été approuvé par un
-        utilisateur ayant le rôle concepteur d'usine dans l'équipe, alors Skwad doit refuser d'activer la version qui en
-        résulte et conserver la version active · **Pourquoi** : Le concepteur d'usine décrit son usine dans des fichiers
-        versionnés.
+        **En tant que** Concepteur d'usine, **je veux** un changement intégré au dépôt d'usine n'a pas été approuvé par
+        un utilisateur ayant le rôle concepteur d'usine dans l'équipe, alors Skwad doit refuser d'activer la version qui
+        en résulte et conserver la version active, **afin de** décrire son usine dans des fichiers versionnés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-002 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1416,12 +1390,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-020
+      milestone: 1
+  - id: EXE-011
     needs_review: ''
-    action: create
+    action: update
     key: US-011
     kind: story
+    remote: 11
+    changes:
+      - corps
     fields:
       title: '[US-011] EP-002 — une exécution démarre, l''usine doit figer pour toute sa durée la version active de la'
       body: >
@@ -1431,10 +1408,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : une exécution démarre, l'usine doit figer pour toute sa durée la
-        version active de la définition, à l'exception des budgets et du barème de prix lus dans la version active à
-        chaque contrôle (FR-207), et afficher la révision Git correspondante sur la page de l'exécution · **Pourquoi** :
-        Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+        **En tant que** Porteur d'intention, **je veux** une exécution démarre, l'usine doit figer pour toute sa durée
+        la version active de la définition, à l'exception des budgets et du barème de prix lus dans la version active à
+        chaque contrôle (FR-207), et afficher la révision Git correspondante sur la page de l'exécution, **afin de**
+        décrire son usine dans des fichiers versionnés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-002 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1551,12 +1528,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-021
+      milestone: 1
+  - id: EXE-012
     needs_review: ''
-    action: create
+    action: update
     key: US-012
     kind: story
+    remote: 12
+    changes:
+      - corps
     fields:
       title: '[US-012] EP-002 — publier la documentation de chaque type de fichier et de chaque champ de la définition de'
       body: >
@@ -1566,9 +1546,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : publier la documentation de chaque type de fichier et de chaque champ
-        de la définition de l'usine, avec un exemple complet par type de fichier · **Pourquoi** : Le concepteur d'usine
-        décrit son usine dans des fichiers versionnés.
+        **En tant que** Concepteur d'usine, **je veux** publier la documentation de chaque type de fichier et de chaque
+        champ de la définition de l'usine, avec un exemple complet par type de fichier, **afin de** décrire son usine
+        dans des fichiers versionnés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-002 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1688,12 +1668,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-022
+      milestone: 1
+  - id: EXE-013
     needs_review: ''
-    action: create
+    action: update
     key: US-013
     kind: story
+    remote: 13
+    changes:
+      - corps
     fields:
       title: '[US-013] EP-002 — permettre de déclarer, pour chaque étape, la structure de son résultat (issue et champs'
       body: >
@@ -1703,9 +1686,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : permettre de déclarer, pour chaque étape, la structure de son résultat
-        (issue et champs nommés), que les conditions des transitions et les instructions des étapes suivantes peuvent
-        utiliser · **Pourquoi** : Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+        **En tant que** Concepteur d'usine, **je veux** permettre de déclarer, pour chaque étape, la structure de son
+        résultat (issue et champs nommés), que les conditions des transitions et les instructions des étapes suivantes
+        peuvent utiliser, **afin de** décrire son usine dans des fichiers versionnés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-002 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1830,12 +1813,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-023
+      milestone: 1
+  - id: EXE-014
     needs_review: ''
-    action: create
+    action: update
     key: US-014
     kind: story
+    remote: 14
+    changes:
+      - corps
     fields:
       title: '[US-014] EP-002 — permettre de déclarer, pour chaque étape, le traitement de son échec : un nombre borné de'
       body: >
@@ -1845,9 +1831,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : permettre de déclarer, pour chaque étape, le traitement de son échec :
-        un nombre borné de nouvelles tentatives, puis une transition vers une étape désignée ou, à défaut, le traitement
-        par défaut du processus · **Pourquoi** : Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+        **En tant que** Concepteur d'usine, **je veux** permettre de déclarer, pour chaque étape, le traitement de son
+        échec : un nombre borné de nouvelles tentatives, puis une transition vers une étape désignée ou, à défaut, le
+        traitement par défaut du processus, **afin de** décrire son usine dans des fichiers versionnés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-002 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -1976,12 +1962,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-024
+      milestone: 1
+  - id: EXE-015
     needs_review: ''
-    action: create
+    action: update
     key: US-015
     kind: story
+    remote: 15
+    changes:
+      - corps
     fields:
       title: '[US-015] EP-003 — fournir un processus de référence d''évolution d''une base de code existante, applicable'
       body: >
@@ -1991,9 +1980,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : fournir un processus de référence d'évolution d'une base de code
-        existante, applicable sans personnalisation à un projet .NET ou TypeScript · **Pourquoi** : Une équipe qui n'a
-        rien déclaré dispose d'un processus d'évolution et d'un processus de correction prêts à l'emploi.
+        **En tant que** Concepteur d'usine, **je veux** fournir un processus de référence d'évolution d'une base de code
+        existante, applicable sans personnalisation à un projet .NET ou TypeScript, **afin de** disposer d'un processus
+        d'évolution et d'un processus de correction prêts à l'emploi.
 
 
         **Voie** : standard · **Tâche de la story map** : T-003 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2111,12 +2100,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-025
+      milestone: 1
+  - id: EXE-016
     needs_review: ''
-    action: create
+    action: update
     key: US-016
     kind: story
+    remote: 16
+    changes:
+      - corps
     fields:
       title: '[US-016] EP-003 — sélectionner le processus d''une intention selon les règles de sélection déclarées dans la'
       body: >
@@ -2126,11 +2118,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : sélectionner le processus d'une intention selon les règles de
+        **En tant que** Concepteur d'usine, **je veux** sélectionner le processus d'une intention selon les règles de
         sélection déclarées dans la définition de l'usine du projet, fondées au MVP sur les libellés de l'issue GitHub
-        source, et appliquer le processus d'évolution de référence lorsqu'aucune règle ne s'applique · **Pourquoi** :
-        Une équipe qui n'a rien déclaré dispose d'un processus d'évolution et d'un processus de correction prêts à
-        l'emploi.
+        source, et appliquer le processus d'évolution de référence lorsqu'aucune règle ne s'applique, **afin de**
+        disposer d'un processus d'évolution et d'un processus de correction prêts à l'emploi.
 
 
         **Voie** : standard · **Tâche de la story map** : T-003 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2214,12 +2205,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-01
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-026
+      milestone: 1
+  - id: EXE-017
     needs_review: ''
-    action: create
+    action: update
     key: US-017
     kind: story
+    remote: 17
+    changes:
+      - corps
     fields:
       title: '[US-017] EP-004 — fil traceur : enregistrer une intention rattachée à ce projet et à cette issue'
       body: >
@@ -2229,9 +2223,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : enregistrer une intention rattachée à ce projet et à cette issue ·
-        **Pourquoi** : Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son
-        avancement sur le même canal.
+        **En tant que** Porteur d'intention, **je veux** enregistrer une intention rattachée à ce projet et à cette
+        issue, **afin de** soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement sur le
+        même canal.
 
 
         **Voie** : standard · **Tâche de la story map** : T-004 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2301,12 +2295,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-027
+      milestone: 1
+  - id: EXE-018
     needs_review: ''
-    action: create
+    action: update
     key: US-018
     kind: story
+    remote: 18
+    changes:
+      - corps
     fields:
       title: '[US-018] EP-004 — enregistrer une intention rattachée à ce projet et à ce message'
       body: >
@@ -2316,9 +2313,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : enregistrer une intention rattachée à ce projet et à ce message ·
-        **Pourquoi** : Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son
-        avancement sur le même canal.
+        **En tant que** Porteur d'intention, **je veux** enregistrer une intention rattachée à ce projet et à ce
+        message, **afin de** soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement sur
+        le même canal.
 
 
         **Voie** : standard · **Tâche de la story map** : T-004 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2433,12 +2430,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-028
+      milestone: 1
+  - id: EXE-019
     needs_review: ''
-    action: create
+    action: update
     key: US-019
     kind: story
+    remote: 19
+    changes:
+      - corps
     fields:
       title: '[US-019] EP-004 — publier sur son canal d''origine un message indiquant le nouvel état et le lien de la page'
       body: >
@@ -2448,9 +2448,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : publier sur son canal d'origine un message indiquant le nouvel état
-        et le lien de la page de l'intention · **Pourquoi** : Le porteur d'intention soumet son besoin depuis GitHub,
-        l'interface web ou Slack, et suit son avancement sur le même canal.
+        **En tant que** Porteur d'intention, **je veux** publier sur son canal d'origine un message indiquant le nouvel
+        état et le lien de la page de l'intention, **afin de** soumettre son besoin depuis GitHub, l'interface web ou
+        Slack, et suivre son avancement sur le même canal.
 
 
         **Voie** : standard · **Tâche de la story map** : T-004 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2569,12 +2569,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-029
+      milestone: 1
+  - id: EXE-020
     needs_review: ''
-    action: create
+    action: update
     key: US-020
     kind: story
+    remote: 20
+    changes:
+      - corps
     fields:
       title: '[US-020] EP-004 — maintenir au plus une intention active par demande source, y compris lorsque l''événement'
       body: >
@@ -2584,10 +2587,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : maintenir au plus une intention active par demande source, y compris
-        lorsque l'événement correspondant est reçu plusieurs fois, simultanément ou après un redémarrage de l'instance ·
-        **Pourquoi** : Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son
-        avancement sur le même canal.
+        **En tant que** Porteur d'intention, **je veux** maintenir au plus une intention active par demande source, y
+        compris lorsque l'événement correspondant est reçu plusieurs fois, simultanément ou après un redémarrage de
+        l'instance, **afin de** soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement
+        sur le même canal.
 
 
         **Voie** : standard · **Tâche de la story map** : T-004 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2696,12 +2699,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-030
+      milestone: 1
+  - id: EXE-021
     needs_review: ''
-    action: create
+    action: update
     key: US-021
     kind: story
+    remote: 21
+    changes:
+      - corps
     fields:
       title: '[US-021] EP-004 — consigner cet événement dans l''historique de l''intention sans modifier l''état de'
       body: >
@@ -2711,9 +2717,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : consigner cet événement dans l'historique de l'intention sans
-        modifier l'état de l'intention ni celui de son exécution · **Pourquoi** : Le porteur d'intention soumet son
-        besoin depuis GitHub, l'interface web ou Slack, et suit son avancement sur le même canal.
+        **En tant que** Porteur d'intention, **je veux** consigner cet événement dans l'historique de l'intention sans
+        modifier l'état de l'intention ni celui de son exécution, **afin de** soumettre son besoin depuis GitHub,
+        l'interface web ou Slack, et suivre son avancement sur le même canal.
 
 
         **Voie** : standard · **Tâche de la story map** : T-004 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2773,12 +2779,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-031
+      milestone: 1
+  - id: EXE-022
     needs_review: ''
-    action: create
+    action: update
     key: US-022
     kind: story
+    remote: 22
+    changes:
+      - corps
     fields:
       title: '[US-022] EP-005 — exécuter chaque étape agent et chaque commande déterministe dans un environnement isolé'
       body: >
@@ -2788,10 +2797,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : exécuter chaque étape agent et chaque commande déterministe dans un
-        environnement isolé propre à l'exécution, sans accès au système hôte ni aux autres exécutions, et consigner dans
-        le journal de l'exécution toute tentative d'accès refusée · **Pourquoi** : L'équipe sait que chaque exécution
-        tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés.
+        **En tant que** Concepteur d'usine, **je veux** exécuter chaque étape agent et chaque commande déterministe dans
+        un environnement isolé propre à l'exécution, sans accès au système hôte ni aux autres exécutions, et consigner
+        dans le journal de l'exécution toute tentative d'accès refusée, **afin de** savoir que chaque exécution tourne
+        dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-005 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -2916,12 +2925,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-032
+      milestone: 1
+  - id: EXE-023
     needs_review: ''
-    action: create
+    action: update
     key: US-023
     kind: story
+    remote: 23
+    changes:
+      - corps
     fields:
       title: '[US-023] EP-005 — une exécution passe au statut terminée, arrêtée ou en échec, l''usine doit libérer son'
       body: >
@@ -2931,9 +2943,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : une exécution passe au statut terminée, arrêtée ou en échec, l'usine
-        doit libérer son environnement isolé et révoquer ses accès temporaires en 60 s au plus · **Pourquoi** : L'équipe
-        sait que chaque exécution tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés.
+        **En tant que** Concepteur d'usine, **je veux** une exécution passe au statut terminée, arrêtée ou en échec,
+        l'usine doit libérer son environnement isolé et révoquer ses accès temporaires en 60 s au plus, **afin de**
+        savoir que chaque exécution tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés.
 
 
         **Voie** : standard · **Tâche de la story map** : T-005 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3054,12 +3066,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-033
+      milestone: 1
+  - id: EXE-024
     needs_review: ''
-    action: create
+    action: update
     key: US-024
     kind: story
+    remote: 24
+    changes:
+      - corps
     fields:
       title: '[US-024] EP-006 — fil traceur : une intention est reçue, l''usine doit vérifier, avant toute étape de'
       body: >
@@ -3069,12 +3084,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : une intention est reçue, l'usine doit vérifier, avant toute étape de
-        production, que l'intention est complète au sens du glossaire du BRD (résultat attendu, périmètre et
+        **En tant que** Porteur d'intention, **je veux** une intention est reçue, l'usine doit vérifier, avant toute
+        étape de production, que l'intention est complète au sens du glossaire du BRD (résultat attendu, périmètre et
         comportement en cas d'erreur identifiés sans contradiction) et, sinon, passer l'intention à l'état «
-        clarification demandée » en publiant sur le canal d'origine une question par élément manquant ou contradictoire
-        · **Pourquoi** : Le porteur d'intention obtient une spécification vérifiable de son besoin sans rédiger de
-        critères lui-même.
+        clarification demandée » en publiant sur le canal d'origine une question par élément manquant ou contradictoire,
+        **afin d'**obtenir une spécification vérifiable de son besoin sans rédiger de critères lui-même.
 
 
         **Voie** : standard · **Tâche de la story map** : T-006 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3181,12 +3195,15 @@ operations:
         - taille:?
         - activite:ACT-02
         - walking-skeleton
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-034
+      milestone: 1
+  - id: EXE-025
     needs_review: ''
-    action: create
+    action: update
     key: US-025
     kind: story
+    remote: 25
+    changes:
+      - corps
     fields:
       title: '[US-025] EP-006 — rattacher la réponse à l''intention et relancer la vérification de complétude de FR-038'
       body: >
@@ -3196,9 +3213,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : rattacher la réponse à l'intention et relancer la vérification de
-        complétude de FR-038 · **Pourquoi** : Le porteur d'intention obtient une spécification vérifiable de son besoin
-        sans rédiger de critères lui-même.
+        **En tant que** Porteur d'intention, **je veux** rattacher la réponse à l'intention et relancer la vérification
+        de complétude de FR-038, **afin d'**obtenir une spécification vérifiable de son besoin sans rédiger de critères
+        lui-même.
 
 
         **Voie** : standard · **Tâche de la story map** : T-006 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3320,12 +3337,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-035
+      milestone: 1
+  - id: EXE-026
     needs_review: ''
-    action: create
+    action: update
     key: US-026
     kind: story
+    remote: 26
+    changes:
+      - corps
     fields:
       title: '[US-026] EP-006 — un critère d''acceptation ne peut être relié à aucun scénario de validation exécutable'
       body: >
@@ -3335,10 +3355,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : un critère d'acceptation ne peut être relié à aucun scénario de
+        **En tant que** Porteur d'intention, **je veux** un critère d'acceptation ne peut être relié à aucun scénario de
         validation exécutable, alors l'usine doit ne démarrer aucune étape de production et repasser l'intention à
-        l'état « clarification demandée » en publiant une question sur ce critère · **Pourquoi** : Le porteur
-        d'intention obtient une spécification vérifiable de son besoin sans rédiger de critères lui-même.
+        l'état « clarification demandée » en publiant une question sur ce critère, **afin d'**obtenir une spécification
+        vérifiable de son besoin sans rédiger de critères lui-même.
 
 
         **Voie** : standard · **Tâche de la story map** : T-006 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3400,12 +3420,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-036
+      milestone: 1
+  - id: EXE-027
     needs_review: ''
-    action: create
+    action: update
     key: US-027
     kind: story
+    remote: 27
+    changes:
+      - corps
     fields:
       title: '[US-027] EP-007 — fil traceur : la production d''une intention démarre, l''usine doit créer une exécution'
       body: >
@@ -3415,9 +3438,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : la production d'une intention démarre, l'usine doit créer une
-        exécution identifiée, rattachée à cette intention, dont chaque changement de statut est horodaté · **Pourquoi**
-        : Le concepteur d'usine voit une exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+        **En tant que** Concepteur d'usine, **je veux** la production d'une intention démarre, l'usine doit créer une
+        exécution identifiée, rattachée à cette intention, dont chaque changement de statut est horodaté, **afin de**
+        voir une exécution avancer étape par étape et pouvoir la reprendre ou l'arrêter.
 
 
         **Voie** : standard · **Tâche de la story map** : T-007 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3484,12 +3507,15 @@ operations:
         - taille:?
         - activite:ACT-02
         - walking-skeleton
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-037
+      milestone: 1
+  - id: EXE-028
     needs_review: ''
-    action: create
+    action: update
     key: US-028
     kind: story
+    remote: 28
+    changes:
+      - corps
     fields:
       title: '[US-028] EP-007 — afficher séparément le statut d''une exécution (en attente, en cours, suspendue, arrêtée'
       body: >
@@ -3499,10 +3525,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : afficher séparément le statut d'une exécution (en attente, en cours,
-        suspendue, arrêtée, en échec, terminée), accompagné de son motif lorsqu'elle est en attente ou suspendue, et le
-        verdict de sa livraison (conforme, non conforme, non vérifiable, ou aucun verdict) · **Pourquoi** : Le
-        concepteur d'usine voit une exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+        **En tant que** Porteur d'intention, **je veux** afficher séparément le statut d'une exécution (en attente, en
+        cours, suspendue, arrêtée, en échec, terminée), accompagné de son motif lorsqu'elle est en attente ou suspendue,
+        et le verdict de sa livraison (conforme, non conforme, non vérifiable, ou aucun verdict), **afin de** voir une
+        exécution avancer étape par étape et pouvoir la reprendre ou l'arrêter.
 
 
         **Voie** : standard · **Tâche de la story map** : T-007 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3621,12 +3647,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-038
+      milestone: 1
+  - id: EXE-029
     needs_review: ''
-    action: create
+    action: update
     key: US-029
     kind: story
+    remote: 29
+    changes:
+      - corps
     fields:
       title: '[US-029] EP-007 — l''instance redémarre, l''usine doit reprendre automatiquement chaque exécution qui était'
       body: >
@@ -3636,9 +3665,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : l'instance redémarre, l'usine doit reprendre automatiquement chaque
-        exécution qui était en cours, à la première étape non terminée · **Pourquoi** : Le concepteur d'usine voit une
-        exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+        **En tant que** Porteur d'intention, **je veux** l'instance redémarre, l'usine doit reprendre automatiquement
+        chaque exécution qui était en cours, à la première étape non terminée, **afin de** voir une exécution avancer
+        étape par étape et pouvoir la reprendre ou l'arrêter.
 
 
         **Voie** : standard · **Tâche de la story map** : T-007 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3760,12 +3789,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-039
+      milestone: 1
+  - id: EXE-030
     needs_review: ''
-    action: create
+    action: update
     key: US-030
     kind: story
+    remote: 30
+    changes:
+      - corps
     fields:
       title: '[US-030] EP-007 — une exécution atteint un départ en parallèle, l''usine doit exécuter ses branches'
       body: >
@@ -3775,10 +3807,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : une exécution atteint un départ en parallèle, l'usine doit exécuter
-        ses branches simultanément, dans la limite déclarée et sous le plafond de concurrence de l'instance, et ne
-        démarrer l'étape de jonction qu'après la fin de toutes les branches · **Pourquoi** : Le concepteur d'usine voit
-        une exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+        **En tant que** Concepteur d'usine, **je veux** une exécution atteint un départ en parallèle, l'usine doit
+        exécuter ses branches simultanément, dans la limite déclarée et sous le plafond de concurrence de l'instance, et
+        ne démarrer l'étape de jonction qu'après la fin de toutes les branches, **afin de** voir une exécution avancer
+        étape par étape et pouvoir la reprendre ou l'arrêter.
 
 
         **Voie** : standard · **Tâche de la story map** : T-007 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3866,12 +3898,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-040
+      milestone: 1
+  - id: EXE-031
     needs_review: ''
-    action: create
+    action: update
     key: US-031
     kind: story
+    remote: 31
+    changes:
+      - corps
     fields:
       title: '[US-031] EP-008 — fil traceur : pouvoir exécuter toute étape agent avec GitHub Copilot SDK ou avec Claude'
       body: >
@@ -3881,10 +3916,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : pouvoir exécuter toute étape agent avec GitHub Copilot SDK ou avec
-        Claude Agent SDK, sans qu'aucun des deux soit requis pour faire fonctionner l'usine · **Pourquoi** : Le
-        concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux
-        environnements d'agents.
+        **En tant que** Concepteur d'usine, **je veux** pouvoir exécuter toute étape agent avec GitHub Copilot SDK ou
+        avec Claude Agent SDK, sans qu'aucun des deux soit requis pour faire fonctionner l'usine, **afin de** brancher
+        ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
 
 
         **Voie** : standard · **Tâche de la story map** : T-008 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -3951,12 +3985,15 @@ operations:
         - taille:?
         - activite:ACT-02
         - walking-skeleton
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-041
+      milestone: 1
+  - id: EXE-032
     needs_review: ''
-    action: create
+    action: update
     key: US-032
     kind: story
+    remote: 32
+    changes:
+      - corps
     fields:
       title: '[US-032] EP-008 — permettre de déclarer dans la définition de l''usine, au niveau de l''équipe ou d''un'
       body: >
@@ -3966,11 +4003,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : permettre de déclarer dans la définition de l'usine, au niveau de
-        l'équipe ou d'un projet, les environnements d'exécution d'agents et les fournisseurs de modèles utilisables,
-        chaque fournisseur indiquant l'environnement qui l'utilise et, le cas échéant, son URL de point d'accès ·
-        **Pourquoi** : Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou
-        l'autre des deux environnements d'agents.
+        **En tant que** Concepteur d'usine, **je veux** permettre de déclarer dans la définition de l'usine, au niveau
+        de l'équipe ou d'un projet, les environnements d'exécution d'agents et les fournisseurs de modèles utilisables,
+        chaque fournisseur indiquant l'environnement qui l'utilise et, le cas échéant, son URL de point d'accès, **afin
+        de** brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements
+        d'agents.
 
 
         **Voie** : standard · **Tâche de la story map** : T-008 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -4097,12 +4134,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-042
+      milestone: 1
+  - id: EXE-033
     needs_review: ''
-    action: create
+    action: update
     key: US-033
     kind: story
+    remote: 33
+    changes:
+      - corps
     fields:
       title: '[US-033] EP-008 — permettre de déclarer, pour un fournisseur, un ou plusieurs comptes d''IA de l''équipe ou'
       body: >
@@ -4112,10 +4152,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : permettre de déclarer, pour un fournisseur, un ou plusieurs comptes
-        d'IA de l'équipe ou d'un projet, chacun désignant par son nom le secret qui porte sa clé d'accès, son type de
-        compte et ses quotas (FR-181) · **Pourquoi** : Le concepteur d'usine branche ses fournisseurs, ses modèles et
-        ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+        **En tant que** Concepteur d'usine, **je veux** permettre de déclarer, pour un fournisseur, un ou plusieurs
+        comptes d'IA de l'équipe ou d'un projet, chacun désignant par son nom le secret qui porte sa clé d'accès, son
+        type de compte et ses quotas (FR-181), **afin de** brancher ses fournisseurs, ses modèles et ses comptes d'IA,
+        sur l'un ou l'autre des deux environnements d'agents.
 
 
         **Voie** : standard · **Tâche de la story map** : T-008 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -4242,12 +4282,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-043
+      milestone: 1
+  - id: EXE-034
     needs_review: ''
-    action: create
+    action: update
     key: US-034
     kind: story
+    remote: 34
+    changes:
+      - corps
     fields:
       title: '[US-034] EP-008 — permettre de déclarer, pour chaque compte d''IA, pour un groupe de comptes qui partagent'
       body: >
@@ -4257,9 +4300,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : permettre de déclarer, pour chaque compte d'IA, pour un groupe de
-        comptes qui partagent une même limite chez le fournisseur et pour chaque fournisseur, des quotas de consommation
-        par fenêtre de temps et un plafond d'étapes agent simultanées · **Pourquoi** : Le concepteur d'usine branche ses
+        **En tant que** Concepteur d'usine, **je veux** permettre de déclarer, pour chaque compte d'IA, pour un groupe
+        de comptes qui partagent une même limite chez le fournisseur et pour chaque fournisseur, des quotas de
+        consommation par fenêtre de temps et un plafond d'étapes agent simultanées, **afin de** brancher ses
         fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
 
 
@@ -4375,12 +4418,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-044
+      milestone: 1
+  - id: EXE-035
     needs_review: ''
-    action: create
+    action: update
     key: US-035
     kind: story
+    remote: 35
+    changes:
+      - corps
     fields:
       title: '[US-035] EP-008 — Pendant qu''aucun compte d''IA éligible (FR-182) ne peut servir une étape agent, l''usine'
       body: >
@@ -4390,11 +4436,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : Pendant qu'aucun compte d'IA éligible (FR-182) ne peut servir une
-        étape agent, l'usine doit maintenir l'exécution au statut « en attente » en affichant sur sa page le
+        **En tant que** Porteur d'intention, **je veux** Pendant qu'aucun compte d'IA éligible (FR-182) ne peut servir
+        une étape agent, l'usine doit maintenir l'exécution au statut « en attente » en affichant sur sa page le
         fournisseur, le motif « quota » ou « limite de débit » et l'échéance prévue, puis démarrer l'étape sans
-        intervention dès qu'un compte éligible est disponible · **Pourquoi** : Le concepteur d'usine branche ses
-        fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+        intervention dès qu'un compte éligible est disponible, **afin de** brancher ses fournisseurs, ses modèles et ses
+        comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
 
 
         **Voie** : standard · **Tâche de la story map** : T-008 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -4527,12 +4573,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-045
+      milestone: 1
+  - id: EXE-036
     needs_review: ''
-    action: create
+    action: update
     key: US-036
     kind: story
+    remote: 36
+    changes:
+      - corps
     fields:
       title: '[US-036] EP-008 — consigner dans la chronologie de l''exécution, pour chaque étape agent, l''environnement'
       body: >
@@ -4542,10 +4591,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : consigner dans la chronologie de l'exécution, pour chaque étape agent,
-        l'environnement d'exécution d'agents, le fournisseur, le niveau, le modèle et le compte d'IA utilisés ·
-        **Pourquoi** : Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou
-        l'autre des deux environnements d'agents.
+        **En tant que** Concepteur d'usine, **je veux** consigner dans la chronologie de l'exécution, pour chaque étape
+        agent, l'environnement d'exécution d'agents, le fournisseur, le niveau, le modèle et le compte d'IA utilisés,
+        **afin de** brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux
+        environnements d'agents.
 
 
         **Voie** : standard · **Tâche de la story map** : T-008 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -4661,12 +4710,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-046
+      milestone: 1
+  - id: EXE-037
     needs_review: ''
-    action: create
+    action: update
     key: US-037
     kind: story
+    remote: 37
+    changes:
+      - corps
     fields:
       title: '[US-037] EP-008 — appliquer aux exécutions d''un projet le délai maximal d''attente d''un compte d''IA fixé'
       body: >
@@ -4676,10 +4728,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : appliquer aux exécutions d'un projet le délai maximal d'attente d'un
-        compte d'IA fixé dans la définition de l'usine du projet ou, si la définition n'en fixe aucun, un délai de 60
-        min · **Pourquoi** : Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un
-        ou l'autre des deux environnements d'agents.
+        **En tant que** Concepteur d'usine, **je veux** appliquer aux exécutions d'un projet le délai maximal d'attente
+        d'un compte d'IA fixé dans la définition de l'usine du projet ou, si la définition n'en fixe aucun, un délai de
+        60 min, **afin de** brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux
+        environnements d'agents.
 
 
         **Voie** : standard · **Tâche de la story map** : T-008 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -4744,12 +4796,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-02
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-047
+      milestone: 1
+  - id: EXE-038
     needs_review: ''
-    action: create
+    action: update
     key: US-038
     kind: story
+    remote: 38
+    changes:
+      - corps
     fields:
       title: '[US-038] EP-009 — Chronologie : afficher, sur la page de chaque exécution, une chronologie horodatée de ses'
       body: >
@@ -4759,10 +4814,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : afficher, sur la page de chaque exécution, une chronologie horodatée
-        de ses étapes, des décisions humaines qui la concernent et de ses événements, indiquant pour chaque étape son
-        statut, sa durée, l'agent, le modèle et le coût · **Pourquoi** : Le concepteur d'usine suit chaque exécution en
-        temps réel et lit le journal de chaque étape.
+        **En tant que** Porteur d'intention, **je veux** afficher, sur la page de chaque exécution, une chronologie
+        horodatée de ses étapes, des décisions humaines qui la concernent et de ses événements, indiquant pour chaque
+        étape son statut, sa durée, l'agent, le modèle et le coût, **afin de** suivre chaque exécution en temps réel et
+        lire le journal de chaque étape.
 
 
         **Voie** : standard · **Tâche de la story map** : T-009 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -4863,12 +4918,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-048
+      milestone: 1
+  - id: EXE-039
     needs_review: ''
-    action: create
+    action: update
     key: US-039
     kind: story
+    remote: 39
+    changes:
+      - corps
     fields:
       title: '[US-039] EP-009 — Journaux d''étape : enregistrer pour chaque étape un journal contenant, pour une étape'
       body: >
@@ -4878,11 +4936,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : enregistrer pour chaque étape un journal contenant, pour une étape
-        agent, les instructions transmises, les messages de l'agent et du modèle, les appels d'outils et leurs
+        **En tant qu'**Opérateur plateforme, **je veux** enregistrer pour chaque étape un journal contenant, pour une
+        étape agent, les instructions transmises, les messages de l'agent et du modèle, les appels d'outils et leurs
         résultats, et, pour toute étape, les commandes exécutées avec leurs sorties, et le rendre consultable depuis la
-        chronologie · **Pourquoi** : Le concepteur d'usine suit chaque exécution en temps réel et lit le journal de
-        chaque étape.
+        chronologie, **afin de** suivre chaque exécution en temps réel et lire le journal de chaque étape.
 
 
         **Voie** : standard · **Tâche de la story map** : T-009 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -4988,12 +5045,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-049
+      milestone: 1
+  - id: EXE-040
     needs_review: ''
-    action: create
+    action: update
     key: US-040
     kind: story
+    remote: 40
+    changes:
+      - corps
     fields:
       title: '[US-040] EP-010 — Coûts : calculer et afficher le coût d''IA de chaque étape agent et ses totaux par modèle'
       body: >
@@ -5003,9 +5063,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : calculer et afficher le coût d'IA de chaque étape agent et ses
-        totaux par modèle, par exécution et par livraison · **Pourquoi** : Le concepteur d'usine connaît le coût de
-        chaque étape et fixe les budgets d'IA de ses projets et de ses exécutions.
+        **En tant qu'**Opérateur plateforme, **je veux** calculer et afficher le coût d'IA de chaque étape agent et ses
+        totaux par modèle, par exécution et par livraison, **afin de** connaître le coût de chaque étape et fixer les
+        budgets d'IA de ses projets et de ses exécutions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-010 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -5137,12 +5197,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-050
+      milestone: 1
+  - id: EXE-041
     needs_review: ''
-    action: create
+    action: update
     key: US-041
     kind: story
+    remote: 41
+    changes:
+      - corps
     fields:
       title: '[US-041] EP-010 — Coûts : une définition affecte une étape agent d''un processus actif à un modèle sans'
       body: >
@@ -5152,11 +5215,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : une définition affecte une étape agent d'un processus actif à un
+        **En tant que** Concepteur d'usine, **je veux** une définition affecte une étape agent d'un processus actif à un
         modèle sans barème de prix alors que l'environnement de cette étape ne rapporte pas le coût des requêtes de ce
-        fournisseur, alors Skwad doit refuser d'activer la définition en nommant l'étape et le modèle · **Pourquoi** :
-        Le concepteur d'usine connaît le coût de chaque étape et fixe les budgets d'IA de ses projets et de ses
-        exécutions.
+        fournisseur, alors Skwad doit refuser d'activer la définition en nommant l'étape et le modèle, **afin de**
+        connaître le coût de chaque étape et fixer les budgets d'IA de ses projets et de ses exécutions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-010 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -5218,12 +5280,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-051
+      milestone: 1
+  - id: EXE-042
     needs_review: ''
-    action: create
+    action: update
     key: US-042
     kind: story
+    remote: 42
+    changes:
+      - corps
     fields:
       title: '[US-042] EP-010 — Budgets : permettre à l''opérateur plateforme de fixer, depuis l''interface web ou l''API, le'
       body: >
@@ -5233,10 +5298,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : permettre à l'opérateur plateforme de fixer, depuis l'interface web
-        ou l'API, le budget d'IA d'une équipe pour chaque période budgétaire, et d'afficher dans les paramètres de
-        l'équipe ce budget et la consommation de la période en cours · **Pourquoi** : Le concepteur d'usine connaît le
-        coût de chaque étape et fixe les budgets d'IA de ses projets et de ses exécutions.
+        **En tant qu'**Opérateur plateforme, **je veux** fixer, depuis l'interface web ou l'API, le budget d'IA d'une
+        équipe pour chaque période budgétaire, et d'afficher dans les paramètres de l'équipe ce budget et la
+        consommation de la période en cours, **afin de** connaître le coût de chaque étape et fixer les budgets d'IA de
+        ses projets et de ses exécutions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-010 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -5353,12 +5418,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-052
+      milestone: 1
+  - id: EXE-043
     needs_review: ''
-    action: create
+    action: update
     key: US-043
     kind: story
+    remote: 43
+    changes:
+      - corps
     fields:
       title: '[US-043] EP-010 — Budgets : contrôler les budgets d''étape, d''exécution et de projet et estimer les coûts'
       body: >
@@ -5368,10 +5436,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : contrôler les budgets d'étape, d'exécution et de projet et estimer les
-        coûts d'après la version active de la définition de l'usine au moment de chaque contrôle, y compris pour une
-        exécution démarrée ou reprise avec une version antérieure · **Pourquoi** : Le concepteur d'usine connaît le coût
-        de chaque étape et fixe les budgets d'IA de ses projets et de ses exécutions.
+        **En tant que** Concepteur d'usine, **je veux** contrôler les budgets d'étape, d'exécution et de projet et
+        estimer les coûts d'après la version active de la définition de l'usine au moment de chaque contrôle, y compris
+        pour une exécution démarrée ou reprise avec une version antérieure, **afin de** connaître le coût de chaque
+        étape et fixer les budgets d'IA de ses projets et de ses exécutions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-010 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -5438,12 +5506,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-053
+      milestone: 1
+  - id: EXE-044
     needs_review: ''
-    action: create
+    action: update
     key: US-044
     kind: story
+    remote: 44
+    changes:
+      - corps
     fields:
       title: '[US-044] EP-011 — Contrôle et suspension : Pendant qu''une étape agent est en cours, l''usine doit ajouter'
       body: >
@@ -5453,10 +5524,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : Pendant qu'une étape agent est en cours, l'usine doit ajouter, après
-        chaque requête, son coût mesuré ou, à défaut, son coût estimé à la consommation de chaque budget applicable
-        (étape, exécution, projet, période de l'équipe) · **Pourquoi** : L'équipe est certaine qu'aucun budget d'IA
-        n'est dépassé et reprend une exécution après relèvement.
+        **En tant qu'**Opérateur plateforme, **je veux** Pendant qu'une étape agent est en cours, l'usine doit ajouter,
+        après chaque requête, son coût mesuré ou, à défaut, son coût estimé à la consommation de chaque budget
+        applicable (étape, exécution, projet, période de l'équipe), **afin d'**être certaine qu'aucun budget d'IA n'est
+        dépassé et reprendre une exécution après relèvement.
 
 
         **Voie** : standard · **Tâche de la story map** : T-011 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -5587,12 +5658,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-054
+      milestone: 1
+  - id: EXE-045
     needs_review: ''
-    action: create
+    action: update
     key: US-045
     kind: story
+    remote: 45
+    changes:
+      - corps
     fields:
       title: '[US-045] EP-011 — Contrôle et suspension : le coût d''une étape agent ne peut être ni mesuré ni estimé au'
       body: >
@@ -5602,10 +5676,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : le coût d'une étape agent ne peut être ni mesuré ni estimé au moment
-        de la démarrer, alors l'usine doit ne pas démarrer l'étape, n'émettre aucune requête et passer l'exécution au
-        statut « suspendue » avec le motif « coût non mesurable » · **Pourquoi** : L'équipe est certaine qu'aucun budget
-        d'IA n'est dépassé et reprend une exécution après relèvement.
+        **En tant que** Porteur d'intention, **je veux** le coût d'une étape agent ne peut être ni mesuré ni estimé au
+        moment de la démarrer, alors l'usine doit ne pas démarrer l'étape, n'émettre aucune requête et passer
+        l'exécution au statut « suspendue » avec le motif « coût non mesurable », **afin d'**être certaine qu'aucun
+        budget d'IA n'est dépassé et reprendre une exécution après relèvement.
 
 
         **Voie** : standard · **Tâche de la story map** : T-011 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -5703,12 +5777,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-055
+      milestone: 1
+  - id: EXE-046
     needs_review: ''
-    action: create
+    action: update
     key: US-046
     kind: story
+    remote: 46
+    changes:
+      - corps
     fields:
       title: '[US-046] EP-011 — Reprise et notifications : la reprise d''une exécution suspendue pour budget atteint ou'
       body: >
@@ -5718,10 +5795,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : la reprise d'une exécution suspendue pour budget atteint ou pour coût
-        non mesurable est demandée (FR-049) alors qu'un budget applicable est toujours atteint ou que le coût de l'étape
-        à reprendre reste non mesurable, alors Skwad doit refuser la reprise en nommant le budget ou le modèle en cause
-        · **Pourquoi** : L'équipe est certaine qu'aucun budget d'IA n'est dépassé et reprend une exécution après
+        **En tant que** Concepteur d'usine, **je veux** la reprise d'une exécution suspendue pour budget atteint ou pour
+        coût non mesurable est demandée (FR-049) alors qu'un budget applicable est toujours atteint ou que le coût de
+        l'étape à reprendre reste non mesurable, alors Skwad doit refuser la reprise en nommant le budget ou le modèle
+        en cause, **afin d'**être certaine qu'aucun budget d'IA n'est dépassé et reprendre une exécution après
         relèvement.
 
 
@@ -5842,12 +5919,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-056
+      milestone: 1
+  - id: EXE-047
     needs_review: ''
-    action: create
+    action: update
     key: US-047
     kind: story
+    remote: 47
+    changes:
+      - corps
     fields:
       title: '[US-047] EP-011 — Reprise et notifications : une exécution démarre alors que le budget de son projet ou de'
       body: >
@@ -5857,10 +5937,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : L'équipe est certaine · **Quoi** : une exécution démarre alors que le budget de son projet ou de son
-        équipe est atteint, l'usine doit la démarrer sans la retenir en file, puis la passer au statut « suspendue »
-        avec le motif « budget atteint » au démarrage de sa première étape agent, sans émettre de requête · **Pourquoi**
-        : L'équipe est certaine qu'aucun budget d'IA n'est dépassé et reprend une exécution après relèvement.
+        **En tant que** L'équipe est certaine, **je veux** une exécution démarre alors que le budget de son projet ou de
+        son équipe est atteint, l'usine doit la démarrer sans la retenir en file, puis la passer au statut « suspendue »
+        avec le motif « budget atteint » au démarrage de sa première étape agent, sans émettre de requête, **afin
+        d'**être certaine qu'aucun budget d'IA n'est dépassé et reprendre une exécution après relèvement.
 
 
         **Voie** : standard · **Tâche de la story map** : T-011 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -5940,12 +6020,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-057
+      milestone: 1
+  - id: EXE-048
     needs_review: ''
-    action: create
+    action: update
     key: US-048
     kind: story
+    remote: 48
+    changes:
+      - corps
     fields:
       title: '[US-048] EP-012 — fil traceur : exécuter sur chaque livraison candidate tous les quality gates obligatoires'
       body: >
@@ -5955,10 +6038,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : exécuter sur chaque livraison candidate tous les quality gates
+        **En tant que** Porteur d'intention, **je veux** exécuter sur chaque livraison candidate tous les quality gates
         obligatoires du profil de qualité de chaque écosystème présent dans le changement (.NET, TypeScript), ainsi que
-        les gates ajoutés par la définition de l'usine · **Pourquoi** : Le porteur d'intention reçoit un verdict de
-        conformité fondé sur des contrôles déterministes et un dossier de preuves.
+        les gates ajoutés par la définition de l'usine, **afin de** recevoir un verdict de conformité fondé sur des
+        contrôles déterministes et un dossier de preuves.
 
 
         **Voie** : standard · **Tâche de la story map** : T-012 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6045,12 +6128,15 @@ operations:
         - taille:?
         - activite:ACT-03
         - walking-skeleton
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-058
+      milestone: 1
+  - id: EXE-049
     needs_review: ''
-    action: create
+    action: update
     key: US-049
     kind: story
+    remote: 49
+    changes:
+      - corps
     fields:
       title: '[US-049] EP-012 — classer chaque échec de gate comme introduit par le changement, hérité ou dû à'
       body: >
@@ -6060,10 +6146,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : classer chaque échec de gate comme introduit par le changement,
+        **En tant que** Porteur d'intention, **je veux** classer chaque échec de gate comme introduit par le changement,
         hérité ou dû à l'environnement, en comparant le résultat avec celui du même gate sur la révision d'origine, et
-        consigner ce classement dans le dossier de preuves · **Pourquoi** : Le porteur d'intention reçoit un verdict de
-        conformité fondé sur des contrôles déterministes et un dossier de preuves.
+        consigner ce classement dans le dossier de preuves, **afin de** recevoir un verdict de conformité fondé sur des
+        contrôles déterministes et un dossier de preuves.
 
 
         **Voie** : standard · **Tâche de la story map** : T-012 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6203,12 +6289,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-059
+      milestone: 1
+  - id: EXE-050
     needs_review: ''
-    action: create
+    action: update
     key: US-050
     kind: story
+    remote: 50
+    changes:
+      - corps
     fields:
       title: '[US-050] EP-012 — un échec bloquant persiste à l''issue de la dernière boucle de correction autorisée, alors'
       body: >
@@ -6218,10 +6307,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : un échec bloquant persiste à l'issue de la dernière boucle de
+        **En tant que** Porteur d'intention, **je veux** un échec bloquant persiste à l'issue de la dernière boucle de
         correction autorisée, alors l'usine doit déclarer l'exécution en échec avec la liste des constats ouverts, sans
-        marquer de demande de fusion comme prête · **Pourquoi** : Le porteur d'intention reçoit un verdict de conformité
-        fondé sur des contrôles déterministes et un dossier de preuves.
+        marquer de demande de fusion comme prête, **afin de** recevoir un verdict de conformité fondé sur des contrôles
+        déterministes et un dossier de preuves.
 
 
         **Voie** : standard · **Tâche de la story map** : T-012 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6351,12 +6440,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-060
+      milestone: 1
+  - id: EXE-051
     needs_review: ''
-    action: create
+    action: update
     key: US-051
     kind: story
+    remote: 51
+    changes:
+      - corps
     fields:
       title: '[US-051] EP-012 — une pièce attendue du dossier de preuves manque, alors l''usine doit déclarer la livraison'
       body: >
@@ -6366,9 +6458,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : une pièce attendue du dossier de preuves manque, alors l'usine doit
-        déclarer la livraison non vérifiable et ne pas la proposer à la validation humaine · **Pourquoi** : Le porteur
-        d'intention reçoit un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves.
+        **En tant que** Porteur d'intention, **je veux** une pièce attendue du dossier de preuves manque, alors l'usine
+        doit déclarer la livraison non vérifiable et ne pas la proposer à la validation humaine, **afin de** recevoir un
+        verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves.
 
 
         **Voie** : standard · **Tâche de la story map** : T-012 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6481,12 +6573,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-061
+      milestone: 1
+  - id: EXE-052
     needs_review: ''
-    action: create
+    action: update
     key: US-052
     kind: story
+    remote: 52
+    changes:
+      - corps
     fields:
       title: '[US-052] EP-012 — désigner comme porteur de chaque intention de correction créée automatiquement le'
       body: >
@@ -6496,10 +6591,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : désigner comme porteur de chaque intention de correction créée
+        **En tant que** Porteur d'intention, **je veux** désigner comme porteur de chaque intention de correction créée
         automatiquement le concepteur d'usine désigné pour le projet dans la définition de l'usine, ou à défaut les
-        concepteurs d'usine de l'équipe · **Pourquoi** : Le porteur d'intention reçoit un verdict de conformité fondé
-        sur des contrôles déterministes et un dossier de preuves.
+        concepteurs d'usine de l'équipe, **afin de** recevoir un verdict de conformité fondé sur des contrôles
+        déterministes et un dossier de preuves.
 
 
         **Voie** : standard · **Tâche de la story map** : T-012 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6616,12 +6711,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-062
+      milestone: 1
+  - id: EXE-053
     needs_review: ''
-    action: create
+    action: update
     key: US-053
     kind: story
+    remote: 53
+    changes:
+      - corps
     fields:
       title: '[US-053] EP-013 — fil traceur : l''usine pousse le premier commit d''une exécution de code, l''usine doit le'
       body: >
@@ -6631,10 +6729,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : l'usine pousse le premier commit d'une exécution de code, l'usine
-        doit le pousser sur une branche dédiée à l'intention dans le dépôt de l'équipe et ouvrir une demande de fusion
-        en brouillon de cette branche vers la branche cible du projet · **Pourquoi** : Le porteur d'intention éprouve le
-        résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
+        **En tant que** Porteur d'intention, **je veux** l'usine pousse le premier commit d'une exécution de code,
+        l'usine doit le pousser sur une branche dédiée à l'intention dans le dépôt de l'équipe et ouvrir une demande de
+        fusion en brouillon de cette branche vers la branche cible du projet, **afin d'**éprouver le résultat sur une
+        démonstration à accès restreint, reliée à sa demande de fusion.
 
 
         **Voie** : standard · **Tâche de la story map** : T-013 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6753,12 +6851,15 @@ operations:
         - taille:?
         - activite:ACT-03
         - walking-skeleton
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-063
+      milestone: 1
+  - id: EXE-054
     needs_review: ''
-    action: create
+    action: update
     key: US-054
     kind: story
+    remote: 54
+    changes:
+      - corps
     fields:
       title: '[US-054] EP-013 — Demande de fusion : maintenir dans la description de la demande de fusion le lien de la'
       body: >
@@ -6768,10 +6869,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : maintenir dans la description de la demande de fusion le lien de la
-        page de l'intention et, dès qu'il existe, le lien du dossier de preuves de la révision courante · **Pourquoi** :
-        Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint, reliée à sa demande de
-        fusion.
+        **En tant que** Porteur d'intention, **je veux** maintenir dans la description de la demande de fusion le lien
+        de la page de l'intention et, dès qu'il existe, le lien du dossier de preuves de la révision courante, **afin
+        d'**éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
 
 
         **Voie** : standard · **Tâche de la story map** : T-013 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6884,12 +6984,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-064
+      milestone: 1
+  - id: EXE-055
     needs_review: ''
-    action: create
+    action: update
     key: US-055
     kind: story
+    remote: 55
+    changes:
+      - corps
     fields:
       title: '[US-055] EP-013 — Demande de fusion : une exécution est déclarée en échec, l''usine doit laisser sa demande'
       body: >
@@ -6899,10 +7002,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : une exécution est déclarée en échec, l'usine doit laisser sa demande
-        de fusion ouverte en brouillon et y publier le motif de l'échec avec le lien de la page de l'intention ·
-        **Pourquoi** : Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint, reliée à sa
-        demande de fusion.
+        **En tant que** Porteur d'intention, **je veux** une exécution est déclarée en échec, l'usine doit laisser sa
+        demande de fusion ouverte en brouillon et y publier le motif de l'échec avec le lien de la page de l'intention,
+        **afin d'**éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
 
 
         **Voie** : standard · **Tâche de la story map** : T-013 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -6962,12 +7064,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-065
+      milestone: 1
+  - id: EXE-056
     needs_review: ''
-    action: create
+    action: update
     key: US-056
     kind: story
+    remote: 56
+    changes:
+      - corps
     fields:
       title: '[US-056] EP-013 — Démonstration : la validation automatisée d''une livraison de code rend un verdict'
       body: >
@@ -6977,10 +7082,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : la validation automatisée d'une livraison de code rend un verdict
-        conforme, l'usine doit déployer la révision livrée dans un environnement de démonstration dédié à cette
-        livraison et identifié par cette révision · **Pourquoi** : Le porteur d'intention éprouve le résultat sur une
-        démonstration à accès restreint, reliée à sa demande de fusion.
+        **En tant que** Concepteur d'usine, **je veux** la validation automatisée d'une livraison de code rend un
+        verdict conforme, l'usine doit déployer la révision livrée dans un environnement de démonstration dédié à cette
+        livraison et identifié par cette révision, **afin d'**éprouver le résultat sur une démonstration à accès
+        restreint, reliée à sa demande de fusion.
 
 
         **Voie** : standard · **Tâche de la story map** : T-013 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7104,12 +7209,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-066
+      milestone: 1
+  - id: EXE-057
     needs_review: ''
-    action: create
+    action: update
     key: US-057
     kind: story
+    remote: 57
+    changes:
+      - corps
     fields:
       title: '[US-057] EP-013 — Démonstration : rejouer les scénarios de validation sur l''environnement de démonstration'
       body: >
@@ -7119,10 +7227,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : rejouer les scénarios de validation sur l'environnement de
+        **En tant qu'**Opérateur plateforme, **je veux** rejouer les scénarios de validation sur l'environnement de
         démonstration d'une livraison de code et ne la proposer à la validation humaine que si tous ces scénarios y
-        réussissent · **Pourquoi** : Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint,
-        reliée à sa demande de fusion.
+        réussissent, **afin d'**éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de
+        fusion.
 
 
         **Voie** : standard · **Tâche de la story map** : T-013 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7234,12 +7342,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-067
+      milestone: 1
+  - id: EXE-058
     needs_review: ''
-    action: create
+    action: update
     key: US-058
     kind: story
+    remote: 58
+    changes:
+      - corps
     fields:
       title: '[US-058] EP-014 — fil traceur : Là où le projet est en mode fusion par l''usine, lorsque l''acceptation du'
       body: >
@@ -7249,10 +7360,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : L'équipe est certaine · **Quoi** : Là où le projet est en mode fusion par l'usine, lorsque
+        **En tant que** L'équipe est certaine, **je veux** Là où le projet est en mode fusion par l'usine, lorsque
         l'acceptation du porteur est enregistrée (EP-017), l'usine doit fusionner la demande de fusion de la livraison
-        dans la branche cible, sous réserve des contrôles de FR-110 · **Pourquoi** : L'équipe est certaine que seule la
-        révision acceptée, vérifiée par son intégration continue, est fusionnée.
+        dans la branche cible, sous réserve des contrôles de FR-110, **afin d'**être certaine que seule la révision
+        acceptée, vérifiée par son intégration continue, est fusionnée.
 
 
         **Voie** : standard · **Tâche de la story map** : T-014 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7339,12 +7450,15 @@ operations:
         - taille:?
         - activite:ACT-03
         - walking-skeleton
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-068
+      milestone: 1
+  - id: EXE-059
     needs_review: ''
-    action: create
+    action: update
     key: US-059
     kind: story
+    remote: 59
+    changes:
+      - corps
     fields:
       title: '[US-059] EP-014 — Intégration continue de l''équipe : attendre la conclusion des vérifications d''intégration'
       body: >
@@ -7354,10 +7468,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : L'équipe est certaine · **Quoi** : attendre la conclusion des vérifications d'intégration continue
-        exécutées par l'équipe sur la révision livrée de la demande de fusion avant de proposer la livraison à la
-        validation humaine, en affichant l'attente dans la chronologie · **Pourquoi** : L'équipe est certaine que seule
-        la révision acceptée, vérifiée par son intégration continue, est fusionnée.
+        **En tant que** L'équipe est certaine, **je veux** attendre la conclusion des vérifications d'intégration
+        continue exécutées par l'équipe sur la révision livrée de la demande de fusion avant de proposer la livraison à
+        la validation humaine, en affichant l'attente dans la chronologie, **afin d'**être certaine que seule la
+        révision acceptée, vérifiée par son intégration continue, est fusionnée.
 
 
         **Voie** : standard · **Tâche de la story map** : T-014 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7496,12 +7610,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-069
+      milestone: 1
+  - id: EXE-060
     needs_review: ''
-    action: create
+    action: update
     key: US-060
     kind: story
+    remote: 60
+    changes:
+      - corps
     fields:
       title: '[US-060] EP-014 — Intégration continue de l''équipe : un échec d''une vérification de l''équipe est classé dû à'
       body: >
@@ -7511,11 +7628,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : L'équipe est certaine · **Quoi** : un échec d'une vérification de l'équipe est classé dû à
+        **En tant que** L'équipe est certaine, **je veux** un échec d'une vérification de l'équipe est classé dû à
         l'environnement, l'usine doit demander à la forge de réexécuter cette vérification, sans consommer de boucle de
         correction et dans la limite des nouvelles tentatives de NFR-015, puis déclarer le résultat non vérifiable si
-        l'échec persiste · **Pourquoi** : L'équipe est certaine que seule la révision acceptée, vérifiée par son
-        intégration continue, est fusionnée.
+        l'échec persiste, **afin d'**être certaine que seule la révision acceptée, vérifiée par son intégration
+        continue, est fusionnée.
 
 
         **Voie** : standard · **Tâche de la story map** : T-014 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7577,12 +7694,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-070
+      milestone: 1
+  - id: EXE-061
     needs_review: ''
-    action: create
+    action: update
     key: US-061
     kind: story
+    remote: 61
+    changes:
+      - corps
     fields:
       title: '[US-061] EP-014 — Fusion et intégrité de la révision : permettre au concepteur d''usine de choisir, par'
       body: >
@@ -7592,10 +7712,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : permettre au concepteur d'usine de choisir, par projet dans la
+        **En tant que** Concepteur d'usine, **je veux** permettre au concepteur d'usine de choisir, par projet dans la
         définition de l'usine, le mode de fusion des livraisons acceptées : fusion par l'usine, appliquée par défaut, ou
-        fusion par l'équipe · **Pourquoi** : L'équipe est certaine que seule la révision acceptée, vérifiée par son
-        intégration continue, est fusionnée.
+        fusion par l'équipe, **afin d'**être certaine que seule la révision acceptée, vérifiée par son intégration
+        continue, est fusionnée.
 
 
         **Voie** : standard · **Tâche de la story map** : T-014 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7720,12 +7840,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-071
+      milestone: 1
+  - id: EXE-062
     needs_review: ''
-    action: create
+    action: update
     key: US-062
     kind: story
+    remote: 62
+    changes:
+      - corps
     fields:
       title: '[US-062] EP-014 — Fusion et intégrité de la révision : la révision fusionnable d''une livraison diffère de la'
       body: >
@@ -7735,11 +7858,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : la révision fusionnable d'une livraison diffère de la révision
+        **En tant que** Porteur d'intention, **je veux** la révision fusionnable d'une livraison diffère de la révision
         acceptée par le porteur, ou que sa branche cible diffère de son état lors de la validation automatisée, l'usine
         doit marquer l'acceptation invalidée, l'inscrire au journal d'audit et faire solliciter une nouvelle décision
-        sur la révision courante (EP-017) · **Pourquoi** : L'équipe est certaine que seule la révision acceptée,
-        vérifiée par son intégration continue, est fusionnée.
+        sur la révision courante (EP-017), **afin d'**être certaine que seule la révision acceptée, vérifiée par son
+        intégration continue, est fusionnée.
 
 
         **Voie** : standard · **Tâche de la story map** : T-014 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7820,12 +7943,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-072
+      milestone: 1
+  - id: EXE-063
     needs_review: ''
-    action: create
+    action: update
     key: US-063
     kind: story
+    remote: 63
+    changes:
+      - corps
     fields:
       title: '[US-063] EP-015 — Là où le projet est en mode fusion par l''équipe, l''usine doit publier sur la demande de'
       body: >
@@ -7835,10 +7961,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Une équipe qui · **Quoi** : Là où le projet est en mode fusion par l'équipe, l'usine doit publier sur
-        la demande de fusion un statut de validation humaine en échec tant qu'aucune acceptation du porteur n'est
-        enregistrée pour la révision courante, puis en succès dès qu'elle l'est · **Pourquoi** : Une équipe qui fusionne
-        elle-même garde la garantie qu'aucune fusion ne précède l'acceptation sans être signalée.
+        **En tant qu'**Une équipe qui, **je veux** Là où le projet est en mode fusion par l'équipe, l'usine doit publier
+        sur la demande de fusion un statut de validation humaine en échec tant qu'aucune acceptation du porteur n'est
+        enregistrée pour la révision courante, puis en succès dès qu'elle l'est, **afin de** garder la garantie
+        qu'aucune fusion ne précède l'acceptation sans être signalée.
 
 
         **Voie** : standard · **Tâche de la story map** : T-015 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -7963,12 +8089,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-073
+      milestone: 1
+  - id: EXE-064
     needs_review: ''
-    action: create
+    action: update
     key: US-064
     kind: story
+    remote: 64
+    changes:
+      - corps
     fields:
       title: '[US-064] EP-015 — signaler au concepteur d''usine, à l''activation de la définition et avant chaque passage'
       body: >
@@ -7978,10 +8107,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : signaler au concepteur d'usine, à l'activation de la définition et
-        avant chaque passage d'une demande à l'état prête, que la protection de la branche cible n'exige pas le statut
-        de validation humaine · **Pourquoi** : Une équipe qui fusionne elle-même garde la garantie qu'aucune fusion ne
-        précède l'acceptation sans être signalée.
+        **En tant que** Porteur d'intention, **je veux** signaler au concepteur d'usine, à l'activation de la définition
+        et avant chaque passage d'une demande à l'état prête, que la protection de la branche cible n'exige pas le
+        statut de validation humaine, **afin de** garder la garantie qu'aucune fusion ne précède l'acceptation sans être
+        signalée.
 
 
         **Voie** : standard · **Tâche de la story map** : T-015 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8084,12 +8213,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-074
+      milestone: 1
+  - id: EXE-065
     needs_review: ''
-    action: create
+    action: update
     key: US-065
     kind: story
+    remote: 65
+    changes:
+      - corps
     fields:
       title: '[US-065] EP-016 — fil traceur : maintenir le signal d''adoption désactivé à l''installation et après toute'
       body: >
@@ -8099,9 +8231,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : maintenir le signal d'adoption désactivé à l'installation et après
-        toute mise à jour d'une instance où il était désactivé · **Pourquoi** : L'opérateur plateforme garde la main sur
-        ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé.
+        **En tant qu'**Opérateur plateforme, **je veux** maintenir le signal d'adoption désactivé à l'installation et
+        après toute mise à jour d'une instance où il était désactivé, **afin de** garder la main sur ce qui sort de
+        l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé.
 
 
         **Voie** : standard · **Tâche de la story map** : T-016 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8183,12 +8315,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-075
+      milestone: 1
+  - id: EXE-066
     needs_review: ''
-    action: create
+    action: update
     key: US-066
     kind: story
+    remote: 66
+    changes:
+      - corps
     fields:
       title: '[US-066] EP-016 — exiger qu''il indique explicitement si le projet relève d''un domaine réglementé et, le cas'
       body: >
@@ -8198,10 +8333,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : exiger qu'il indique explicitement si le projet relève d'un domaine
-        réglementé et, le cas échéant, lui permettre de saisir un libellé libre du domaine · **Pourquoi** : L'opérateur
-        plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un
-        domaine réglementé.
+        **En tant qu'**Opérateur plateforme, **je veux** exiger qu'il indique explicitement si le projet relève d'un
+        domaine réglementé et, le cas échéant, lui permettre de saisir un libellé libre du domaine, **afin de** garder
+        la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé.
 
 
         **Voie** : standard · **Tâche de la story map** : T-016 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8327,12 +8461,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-076
+      milestone: 1
+  - id: EXE-067
     needs_review: ''
-    action: create
+    action: update
     key: US-067
     kind: story
+    remote: 67
+    changes:
+      - corps
     fields:
       title: '[US-067] EP-016 — Pendant qu''un projet est déclaré comme relevant d''un domaine réglementé, l''usine doit'
       body: >
@@ -8342,10 +8479,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : Pendant qu'un projet est déclaré comme relevant d'un domaine
+        **En tant qu'**Opérateur plateforme, **je veux** Pendant qu'un projet est déclaré comme relevant d'un domaine
         réglementé, l'usine doit maintenir l'avertissement dans la description de la demande de fusion de chaque
-        livraison de ce projet · **Pourquoi** : L'opérateur plateforme garde la main sur ce qui sort de l'instance, et
-        le porteur est averti quand un projet relève d'un domaine réglementé.
+        livraison de ce projet, **afin de** garder la main sur ce qui sort de l'instance, et le porteur est averti quand
+        un projet relève d'un domaine réglementé.
 
 
         **Voie** : standard · **Tâche de la story map** : T-016 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8470,12 +8607,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-077
+      milestone: 1
+  - id: EXE-068
     needs_review: ''
-    action: create
+    action: update
     key: US-068
     kind: story
+    remote: 68
+    changes:
+      - corps
     fields:
       title: '[US-068] EP-016 — générer l''identifiant anonyme d''instance de façon aléatoire, sans le dériver d''aucune'
       body: >
@@ -8485,9 +8625,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : générer l'identifiant anonyme d'instance de façon aléatoire, sans le
-        dériver d'aucune donnée de l'instance ni de son organisation · **Pourquoi** : L'opérateur plateforme garde la
-        main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé.
+        **En tant qu'**Opérateur plateforme, **je veux** générer l'identifiant anonyme d'instance de façon aléatoire,
+        sans le dériver d'aucune donnée de l'instance ni de son organisation, **afin de** garder la main sur ce qui sort
+        de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé.
 
 
         **Voie** : standard · **Tâche de la story map** : T-016 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8607,12 +8747,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-078
+      milestone: 1
+  - id: EXE-069
     needs_review: ''
-    action: create
+    action: update
     key: US-069
     kind: story
+    remote: 69
+    changes:
+      - corps
     fields:
       title: '[US-069] EP-016 — espacer ses tentatives d''intervalles strictement croissants'
       body: >
@@ -8622,9 +8765,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : espacer ses tentatives d'intervalles strictement croissants ·
-        **Pourquoi** : L'opérateur plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti
-        quand un projet relève d'un domaine réglementé.
+        **En tant qu'**Opérateur plateforme, **je veux** espacer ses tentatives d'intervalles strictement croissants,
+        **afin de** garder la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un
+        domaine réglementé.
 
 
         **Voie** : standard · **Tâche de la story map** : T-016 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8683,12 +8826,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-079
+      milestone: 1
+  - id: EXE-070
     needs_review: ''
-    action: create
+    action: update
     key: US-070
     kind: story
+    remote: 70
+    changes:
+      - corps
     fields:
       title: '[US-070] EP-017 — fil traceur : ouvrir une demande de validation portant sur la révision Git présentée et'
       body: >
@@ -8698,10 +8844,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : ouvrir une demande de validation portant sur la révision Git
+        **En tant que** Porteur d'intention, **je veux** ouvrir une demande de validation portant sur la révision Git
         présentée et afficher l'identifiant de cette révision dans le message du canal d'origine (FR-007) et sur la page
-        de la livraison · **Pourquoi** : Le porteur d'intention accepte ou rejette une livraison depuis son canal, et
-        aucune décision n'est déduite d'un silence.
+        de la livraison, **afin d'**accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite
+        d'un silence.
 
 
         **Voie** : standard · **Tâche de la story map** : T-017 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8816,12 +8962,15 @@ operations:
         - taille:?
         - activite:ACT-03
         - walking-skeleton
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-080
+      milestone: 1
+  - id: EXE-071
     needs_review: ''
-    action: create
+    action: update
     key: US-071
     kind: story
+    remote: 71
+    changes:
+      - corps
     fields:
       title: '[US-071] EP-017 — joindre au message « livraison prête à valider » publié dans le fil d''origine un bouton «'
       body: >
@@ -8831,9 +8980,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : joindre au message « livraison prête à valider » publié dans le fil
-        d'origine un bouton « Accepter » et un bouton « Rejeter » · **Pourquoi** : Le porteur d'intention accepte ou
-        rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+        **En tant que** Porteur d'intention, **je veux** joindre au message « livraison prête à valider » publié dans le
+        fil d'origine un bouton « Accepter » et un bouton « Rejeter », **afin d'**accepter ou rejeter une livraison
+        depuis son canal, et aucune décision n'est déduite d'un silence.
 
 
         **Voie** : standard · **Tâche de la story map** : T-017 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -8956,12 +9105,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-081
+      milestone: 1
+  - id: EXE-072
     needs_review: ''
-    action: create
+    action: update
     key: US-072
     kind: story
+    remote: 72
+    changes:
+      - corps
     fields:
       title: '[US-072] EP-017 — le porteur ou un délégué désigné publie sur le canal d''origine, pendant qu''une demande de'
       body: >
@@ -8971,11 +9123,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : le porteur ou un délégué désigné publie sur le canal d'origine,
+        **En tant que** Concepteur d'usine, **je veux** le porteur ou un délégué désigné publie sur le canal d'origine,
         pendant qu'une demande de validation est ouverte, un message qui n'est pas une commande de décision, alors Skwad
-        doit n'enregistrer aucune décision et lui répondre en rappelant les moyens de décider explicitement ·
-        **Pourquoi** : Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision
-        n'est déduite d'un silence.
+        doit n'enregistrer aucune décision et lui répondre en rappelant les moyens de décider explicitement, **afin
+        d'**accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
 
 
         **Voie** : standard · **Tâche de la story map** : T-017 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9087,12 +9238,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-082
+      milestone: 1
+  - id: EXE-073
     needs_review: ''
-    action: create
+    action: update
     key: US-073
     kind: story
+    remote: 73
+    changes:
+      - corps
     fields:
       title: '[US-073] EP-017 — une décision vise une révision qui n''est pas celle de la demande de validation ouverte'
       body: >
@@ -9102,11 +9256,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : une décision vise une révision qui n'est pas celle de la demande de
-        validation ouverte, ou arrive alors qu'aucune demande de validation n'est ouverte, alors Skwad doit
-        n'enregistrer aucune décision et indiquer à son auteur l'état courant de la livraison · **Pourquoi** : Le
-        porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un
-        silence.
+        **En tant que** Concepteur d'usine, **je veux** une décision vise une révision qui n'est pas celle de la demande
+        de validation ouverte, ou arrive alors qu'aucune demande de validation n'est ouverte, alors Skwad doit
+        n'enregistrer aucune décision et indiquer à son auteur l'état courant de la livraison, **afin d'**accepter ou
+        rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
 
 
         **Voie** : standard · **Tâche de la story map** : T-017 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9227,12 +9380,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-083
+      milestone: 1
+  - id: EXE-074
     needs_review: ''
-    action: create
+    action: update
     key: US-074
     kind: story
+    remote: 74
+    changes:
+      - corps
     fields:
       title: '[US-074] EP-017 — une nouvelle exécution démarre après un rejet, l''usine doit lui allouer une nouvelle'
       body: >
@@ -9242,10 +9398,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : une nouvelle exécution démarre après un rejet, l'usine doit lui
-        allouer une nouvelle série de boucles de correction, bornée comme celle de la première exécution · **Pourquoi**
-        : Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite
-        d'un silence.
+        **En tant que** Porteur d'intention, **je veux** une nouvelle exécution démarre après un rejet, l'usine doit lui
+        allouer une nouvelle série de boucles de correction, bornée comme celle de la première exécution, **afin
+        d'**accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
 
 
         **Voie** : standard · **Tâche de la story map** : T-017 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9358,12 +9513,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-084
+      milestone: 1
+  - id: EXE-075
     needs_review: ''
-    action: create
+    action: update
     key: US-075
     kind: story
+    remote: 75
+    changes:
+      - corps
     fields:
       title: '[US-075] EP-017 — appliquer le délai de relance déclaré dans la définition de l''usine de l''équipe ou du'
       body: >
@@ -9373,10 +9531,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : appliquer le délai de relance déclaré dans la définition de l'usine de
-        l'équipe ou du projet, exprimé en jours ouvrés, et à défaut un délai de 2 jours ouvrés · **Pourquoi** : Le
-        porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un
-        silence.
+        **En tant que** Concepteur d'usine, **je veux** appliquer le délai de relance déclaré dans la définition de
+        l'usine de l'équipe ou du projet, exprimé en jours ouvrés, et à défaut un délai de 2 jours ouvrés, **afin
+        d'**accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
 
 
         **Voie** : standard · **Tâche de la story map** : T-017 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9491,12 +9648,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-085
+      milestone: 1
+  - id: EXE-076
     needs_review: ''
-    action: create
+    action: update
     key: US-076
     kind: story
+    remote: 76
+    changes:
+      - corps
     fields:
       title: '[US-076] EP-017 — l''enregistrer de façon durable avant d''en publier la confirmation ou d''en déclencher les'
       body: >
@@ -9506,9 +9666,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Porteur d'intention · **Quoi** : l'enregistrer de façon durable avant d'en publier la confirmation ou
-        d'en déclencher les effets · **Pourquoi** : Le porteur d'intention accepte ou rejette une livraison depuis son
-        canal, et aucune décision n'est déduite d'un silence.
+        **En tant que** Porteur d'intention, **je veux** l'enregistrer de façon durable avant d'en publier la
+        confirmation ou d'en déclencher les effets, **afin d'**accepter ou rejeter une livraison depuis son canal, et
+        aucune décision n'est déduite d'un silence.
 
 
         **Voie** : standard · **Tâche de la story map** : T-017 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9602,12 +9762,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-03
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-086
+      milestone: 1
+  - id: EXE-077
     needs_review: ''
-    action: create
+    action: update
     key: US-077
     kind: story
+    remote: 77
+    changes:
+      - corps
     fields:
       title: '[US-077] EP-018 — fil traceur : l''enregistrer et l''afficher sur la page Indicateurs de l''équipe'
       body: >
@@ -9617,9 +9780,8 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Responsable d'équipe · **Quoi** : l'enregistrer et l'afficher sur la page Indicateurs de l'équipe ·
-        **Pourquoi** : Le responsable d'équipe mesure le délai de l'intention à la mise en production contre la
-        référence de son équipe.
+        **En tant que** Responsable d'équipe, **je veux** l'enregistrer et l'afficher sur la page Indicateurs de
+        l'équipe, **afin de** mesurer le délai de l'intention à la mise en production contre la référence de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-018 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9709,12 +9871,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-087
+      milestone: 1
+  - id: EXE-078
     needs_review: ''
-    action: create
+    action: update
     key: US-078
     kind: story
+    remote: 78
+    changes:
+      - corps
     fields:
       title: '[US-078] EP-018 — Référence de délai : afficher la mention « référence manquante » à la place de l''écart sur'
       body: >
@@ -9724,9 +9889,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Responsable d'équipe · **Quoi** : afficher la mention « référence manquante » à la place de l'écart
-        sur la page Indicateurs de l'équipe et le signaler au responsable d'équipe · **Pourquoi** : Le responsable
-        d'équipe mesure le délai de l'intention à la mise en production contre la référence de son équipe.
+        **En tant que** Responsable d'équipe, **je veux** afficher la mention « référence manquante » à la place de
+        l'écart sur la page Indicateurs de l'équipe et le signaler au responsable d'équipe, **afin de** mesurer le délai
+        de l'intention à la mise en production contre la référence de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-018 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9788,12 +9953,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-088
+      milestone: 1
+  - id: EXE-079
     needs_review: ''
-    action: create
+    action: update
     key: US-079
     kind: story
+    remote: 79
+    changes:
+      - corps
     fields:
       title: '[US-079] EP-018 — Datation de la mise en production : permettre au concepteur d''usine de déclarer, par'
       body: >
@@ -9803,10 +9971,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : permettre au concepteur d'usine de déclarer, par projet dans la
-        définition de l'usine, l'environnement de déploiement de production signalé par la forge pour le dépôt du projet
-        · **Pourquoi** : Le responsable d'équipe mesure le délai de l'intention à la mise en production contre la
-        référence de son équipe.
+        **En tant que** Concepteur d'usine, **je veux** permettre au concepteur d'usine de déclarer, par projet dans la
+        définition de l'usine, l'environnement de déploiement de production signalé par la forge pour le dépôt du
+        projet, **afin de** mesurer le délai de l'intention à la mise en production contre la référence de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-018 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -9934,12 +10101,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-089
+      milestone: 1
+  - id: EXE-080
     needs_review: ''
-    action: create
+    action: update
     key: US-080
     kind: story
+    remote: 80
+    changes:
+      - corps
     fields:
       title: '[US-080] EP-018 — Délai intention → mise en production : calculer, par équipe et par période, le délai'
       body: >
@@ -9949,11 +10119,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Responsable d'équipe · **Quoi** : calculer, par équipe et par période, le délai médian entre la
+        **En tant que** Responsable d'équipe, **je veux** calculer, par équipe et par période, le délai médian entre la
         soumission et la mise en production des intentions mises en production pendant la période, ainsi que son écart
-        relatif à la référence de l'équipe, en affichant l'effectif et le nombre de délais datés par la fusion ·
-        **Pourquoi** : Le responsable d'équipe mesure le délai de l'intention à la mise en production contre la
-        référence de son équipe.
+        relatif à la référence de l'équipe, en affichant l'effectif et le nombre de délais datés par la fusion, **afin
+        de** mesurer le délai de l'intention à la mise en production contre la référence de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-018 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10071,12 +10240,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-090
+      milestone: 1
+  - id: EXE-081
     needs_review: ''
-    action: create
+    action: update
     key: US-081
     kind: story
+    remote: 81
+    changes:
+      - corps
     fields:
       title: '[US-081] EP-019 — fil traceur : l''usine pousse un commit sur une branche dédiée, l''usine doit inscrire au'
       body: >
@@ -10086,10 +10258,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : L'équipe prouve que · **Quoi** : l'usine pousse un commit sur une branche dédiée, l'usine doit
+        **En tant que** L'équipe prouve que, **je veux** l'usine pousse un commit sur une branche dédiée, l'usine doit
         inscrire au registre de provenance l'identifiant de ce commit avec l'exécution, l'étape et l'agent qui l'ont
-        produit · **Pourquoi** : L'équipe prouve que le code livré vient de l'usine, et un commit humain sur une branche
-        de livraison bloque.
+        produit, **afin de** prouver que le code livré vient de l'usine, et un commit humain sur une branche de
+        livraison bloque.
 
 
         **Voie** : standard · **Tâche de la story map** : T-019 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10166,12 +10338,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-091
+      milestone: 1
+  - id: EXE-082
     needs_review: ''
-    action: create
+    action: update
     key: US-082
     kind: story
+    remote: 82
+    changes:
+      - corps
     fields:
       title: '[US-082] EP-019 — afficher, pour chaque commit d''une livraison, l''exécution, l''étape et l''agent inscrits au'
       body: >
@@ -10181,10 +10356,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : L'équipe prouve que · **Quoi** : afficher, pour chaque commit d'une livraison, l'exécution, l'étape et
-        l'agent inscrits au registre de provenance, ou la mention « commit externe » si le commit n'y figure pas ·
-        **Pourquoi** : L'équipe prouve que le code livré vient de l'usine, et un commit humain sur une branche de
-        livraison bloque.
+        **En tant que** L'équipe prouve que, **je veux** afficher, pour chaque commit d'une livraison, l'exécution,
+        l'étape et l'agent inscrits au registre de provenance, ou la mention « commit externe » si le commit n'y figure
+        pas, **afin de** prouver que le code livré vient de l'usine, et un commit humain sur une branche de livraison
+        bloque.
 
 
         **Voie** : standard · **Tâche de la story map** : T-019 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10309,12 +10484,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-092
+      milestone: 1
+  - id: EXE-083
     needs_review: ''
-    action: create
+    action: update
     key: US-083
     kind: story
+    remote: 83
+    changes:
+      - corps
     fields:
       title: '[US-083] EP-019 — un concepteur d''usine ou un opérateur plateforme de l''équipe demande la restauration'
       body: >
@@ -10324,11 +10502,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : un concepteur d'usine ou un opérateur plateforme de l'équipe demande
-        la restauration d'une branche dédiée bloquée par un commit externe, l'usine doit replacer la tête de cette
-        branche sur la dernière révision inscrite au registre de provenance, puis soumettre cette révision au cycle
-        complet de vérification (FR-112) · **Pourquoi** : L'équipe prouve que le code livré vient de l'usine, et un
-        commit humain sur une branche de livraison bloque.
+        **En tant que** Concepteur d'usine, **je veux** un concepteur d'usine ou un opérateur plateforme de l'équipe
+        demande la restauration d'une branche dédiée bloquée par un commit externe, l'usine doit replacer la tête de
+        cette branche sur la dernière révision inscrite au registre de provenance, puis soumettre cette révision au
+        cycle complet de vérification (FR-112), **afin de** prouver que le code livré vient de l'usine, et un commit
+        humain sur une branche de livraison bloque.
 
 
         **Voie** : standard · **Tâche de la story map** : T-019 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10408,12 +10586,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-093
+      milestone: 1
+  - id: EXE-084
     needs_review: ''
-    action: create
+    action: update
     key: US-084
     kind: story
+    remote: 84
+    changes:
+      - corps
     fields:
       title: '[US-084] EP-020 — Validation au premier essai : calculer, par équipe et par période, le taux de validation'
       body: >
@@ -10423,10 +10604,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Responsable d'équipe · **Quoi** : calculer, par équipe et par période, le taux de validation au
+        **En tant que** Responsable d'équipe, **je veux** calculer, par équipe et par période, le taux de validation au
         premier essai, égal à la part des livraisons ayant reçu leur première décision pendant la période pour
-        lesquelles aucun rejet n'est enregistré · **Pourquoi** : Le responsable d'équipe consulte et exporte les
-        indicateurs de son équipe.
+        lesquelles aucun rejet n'est enregistré, **afin de** consulter et exporter les indicateurs de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-020 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10498,12 +10678,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-094
+      milestone: 1
+  - id: EXE-085
     needs_review: ''
-    action: create
+    action: update
     key: US-085
     kind: story
+    remote: 85
+    changes:
+      - corps
     fields:
       title: '[US-085] EP-020 — Budgets et coûts : calculer, par équipe et par période, la part des exécutions ayant pris'
       body: >
@@ -10513,9 +10696,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : calculer, par équipe et par période, la part des exécutions ayant
-        pris fin pendant la période qui n'ont atteint aucun budget d'IA applicable · **Pourquoi** : Le responsable
-        d'équipe consulte et exporte les indicateurs de son équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** calculer, par équipe et par période, la part des exécutions
+        ayant pris fin pendant la période qui n'ont atteint aucun budget d'IA applicable, **afin de** consulter et
+        exporter les indicateurs de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-020 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10613,12 +10796,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-095
+      milestone: 1
+  - id: EXE-086
     needs_review: ''
-    action: create
+    action: update
     key: US-086
     kind: story
+    remote: 86
+    changes:
+      - corps
     fields:
       title: '[US-086] EP-020 — Page Indicateurs et export : présenter aux membres d''une équipe une page Indicateurs de'
       body: >
@@ -10628,10 +10814,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Opérateur plateforme · **Quoi** : présenter aux membres d'une équipe une page Indicateurs de l'équipe
-        réunissant, pour la période choisie, les indicateurs de FR-247 à FR-263 avec leur effectif, leur référence ou
-        leur cible et leurs mentions · **Pourquoi** : Le responsable d'équipe consulte et exporte les indicateurs de son
-        équipe.
+        **En tant qu'**Opérateur plateforme, **je veux** présenter aux membres d'une équipe une page Indicateurs de
+        l'équipe réunissant, pour la période choisie, les indicateurs de FR-247 à FR-263 avec leur effectif, leur
+        référence ou leur cible et leurs mentions, **afin de** consulter et exporter les indicateurs de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-020 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10760,12 +10945,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-096
+      milestone: 1
+  - id: EXE-087
     needs_review: ''
-    action: create
+    action: update
     key: US-087
     kind: story
+    remote: 87
+    changes:
+      - corps
     fields:
       title: '[US-087] EP-020 — Page Indicateurs et export : compter comme lignes livrées d''une livraison les lignes'
       body: >
@@ -10775,10 +10963,9 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Responsable d'équipe · **Quoi** : compter comme lignes livrées d'une livraison les lignes ajoutées ou
-        modifiées par les commits de sa plage au moment de la fusion, un commit de fusion n'étant compté que pour les
-        lignes absentes de tous ses parents · **Pourquoi** : Le responsable d'équipe consulte et exporte les indicateurs
-        de son équipe.
+        **En tant que** Responsable d'équipe, **je veux** compter comme lignes livrées d'une livraison les lignes
+        ajoutées ou modifiées par les commits de sa plage au moment de la fusion, un commit de fusion n'étant compté que
+        pour les lignes absentes de tous ses parents, **afin de** consulter et exporter les indicateurs de son équipe.
 
 
         **Voie** : standard · **Tâche de la story map** : T-020 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -10892,12 +11079,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-04
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-097
+      milestone: 1
+  - id: EXE-088
     needs_review: ''
-    action: create
+    action: update
     key: US-088
     kind: story
+    remote: 88
+    changes:
+      - corps
     fields:
       title: '[US-088] EP-021 — fil traceur : une exécution passe au statut terminée, en échec ou arrêtée, l''usine doit'
       body: >
@@ -10907,12 +11097,12 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : une exécution passe au statut terminée, en échec ou arrêtée, l'usine
-        doit enregistrer dans les données d'apprentissage de son intention le processus et la version de processus
-        utilisés, la révision de la définition de l'usine, le statut final, le nombre de boucles de correction
+        **En tant que** Concepteur d'usine, **je veux** une exécution passe au statut terminée, en échec ou arrêtée,
+        l'usine doit enregistrer dans les données d'apprentissage de son intention le processus et la version de
+        processus utilisés, la révision de la définition de l'usine, le statut final, le nombre de boucles de correction
         consommées, le coût de l'exécution avec sa qualité de mesure et, selon le cas, les constats ouverts ou le motif
-        d'arrêt · **Pourquoi** : Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les
-        applique comme nouvelles versions.
+        d'arrêt, **afin de** recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles
+        versions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-021 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -11002,12 +11192,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-05
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-098
+      milestone: 1
+  - id: EXE-089
     needs_review: ''
-    action: create
+    action: update
     key: US-089
     kind: story
+    remote: 89
+    changes:
+      - corps
     fields:
       title: '[US-089] EP-021 — Données d''apprentissage : l''ajouter aux données d''apprentissage de la livraison avec la'
       body: >
@@ -11017,10 +11210,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : l'ajouter aux données d'apprentissage de la livraison avec la
+        **En tant que** Concepteur d'usine, **je veux** l'ajouter aux données d'apprentissage de la livraison avec la
         décision, son horodatage, la révision visée, l'exécution qui a produit cette révision et la version de processus
-        de cette exécution et, pour un rejet, la catégorie et le texte du motif · **Pourquoi** : Le concepteur d'usine
-        reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+        de cette exécution et, pour un rejet, la catégorie et le texte du motif, **afin de** recevoir des propositions
+        d'amélioration tirées des rejets et les appliquer comme nouvelles versions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-021 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -11130,12 +11323,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-05
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-099
+      milestone: 1
+  - id: EXE-090
     needs_review: ''
-    action: create
+    action: update
     key: US-090
     kind: story
+    remote: 90
+    changes:
+      - corps
     fields:
       title: '[US-090] EP-021 — Déclenchement de l''analyse : le nombre de livraisons rejetées avec une même catégorie de'
       body: >
@@ -11145,11 +11341,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : le nombre de livraisons rejetées avec une même catégorie de motif et
-        une même version de processus, dont le rejet n'est encore cité par aucune proposition d'amélioration, atteint le
-        seuil applicable (FR-223), l'usine doit démarrer une analyse d'amélioration de cette version portant sur cette
-        catégorie · **Pourquoi** : Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les
-        applique comme nouvelles versions.
+        **En tant que** Concepteur d'usine, **je veux** le nombre de livraisons rejetées avec une même catégorie de
+        motif et une même version de processus, dont le rejet n'est encore cité par aucune proposition d'amélioration,
+        atteint le seuil applicable (FR-223), l'usine doit démarrer une analyse d'amélioration de cette version portant
+        sur cette catégorie, **afin de** recevoir des propositions d'amélioration tirées des rejets et les appliquer
+        comme nouvelles versions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-021 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -11284,12 +11480,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-05
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-100
+      milestone: 1
+  - id: EXE-091
     needs_review: ''
-    action: create
+    action: update
     key: US-091
     kind: story
+    remote: 91
+    changes:
+      - corps
     fields:
       title: '[US-091] EP-021 — Analyse et contenu de la proposition : conduire chaque analyse d''amélioration par une'
       body: >
@@ -11299,11 +11498,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : conduire chaque analyse d'amélioration par une étape agent en lecture
-        seule, exécutée dans un environnement isolé (FR-055), à laquelle elle transmet uniquement l'extrait des données
-        d'apprentissage concernées et une copie des fichiers de la définition de l'usine qu'utilise la version analysée
-        · **Pourquoi** : Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique
-        comme nouvelles versions.
+        **En tant que** Concepteur d'usine, **je veux** conduire chaque analyse d'amélioration par une étape agent en
+        lecture seule, exécutée dans un environnement isolé (FR-055), à laquelle elle transmet uniquement l'extrait des
+        données d'apprentissage concernées et une copie des fichiers de la définition de l'usine qu'utilise la version
+        analysée, **afin de** recevoir des propositions d'amélioration tirées des rejets et les appliquer comme
+        nouvelles versions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-021 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -11421,12 +11620,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-05
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-101
+      milestone: 1
+  - id: EXE-092
     needs_review: ''
-    action: create
+    action: update
     key: US-092
     kind: story
+    remote: 92
+    changes:
+      - corps
     fields:
       title: '[US-092] EP-021 — Analyse et contenu de la proposition : écrire chaque modification retenue dans le fichier'
       body: >
@@ -11436,10 +11638,10 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : écrire chaque modification retenue dans le fichier du niveau de
+        **En tant que** Concepteur d'usine, **je veux** écrire chaque modification retenue dans le fichier du niveau de
         définition où l'élément modifié est déclaré pour les projets concernés et, pour un élément fourni par Skwad,
-        dans un nouveau fichier du niveau de l'équipe qui le remplace (FR-015) · **Pourquoi** : Le concepteur d'usine
-        reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+        dans un nouveau fichier du niveau de l'équipe qui le remplace (FR-015), **afin de** recevoir des propositions
+        d'amélioration tirées des rejets et les appliquer comme nouvelles versions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-021 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -11565,12 +11767,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-05
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-102
+      milestone: 1
+  - id: EXE-093
     needs_review: ''
-    action: create
+    action: update
     key: US-093
     kind: story
+    remote: 93
+    changes:
+      - corps
     fields:
       title: '[US-093] EP-021 — Soumission, application et retour arrière : une proposition d''amélioration est prête et'
       body: >
@@ -11580,12 +11785,12 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : une proposition d'amélioration est prête et valide, l'usine doit
+        **En tant que** Concepteur d'usine, **je veux** une proposition d'amélioration est prête et valide, l'usine doit
         elle-même, hors de tout environnement d'agent, créer une branche dans le dépôt d'usine à partir de la branche
         déclarée, y pousser les modifications sous l'identité de commit de l'usine, ouvrir la demande de fusion de
         FR-026 avec le contenu de FR-228 et demander la revue des concepteurs d'usine de l'équipe dont le compte GitHub
-        est associé · **Pourquoi** : Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et
-        les applique comme nouvelles versions.
+        est associé, **afin de** recevoir des propositions d'amélioration tirées des rejets et les appliquer comme
+        nouvelles versions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-021 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -11722,12 +11927,15 @@ operations:
         - story
         - taille:?
         - activite:ACT-05
-      milestone: '{{milestone:REL-MVP MVP}}'
-  - id: EXE-103
+      milestone: 1
+  - id: EXE-094
     needs_review: ''
-    action: create
+    action: update
     key: US-094
     kind: story
+    remote: 94
+    changes:
+      - corps
     fields:
       title: '[US-094] EP-021 — Effet et objectif GOAL-006 : afficher, sur la page de chaque proposition appliquée, pour'
       body: >
@@ -11737,11 +11945,11 @@ operations:
         > Fiche générée à partir de `state.yaml` le 2026-11-28.
 
 
-        **Qui** : Concepteur d'usine · **Quoi** : afficher, sur la page de chaque proposition appliquée, pour la version
-        qui en est issue et pour la version analysée, le nombre de livraisons décidées, le nombre d'acceptations au
-        premier essai, le nombre de rejets de la catégorie visée, le nombre moyen de boucles de correction et le coût
-        moyen par livraison, avec l'effectif de chaque version · **Pourquoi** : Le concepteur d'usine reçoit des
-        propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+        **En tant que** Concepteur d'usine, **je veux** afficher, sur la page de chaque proposition appliquée, pour la
+        version qui en est issue et pour la version analysée, le nombre de livraisons décidées, le nombre d'acceptations
+        au premier essai, le nombre de rejets de la catégorie visée, le nombre moyen de boucles de correction et le coût
+        moyen par livraison, avec l'effectif de chaque version, **afin de** recevoir des propositions d'amélioration
+        tirées des rejets et les appliquer comme nouvelles versions.
 
 
         **Voie** : standard · **Tâche de la story map** : T-021 · **Release** : REL-MVP · **Taille** : — · **Temps** :
@@ -11828,7 +12036,7 @@ operations:
         - story
         - taille:?
         - activite:ACT-05
-      milestone: '{{milestone:REL-MVP MVP}}'
+      milestone: 1
 integrity:
   algorithm: sha256
   source_state: ''

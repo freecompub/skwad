@@ -87,6 +87,44 @@ for (const s of epicSections) {
 const SQUELETTE = ['EP-006', 'EP-007', 'EP-008', 'EP-012', 'EP-013', 'EP-014', 'EP-017'];
 const PERSONA_RE = [[/porteur d'intention/i, 'PER-01'], [/concepteur d'usine/i, 'PER-02'], [/opérateur plateforme/i, 'PER-03'], [/responsable d'équipe/i, 'PER-04']];
 const perOfName = Object.fromEntries((prdHandoff.personas ?? []).map(p => [p.id, p.name]));
+// « afin de <pourquoi> » demande un infinitif, et le PRD écrit ses résultats d'épic à l'indicatif
+// (« L'opérateur plateforme ouvre l'instance… »). La transformation est déclarée ici, sujet par sujet et
+// verbe par verbe : le sujet est retiré, le verbe passé à l'infinitif, le reste de la phrase intact.
+// Un sujet ou un verbe hors de ces deux tables ARRÊTE le script — une correspondance muette finirait
+// par écrire du français faux dans 94 issues.
+const SUJETS = [
+  "L'équipe qui développe Skwad", "Une équipe qui n'a rien déclaré", "Une équipe qui fusionne elle-même",
+  "L'opérateur plateforme", "Le concepteur d'usine", "Le porteur d'intention", "Le responsable d'équipe",
+  "L'équipe",
+];
+const VERBES = {
+  dispose: 'disposer', ouvre: 'ouvrir', décrit: 'décrire', soumet: 'soumettre', sait: 'savoir',
+  obtient: 'obtenir', voit: 'voir', branche: 'brancher', suit: 'suivre', connaît: 'connaître',
+  est: 'être', reçoit: 'recevoir', éprouve: 'éprouver', garde: 'garder', accepte: 'accepter',
+  mesure: 'mesurer', prouve: 'prouver', consulte: 'consulter',
+  // Verbes coordonnés : « soumet … ET SUIT son avancement » demande le même infinitif que le premier.
+  peut: 'pouvoir', lit: 'lire', fixe: 'fixer', reprend: 'reprendre', rejette: 'rejeter',
+  exporte: 'exporter', applique: 'appliquer',
+};
+// Un verbe coordonné au premier ne se conjugue qu'après « et » ou « ou », éventuellement derrière un
+// pronom objet. « et LE PORTEUR est averti » ou « et UN COMMIT … bloque » ouvrent une proposition avec
+// son propre sujet : le mot qui suit n'est pas dans la table, et la phrase reste intacte.
+const coordonne = t => t.replace(/\b(et|ou)\s+((?:les?|la|l')\s*)?([a-zéèêàçîû]+)\b/gi, (m, c, pron, v) => {
+  const inf = VERBES[v.toLowerCase()];
+  return inf ? `${c} ${pron ? pron.trim() + ' ' : ''}${inf}` : m;
+});
+const pourquoi = (res, ep) => {
+  const r = clean(res);
+  if (!r) return '';
+  const suj = SUJETS.find(x => r.startsWith(x));
+  if (!suj) { console.error(`Sujet non reconnu dans le résultat de ${ep} : « ${r.slice(0, 60)}… » — ajoute-le à SUJETS.`); process.exit(1); }
+  const reste = r.slice(suj.length).trim();
+  const verbe = reste.split(/\s+/)[0];
+  const inf = VERBES[verbe];
+  if (!inf) { console.error(`Verbe non reconnu dans le résultat de ${ep} : « ${verbe} » — ajoute-le à VERBES.`); process.exit(1); }
+  return coordonne(clean(`${inf} ${reste.slice(verbe.length).trim()}`)).replace(/\.$/, '');
+};
+
 // Coupe sur une frontière de mot : un titre d'issue tronqué en plein mot se relit mal et se cherche mal.
 const coupe = (t, n) => {
   const c = clean(t).replace(/\.$/, '');
@@ -97,7 +135,10 @@ const coupe = (t, n) => {
 };
 const clauseEntiere = frList => {
   const st = frById[frList[0]]?.statement ?? '';
-  return clean(st.replace(/^(Lorsqu'|Lorsque |Quand |Si |Dès qu')/i, '').replace(/^.*?,\s*Skwad doit\s*/i, '').replace(/^Skwad doit\s*/i, '').replace(/^L'usine doit\s*/i, '')).replace(/\.$/, '');
+  return clean(st.replace(/^(Lorsqu'|Lorsque |Quand |Si |Dès qu')/i, '').replace(/^.*?,\s*Skwad doit\s*/i, '').replace(/^Skwad doit\s*/i, '').replace(/^L'usine doit\s*/i, '')
+    // « permettre à <acteur> de faire X » est le devoir du système ; ce que la story veut, c'est X.
+    .replace(/^permettre (?:à|aux) [^,]{3,60}? de\s+/i, ''))
+    .replace(/\.$/, '');
 };
 const titreCourt = frList => {
   const st = frById[frList[0]]?.statement ?? '';
@@ -150,7 +191,7 @@ for (const s of epicSections) {
       title: coupe(`${ep} — ${g.tracer ? 'fil traceur : ' : ''}${g.nom && !g.tracer ? g.nom + ' : ' : ''}${titreCourt(g.frs)}`, 100),
       who: persona ? perOfName[persona] ?? persona : coupe((p.outcome ?? '').split(/\s+/).slice(0, 3).join(' '), 40),
       what: clauseEntiere(g.frs),
-      why: clean(p.outcome ?? ''),
+      why: pourquoi(p.outcome, ep),
       persona,
       lane: 'standard',
       map_task: ep.replace('EP-', 'T-'),
@@ -217,7 +258,7 @@ const state = {
   },
   sources_handoff: { prd: 'prd/skwad/handoff/v1.1/handoff.yaml', sad: 'sad/skwad/handoff/v0.1/handoff.yaml' },
   settings: {
-    cadence: 'sprint', release: 'REL-MVP', story_format: 'champs',
+    cadence: 'sprint', release: 'REL-MVP', story_format: 'phrase',
     sizes: { S: 1, M: 2, L: 3, XL: 5 }, max_rules_per_story: 4, agent_max_size: 'M',
     export: { proof: false }, context_budget: { target: 1600, max: 3000 },
     attention_capacity: 0, attention: { validation: 15, question: 10, revue: 30 }, attention_by_size: {},
@@ -256,7 +297,8 @@ const parTaille = t => tasks.filter(x => x.size === t).length;
 const parLot = l => tasks.filter(t => t.iteration === `IT-${l.slice(1)}`).length;
 const frCouvertes = new Set(stories.flatMap(s => s.frs));
 const frOubliees = frs.filter(f => !frCouvertes.has(f.id));
-note("Forme des stories : `story_format: champs` (« Qui / Quoi / Pourquoi ») et non `phrase`. Le `pourquoi` importé est le résultat de l'épic, une phrase complète telle que le PRD l'écrit : la couler dans « afin de … » donnerait « afin de L'opérateur plateforme ouvre l'instance… ». La réécrire serait réécrire le document.");
+note("Forme des stories : `story_format: phrase` — « En tant que …, je veux …, afin de … » —, demandée par l'utilisateur. Le `pourquoi` est le résultat de l'épic tel que le PRD l'écrit, mis à l'infinitif que « afin de » exige : son sujet est retiré et son premier verbe conjugué, par deux tables déclarées dans le convertisseur (8 sujets, 18 verbes). Un sujet ou un verbe hors de ces tables arrête le script au lieu d'écrire du français faux. Le résultat original de chaque épic est en regard dans import/pourquoi-des-epics.md.");
+note("Limite à connaître sur le `quoi` : c'est la clause de la première FR de la story, et une FR dit ce que le SYSTÈME doit faire. « Skwad doit permettre à l'opérateur plateforme de créer un compte » devient « créer un compte » — le vouloir de la personne —, mais « Skwad doit afficher une page » reste « afficher une page », qui se lit comme un devoir du système et non comme un souhait d'utilisateur. Le réécrire story par story serait réécrire le document : c'est le signe que ces stories sont dérivées d'exigences système, pas rédigées comme des stories.");
 note(`Stories : ${stories.length}, découpées épic par épic. Le fil traceur que le PRD propose pour chaque épic devient sa première story (${stories.filter(s => /fil traceur/.test(s.title)).length} épics en nomment un) ; les sous-sections \`####\` du PRD servent de groupes, et chaque groupe est tranché à 4 FR au plus, comme le PRD le demande. ${stories.filter(s => s.skeleton).length} stories portent le squelette de bout en bout du lot L1.`);
 note(`Example mapping : les règles d'une story sont ses FR (jamais une règle inventée ici), et ses exemples sont les critères d'acceptation du PRD, repris tels quels avec leur identifiant (${examples.length} exemples). DÉCISION, et c'est la limite du procédé : \`example_map.session.date\` reste VIDE. Aucun atelier n'a eu lieu, donc aucune story n'est « prête » au sens calculé de Tizi. Remplir cette date ferait passer ${stories.length} stories pour prêtes sur une formalité.`);
 note(`Tâches : une tâche de développement par story, plus ${spikeTasks.length} spikes transmis par le handoff de la conception. Les éléments touchés viennent de l'allocation des FR aux composants, les opérations de contrat des FR citées par chaque opération, et les vérifications de NFR de la table « NFR par épic » du PRD, portées par le fil traceur de l'épic.`);
@@ -300,4 +342,15 @@ const rapport = [
   ``,
 ].join('\n');
 writeFileSync(join(dest, 'import/notes-plan.md'), rapport);
+writeFileSync(join(dest, 'import/pourquoi-des-epics.md'), [
+  "# Le « pourquoi » de chaque story, épic par épic",
+  "",
+  "`afin de <pourquoi>` demande un infinitif. Voici, pour les 22 épics, le résultat tel que le PRD l'écrit",
+  "et l'infinitif que le convertisseur en tire. À relire : c'est la seule réécriture de l'import.",
+  "",
+  "| Épic | Résultat du PRD | « afin de … » |",
+  "|---|---|---|",
+  ...Object.entries(prep).map(([ep, p]) => `| ${ep} | ${clean(p.outcome)} | ${pourquoi(p.outcome, ep)} |`),
+  "",
+].join('\n'));
 console.log(rapport);

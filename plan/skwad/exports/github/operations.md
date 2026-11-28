@@ -2,121 +2,110 @@
 
 Généré le 2026-11-28 à partir du plan v0.1. **Rien n'a été écrit dans le tracker.**
 
-Empreinte SHA-256 à approuver : `35848ef95e0ab2e85fbba9feaf6c7d6995bdd0f699607b2a7eab6dd4acd71556`
+Empreinte SHA-256 à approuver : `f00e9ca7d7f826c82aeaaeeca7f7f742d28e059db1fcca34934518d56aec57bc`
 
 | Action | Nombre |
 |---|---|
-| create | 94 |
-| create_label | 8 |
-| create_milestone | 1 |
+| update | 94 |
 
 ## Opérations
 
 | ID | Action | Élément | Existant | Changements | À relire |
 |---|---|---|---|---|---|
-| EXE-001 | create_label | story | — | — | — |
-| EXE-002 | create_label | taille:? | — | — | — |
-| EXE-003 | create_label | activite:ACT-01 | — | — | — |
-| EXE-004 | create_label | activite:ACT-02 | — | — | — |
-| EXE-005 | create_label | walking-skeleton | — | — | — |
-| EXE-006 | create_label | activite:ACT-04 | — | — | — |
-| EXE-007 | create_label | activite:ACT-03 | — | — | — |
-| EXE-008 | create_label | activite:ACT-05 | — | — | — |
-| EXE-009 | create_milestone | REL-MVP MVP | — | — | — |
-| EXE-010 | create | US-001 | — | — | — |
-| EXE-011 | create | US-002 | — | — | — |
-| EXE-012 | create | US-003 | — | — | — |
-| EXE-013 | create | US-004 | — | — | — |
-| EXE-014 | create | US-005 | — | — | — |
-| EXE-015 | create | US-006 | — | — | — |
-| EXE-016 | create | US-007 | — | — | — |
-| EXE-017 | create | US-008 | — | — | — |
-| EXE-018 | create | US-009 | — | — | — |
-| EXE-019 | create | US-010 | — | — | — |
-| EXE-020 | create | US-011 | — | — | — |
-| EXE-021 | create | US-012 | — | — | — |
-| EXE-022 | create | US-013 | — | — | — |
-| EXE-023 | create | US-014 | — | — | — |
-| EXE-024 | create | US-015 | — | — | — |
-| EXE-025 | create | US-016 | — | — | — |
-| EXE-026 | create | US-017 | — | — | — |
-| EXE-027 | create | US-018 | — | — | — |
-| EXE-028 | create | US-019 | — | — | — |
-| EXE-029 | create | US-020 | — | — | — |
-| EXE-030 | create | US-021 | — | — | — |
-| EXE-031 | create | US-022 | — | — | — |
-| EXE-032 | create | US-023 | — | — | — |
-| EXE-033 | create | US-024 | — | — | — |
-| EXE-034 | create | US-025 | — | — | — |
-| EXE-035 | create | US-026 | — | — | — |
-| EXE-036 | create | US-027 | — | — | — |
-| EXE-037 | create | US-028 | — | — | — |
-| EXE-038 | create | US-029 | — | — | — |
-| EXE-039 | create | US-030 | — | — | — |
-| EXE-040 | create | US-031 | — | — | — |
-| EXE-041 | create | US-032 | — | — | — |
-| EXE-042 | create | US-033 | — | — | — |
-| EXE-043 | create | US-034 | — | — | — |
-| EXE-044 | create | US-035 | — | — | — |
-| EXE-045 | create | US-036 | — | — | — |
-| EXE-046 | create | US-037 | — | — | — |
-| EXE-047 | create | US-038 | — | — | — |
-| EXE-048 | create | US-039 | — | — | — |
-| EXE-049 | create | US-040 | — | — | — |
-| EXE-050 | create | US-041 | — | — | — |
-| EXE-051 | create | US-042 | — | — | — |
-| EXE-052 | create | US-043 | — | — | — |
-| EXE-053 | create | US-044 | — | — | — |
-| EXE-054 | create | US-045 | — | — | — |
-| EXE-055 | create | US-046 | — | — | — |
-| EXE-056 | create | US-047 | — | — | — |
-| EXE-057 | create | US-048 | — | — | — |
-| EXE-058 | create | US-049 | — | — | — |
-| EXE-059 | create | US-050 | — | — | — |
-| EXE-060 | create | US-051 | — | — | — |
-| EXE-061 | create | US-052 | — | — | — |
-| EXE-062 | create | US-053 | — | — | — |
-| EXE-063 | create | US-054 | — | — | — |
-| EXE-064 | create | US-055 | — | — | — |
-| EXE-065 | create | US-056 | — | — | — |
-| EXE-066 | create | US-057 | — | — | — |
-| EXE-067 | create | US-058 | — | — | — |
-| EXE-068 | create | US-059 | — | — | — |
-| EXE-069 | create | US-060 | — | — | — |
-| EXE-070 | create | US-061 | — | — | — |
-| EXE-071 | create | US-062 | — | — | — |
-| EXE-072 | create | US-063 | — | — | — |
-| EXE-073 | create | US-064 | — | — | — |
-| EXE-074 | create | US-065 | — | — | — |
-| EXE-075 | create | US-066 | — | — | — |
-| EXE-076 | create | US-067 | — | — | — |
-| EXE-077 | create | US-068 | — | — | — |
-| EXE-078 | create | US-069 | — | — | — |
-| EXE-079 | create | US-070 | — | — | — |
-| EXE-080 | create | US-071 | — | — | — |
-| EXE-081 | create | US-072 | — | — | — |
-| EXE-082 | create | US-073 | — | — | — |
-| EXE-083 | create | US-074 | — | — | — |
-| EXE-084 | create | US-075 | — | — | — |
-| EXE-085 | create | US-076 | — | — | — |
-| EXE-086 | create | US-077 | — | — | — |
-| EXE-087 | create | US-078 | — | — | — |
-| EXE-088 | create | US-079 | — | — | — |
-| EXE-089 | create | US-080 | — | — | — |
-| EXE-090 | create | US-081 | — | — | — |
-| EXE-091 | create | US-082 | — | — | — |
-| EXE-092 | create | US-083 | — | — | — |
-| EXE-093 | create | US-084 | — | — | — |
-| EXE-094 | create | US-085 | — | — | — |
-| EXE-095 | create | US-086 | — | — | — |
-| EXE-096 | create | US-087 | — | — | — |
-| EXE-097 | create | US-088 | — | — | — |
-| EXE-098 | create | US-089 | — | — | — |
-| EXE-099 | create | US-090 | — | — | — |
-| EXE-100 | create | US-091 | — | — | — |
-| EXE-101 | create | US-092 | — | — | — |
-| EXE-102 | create | US-093 | — | — | — |
-| EXE-103 | create | US-094 | — | — | — |
+| EXE-001 | update | US-001 | 1 | corps | — |
+| EXE-002 | update | US-002 | 2 | corps | — |
+| EXE-003 | update | US-003 | 3 | corps | — |
+| EXE-004 | update | US-004 | 4 | corps | — |
+| EXE-005 | update | US-005 | 5 | corps | — |
+| EXE-006 | update | US-006 | 6 | corps | — |
+| EXE-007 | update | US-007 | 7 | corps | — |
+| EXE-008 | update | US-008 | 8 | corps | — |
+| EXE-009 | update | US-009 | 9 | corps | — |
+| EXE-010 | update | US-010 | 10 | corps | — |
+| EXE-011 | update | US-011 | 11 | corps | — |
+| EXE-012 | update | US-012 | 12 | corps | — |
+| EXE-013 | update | US-013 | 13 | corps | — |
+| EXE-014 | update | US-014 | 14 | corps | — |
+| EXE-015 | update | US-015 | 15 | corps | — |
+| EXE-016 | update | US-016 | 16 | corps | — |
+| EXE-017 | update | US-017 | 17 | corps | — |
+| EXE-018 | update | US-018 | 18 | corps | — |
+| EXE-019 | update | US-019 | 19 | corps | — |
+| EXE-020 | update | US-020 | 20 | corps | — |
+| EXE-021 | update | US-021 | 21 | corps | — |
+| EXE-022 | update | US-022 | 22 | corps | — |
+| EXE-023 | update | US-023 | 23 | corps | — |
+| EXE-024 | update | US-024 | 24 | corps | — |
+| EXE-025 | update | US-025 | 25 | corps | — |
+| EXE-026 | update | US-026 | 26 | corps | — |
+| EXE-027 | update | US-027 | 27 | corps | — |
+| EXE-028 | update | US-028 | 28 | corps | — |
+| EXE-029 | update | US-029 | 29 | corps | — |
+| EXE-030 | update | US-030 | 30 | corps | — |
+| EXE-031 | update | US-031 | 31 | corps | — |
+| EXE-032 | update | US-032 | 32 | corps | — |
+| EXE-033 | update | US-033 | 33 | corps | — |
+| EXE-034 | update | US-034 | 34 | corps | — |
+| EXE-035 | update | US-035 | 35 | corps | — |
+| EXE-036 | update | US-036 | 36 | corps | — |
+| EXE-037 | update | US-037 | 37 | corps | — |
+| EXE-038 | update | US-038 | 38 | corps | — |
+| EXE-039 | update | US-039 | 39 | corps | — |
+| EXE-040 | update | US-040 | 40 | corps | — |
+| EXE-041 | update | US-041 | 41 | corps | — |
+| EXE-042 | update | US-042 | 42 | corps | — |
+| EXE-043 | update | US-043 | 43 | corps | — |
+| EXE-044 | update | US-044 | 44 | corps | — |
+| EXE-045 | update | US-045 | 45 | corps | — |
+| EXE-046 | update | US-046 | 46 | corps | — |
+| EXE-047 | update | US-047 | 47 | corps | — |
+| EXE-048 | update | US-048 | 48 | corps | — |
+| EXE-049 | update | US-049 | 49 | corps | — |
+| EXE-050 | update | US-050 | 50 | corps | — |
+| EXE-051 | update | US-051 | 51 | corps | — |
+| EXE-052 | update | US-052 | 52 | corps | — |
+| EXE-053 | update | US-053 | 53 | corps | — |
+| EXE-054 | update | US-054 | 54 | corps | — |
+| EXE-055 | update | US-055 | 55 | corps | — |
+| EXE-056 | update | US-056 | 56 | corps | — |
+| EXE-057 | update | US-057 | 57 | corps | — |
+| EXE-058 | update | US-058 | 58 | corps | — |
+| EXE-059 | update | US-059 | 59 | corps | — |
+| EXE-060 | update | US-060 | 60 | corps | — |
+| EXE-061 | update | US-061 | 61 | corps | — |
+| EXE-062 | update | US-062 | 62 | corps | — |
+| EXE-063 | update | US-063 | 63 | corps | — |
+| EXE-064 | update | US-064 | 64 | corps | — |
+| EXE-065 | update | US-065 | 65 | corps | — |
+| EXE-066 | update | US-066 | 66 | corps | — |
+| EXE-067 | update | US-067 | 67 | corps | — |
+| EXE-068 | update | US-068 | 68 | corps | — |
+| EXE-069 | update | US-069 | 69 | corps | — |
+| EXE-070 | update | US-070 | 70 | corps | — |
+| EXE-071 | update | US-071 | 71 | corps | — |
+| EXE-072 | update | US-072 | 72 | corps | — |
+| EXE-073 | update | US-073 | 73 | corps | — |
+| EXE-074 | update | US-074 | 74 | corps | — |
+| EXE-075 | update | US-075 | 75 | corps | — |
+| EXE-076 | update | US-076 | 76 | corps | — |
+| EXE-077 | update | US-077 | 77 | corps | — |
+| EXE-078 | update | US-078 | 78 | corps | — |
+| EXE-079 | update | US-079 | 79 | corps | — |
+| EXE-080 | update | US-080 | 80 | corps | — |
+| EXE-081 | update | US-081 | 81 | corps | — |
+| EXE-082 | update | US-082 | 82 | corps | — |
+| EXE-083 | update | US-083 | 83 | corps | — |
+| EXE-084 | update | US-084 | 84 | corps | — |
+| EXE-085 | update | US-085 | 85 | corps | — |
+| EXE-086 | update | US-086 | 86 | corps | — |
+| EXE-087 | update | US-087 | 87 | corps | — |
+| EXE-088 | update | US-088 | 88 | corps | — |
+| EXE-089 | update | US-089 | 89 | corps | — |
+| EXE-090 | update | US-090 | 90 | corps | — |
+| EXE-091 | update | US-091 | 91 | corps | — |
+| EXE-092 | update | US-092 | 92 | corps | — |
+| EXE-093 | update | US-093 | 93 | corps | — |
+| EXE-094 | update | US-094 | 94 | corps | — |
 
 ## Approuver
 
