@@ -281,11 +281,45 @@ const state = {
   ],
   stories, examples, tasks, iterations,
   replenishments: [], release_tracking: [], hypotheses: [], risks: [],
-  shadow_zones: [], questions: [], council_runs: [],
+  // Ce que la construction du backlog a découvert et que rien d'autre ne garderait. Un écart ne se
+  // corrige pas dans le plan : il s'inscrit ici et il remonte en demande de changement (SKILL.md,
+  // « Hors périmètre »). Les deux zones sont dans le générateur, pas ajoutées à la main dans l'état :
+  // une régénération ne doit pas les effacer.
+  shadow_zones: [
+    {
+      id: 'ZO-001', type: 'conflit_amont', blocking: true, status: 'ouverte', ask_to: 'SH-01',
+      question: "À quel niveau la story map doit-elle porter l'épic ? Le PRD exige « un épic du PRD donne un épic du backlog, avec le même identifiant et le même titre » (préparation du découpage, DD-041), mais ce backlog met les 22 épics au niveau des TÂCHES de story map (T-001 à T-021) et les 5 groupes d'ordonnancement du PRD au niveau des ACTIVITÉS. Or l'export de Tizi ne sort que l'activité (label `activite:<ACT>` sur GitHub, Epic sur Jira) : les 22 épics ne sortent donc nulle part, et ce sont eux que l'équipe nomme. Trois issues : (1) refaire le découpage avec l'épic comme activité et la sous-section `####` du PRD comme tâche — la story map vit dans le PRD, donc cascade PRD v1.2, conception, plan, issues ; (2) faire sortir aussi la tâche de story map en label, ce qui demande un changement de Tizi (`plan-operations.mjs`) ; (3) assumer que l'épic ne se lise que dans le titre de chaque issue.",
+      resolution: '', posee: [],
+    },
+    {
+      id: 'ZO-002', type: 'mesure_non_planifiee', blocking: false, status: 'ouverte', ask_to: 'SH-01',
+      question: "29 vérifications de NFR de l'étape « tests » ne sont planifiées dans aucune tâche (couverture 19/48, soit 39,6 %). La cause est structurelle : EP-000 porte 16 NFR transverses et AUCUNE FR, par construction du PRD — un découpage piloté par les FR ne lui donne donc aucune story, et rien ne vérifie ce qu'il devait vérifier. Faut-il une story de socle sans FR (ce que Tizi refuse : « une story repose sur au moins une FR »), des FR pour EP-000 dans le PRD, ou des tâches de vérification rattachées aux stories qui touchent les éléments concernés ?",
+      resolution: '', posee: [],
+    },
+  ],
+  questions: [], council_runs: [],
   plan_sections: { story_map: 'proposé', stories: 'proposé', tasks: 'proposé', schedule: 'proposé', dod: 'proposé' },
   langue: 'français', thresholds: {}, waivers: [],
-  governance: { version: '0.1', status: 'brouillon', reviewers: [{ who: 'SH-01', role: 'approbateur' }], review_rounds: [], comments: [], approvals: [], baselines: [], change_requests: [], backlog_approvals: [] },
-  session: { next_action: '' },
+  governance: {
+    version: '0.1', status: 'brouillon', reviewers: [{ who: 'SH-01', role: 'approbateur' }],
+    review_rounds: [], comments: [], approvals: [], baselines: [],
+    // La planification ne modifie pas le PRD : elle demande. CR-001 est la demande que ZO-001 appelle.
+    change_requests: [
+      {
+        id: 'CR-001', target: 'prd', raised_by: 'SH-01', date: today, status: 'en_attente',
+        concerns: ['ZO-001'],
+        request: "Porter l'épic au niveau des activités de la story map du PRD. Aujourd'hui la story map du PRD a 5 activités (les groupes d'ordonnancement du « Principe d'ordonnancement ») et 22 tâches (les épics). La doctrine du PRD lui-même demande l'inverse : l'épic est l'unité que le backlog reprend « avec le même identifiant et le même titre ». Proposition : activité = épic (22, de EP-000 à EP-021), tâche de story map = sous-section `####` de l'épic dans le PRD (« Chronologie », « Budgets », « Reprise et notifications »…), story = 4 FR au plus. Les 5 groupes d'ordonnancement ne sont pas perdus : ils sont déjà portés par les itérations IT-1 à IT-6, qui sont les lots L1 à L6.",
+        impact: "La story map vient du PRD et le plan ne la refait pas : la demande vaut une version du PRD (v1.2), un nouveau handoff, la régénération de la conception et du plan, et la mise à jour des 94 issues. Sans elle, les 22 épics n'existent dans GitHub que dans le titre des issues.",
+      },
+    ],
+    backlog_approvals: [],
+  },
+  // `depends_on` est vide partout, et ce n'est pas un oubli : le PRD référence ses exigences (« ou »,
+  // « notamment », « hors … traités par ») mais ne déclare aucun ordre, et sa propre règle interdit la
+  // dépendance qui ne fait que redire l'ordre de construction. L'ordonnancement se tranche en séance,
+  // pas par déduction — et `S72` dit où : 17 couples (itération, composant) où plusieurs tâches se
+  // marchent dessus sans ordre déclaré.
+  session: { next_action: "Trancher les dépendances réelles entre tâches : 17 couples (itération, composant) portent 265 constats S72, le plus chargé étant IT-2 / CP-07 avec 14 tâches sur le même composant. À faire avec ZO-001 (le niveau de l'épic), puisque les deux changent le découpage." },
 };
 
 const dest = join(out, 'plan/skwad');

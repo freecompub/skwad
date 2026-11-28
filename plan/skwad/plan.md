@@ -8,7 +8,7 @@
 
 | Stories | Prêtes | Tâches | Dont agent | Spikes ouverts | Questions ouvertes |
 |---|---|---|---|---|---|
-| 94 | 0 | 94 | 0 | 6 | 0 |
+| 94 | 0 | 94 | 0 | 6 | 2 |
 
 ## 1. Story map de REL-MVP
 
@@ -444,7 +444,10 @@ _Aucun suivi de release enregistré._
 
 ## 7. Zones d'ombre et risques
 
-_Aucun élément._
+| ID | Type | Question | Story | Adressée à | Bloquante |
+|---|---|---|---|---|---|
+| ZO-001 | conflit_amont | À quel niveau la story map doit-elle porter l'épic ? Le PRD exige « un épic du PRD donne un épic du backlog, avec le même identifiant et le même titre » (préparation du découpage, DD-041), mais ce backlog met les 22 épics au niveau des TÂCHES de story map (T-001 à T-021) et les 5 groupes d'ordonnancement du PRD au niveau des ACTIVITÉS. Or l'export de Tizi ne sort que l'activité (label `activite:<ACT>` sur GitHub, Epic sur Jira) : les 22 épics ne sortent donc nulle part, et ce sont eux que l'équipe nomme. Trois issues : (1) refaire le découpage avec l'épic comme activité et la sous-section `####` du PRD comme tâche — la story map vit dans le PRD, donc cascade PRD v1.2, conception, plan, issues ; (2) faire sortir aussi la tâche de story map en label, ce qui demande un changement de Tizi (`plan-operations.mjs`) ; (3) assumer que l'épic ne se lise que dans le titre de chaque issue. | — | SH-01 | oui |
+| ZO-002 | mesure_non_planifiee | 29 vérifications de NFR de l'étape « tests » ne sont planifiées dans aucune tâche (couverture 19/48, soit 39,6 %). La cause est structurelle : EP-000 porte 16 NFR transverses et AUCUNE FR, par construction du PRD — un découpage piloté par les FR ne lui donne donc aucune story, et rien ne vérifie ce qu'il devait vérifier. Faut-il une story de socle sans FR (ce que Tizi refuse : « une story repose sur au moins une FR »), des FR pour EP-000 dans le PRD, ou des tâches de vérification rattachées aux stories qui touchent les éléments concernés ? | — | SH-01 | non |
 
 _Aucun élément._
 
