@@ -21,7 +21,7 @@ sources_handoff:
 settings:
   cadence: sprint
   release: REL-MVP
-  story_format: champs
+  story_format: phrase
   sizes:
     S: 1
     M: 2
@@ -73,7 +73,7 @@ stories:
     title: EP-001 — enregistrer l'équipe, sans membre ni projet, et lire sa définition de l'usine depuis ce
     who: Opérateur plateforme
     what: enregistrer l'équipe, sans membre ni projet, et lire sa définition de l'usine depuis ce dépôt
-    why: 'L''opérateur plateforme ouvre l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.'
+    why: 'ouvrir l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe'
     persona: PER-03
     lane: standard
     map_task: T-001
@@ -125,10 +125,8 @@ stories:
   - id: US-002
     title: EP-001 — permettre à l'opérateur plateforme de créer un compte local nominatif, dont le titulaire
     who: Opérateur plateforme
-    what: >-
-      permettre à l'opérateur plateforme de créer un compte local nominatif, dont le titulaire doit enrôler un second facteur à sa première
-      connexion avant toute autre action
-    why: 'L''opérateur plateforme ouvre l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.'
+    what: créer un compte local nominatif, dont le titulaire doit enrôler un second facteur à sa première connexion avant toute autre action
+    why: 'ouvrir l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe'
     persona: PER-03
     lane: standard
     map_task: T-001
@@ -181,7 +179,7 @@ stories:
     what: >-
       conférer le rôle opérateur plateforme au niveau de l'instance, ce rôle valant pour toutes ses équipes, et refuser le retrait ou la
       désactivation du dernier opérateur plateforme actif
-    why: 'L''opérateur plateforme ouvre l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.'
+    why: 'ouvrir l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe'
     persona: PER-03
     lane: standard
     map_task: T-001
@@ -235,7 +233,7 @@ stories:
     title: EP-001 — exiger la preuve de possession de ce compte par une autorisation OAuth GitHub et
     who: Opérateur plateforme
     what: exiger la preuve de possession de ce compte par une autorisation OAuth GitHub et enregistrer l'identifiant stable du compte
-    why: 'L''opérateur plateforme ouvre l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.'
+    why: 'ouvrir l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe'
     persona: PER-03
     lane: standard
     map_task: T-001
@@ -287,9 +285,9 @@ stories:
     title: EP-001 — permettre à un utilisateur de dissocier ses propres comptes externes, et à l'opérateur
     who: Opérateur plateforme
     what: >-
-      permettre à un utilisateur de dissocier ses propres comptes externes, et à l'opérateur plateforme de dissocier ceux de tout
-      utilisateur, sans jamais permettre à l'opérateur d'associer un compte externe à la place de son titulaire
-    why: 'L''opérateur plateforme ouvre l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.'
+      dissocier ses propres comptes externes, et à l'opérateur plateforme de dissocier ceux de tout utilisateur, sans jamais permettre à
+      l'opérateur d'associer un compte externe à la place de son titulaire
+    why: 'ouvrir l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe'
     persona: PER-03
     lane: standard
     map_task: T-001
@@ -346,7 +344,7 @@ stories:
     what: >-
       attribuer, dans l'entrée d'audit correspondante, chaque commit intégré à l'utilisateur dont l'identité Git contient l'adresse d'auteur
       de ce commit, ou le marquer « auteur non associé »
-    why: 'L''opérateur plateforme ouvre l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.'
+    why: 'ouvrir l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe'
     persona: PER-03
     lane: standard
     map_task: T-001
@@ -400,7 +398,7 @@ stories:
     title: EP-001 — produire un fichier au format JSON Lines contenant toutes les entrées qui satisfont les
     who: Opérateur plateforme
     what: produire un fichier au format JSON Lines contenant toutes les entrées qui satisfont les filtres de FR-170
-    why: 'L''opérateur plateforme ouvre l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe.'
+    why: 'ouvrir l''instance à plusieurs équipes : chaque action est rattachée à un utilisateur, un rôle et une équipe'
     persona: PER-03
     lane: standard
     map_task: T-001
@@ -431,7 +429,7 @@ stories:
     what: >-
       lire la définition de l'usine d'une équipe depuis un ou plusieurs fichiers texte situés dans un dépôt Git déclaré pour cette équipe,
       le dépôt d'usine
-    why: Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+    why: décrire son usine dans des fichiers versionnés
     persona: PER-02
     lane: standard
     map_task: T-002
@@ -470,7 +468,7 @@ stories:
       assembler la définition applicable à un projet par niveaux successifs : valeurs fournies par Skwad, dont les processus de référence,
       puis niveau de l'équipe, puis niveau du projet ; un élément déclaré à un niveau plus précis remplace l'élément de même nom du niveau
       précédent
-    why: Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+    why: décrire son usine dans des fichiers versionnés
     persona: PER-02
     lane: standard
     map_task: T-002
@@ -523,7 +521,7 @@ stories:
     what: >-
       un changement intégré au dépôt d'usine n'a pas été approuvé par un utilisateur ayant le rôle concepteur d'usine dans l'équipe, alors
       Skwad doit refuser d'activer la version qui en résulte et conserver la version active
-    why: Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+    why: décrire son usine dans des fichiers versionnés
     persona: PER-02
     lane: standard
     map_task: T-002
@@ -578,7 +576,7 @@ stories:
       une exécution démarre, l'usine doit figer pour toute sa durée la version active de la définition, à l'exception des budgets et du
       barème de prix lus dans la version active à chaque contrôle (FR-207), et afficher la révision Git correspondante sur la page de
       l'exécution
-    why: Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+    why: décrire son usine dans des fichiers versionnés
     persona: PER-01
     lane: standard
     map_task: T-002
@@ -632,7 +630,7 @@ stories:
     what: >-
       publier la documentation de chaque type de fichier et de chaque champ de la définition de l'usine, avec un exemple complet par type de
       fichier
-    why: Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+    why: décrire son usine dans des fichiers versionnés
     persona: PER-02
     lane: standard
     map_task: T-002
@@ -685,7 +683,7 @@ stories:
     what: >-
       permettre de déclarer, pour chaque étape, la structure de son résultat (issue et champs nommés), que les conditions des transitions et
       les instructions des étapes suivantes peuvent utiliser
-    why: Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+    why: décrire son usine dans des fichiers versionnés
     persona: PER-02
     lane: standard
     map_task: T-002
@@ -739,7 +737,7 @@ stories:
     what: >-
       permettre de déclarer, pour chaque étape, le traitement de son échec : un nombre borné de nouvelles tentatives, puis une transition
       vers une étape désignée ou, à défaut, le traitement par défaut du processus
-    why: Le concepteur d'usine décrit son usine dans des fichiers versionnés.
+    why: décrire son usine dans des fichiers versionnés
     persona: PER-02
     lane: standard
     map_task: T-002
@@ -794,7 +792,7 @@ stories:
     what: >-
       fournir un processus de référence d'évolution d'une base de code existante, applicable sans personnalisation à un projet .NET ou
       TypeScript
-    why: Une équipe qui n'a rien déclaré dispose d'un processus d'évolution et d'un processus de correction prêts à l'emploi.
+    why: disposer d'un processus d'évolution et d'un processus de correction prêts à l'emploi
     persona: PER-02
     lane: standard
     map_task: T-003
@@ -847,7 +845,7 @@ stories:
     what: >-
       sélectionner le processus d'une intention selon les règles de sélection déclarées dans la définition de l'usine du projet, fondées au
       MVP sur les libellés de l'issue GitHub source, et appliquer le processus d'évolution de référence lorsqu'aucune règle ne s'applique
-    why: Une équipe qui n'a rien déclaré dispose d'un processus d'évolution et d'un processus de correction prêts à l'emploi.
+    why: disposer d'un processus d'évolution et d'un processus de correction prêts à l'emploi
     persona: PER-02
     lane: standard
     map_task: T-003
@@ -884,7 +882,7 @@ stories:
     title: 'EP-004 — fil traceur : enregistrer une intention rattachée à ce projet et à cette issue'
     who: Porteur d'intention
     what: enregistrer une intention rattachée à ce projet et à cette issue
-    why: Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son avancement sur le même canal.
+    why: soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement sur le même canal
     persona: PER-01
     lane: standard
     map_task: T-004
@@ -914,7 +912,7 @@ stories:
     title: EP-004 — enregistrer une intention rattachée à ce projet et à ce message
     who: Porteur d'intention
     what: enregistrer une intention rattachée à ce projet et à ce message
-    why: Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son avancement sur le même canal.
+    why: soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement sur le même canal
     persona: PER-01
     lane: standard
     map_task: T-004
@@ -964,7 +962,7 @@ stories:
     title: EP-004 — publier sur son canal d'origine un message indiquant le nouvel état et le lien de la page
     who: Porteur d'intention
     what: publier sur son canal d'origine un message indiquant le nouvel état et le lien de la page de l'intention
-    why: Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son avancement sur le même canal.
+    why: soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement sur le même canal
     persona: PER-01
     lane: standard
     map_task: T-004
@@ -1016,7 +1014,7 @@ stories:
     what: >-
       maintenir au plus une intention active par demande source, y compris lorsque l'événement correspondant est reçu plusieurs fois,
       simultanément ou après un redémarrage de l'instance
-    why: Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son avancement sur le même canal.
+    why: soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement sur le même canal
     persona: PER-01
     lane: standard
     map_task: T-004
@@ -1065,7 +1063,7 @@ stories:
     title: EP-004 — consigner cet événement dans l'historique de l'intention sans modifier l'état de
     who: Porteur d'intention
     what: consigner cet événement dans l'historique de l'intention sans modifier l'état de l'intention ni celui de son exécution
-    why: Le porteur d'intention soumet son besoin depuis GitHub, l'interface web ou Slack, et suit son avancement sur le même canal.
+    why: soumettre son besoin depuis GitHub, l'interface web ou Slack, et suivre son avancement sur le même canal
     persona: PER-01
     lane: standard
     map_task: T-004
@@ -1095,7 +1093,7 @@ stories:
     what: >-
       exécuter chaque étape agent et chaque commande déterministe dans un environnement isolé propre à l'exécution, sans accès au système
       hôte ni aux autres exécutions, et consigner dans le journal de l'exécution toute tentative d'accès refusée
-    why: L'équipe sait que chaque exécution tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés.
+    why: savoir que chaque exécution tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés
     persona: PER-02
     lane: standard
     map_task: T-005
@@ -1149,7 +1147,7 @@ stories:
     what: >-
       une exécution passe au statut terminée, arrêtée ou en échec, l'usine doit libérer son environnement isolé et révoquer ses accès
       temporaires en 60 s au plus
-    why: L'équipe sait que chaque exécution tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés.
+    why: savoir que chaque exécution tourne dans un environnement isolé, sans accès aux secrets qu'elle n'a pas déclarés
     persona: PER-02
     lane: standard
     map_task: T-005
@@ -1203,7 +1201,7 @@ stories:
       une intention est reçue, l'usine doit vérifier, avant toute étape de production, que l'intention est complète au sens du glossaire du
       BRD (résultat attendu, périmètre et comportement en cas d'erreur identifiés sans contradiction) et, sinon, passer l'intention à l'état
       « clarification demandée » en publiant sur le canal d'origine une question par élément manquant ou contradictoire
-    why: Le porteur d'intention obtient une spécification vérifiable de son besoin sans rédiger de critères lui-même.
+    why: obtenir une spécification vérifiable de son besoin sans rédiger de critères lui-même
     persona: PER-01
     lane: standard
     map_task: T-006
@@ -1249,7 +1247,7 @@ stories:
     title: EP-006 — rattacher la réponse à l'intention et relancer la vérification de complétude de FR-038
     who: Porteur d'intention
     what: rattacher la réponse à l'intention et relancer la vérification de complétude de FR-038
-    why: Le porteur d'intention obtient une spécification vérifiable de son besoin sans rédiger de critères lui-même.
+    why: obtenir une spécification vérifiable de son besoin sans rédiger de critères lui-même
     persona: PER-01
     lane: standard
     map_task: T-006
@@ -1302,7 +1300,7 @@ stories:
     what: >-
       un critère d'acceptation ne peut être relié à aucun scénario de validation exécutable, alors l'usine doit ne démarrer aucune étape de
       production et repasser l'intention à l'état « clarification demandée » en publiant une question sur ce critère
-    why: Le porteur d'intention obtient une spécification vérifiable de son besoin sans rédiger de critères lui-même.
+    why: obtenir une spécification vérifiable de son besoin sans rédiger de critères lui-même
     persona: PER-01
     lane: standard
     map_task: T-006
@@ -1332,7 +1330,7 @@ stories:
     what: >-
       la production d'une intention démarre, l'usine doit créer une exécution identifiée, rattachée à cette intention, dont chaque
       changement de statut est horodaté
-    why: Le concepteur d'usine voit une exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+    why: voir une exécution avancer étape par étape et pouvoir la reprendre ou l'arrêter
     persona: PER-02
     lane: standard
     map_task: T-007
@@ -1363,7 +1361,7 @@ stories:
     what: >-
       afficher séparément le statut d'une exécution (en attente, en cours, suspendue, arrêtée, en échec, terminée), accompagné de son motif
       lorsqu'elle est en attente ou suspendue, et le verdict de sa livraison (conforme, non conforme, non vérifiable, ou aucun verdict)
-    why: Le concepteur d'usine voit une exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+    why: voir une exécution avancer étape par étape et pouvoir la reprendre ou l'arrêter
     persona: PER-01
     lane: standard
     map_task: T-007
@@ -1415,7 +1413,7 @@ stories:
     title: EP-007 — l'instance redémarre, l'usine doit reprendre automatiquement chaque exécution qui était
     who: Porteur d'intention
     what: l'instance redémarre, l'usine doit reprendre automatiquement chaque exécution qui était en cours, à la première étape non terminée
-    why: Le concepteur d'usine voit une exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+    why: voir une exécution avancer étape par étape et pouvoir la reprendre ou l'arrêter
     persona: PER-01
     lane: standard
     map_task: T-007
@@ -1470,7 +1468,7 @@ stories:
     what: >-
       une exécution atteint un départ en parallèle, l'usine doit exécuter ses branches simultanément, dans la limite déclarée et sous le
       plafond de concurrence de l'instance, et ne démarrer l'étape de jonction qu'après la fin de toutes les branches
-    why: Le concepteur d'usine voit une exécution avancer étape par étape et peut la reprendre ou l'arrêter.
+    why: voir une exécution avancer étape par étape et pouvoir la reprendre ou l'arrêter
     persona: PER-02
     lane: standard
     map_task: T-007
@@ -1509,7 +1507,7 @@ stories:
     what: >-
       pouvoir exécuter toute étape agent avec GitHub Copilot SDK ou avec Claude Agent SDK, sans qu'aucun des deux soit requis pour faire
       fonctionner l'usine
-    why: Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+    why: brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents
     persona: PER-02
     lane: standard
     map_task: T-008
@@ -1543,7 +1541,7 @@ stories:
       permettre de déclarer dans la définition de l'usine, au niveau de l'équipe ou d'un projet, les environnements d'exécution d'agents et
       les fournisseurs de modèles utilisables, chaque fournisseur indiquant l'environnement qui l'utilise et, le cas échéant, son URL de
       point d'accès
-    why: Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+    why: brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents
     persona: PER-02
     lane: standard
     map_task: T-008
@@ -1598,7 +1596,7 @@ stories:
     what: >-
       permettre de déclarer, pour un fournisseur, un ou plusieurs comptes d'IA de l'équipe ou d'un projet, chacun désignant par son nom le
       secret qui porte sa clé d'accès, son type de compte et ses quotas (FR-181)
-    why: Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+    why: brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents
     persona: PER-02
     lane: standard
     map_task: T-008
@@ -1653,7 +1651,7 @@ stories:
     what: >-
       permettre de déclarer, pour chaque compte d'IA, pour un groupe de comptes qui partagent une même limite chez le fournisseur et pour
       chaque fournisseur, des quotas de consommation par fenêtre de temps et un plafond d'étapes agent simultanées
-    why: Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+    why: brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents
     persona: PER-02
     lane: standard
     map_task: T-008
@@ -1708,7 +1706,7 @@ stories:
       Pendant qu'aucun compte d'IA éligible (FR-182) ne peut servir une étape agent, l'usine doit maintenir l'exécution au statut « en
       attente » en affichant sur sa page le fournisseur, le motif « quota » ou « limite de débit » et l'échéance prévue, puis démarrer
       l'étape sans intervention dès qu'un compte éligible est disponible
-    why: Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+    why: brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents
     persona: PER-01
     lane: standard
     map_task: T-008
@@ -1765,7 +1763,7 @@ stories:
     what: >-
       consigner dans la chronologie de l'exécution, pour chaque étape agent, l'environnement d'exécution d'agents, le fournisseur, le
       niveau, le modèle et le compte d'IA utilisés
-    why: Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+    why: brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents
     persona: PER-02
     lane: standard
     map_task: T-008
@@ -1818,7 +1816,7 @@ stories:
     what: >-
       appliquer aux exécutions d'un projet le délai maximal d'attente d'un compte d'IA fixé dans la définition de l'usine du projet ou, si
       la définition n'en fixe aucun, un délai de 60 min
-    why: Le concepteur d'usine branche ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents.
+    why: brancher ses fournisseurs, ses modèles et ses comptes d'IA, sur l'un ou l'autre des deux environnements d'agents
     persona: PER-02
     lane: standard
     map_task: T-008
@@ -1849,7 +1847,7 @@ stories:
     what: >-
       afficher, sur la page de chaque exécution, une chronologie horodatée de ses étapes, des décisions humaines qui la concernent et de ses
       événements, indiquant pour chaque étape son statut, sa durée, l'agent, le modèle et le coût
-    why: Le concepteur d'usine suit chaque exécution en temps réel et lit le journal de chaque étape.
+    why: suivre chaque exécution en temps réel et lire le journal de chaque étape
     persona: PER-01
     lane: standard
     map_task: T-009
@@ -1895,7 +1893,7 @@ stories:
       enregistrer pour chaque étape un journal contenant, pour une étape agent, les instructions transmises, les messages de l'agent et du
       modèle, les appels d'outils et leurs résultats, et, pour toute étape, les commandes exécutées avec leurs sorties, et le rendre
       consultable depuis la chronologie
-    why: Le concepteur d'usine suit chaque exécution en temps réel et lit le journal de chaque étape.
+    why: suivre chaque exécution en temps réel et lire le journal de chaque étape
     persona: PER-03
     lane: standard
     map_task: T-009
@@ -1940,7 +1938,7 @@ stories:
     title: 'EP-010 — Coûts : calculer et afficher le coût d''IA de chaque étape agent et ses totaux par modèle'
     who: Opérateur plateforme
     what: calculer et afficher le coût d'IA de chaque étape agent et ses totaux par modèle, par exécution et par livraison
-    why: Le concepteur d'usine connaît le coût de chaque étape et fixe les budgets d'IA de ses projets et de ses exécutions.
+    why: connaître le coût de chaque étape et fixer les budgets d'IA de ses projets et de ses exécutions
     persona: PER-03
     lane: standard
     map_task: T-010
@@ -1995,7 +1993,7 @@ stories:
       une définition affecte une étape agent d'un processus actif à un modèle sans barème de prix alors que l'environnement de cette étape
       ne rapporte pas le coût des requêtes de ce fournisseur, alors Skwad doit refuser d'activer la définition en nommant l'étape et le
       modèle
-    why: Le concepteur d'usine connaît le coût de chaque étape et fixe les budgets d'IA de ses projets et de ses exécutions.
+    why: connaître le coût de chaque étape et fixer les budgets d'IA de ses projets et de ses exécutions
     persona: PER-02
     lane: standard
     map_task: T-010
@@ -2024,9 +2022,9 @@ stories:
     title: 'EP-010 — Budgets : permettre à l''opérateur plateforme de fixer, depuis l''interface web ou l''API, le'
     who: Opérateur plateforme
     what: >-
-      permettre à l'opérateur plateforme de fixer, depuis l'interface web ou l'API, le budget d'IA d'une équipe pour chaque période
-      budgétaire, et d'afficher dans les paramètres de l'équipe ce budget et la consommation de la période en cours
-    why: Le concepteur d'usine connaît le coût de chaque étape et fixe les budgets d'IA de ses projets et de ses exécutions.
+      fixer, depuis l'interface web ou l'API, le budget d'IA d'une équipe pour chaque période budgétaire, et d'afficher dans les paramètres
+      de l'équipe ce budget et la consommation de la période en cours
+    why: connaître le coût de chaque étape et fixer les budgets d'IA de ses projets et de ses exécutions
     persona: PER-03
     lane: standard
     map_task: T-010
@@ -2078,7 +2076,7 @@ stories:
     what: >-
       contrôler les budgets d'étape, d'exécution et de projet et estimer les coûts d'après la version active de la définition de l'usine au
       moment de chaque contrôle, y compris pour une exécution démarrée ou reprise avec une version antérieure
-    why: Le concepteur d'usine connaît le coût de chaque étape et fixe les budgets d'IA de ses projets et de ses exécutions.
+    why: connaître le coût de chaque étape et fixer les budgets d'IA de ses projets et de ses exécutions
     persona: PER-02
     lane: standard
     map_task: T-010
@@ -2110,7 +2108,7 @@ stories:
     what: >-
       Pendant qu'une étape agent est en cours, l'usine doit ajouter, après chaque requête, son coût mesuré ou, à défaut, son coût estimé à
       la consommation de chaque budget applicable (étape, exécution, projet, période de l'équipe)
-    why: L'équipe est certaine qu'aucun budget d'IA n'est dépassé et reprend une exécution après relèvement.
+    why: être certaine qu'aucun budget d'IA n'est dépassé et reprendre une exécution après relèvement
     persona: PER-03
     lane: standard
     map_task: T-011
@@ -2165,7 +2163,7 @@ stories:
     what: >-
       le coût d'une étape agent ne peut être ni mesuré ni estimé au moment de la démarrer, alors l'usine doit ne pas démarrer l'étape,
       n'émettre aucune requête et passer l'exécution au statut « suspendue » avec le motif « coût non mesurable »
-    why: L'équipe est certaine qu'aucun budget d'IA n'est dépassé et reprend une exécution après relèvement.
+    why: être certaine qu'aucun budget d'IA n'est dépassé et reprendre une exécution après relèvement
     persona: PER-01
     lane: standard
     map_task: T-011
@@ -2210,7 +2208,7 @@ stories:
       la reprise d'une exécution suspendue pour budget atteint ou pour coût non mesurable est demandée (FR-049) alors qu'un budget
       applicable est toujours atteint ou que le coût de l'étape à reprendre reste non mesurable, alors Skwad doit refuser la reprise en
       nommant le budget ou le modèle en cause
-    why: L'équipe est certaine qu'aucun budget d'IA n'est dépassé et reprend une exécution après relèvement.
+    why: être certaine qu'aucun budget d'IA n'est dépassé et reprendre une exécution après relèvement
     persona: PER-02
     lane: standard
     map_task: T-011
@@ -2266,7 +2264,7 @@ stories:
       une exécution démarre alors que le budget de son projet ou de son équipe est atteint, l'usine doit la démarrer sans la retenir en
       file, puis la passer au statut « suspendue » avec le motif « budget atteint » au démarrage de sa première étape agent, sans émettre de
       requête
-    why: L'équipe est certaine qu'aucun budget d'IA n'est dépassé et reprend une exécution après relèvement.
+    why: être certaine qu'aucun budget d'IA n'est dépassé et reprendre une exécution après relèvement
     persona: ''
     lane: standard
     map_task: T-011
@@ -2305,7 +2303,7 @@ stories:
     what: >-
       exécuter sur chaque livraison candidate tous les quality gates obligatoires du profil de qualité de chaque écosystème présent dans le
       changement (.NET, TypeScript), ainsi que les gates ajoutés par la définition de l'usine
-    why: Le porteur d'intention reçoit un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves.
+    why: recevoir un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves
     persona: PER-01
     lane: standard
     map_task: T-012
@@ -2344,7 +2342,7 @@ stories:
     what: >-
       classer chaque échec de gate comme introduit par le changement, hérité ou dû à l'environnement, en comparant le résultat avec celui du
       même gate sur la révision d'origine, et consigner ce classement dans le dossier de preuves
-    why: Le porteur d'intention reçoit un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves.
+    why: recevoir un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves
     persona: PER-01
     lane: standard
     map_task: T-012
@@ -2401,7 +2399,7 @@ stories:
     what: >-
       un échec bloquant persiste à l'issue de la dernière boucle de correction autorisée, alors l'usine doit déclarer l'exécution en échec
       avec la liste des constats ouverts, sans marquer de demande de fusion comme prête
-    why: Le porteur d'intention reçoit un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves.
+    why: recevoir un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves
     persona: PER-01
     lane: standard
     map_task: T-012
@@ -2457,7 +2455,7 @@ stories:
     what: >-
       une pièce attendue du dossier de preuves manque, alors l'usine doit déclarer la livraison non vérifiable et ne pas la proposer à la
       validation humaine
-    why: Le porteur d'intention reçoit un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves.
+    why: recevoir un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves
     persona: PER-01
     lane: standard
     map_task: T-012
@@ -2508,7 +2506,7 @@ stories:
     what: >-
       désigner comme porteur de chaque intention de correction créée automatiquement le concepteur d'usine désigné pour le projet dans la
       définition de l'usine, ou à défaut les concepteurs d'usine de l'équipe
-    why: Le porteur d'intention reçoit un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves.
+    why: recevoir un verdict de conformité fondé sur des contrôles déterministes et un dossier de preuves
     persona: PER-01
     lane: standard
     map_task: T-012
@@ -2560,7 +2558,7 @@ stories:
     what: >-
       l'usine pousse le premier commit d'une exécution de code, l'usine doit le pousser sur une branche dédiée à l'intention dans le dépôt
       de l'équipe et ouvrir une demande de fusion en brouillon de cette branche vers la branche cible du projet
-    why: Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
+    why: éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion
     persona: PER-01
     lane: standard
     map_task: T-013
@@ -2609,7 +2607,7 @@ stories:
     what: >-
       maintenir dans la description de la demande de fusion le lien de la page de l'intention et, dès qu'il existe, le lien du dossier de
       preuves de la révision courante
-    why: Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
+    why: éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion
     persona: PER-01
     lane: standard
     map_task: T-013
@@ -2661,7 +2659,7 @@ stories:
     what: >-
       une exécution est déclarée en échec, l'usine doit laisser sa demande de fusion ouverte en brouillon et y publier le motif de l'échec
       avec le lien de la page de l'intention
-    why: Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
+    why: éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion
     persona: PER-01
     lane: standard
     map_task: T-013
@@ -2691,7 +2689,7 @@ stories:
     what: >-
       la validation automatisée d'une livraison de code rend un verdict conforme, l'usine doit déployer la révision livrée dans un
       environnement de démonstration dédié à cette livraison et identifié par cette révision
-    why: Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
+    why: éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion
     persona: PER-02
     lane: standard
     map_task: T-013
@@ -2745,7 +2743,7 @@ stories:
     what: >-
       rejouer les scénarios de validation sur l'environnement de démonstration d'une livraison de code et ne la proposer à la validation
       humaine que si tous ces scénarios y réussissent
-    why: Le porteur d'intention éprouve le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion.
+    why: éprouver le résultat sur une démonstration à accès restreint, reliée à sa demande de fusion
     persona: PER-03
     lane: standard
     map_task: T-013
@@ -2793,7 +2791,7 @@ stories:
     what: >-
       Là où le projet est en mode fusion par l'usine, lorsque l'acceptation du porteur est enregistrée (EP-017), l'usine doit fusionner la
       demande de fusion de la livraison dans la branche cible, sous réserve des contrôles de FR-110
-    why: L'équipe est certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée.
+    why: être certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée
     persona: ''
     lane: standard
     map_task: T-014
@@ -2831,7 +2829,7 @@ stories:
     what: >-
       attendre la conclusion des vérifications d'intégration continue exécutées par l'équipe sur la révision livrée de la demande de fusion
       avant de proposer la livraison à la validation humaine, en affichant l'attente dans la chronologie
-    why: L'équipe est certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée.
+    why: être certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée
     persona: ''
     lane: standard
     map_task: T-014
@@ -2889,7 +2887,7 @@ stories:
       un échec d'une vérification de l'équipe est classé dû à l'environnement, l'usine doit demander à la forge de réexécuter cette
       vérification, sans consommer de boucle de correction et dans la limite des nouvelles tentatives de NFR-015, puis déclarer le résultat
       non vérifiable si l'échec persiste
-    why: L'équipe est certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée.
+    why: être certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée
     persona: ''
     lane: standard
     map_task: T-014
@@ -2920,7 +2918,7 @@ stories:
     what: >-
       permettre au concepteur d'usine de choisir, par projet dans la définition de l'usine, le mode de fusion des livraisons acceptées :
       fusion par l'usine, appliquée par défaut, ou fusion par l'équipe
-    why: L'équipe est certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée.
+    why: être certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée
     persona: PER-02
     lane: standard
     map_task: T-014
@@ -2975,7 +2973,7 @@ stories:
       la révision fusionnable d'une livraison diffère de la révision acceptée par le porteur, ou que sa branche cible diffère de son état
       lors de la validation automatisée, l'usine doit marquer l'acceptation invalidée, l'inscrire au journal d'audit et faire solliciter une
       nouvelle décision sur la révision courante (EP-017)
-    why: L'équipe est certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée.
+    why: être certaine que seule la révision acceptée, vérifiée par son intégration continue, est fusionnée
     persona: PER-01
     lane: standard
     map_task: T-014
@@ -3013,7 +3011,7 @@ stories:
     what: >-
       Là où le projet est en mode fusion par l'équipe, l'usine doit publier sur la demande de fusion un statut de validation humaine en
       échec tant qu'aucune acceptation du porteur n'est enregistrée pour la révision courante, puis en succès dès qu'elle l'est
-    why: Une équipe qui fusionne elle-même garde la garantie qu'aucune fusion ne précède l'acceptation sans être signalée.
+    why: garder la garantie qu'aucune fusion ne précède l'acceptation sans être signalée
     persona: ''
     lane: standard
     map_task: T-015
@@ -3068,7 +3066,7 @@ stories:
     what: >-
       signaler au concepteur d'usine, à l'activation de la définition et avant chaque passage d'une demande à l'état prête, que la
       protection de la branche cible n'exige pas le statut de validation humaine
-    why: Une équipe qui fusionne elle-même garde la garantie qu'aucune fusion ne précède l'acceptation sans être signalée.
+    why: garder la garantie qu'aucune fusion ne précède l'acceptation sans être signalée
     persona: PER-01
     lane: standard
     map_task: T-015
@@ -3113,9 +3111,7 @@ stories:
     title: 'EP-016 — fil traceur : maintenir le signal d''adoption désactivé à l''installation et après toute'
     who: Opérateur plateforme
     what: maintenir le signal d'adoption désactivé à l'installation et après toute mise à jour d'une instance où il était désactivé
-    why: >-
-      L'opérateur plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine
-      réglementé.
+    why: garder la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé
     persona: PER-03
     lane: standard
     map_task: T-016
@@ -3153,9 +3149,7 @@ stories:
     what: >-
       exiger qu'il indique explicitement si le projet relève d'un domaine réglementé et, le cas échéant, lui permettre de saisir un libellé
       libre du domaine
-    why: >-
-      L'opérateur plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine
-      réglementé.
+    why: garder la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé
     persona: PER-03
     lane: standard
     map_task: T-016
@@ -3208,9 +3202,7 @@ stories:
     what: >-
       Pendant qu'un projet est déclaré comme relevant d'un domaine réglementé, l'usine doit maintenir l'avertissement dans la description de
       la demande de fusion de chaque livraison de ce projet
-    why: >-
-      L'opérateur plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine
-      réglementé.
+    why: garder la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé
     persona: PER-03
     lane: standard
     map_task: T-016
@@ -3262,9 +3254,7 @@ stories:
     title: EP-016 — générer l'identifiant anonyme d'instance de façon aléatoire, sans le dériver d'aucune
     who: Opérateur plateforme
     what: générer l'identifiant anonyme d'instance de façon aléatoire, sans le dériver d'aucune donnée de l'instance ni de son organisation
-    why: >-
-      L'opérateur plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine
-      réglementé.
+    why: garder la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé
     persona: PER-03
     lane: standard
     map_task: T-016
@@ -3315,9 +3305,7 @@ stories:
     title: EP-016 — espacer ses tentatives d'intervalles strictement croissants
     who: Opérateur plateforme
     what: espacer ses tentatives d'intervalles strictement croissants
-    why: >-
-      L'opérateur plateforme garde la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine
-      réglementé.
+    why: garder la main sur ce qui sort de l'instance, et le porteur est averti quand un projet relève d'un domaine réglementé
     persona: PER-03
     lane: standard
     map_task: T-016
@@ -3347,7 +3335,7 @@ stories:
     what: >-
       ouvrir une demande de validation portant sur la révision Git présentée et afficher l'identifiant de cette révision dans le message du
       canal d'origine (FR-007) et sur la page de la livraison
-    why: Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+    why: accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence
     persona: PER-01
     lane: standard
     map_task: T-017
@@ -3394,7 +3382,7 @@ stories:
     title: EP-017 — joindre au message « livraison prête à valider » publié dans le fil d'origine un bouton «
     who: Porteur d'intention
     what: joindre au message « livraison prête à valider » publié dans le fil d'origine un bouton « Accepter » et un bouton « Rejeter »
-    why: Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+    why: accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence
     persona: PER-01
     lane: standard
     map_task: T-017
@@ -3448,7 +3436,7 @@ stories:
       le porteur ou un délégué désigné publie sur le canal d'origine, pendant qu'une demande de validation est ouverte, un message qui n'est
       pas une commande de décision, alors Skwad doit n'enregistrer aucune décision et lui répondre en rappelant les moyens de décider
       explicitement
-    why: Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+    why: accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence
     persona: PER-02
     lane: standard
     map_task: T-017
@@ -3500,7 +3488,7 @@ stories:
     what: >-
       une décision vise une révision qui n'est pas celle de la demande de validation ouverte, ou arrive alors qu'aucune demande de
       validation n'est ouverte, alors Skwad doit n'enregistrer aucune décision et indiquer à son auteur l'état courant de la livraison
-    why: Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+    why: accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence
     persona: PER-02
     lane: standard
     map_task: T-017
@@ -3554,7 +3542,7 @@ stories:
     what: >-
       une nouvelle exécution démarre après un rejet, l'usine doit lui allouer une nouvelle série de boucles de correction, bornée comme
       celle de la première exécution
-    why: Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+    why: accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence
     persona: PER-01
     lane: standard
     map_task: T-017
@@ -3606,7 +3594,7 @@ stories:
     what: >-
       appliquer le délai de relance déclaré dans la définition de l'usine de l'équipe ou du projet, exprimé en jours ouvrés, et à défaut un
       délai de 2 jours ouvrés
-    why: Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+    why: accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence
     persona: PER-02
     lane: standard
     map_task: T-017
@@ -3656,7 +3644,7 @@ stories:
     title: EP-017 — l'enregistrer de façon durable avant d'en publier la confirmation ou d'en déclencher les
     who: Porteur d'intention
     what: l'enregistrer de façon durable avant d'en publier la confirmation ou d'en déclencher les effets
-    why: Le porteur d'intention accepte ou rejette une livraison depuis son canal, et aucune décision n'est déduite d'un silence.
+    why: accepter ou rejeter une livraison depuis son canal, et aucune décision n'est déduite d'un silence
     persona: PER-01
     lane: standard
     map_task: T-017
@@ -3698,7 +3686,7 @@ stories:
     title: 'EP-018 — fil traceur : l''enregistrer et l''afficher sur la page Indicateurs de l''équipe'
     who: Responsable d'équipe
     what: l'enregistrer et l'afficher sur la page Indicateurs de l'équipe
-    why: Le responsable d'équipe mesure le délai de l'intention à la mise en production contre la référence de son équipe.
+    why: mesurer le délai de l'intention à la mise en production contre la référence de son équipe
     persona: PER-04
     lane: standard
     map_task: T-018
@@ -3738,7 +3726,7 @@ stories:
     what: >-
       afficher la mention « référence manquante » à la place de l'écart sur la page Indicateurs de l'équipe et le signaler au responsable
       d'équipe
-    why: Le responsable d'équipe mesure le délai de l'intention à la mise en production contre la référence de son équipe.
+    why: mesurer le délai de l'intention à la mise en production contre la référence de son équipe
     persona: PER-04
     lane: standard
     map_task: T-018
@@ -3768,7 +3756,7 @@ stories:
     what: >-
       permettre au concepteur d'usine de déclarer, par projet dans la définition de l'usine, l'environnement de déploiement de production
       signalé par la forge pour le dépôt du projet
-    why: Le responsable d'équipe mesure le délai de l'intention à la mise en production contre la référence de son équipe.
+    why: mesurer le délai de l'intention à la mise en production contre la référence de son équipe
     persona: PER-02
     lane: standard
     map_task: T-018
@@ -3826,7 +3814,7 @@ stories:
       calculer, par équipe et par période, le délai médian entre la soumission et la mise en production des intentions mises en production
       pendant la période, ainsi que son écart relatif à la référence de l'équipe, en affichant l'effectif et le nombre de délais datés par
       la fusion
-    why: Le responsable d'équipe mesure le délai de l'intention à la mise en production contre la référence de son équipe.
+    why: mesurer le délai de l'intention à la mise en production contre la référence de son équipe
     persona: PER-04
     lane: standard
     map_task: T-018
@@ -3879,7 +3867,7 @@ stories:
     what: >-
       l'usine pousse un commit sur une branche dédiée, l'usine doit inscrire au registre de provenance l'identifiant de ce commit avec
       l'exécution, l'étape et l'agent qui l'ont produit
-    why: L'équipe prouve que le code livré vient de l'usine, et un commit humain sur une branche de livraison bloque.
+    why: prouver que le code livré vient de l'usine, et un commit humain sur une branche de livraison bloque
     persona: ''
     lane: standard
     map_task: T-019
@@ -3916,7 +3904,7 @@ stories:
     what: >-
       afficher, pour chaque commit d'une livraison, l'exécution, l'étape et l'agent inscrits au registre de provenance, ou la mention «
       commit externe » si le commit n'y figure pas
-    why: L'équipe prouve que le code livré vient de l'usine, et un commit humain sur une branche de livraison bloque.
+    why: prouver que le code livré vient de l'usine, et un commit humain sur une branche de livraison bloque
     persona: ''
     lane: standard
     map_task: T-019
@@ -3971,7 +3959,7 @@ stories:
       un concepteur d'usine ou un opérateur plateforme de l'équipe demande la restauration d'une branche dédiée bloquée par un commit
       externe, l'usine doit replacer la tête de cette branche sur la dernière révision inscrite au registre de provenance, puis soumettre
       cette révision au cycle complet de vérification (FR-112)
-    why: L'équipe prouve que le code livré vient de l'usine, et un commit humain sur une branche de livraison bloque.
+    why: prouver que le code livré vient de l'usine, et un commit humain sur une branche de livraison bloque
     persona: PER-02
     lane: standard
     map_task: T-019
@@ -4009,7 +3997,7 @@ stories:
     what: >-
       calculer, par équipe et par période, le taux de validation au premier essai, égal à la part des livraisons ayant reçu leur première
       décision pendant la période pour lesquelles aucun rejet n'est enregistré
-    why: Le responsable d'équipe consulte et exporte les indicateurs de son équipe.
+    why: consulter et exporter les indicateurs de son équipe
     persona: PER-04
     lane: standard
     map_task: T-020
@@ -4041,7 +4029,7 @@ stories:
     what: >-
       calculer, par équipe et par période, la part des exécutions ayant pris fin pendant la période qui n'ont atteint aucun budget d'IA
       applicable
-    why: Le responsable d'équipe consulte et exporte les indicateurs de son équipe.
+    why: consulter et exporter les indicateurs de son équipe
     persona: PER-03
     lane: standard
     map_task: T-020
@@ -4086,7 +4074,7 @@ stories:
     what: >-
       présenter aux membres d'une équipe une page Indicateurs de l'équipe réunissant, pour la période choisie, les indicateurs de FR-247 à
       FR-263 avec leur effectif, leur référence ou leur cible et leurs mentions
-    why: Le responsable d'équipe consulte et exporte les indicateurs de son équipe.
+    why: consulter et exporter les indicateurs de son équipe
     persona: PER-03
     lane: standard
     map_task: T-020
@@ -4141,7 +4129,7 @@ stories:
     what: >-
       compter comme lignes livrées d'une livraison les lignes ajoutées ou modifiées par les commits de sa plage au moment de la fusion, un
       commit de fusion n'étant compté que pour les lignes absentes de tous ses parents
-    why: Le responsable d'équipe consulte et exporte les indicateurs de son équipe.
+    why: consulter et exporter les indicateurs de son équipe
     persona: PER-04
     lane: standard
     map_task: T-020
@@ -4195,7 +4183,7 @@ stories:
       intention le processus et la version de processus utilisés, la révision de la définition de l'usine, le statut final, le nombre de
       boucles de correction consommées, le coût de l'exécution avec sa qualité de mesure et, selon le cas, les constats ouverts ou le motif
       d'arrêt
-    why: Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+    why: recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles versions
     persona: PER-02
     lane: standard
     map_task: T-021
@@ -4237,7 +4225,7 @@ stories:
     what: >-
       l'ajouter aux données d'apprentissage de la livraison avec la décision, son horodatage, la révision visée, l'exécution qui a produit
       cette révision et la version de processus de cette exécution et, pour un rejet, la catégorie et le texte du motif
-    why: Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+    why: recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles versions
     persona: PER-02
     lane: standard
     map_task: T-021
@@ -4287,7 +4275,7 @@ stories:
       le nombre de livraisons rejetées avec une même catégorie de motif et une même version de processus, dont le rejet n'est encore cité
       par aucune proposition d'amélioration, atteint le seuil applicable (FR-223), l'usine doit démarrer une analyse d'amélioration de cette
       version portant sur cette catégorie
-    why: Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+    why: recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles versions
     persona: PER-02
     lane: standard
     map_task: T-021
@@ -4346,7 +4334,7 @@ stories:
       conduire chaque analyse d'amélioration par une étape agent en lecture seule, exécutée dans un environnement isolé (FR-055), à laquelle
       elle transmet uniquement l'extrait des données d'apprentissage concernées et une copie des fichiers de la définition de l'usine
       qu'utilise la version analysée
-    why: Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+    why: recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles versions
     persona: PER-02
     lane: standard
     map_task: T-021
@@ -4400,7 +4388,7 @@ stories:
     what: >-
       écrire chaque modification retenue dans le fichier du niveau de définition où l'élément modifié est déclaré pour les projets concernés
       et, pour un élément fourni par Skwad, dans un nouveau fichier du niveau de l'équipe qui le remplace (FR-015)
-    why: Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+    why: recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles versions
     persona: PER-02
     lane: standard
     map_task: T-021
@@ -4458,7 +4446,7 @@ stories:
       le dépôt d'usine à partir de la branche déclarée, y pousser les modifications sous l'identité de commit de l'usine, ouvrir la demande
       de fusion de FR-026 avec le contenu de FR-228 et demander la revue des concepteurs d'usine de l'équipe dont le compte GitHub est
       associé
-    why: Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+    why: recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles versions
     persona: PER-02
     lane: standard
     map_task: T-021
@@ -4518,7 +4506,7 @@ stories:
       afficher, sur la page de chaque proposition appliquée, pour la version qui en est issue et pour la version analysée, le nombre de
       livraisons décidées, le nombre d'acceptations au premier essai, le nombre de rejets de la catégorie visée, le nombre moyen de boucles
       de correction et le coût moyen par livraison, avec l'effectif de chaque version
-    why: Le concepteur d'usine reçoit des propositions d'amélioration tirées des rejets et les applique comme nouvelles versions.
+    why: recevoir des propositions d'amélioration tirées des rejets et les appliquer comme nouvelles versions
     persona: PER-02
     lane: standard
     map_task: T-021
@@ -10449,13 +10437,6 @@ governance:
   approvals: []
   baselines: []
   change_requests: []
-  backlog_approvals:
-    - target: github
-      sha256: 35848ef95e0ab2e85fbba9feaf6c7d6995bdd0f699607b2a7eab6dd4acd71556
-      autonomy: partiel
-      reviewed: []
-      ops: []
-      declared_by: Samir ALILI
-      date: '2026-11-28'
+  backlog_approvals: []
 session:
   next_action: ''

@@ -28,8 +28,10 @@ node tizi-import/build-plan.mjs . .
 ## Comment relire
 
 - `plan/skwad/plan.md` — le backlog entier, avec sa table de couverture et ses avertissements.
-- `plan/skwad/stories/US-xxx.md` — une fiche par story : qui, quoi, pourquoi, ses FR, son example
-  mapping en Gherkin, et sa préparation calculée.
+- `plan/skwad/stories/US-xxx.md` — une fiche par story, en forme consacrée (« En tant que…, je veux…,
+  afin de… »), avec ses FR, son example mapping en Gherkin, et sa préparation calculée.
+- `plan/skwad/import/pourquoi-des-epics.md` — les 22 résultats d'épic du PRD et l'infinitif que le
+  convertisseur en tire pour le « afin de ». C'est la seule réécriture de l'import : à relire.
 - `plan/skwad/tasks/TK-xxx.md` — la fiche de contexte d'une tâche, celle qu'un humain ou un agent lit
   pour la réaliser.
 - `plan/skwad/exports/github/` — le plan d'opérations approuvé, son empreinte, et le journal de
@@ -49,14 +51,22 @@ node tizi-import/build-plan.mjs . .
    (couverture 19/48, soit 39,6 %).
 3. **265 collisions possibles entre tâches** : plusieurs tâches touchent le même composant sans
    dépendance déclarée entre elles. Ni le PRD ni le modèle de domaine ne déclarent ces dépendances.
-4. **Les tailles sont calculées, pas estimées** : 37 S, 62 M, 1 L, par `riskSize()` de Tizi, qui compte
+4. **La forme de lecture des stories est un choix, et il a été fait** : `settings.story_format: phrase`,
+   soit « En tant que…, je veux…, afin de… ». Le « afin de » demande un infinitif alors que le PRD écrit
+   ses résultats d'épic à l'indicatif : le convertisseur les transforme par deux tables déclarées
+   (8 sujets, 18 verbes), et un sujet ou un verbe hors de ces tables arrête le script plutôt que
+   d'écrire du français faux. Le « je veux », lui, reste la clause de la première FR de la story — et
+   une FR dit ce que le *système* doit faire : « je veux afficher une page » se lit comme un devoir du
+   système, pas comme un souhait d'utilisateur. C'est le signe que ces stories sont dérivées
+   d'exigences, pas rédigées comme des stories.
+5. **Les tailles sont calculées, pas estimées** : 37 S, 62 M, 1 L, par `riskSize()` de Tizi, qui compte
    des facteurs de risque lus dans l'état. Les stories, elles, n'ont pas de taille — personne n'en
    déclare — d'où le label `taille:?` sur les issues.
-5. **Trois manques que l'import ne pouvait pas combler**, et qui sont des manques des documents :
+6. **Trois manques que l'import ne pouvait pas combler**, et qui sont des manques des documents :
    aucune ADR vérifiable (22 décisions, zéro règle vérifiable et zéro moyen de confirmation), aucune
    analyse de menaces STRIDE, aucune tactique architecturale — les 66 réponses aux NFR disent comment
    on *vérifie* un seuil, jamais comment on le *tient*.
-6. **Les deux documents amont sont des brouillons.** Le PRD est en `1.1.0-draft.10`, le BRD en
+7. **Les deux documents amont sont des brouillons.** Le PRD est en `1.1.0-draft.10`, le BRD en
    `1.2.0-draft.4`. Tizi le dit à chaque étape (`S108`) : « intègre » veut dire « non altéré », pas
    « approuvé ». Aucune porte de Tizi n'a été franchie, et `phase_log` est vide partout.
 
