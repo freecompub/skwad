@@ -186,14 +186,14 @@ jobs:
           if [ "$EVENT" = "workflow_dispatch" ]; then
             branches="$(git ls-remote --heads origin "refs/heads/design/$SCOPE-$ISSUE")"
             if [ -n "$branches" ]; then
-              echo "::error::A design branch already exists for this issue; resume the existing run instead."
+              echo "::error::Une branche de conception existe déjà pour cette issue ; reprenez le run existant."
               exit 1
             fi
-            task="Use the skraft-design skill to design $SCOPE #$ISSUE with mode ci."
+            task="Utilise la compétence skraft-design pour concevoir $SCOPE #$ISSUE en mode CI."
           else
-            task="Use the skraft-design skill to resume the active run by calling skraft_design_next."
+            task="Utilise la compétence skraft-design pour reprendre le run actif en appelant skraft_design_next."
           fi
-          copilot -p "$task The workspace is $GITHUB_WORKSPACE. Never answer human questions yourself. When the engine waits, report its result and stop. Run every dispatched agent in the foreground and wait for its final reply." \
+          copilot -p "$task L’espace de travail est $GITHUB_WORKSPACE. Ne réponds jamais aux questions humaines. Lorsque le moteur se met en attente, indique le résultat et arrête-toi. Lance chaque agent distribué au premier plan et attends sa réponse finale." \
             --no-ask-user --trust-folder --disable-builtin-mcps \
             --allow-tool='skraft-design' --allow-tool='write' \
             --allow-tool='shell(git status:*)' --allow-tool='shell(git diff:*)' \
