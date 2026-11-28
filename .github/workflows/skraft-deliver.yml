@@ -186,21 +186,30 @@ jobs:
         env:
           COPILOT_GITHUB_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          BRANCH: ${{ needs.scope.outputs.branch }}
         shell: bash
         run: |
           set -euo pipefail
+          delete_tools=(--deny-tool='shell(rm:*)')
+          if [ "$EVENT" = "issue_comment" ]; then
+            branch="$(git branch --show-current)"
+            [[ "$branch" = "$BRANCH" && "$branch" =~ ^deliver/issue-$ISSUE(-run-[1-9][0-9]*)?$ ]] \
+              || { echo "::error::Deletion tools require the checked-out delivery branch for this issue."; exit 1; }
+            delete_tools+=(--allow-tool='shell(git rm:*)')
+          fi
           if [ "$EVENT" = "workflow_dispatch" ]; then
             branches="$(git ls-remote --heads origin "refs/heads/deliver/issue-$ISSUE*")"
-            [ -z "$branches" ] || { echo "::error::A delivery branch already exists; resume it with '/skraft-answer delivery <answer>' on its open question."; exit 1; }
-            task="Use the skraft-deliver skill to deliver issue #$ISSUE with mode ci."
+            [ -z "$branches" ] || { echo "::error::Une branche de livraison existe déjà ; reprenez le run avec « /skraft-answer delivery <réponse> » sur sa question en attente."; exit 1; }
+            task="Utilise la compétence skraft-deliver pour livrer l’issue #$ISSUE en mode CI."
           else
-            task="Use the skraft-deliver skill to resume the active run by calling skraft_deliver_next."
+            task="Utilise la compétence skraft-deliver pour reprendre le run actif en appelant skraft_deliver_next."
           fi
-          copilot -p "$task The workspace is $GITHUB_WORKSPACE. Never answer human questions yourself. When the engine waits, report its result and stop. Run every dispatched agent in the foreground and wait for its final reply." \
+          copilot -p "$task L’espace de travail est $GITHUB_WORKSPACE. Garde toutes les modifications sur la branche deliver/issue-$ISSUE active (ou sa variante -run-N) ; vérifie-la avec git branch --show-current avant de modifier des fichiers. Pour supprimer des fichiers suivis de cette branche, utilise uniquement git rm ; n’utilise jamais rm. Ne réponds jamais aux questions humaines. Lorsque le moteur se met en attente, indique le résultat et arrête-toi. Lance chaque agent distribué au premier plan et attends sa réponse finale." \
             --no-ask-user --trust-folder --add-dir "$PLUGIN" --disable-builtin-mcps \
             --allow-tool='skraft-deliver' --allow-tool='write' \
             --allow-tool='shell(git status:*)' --allow-tool='shell(git diff:*)' \
-            --allow-tool='shell(git log:*)' --allow-tool='shell(mkdir:*)'
+            --allow-tool='shell(git log:*)' --allow-tool='shell(mkdir:*)' \
+            "${delete_tools[@]}"
 
       - name: Verify the run ended or paused with a published question
         run: node "$PLUGIN/engine/drivers/cli/ci-check.mjs"
