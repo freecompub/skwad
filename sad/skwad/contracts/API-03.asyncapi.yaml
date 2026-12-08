@@ -1,0 +1,737 @@
+# Squelette généré à partir de state.yaml le 2026-11-28 (API-03). À compléter à l'implémentation ;
+# les extensions x-requirements et x-data préservent la traçabilité vers le PRD et le SAD.
+asyncapi: 3.0.0
+info:
+  title: Flux d'événements de domaine (CloudEvents 1.0 en JSON, NFR-057)
+  version: '0.1'
+  description: 'Fournisseur : API et application'
+channels:
+  IntentSubmitted:
+    address: IntentSubmitted
+    messages:
+      IntentSubmitted:
+        name: IntentSubmitted
+        summary: Événement de domaine du contexte Intentions
+  IntentRefused:
+    address: IntentRefused
+    messages:
+      IntentRefused:
+        name: IntentRefused
+        summary: Événement de domaine du contexte Intentions
+  ClarificationRequested:
+    address: ClarificationRequested
+    messages:
+      ClarificationRequested:
+        name: ClarificationRequested
+        summary: Événement de domaine du contexte Intentions
+  ClarificationAnswered:
+    address: ClarificationAnswered
+    messages:
+      ClarificationAnswered:
+        name: ClarificationAnswered
+        summary: Événement de domaine du contexte Intentions
+  SpecificationFrozen:
+    address: SpecificationFrozen
+    messages:
+      SpecificationFrozen:
+        name: SpecificationFrozen
+        summary: Événement de domaine du contexte Intentions
+  IntentStopped:
+    address: IntentStopped
+    messages:
+      IntentStopped:
+        name: IntentStopped
+        summary: Événement de domaine du contexte Intentions
+  VersionActivated:
+    address: VersionActivated
+    messages:
+      VersionActivated:
+        name: VersionActivated
+        summary: Événement de domaine du contexte Usine
+  ActivationRefused:
+    address: ActivationRefused
+    messages:
+      ActivationRefused:
+        name: ActivationRefused
+        summary: Événement de domaine du contexte Usine
+  RunStarted:
+    address: RunStarted
+    messages:
+      RunStarted:
+        name: RunStarted
+        summary: Événement de domaine du contexte Exécution
+  StepStarted:
+    address: StepStarted
+    messages:
+      StepStarted:
+        name: StepStarted
+        summary: Événement de domaine du contexte Exécution
+  StepResultRecorded:
+    address: StepResultRecorded
+    messages:
+      StepResultRecorded:
+        name: StepResultRecorded
+        summary: Événement de domaine du contexte Exécution
+  CheckpointRecorded:
+    address: CheckpointRecorded
+    messages:
+      CheckpointRecorded:
+        name: CheckpointRecorded
+        summary: Événement de domaine du contexte Exécution
+  TransitionFollowed:
+    address: TransitionFollowed
+    messages:
+      TransitionFollowed:
+        name: TransitionFollowed
+        summary: Événement de domaine du contexte Exécution
+  RunSuspended:
+    address: RunSuspended
+    messages:
+      RunSuspended:
+        name: RunSuspended
+        summary: Événement de domaine du contexte Exécution
+  RunResumed:
+    address: RunResumed
+    messages:
+      RunResumed:
+        name: RunResumed
+        summary: Événement de domaine du contexte Exécution
+  RunPaused:
+    address: RunPaused
+    messages:
+      RunPaused:
+        name: RunPaused
+        summary: Événement de domaine du contexte Exécution
+  RunUnpaused:
+    address: RunUnpaused
+    messages:
+      RunUnpaused:
+        name: RunUnpaused
+        summary: Événement de domaine du contexte Exécution
+  SteeringInstructionSent:
+    address: SteeringInstructionSent
+    messages:
+      SteeringInstructionSent:
+        name: SteeringInstructionSent
+        summary: Événement de domaine du contexte Exécution
+  SteeringInstructionAcknowledged:
+    address: SteeringInstructionAcknowledged
+    messages:
+      SteeringInstructionAcknowledged:
+        name: SteeringInstructionAcknowledged
+        summary: Événement de domaine du contexte Exécution
+  SteeringInstructionApplied:
+    address: SteeringInstructionApplied
+    messages:
+      SteeringInstructionApplied:
+        name: SteeringInstructionApplied
+        summary: Événement de domaine du contexte Exécution
+  SteeringInstructionDiscarded:
+    address: SteeringInstructionDiscarded
+    messages:
+      SteeringInstructionDiscarded:
+        name: SteeringInstructionDiscarded
+        summary: Événement de domaine du contexte Exécution
+  SteeringInstructionRefused:
+    address: SteeringInstructionRefused
+    messages:
+      SteeringInstructionRefused:
+        name: SteeringInstructionRefused
+        summary: Événement de domaine du contexte Exécution
+  RunStopped:
+    address: RunStopped
+    messages:
+      RunStopped:
+        name: RunStopped
+        summary: Événement de domaine du contexte Exécution
+  RunFailed:
+    address: RunFailed
+    messages:
+      RunFailed:
+        name: RunFailed
+        summary: Événement de domaine du contexte Exécution
+  RunCompleted___RunAdmitted:
+    address: RunCompleted ; RunAdmitted
+    messages:
+      RunCompleted___RunAdmitted:
+        name: RunCompleted ; RunAdmitted
+        summary: Événement de domaine du contexte Exécution
+  RunQueued:
+    address: RunQueued
+    messages:
+      RunQueued:
+        name: RunQueued
+        summary: Événement de domaine du contexte Exécution
+  RunSlotReleased:
+    address: RunSlotReleased
+    messages:
+      RunSlotReleased:
+        name: RunSlotReleased
+        summary: Événement de domaine du contexte Exécution
+  InstanceConcurrencyCapChanged:
+    address: InstanceConcurrencyCapChanged
+    messages:
+      InstanceConcurrencyCapChanged:
+        name: InstanceConcurrencyCapChanged
+        summary: Événement de domaine du contexte Exécution
+  RunStartsBlocked:
+    address: RunStartsBlocked
+    messages:
+      RunStartsBlocked:
+        name: RunStartsBlocked
+        summary: Événement de domaine du contexte Exécution
+  RunStartsReopened__RunAdmission____ScopeStopRequested:
+    address: RunStartsReopened (RunAdmission) ; ScopeStopRequested
+    messages:
+      RunStartsReopened__RunAdmission____ScopeStopRequested:
+        name: RunStartsReopened (RunAdmission) ; ScopeStopRequested
+        summary: Événement de domaine du contexte Exécution
+  ScopeStopCompleted__ScopeStopProcess_:
+    address: ScopeStopCompleted (ScopeStopProcess)
+    messages:
+      ScopeStopCompleted__ScopeStopProcess_:
+        name: ScopeStopCompleted (ScopeStopProcess)
+        summary: Événement de domaine du contexte Exécution
+  QualityGatesRun:
+    address: QualityGatesRun
+    messages:
+      QualityGatesRun:
+        name: QualityGatesRun
+        summary: Événement de domaine du contexte Validation automatisée
+  FindingRecorded:
+    address: FindingRecorded
+    messages:
+      FindingRecorded:
+        name: FindingRecorded
+        summary: Événement de domaine du contexte Validation automatisée
+  FindingChecked:
+    address: FindingChecked
+    messages:
+      FindingChecked:
+        name: FindingChecked
+        summary: Événement de domaine du contexte Validation automatisée
+  VerdictComputed:
+    address: VerdictComputed
+    messages:
+      VerdictComputed:
+        name: VerdictComputed
+        summary: Événement de domaine du contexte Validation automatisée
+  EvidenceFileProduced:
+    address: EvidenceFileProduced
+    messages:
+      EvidenceFileProduced:
+        name: EvidenceFileProduced
+        summary: Événement de domaine du contexte Validation automatisée
+  PullRequestOpened:
+    address: PullRequestOpened
+    messages:
+      PullRequestOpened:
+        name: PullRequestOpened
+        summary: Événement de domaine du contexte Livraison
+  DemoDeployed:
+    address: DemoDeployed
+    messages:
+      DemoDeployed:
+        name: DemoDeployed
+        summary: Événement de domaine du contexte Livraison
+  DeliveryReadyForValidation:
+    address: DeliveryReadyForValidation
+    messages:
+      DeliveryReadyForValidation:
+        name: DeliveryReadyForValidation
+        summary: Événement de domaine du contexte Livraison
+  DeliveryUpdated:
+    address: DeliveryUpdated
+    messages:
+      DeliveryUpdated:
+        name: DeliveryUpdated
+        summary: Événement de domaine du contexte Livraison
+  RevisionMerged:
+    address: RevisionMerged
+    messages:
+      RevisionMerged:
+        name: RevisionMerged
+        summary: Événement de domaine du contexte Livraison
+  DemoDestroyed:
+    address: DemoDestroyed
+    messages:
+      DemoDestroyed:
+        name: DemoDestroyed
+        summary: Événement de domaine du contexte Livraison
+  ValidationRequestOpened:
+    address: ValidationRequestOpened
+    messages:
+      ValidationRequestOpened:
+        name: ValidationRequestOpened
+        summary: Événement de domaine du contexte Décisions humaines
+  DeliveryAccepted:
+    address: DeliveryAccepted
+    messages:
+      DeliveryAccepted:
+        name: DeliveryAccepted
+        summary: Événement de domaine du contexte Décisions humaines
+  DeliveryRejected:
+    address: DeliveryRejected
+    messages:
+      DeliveryRejected:
+        name: DeliveryRejected
+        summary: Événement de domaine du contexte Décisions humaines
+  DecisionReminded:
+    address: DecisionReminded
+    messages:
+      DecisionReminded:
+        name: DecisionReminded
+        summary: Événement de domaine du contexte Décisions humaines
+  CostCharged:
+    address: CostCharged
+    messages:
+      CostCharged:
+        name: CostCharged
+        summary: Événement de domaine du contexte Modèles et coûts
+  BudgetReached:
+    address: BudgetReached
+    messages:
+      BudgetReached:
+        name: BudgetReached
+        summary: Événement de domaine du contexte Modèles et coûts
+  FallbackModelUsed:
+    address: FallbackModelUsed
+    messages:
+      FallbackModelUsed:
+        name: FallbackModelUsed
+        summary: Événement de domaine du contexte Modèles et coûts
+  ImprovementProposed:
+    address: ImprovementProposed
+    messages:
+      ImprovementProposed:
+        name: ImprovementProposed
+        summary: Événement de domaine du contexte Apprentissage
+  ImprovementApproved:
+    address: ImprovementApproved
+    messages:
+      ImprovementApproved:
+        name: ImprovementApproved
+        summary: Événement de domaine du contexte Apprentissage
+  ImprovementDismissed:
+    address: ImprovementDismissed
+    messages:
+      ImprovementDismissed:
+        name: ImprovementDismissed
+        summary: Événement de domaine du contexte Apprentissage
+  RoleAssigned:
+    address: RoleAssigned
+    messages:
+      RoleAssigned:
+        name: RoleAssigned
+        summary: Événement de domaine du contexte Identité et audit
+  RoleRevoked:
+    address: RoleRevoked
+    messages:
+      RoleRevoked:
+        name: RoleRevoked
+        summary: Événement de domaine du contexte Identité et audit
+  ProjectCreated:
+    address: ProjectCreated
+    messages:
+      ProjectCreated:
+        name: ProjectCreated
+        summary: Événement de domaine du contexte Identité et audit
+  AdoptionSignalEnabled:
+    address: AdoptionSignalEnabled
+    messages:
+      AdoptionSignalEnabled:
+        name: AdoptionSignalEnabled
+        summary: Événement de domaine du contexte Identité et audit
+operations:
+  OP-091:
+    action: send
+    channel:
+      $ref: '#/channels/IntentSubmitted'
+    summary: Événement de domaine du contexte Intentions
+    x-requirements: []
+    x-data: []
+  OP-092:
+    action: send
+    channel:
+      $ref: '#/channels/IntentRefused'
+    summary: Événement de domaine du contexte Intentions
+    x-requirements: []
+    x-data: []
+  OP-093:
+    action: send
+    channel:
+      $ref: '#/channels/ClarificationRequested'
+    summary: Événement de domaine du contexte Intentions
+    x-requirements: []
+    x-data: []
+  OP-094:
+    action: send
+    channel:
+      $ref: '#/channels/ClarificationAnswered'
+    summary: Événement de domaine du contexte Intentions
+    x-requirements: []
+    x-data: []
+  OP-095:
+    action: send
+    channel:
+      $ref: '#/channels/SpecificationFrozen'
+    summary: Événement de domaine du contexte Intentions
+    x-requirements: []
+    x-data: []
+  OP-096:
+    action: send
+    channel:
+      $ref: '#/channels/IntentStopped'
+    summary: Événement de domaine du contexte Intentions
+    x-requirements: []
+    x-data: []
+  OP-097:
+    action: send
+    channel:
+      $ref: '#/channels/VersionActivated'
+    summary: Événement de domaine du contexte Usine
+    x-requirements: []
+    x-data: []
+  OP-098:
+    action: send
+    channel:
+      $ref: '#/channels/ActivationRefused'
+    summary: Événement de domaine du contexte Usine
+    x-requirements: []
+    x-data: []
+  OP-099:
+    action: send
+    channel:
+      $ref: '#/channels/RunStarted'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-100:
+    action: send
+    channel:
+      $ref: '#/channels/StepStarted'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-101:
+    action: send
+    channel:
+      $ref: '#/channels/StepResultRecorded'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-102:
+    action: send
+    channel:
+      $ref: '#/channels/CheckpointRecorded'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-103:
+    action: send
+    channel:
+      $ref: '#/channels/TransitionFollowed'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-104:
+    action: send
+    channel:
+      $ref: '#/channels/RunSuspended'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-105:
+    action: send
+    channel:
+      $ref: '#/channels/RunResumed'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-106:
+    action: send
+    channel:
+      $ref: '#/channels/RunPaused'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-107:
+    action: send
+    channel:
+      $ref: '#/channels/RunUnpaused'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-108:
+    action: send
+    channel:
+      $ref: '#/channels/SteeringInstructionSent'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-109:
+    action: send
+    channel:
+      $ref: '#/channels/SteeringInstructionAcknowledged'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-110:
+    action: send
+    channel:
+      $ref: '#/channels/SteeringInstructionApplied'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-111:
+    action: send
+    channel:
+      $ref: '#/channels/SteeringInstructionDiscarded'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-112:
+    action: send
+    channel:
+      $ref: '#/channels/SteeringInstructionRefused'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-113:
+    action: send
+    channel:
+      $ref: '#/channels/RunStopped'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-114:
+    action: send
+    channel:
+      $ref: '#/channels/RunFailed'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-115:
+    action: send
+    channel:
+      $ref: '#/channels/RunCompleted___RunAdmitted'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-116:
+    action: send
+    channel:
+      $ref: '#/channels/RunQueued'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-117:
+    action: send
+    channel:
+      $ref: '#/channels/RunSlotReleased'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-118:
+    action: send
+    channel:
+      $ref: '#/channels/InstanceConcurrencyCapChanged'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-119:
+    action: send
+    channel:
+      $ref: '#/channels/RunStartsBlocked'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-120:
+    action: send
+    channel:
+      $ref: '#/channels/RunStartsReopened__RunAdmission____ScopeStopRequested'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-121:
+    action: send
+    channel:
+      $ref: '#/channels/ScopeStopCompleted__ScopeStopProcess_'
+    summary: Événement de domaine du contexte Exécution
+    x-requirements: []
+    x-data: []
+  OP-122:
+    action: send
+    channel:
+      $ref: '#/channels/QualityGatesRun'
+    summary: Événement de domaine du contexte Validation automatisée
+    x-requirements: []
+    x-data: []
+  OP-123:
+    action: send
+    channel:
+      $ref: '#/channels/FindingRecorded'
+    summary: Événement de domaine du contexte Validation automatisée
+    x-requirements: []
+    x-data: []
+  OP-124:
+    action: send
+    channel:
+      $ref: '#/channels/FindingChecked'
+    summary: Événement de domaine du contexte Validation automatisée
+    x-requirements: []
+    x-data: []
+  OP-125:
+    action: send
+    channel:
+      $ref: '#/channels/VerdictComputed'
+    summary: Événement de domaine du contexte Validation automatisée
+    x-requirements: []
+    x-data: []
+  OP-126:
+    action: send
+    channel:
+      $ref: '#/channels/EvidenceFileProduced'
+    summary: Événement de domaine du contexte Validation automatisée
+    x-requirements: []
+    x-data: []
+  OP-127:
+    action: send
+    channel:
+      $ref: '#/channels/PullRequestOpened'
+    summary: Événement de domaine du contexte Livraison
+    x-requirements: []
+    x-data: []
+  OP-128:
+    action: send
+    channel:
+      $ref: '#/channels/DemoDeployed'
+    summary: Événement de domaine du contexte Livraison
+    x-requirements: []
+    x-data: []
+  OP-129:
+    action: send
+    channel:
+      $ref: '#/channels/DeliveryReadyForValidation'
+    summary: Événement de domaine du contexte Livraison
+    x-requirements: []
+    x-data: []
+  OP-130:
+    action: send
+    channel:
+      $ref: '#/channels/DeliveryUpdated'
+    summary: Événement de domaine du contexte Livraison
+    x-requirements: []
+    x-data: []
+  OP-131:
+    action: send
+    channel:
+      $ref: '#/channels/RevisionMerged'
+    summary: Événement de domaine du contexte Livraison
+    x-requirements: []
+    x-data: []
+  OP-132:
+    action: send
+    channel:
+      $ref: '#/channels/DemoDestroyed'
+    summary: Événement de domaine du contexte Livraison
+    x-requirements: []
+    x-data: []
+  OP-133:
+    action: send
+    channel:
+      $ref: '#/channels/ValidationRequestOpened'
+    summary: Événement de domaine du contexte Décisions humaines
+    x-requirements: []
+    x-data: []
+  OP-134:
+    action: send
+    channel:
+      $ref: '#/channels/DeliveryAccepted'
+    summary: Événement de domaine du contexte Décisions humaines
+    x-requirements: []
+    x-data: []
+  OP-135:
+    action: send
+    channel:
+      $ref: '#/channels/DeliveryRejected'
+    summary: Événement de domaine du contexte Décisions humaines
+    x-requirements: []
+    x-data: []
+  OP-136:
+    action: send
+    channel:
+      $ref: '#/channels/DecisionReminded'
+    summary: Événement de domaine du contexte Décisions humaines
+    x-requirements: []
+    x-data: []
+  OP-137:
+    action: send
+    channel:
+      $ref: '#/channels/CostCharged'
+    summary: Événement de domaine du contexte Modèles et coûts
+    x-requirements: []
+    x-data: []
+  OP-138:
+    action: send
+    channel:
+      $ref: '#/channels/BudgetReached'
+    summary: Événement de domaine du contexte Modèles et coûts
+    x-requirements: []
+    x-data: []
+  OP-139:
+    action: send
+    channel:
+      $ref: '#/channels/FallbackModelUsed'
+    summary: Événement de domaine du contexte Modèles et coûts
+    x-requirements: []
+    x-data: []
+  OP-140:
+    action: send
+    channel:
+      $ref: '#/channels/ImprovementProposed'
+    summary: Événement de domaine du contexte Apprentissage
+    x-requirements: []
+    x-data: []
+  OP-141:
+    action: send
+    channel:
+      $ref: '#/channels/ImprovementApproved'
+    summary: Événement de domaine du contexte Apprentissage
+    x-requirements: []
+    x-data: []
+  OP-142:
+    action: send
+    channel:
+      $ref: '#/channels/ImprovementDismissed'
+    summary: Événement de domaine du contexte Apprentissage
+    x-requirements: []
+    x-data: []
+  OP-143:
+    action: send
+    channel:
+      $ref: '#/channels/RoleAssigned'
+    summary: Événement de domaine du contexte Identité et audit
+    x-requirements: []
+    x-data: []
+  OP-144:
+    action: send
+    channel:
+      $ref: '#/channels/RoleRevoked'
+    summary: Événement de domaine du contexte Identité et audit
+    x-requirements: []
+    x-data: []
+  OP-145:
+    action: send
+    channel:
+      $ref: '#/channels/ProjectCreated'
+    summary: Événement de domaine du contexte Identité et audit
+    x-requirements: []
+    x-data: []
+  OP-146:
+    action: send
+    channel:
+      $ref: '#/channels/AdoptionSignalEnabled'
+    summary: Événement de domaine du contexte Identité et audit
+    x-requirements: []
+    x-data: []

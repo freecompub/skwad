@@ -1,0 +1,524 @@
+# Journal d'exécution — backlog-executor.
+operations: plan/skwad/exports/github/operations.yaml
+operations_sha256: 35848ef95e0ab2e85fbba9feaf6c7d6995bdd0f699607b2a7eab6dd4acd71556
+approval:
+  declared_by: Samir ALILI
+  date: '2026-11-28'
+  autonomy: partiel
+executed: '2026-11-28T19:58:14.622Z'
+results:
+  - id: EXE-001
+    action: create_label
+    key: story
+    status: fait
+    remote: ''
+  - id: EXE-002
+    action: create_label
+    key: taille:?
+    status: fait
+    remote: ''
+  - id: EXE-003
+    action: create_label
+    key: activite:ACT-01
+    status: fait
+    remote: ''
+  - id: EXE-004
+    action: create_label
+    key: activite:ACT-02
+    status: fait
+    remote: ''
+  - id: EXE-005
+    action: create_label
+    key: walking-skeleton
+    status: fait
+    remote: ''
+  - id: EXE-006
+    action: create_label
+    key: activite:ACT-04
+    status: fait
+    remote: ''
+  - id: EXE-007
+    action: create_label
+    key: activite:ACT-03
+    status: fait
+    remote: ''
+  - id: EXE-008
+    action: create_label
+    key: activite:ACT-05
+    status: fait
+    remote: ''
+  - id: EXE-009
+    action: create_milestone
+    key: REL-MVP MVP
+    status: fait
+    remote: 1
+  - id: EXE-010
+    action: create
+    key: US-001
+    status: fait
+    remote: 1
+  - id: EXE-011
+    action: create
+    key: US-002
+    status: fait
+    remote: 2
+  - id: EXE-012
+    action: create
+    key: US-003
+    status: fait
+    remote: 3
+  - id: EXE-013
+    action: create
+    key: US-004
+    status: fait
+    remote: 4
+  - id: EXE-014
+    action: create
+    key: US-005
+    status: fait
+    remote: 5
+  - id: EXE-015
+    action: create
+    key: US-006
+    status: fait
+    remote: 6
+  - id: EXE-016
+    action: create
+    key: US-007
+    status: fait
+    remote: 7
+  - id: EXE-017
+    action: create
+    key: US-008
+    status: fait
+    remote: 8
+  - id: EXE-018
+    action: create
+    key: US-009
+    status: fait
+    remote: 9
+  - id: EXE-019
+    action: create
+    key: US-010
+    status: fait
+    remote: 10
+  - id: EXE-020
+    action: create
+    key: US-011
+    status: fait
+    remote: 11
+  - id: EXE-021
+    action: create
+    key: US-012
+    status: fait
+    remote: 12
+  - id: EXE-022
+    action: create
+    key: US-013
+    status: fait
+    remote: 13
+  - id: EXE-023
+    action: create
+    key: US-014
+    status: fait
+    remote: 14
+  - id: EXE-024
+    action: create
+    key: US-015
+    status: fait
+    remote: 15
+  - id: EXE-025
+    action: create
+    key: US-016
+    status: fait
+    remote: 16
+  - id: EXE-026
+    action: create
+    key: US-017
+    status: fait
+    remote: 17
+  - id: EXE-027
+    action: create
+    key: US-018
+    status: fait
+    remote: 18
+  - id: EXE-028
+    action: create
+    key: US-019
+    status: fait
+    remote: 19
+  - id: EXE-029
+    action: create
+    key: US-020
+    status: fait
+    remote: 20
+  - id: EXE-030
+    action: create
+    key: US-021
+    status: fait
+    remote: 21
+  - id: EXE-031
+    action: create
+    key: US-022
+    status: fait
+    remote: 22
+  - id: EXE-032
+    action: create
+    key: US-023
+    status: fait
+    remote: 23
+  - id: EXE-033
+    action: create
+    key: US-024
+    status: fait
+    remote: 24
+  - id: EXE-034
+    action: create
+    key: US-025
+    status: fait
+    remote: 25
+  - id: EXE-035
+    action: create
+    key: US-026
+    status: fait
+    remote: 26
+  - id: EXE-036
+    action: create
+    key: US-027
+    status: fait
+    remote: 27
+  - id: EXE-037
+    action: create
+    key: US-028
+    status: fait
+    remote: 28
+  - id: EXE-038
+    action: create
+    key: US-029
+    status: fait
+    remote: 29
+  - id: EXE-039
+    action: create
+    key: US-030
+    status: fait
+    remote: 30
+  - id: EXE-040
+    action: create
+    key: US-031
+    status: fait
+    remote: 31
+  - id: EXE-041
+    action: create
+    key: US-032
+    status: fait
+    remote: 32
+  - id: EXE-042
+    action: create
+    key: US-033
+    status: fait
+    remote: 33
+  - id: EXE-043
+    action: create
+    key: US-034
+    status: fait
+    remote: 34
+  - id: EXE-044
+    action: create
+    key: US-035
+    status: fait
+    remote: 35
+  - id: EXE-045
+    action: create
+    key: US-036
+    status: fait
+    remote: 36
+  - id: EXE-046
+    action: create
+    key: US-037
+    status: fait
+    remote: 37
+  - id: EXE-047
+    action: create
+    key: US-038
+    status: fait
+    remote: 38
+  - id: EXE-048
+    action: create
+    key: US-039
+    status: fait
+    remote: 39
+  - id: EXE-049
+    action: create
+    key: US-040
+    status: fait
+    remote: 40
+  - id: EXE-050
+    action: create
+    key: US-041
+    status: fait
+    remote: 41
+  - id: EXE-051
+    action: create
+    key: US-042
+    status: fait
+    remote: 42
+  - id: EXE-052
+    action: create
+    key: US-043
+    status: fait
+    remote: 43
+  - id: EXE-053
+    action: create
+    key: US-044
+    status: fait
+    remote: 44
+  - id: EXE-054
+    action: create
+    key: US-045
+    status: fait
+    remote: 45
+  - id: EXE-055
+    action: create
+    key: US-046
+    status: fait
+    remote: 46
+  - id: EXE-056
+    action: create
+    key: US-047
+    status: fait
+    remote: 47
+  - id: EXE-057
+    action: create
+    key: US-048
+    status: fait
+    remote: 48
+  - id: EXE-058
+    action: create
+    key: US-049
+    status: fait
+    remote: 49
+  - id: EXE-059
+    action: create
+    key: US-050
+    status: fait
+    remote: 50
+  - id: EXE-060
+    action: create
+    key: US-051
+    status: fait
+    remote: 51
+  - id: EXE-061
+    action: create
+    key: US-052
+    status: fait
+    remote: 52
+  - id: EXE-062
+    action: create
+    key: US-053
+    status: fait
+    remote: 53
+  - id: EXE-063
+    action: create
+    key: US-054
+    status: fait
+    remote: 54
+  - id: EXE-064
+    action: create
+    key: US-055
+    status: fait
+    remote: 55
+  - id: EXE-065
+    action: create
+    key: US-056
+    status: fait
+    remote: 56
+  - id: EXE-066
+    action: create
+    key: US-057
+    status: fait
+    remote: 57
+  - id: EXE-067
+    action: create
+    key: US-058
+    status: fait
+    remote: 58
+  - id: EXE-068
+    action: create
+    key: US-059
+    status: fait
+    remote: 59
+  - id: EXE-069
+    action: create
+    key: US-060
+    status: fait
+    remote: 60
+  - id: EXE-070
+    action: create
+    key: US-061
+    status: fait
+    remote: 61
+  - id: EXE-071
+    action: create
+    key: US-062
+    status: fait
+    remote: 62
+  - id: EXE-072
+    action: create
+    key: US-063
+    status: fait
+    remote: 63
+  - id: EXE-073
+    action: create
+    key: US-064
+    status: fait
+    remote: 64
+  - id: EXE-074
+    action: create
+    key: US-065
+    status: fait
+    remote: 65
+  - id: EXE-075
+    action: create
+    key: US-066
+    status: fait
+    remote: 66
+  - id: EXE-076
+    action: create
+    key: US-067
+    status: fait
+    remote: 67
+  - id: EXE-077
+    action: create
+    key: US-068
+    status: fait
+    remote: 68
+  - id: EXE-078
+    action: create
+    key: US-069
+    status: fait
+    remote: 69
+  - id: EXE-079
+    action: create
+    key: US-070
+    status: fait
+    remote: 70
+  - id: EXE-080
+    action: create
+    key: US-071
+    status: fait
+    remote: 71
+  - id: EXE-081
+    action: create
+    key: US-072
+    status: fait
+    remote: 72
+  - id: EXE-082
+    action: create
+    key: US-073
+    status: fait
+    remote: 73
+  - id: EXE-083
+    action: create
+    key: US-074
+    status: fait
+    remote: 74
+  - id: EXE-084
+    action: create
+    key: US-075
+    status: fait
+    remote: 75
+  - id: EXE-085
+    action: create
+    key: US-076
+    status: fait
+    remote: 76
+  - id: EXE-086
+    action: create
+    key: US-077
+    status: fait
+    remote: 77
+  - id: EXE-087
+    action: create
+    key: US-078
+    status: fait
+    remote: 78
+  - id: EXE-088
+    action: create
+    key: US-079
+    status: fait
+    remote: 79
+  - id: EXE-089
+    action: create
+    key: US-080
+    status: fait
+    remote: 80
+  - id: EXE-090
+    action: create
+    key: US-081
+    status: fait
+    remote: 81
+  - id: EXE-091
+    action: create
+    key: US-082
+    status: fait
+    remote: 82
+  - id: EXE-092
+    action: create
+    key: US-083
+    status: fait
+    remote: 83
+  - id: EXE-093
+    action: create
+    key: US-084
+    status: fait
+    remote: 84
+  - id: EXE-094
+    action: create
+    key: US-085
+    status: fait
+    remote: 85
+  - id: EXE-095
+    action: create
+    key: US-086
+    status: fait
+    remote: 86
+  - id: EXE-096
+    action: create
+    key: US-087
+    status: fait
+    remote: 87
+  - id: EXE-097
+    action: create
+    key: US-088
+    status: fait
+    remote: 88
+  - id: EXE-098
+    action: create
+    key: US-089
+    status: fait
+    remote: 89
+  - id: EXE-099
+    action: create
+    key: US-090
+    status: fait
+    remote: 90
+  - id: EXE-100
+    action: create
+    key: US-091
+    status: fait
+    remote: 91
+  - id: EXE-101
+    action: create
+    key: US-092
+    status: fait
+    remote: 92
+  - id: EXE-102
+    action: create
+    key: US-093
+    status: fait
+    remote: 93
+  - id: EXE-103
+    action: create
+    key: US-094
+    status: fait
+    remote: 94

@@ -1,0 +1,896 @@
+# Découverte en lecture seule du tracker — générée par discover-tracker.mjs.
+target: github
+discovered: '2026-11-28'
+destination: freecompub/skwad
+labels:
+  - accessibility
+  - activite:ACT-01
+  - activite:ACT-02
+  - activite:ACT-03
+  - activite:ACT-04
+  - activite:ACT-05
+  - agentic-workflows
+  - bug
+  - documentation
+  - duplicate
+  - enhancement
+  - good first issue
+  - help wanted
+  - invalid
+  - question
+  - story
+  - taille:?
+  - walking-skeleton
+  - wontfix
+milestones:
+  - number: 1
+    title: REL-MVP MVP
+    state: open
+issues:
+  - number: 96
+    title: '[aw] SKRAFT refinement proposal: engine driver crashed'
+    state: open
+    labels:
+      - agentic-workflows
+    milestone: ''
+    body_sha256: 1eb143fdf1b93713721b542e705177afc07f647e5c808163b2e1958401c1389e
+  - number: 95
+    title: '[aw] Detection Runs'
+    state: open
+    labels:
+      - agentic-workflows
+    milestone: ''
+    body_sha256: 5e4a12173f9745eb7cf98b3f4d82a9dfdc6b828a64e2417649abda925f59b03c
+  - number: 94
+    title: '[US-094] EP-021 — Effet et objectif GOAL-006 : afficher, sur la page de chaque proposition appliquée, pour'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-05
+    milestone: REL-MVP MVP
+    body_sha256: 8b4d67004cf42f21ab62f98a88b6c1b77a789a63e83620341c39b3332f3e79f5
+  - number: 93
+    title: '[US-093] EP-021 — Soumission, application et retour arrière : une proposition d''amélioration est prête et'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-05
+    milestone: REL-MVP MVP
+    body_sha256: 2f1d39e9356c9313f52a785a9c416894345c3c8a8d050cae567d85e649f32502
+  - number: 92
+    title: '[US-092] EP-021 — Analyse et contenu de la proposition : écrire chaque modification retenue dans le fichier'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-05
+    milestone: REL-MVP MVP
+    body_sha256: 0995c4fd5682569b2152871ce6a5d6b7ae0e2610a7cece917b487326278710f1
+  - number: 91
+    title: '[US-091] EP-021 — Analyse et contenu de la proposition : conduire chaque analyse d''amélioration par une'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-05
+    milestone: REL-MVP MVP
+    body_sha256: 82fca6e137e44c9c6de72134c2dda5371aea52d5555ab774cc63d9d94fbd01db
+  - number: 90
+    title: '[US-090] EP-021 — Déclenchement de l''analyse : le nombre de livraisons rejetées avec une même catégorie de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-05
+    milestone: REL-MVP MVP
+    body_sha256: a9e08e48636d3c9868ed27f28bc5a9596cc0c1a90cd1bf93770084cb053538f2
+  - number: 89
+    title: '[US-089] EP-021 — Données d''apprentissage : l''ajouter aux données d''apprentissage de la livraison avec la'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-05
+    milestone: REL-MVP MVP
+    body_sha256: ad37238d117beda0f35e4005107c54252e00ae6ed5cecd68667ee28bcd9a8186
+  - number: 88
+    title: '[US-088] EP-021 — fil traceur : une exécution passe au statut terminée, en échec ou arrêtée, l''usine doit'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-05
+    milestone: REL-MVP MVP
+    body_sha256: aaf6626269c5f7b189f651405956d55ad9a734b221a2e91987978c9e5a4592d7
+  - number: 87
+    title: '[US-087] EP-020 — Page Indicateurs et export : compter comme lignes livrées d''une livraison les lignes'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: ec257950994e71102c04c26fe2fb9e898ab3452cc12a7a4ba841fcf7b5c6cef8
+  - number: 86
+    title: '[US-086] EP-020 — Page Indicateurs et export : présenter aux membres d''une équipe une page Indicateurs de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 746be5cbd12ad5971ee8fa368ae42ba74a254c36d839ce92e873c41b3c431529
+  - number: 85
+    title: '[US-085] EP-020 — Budgets et coûts : calculer, par équipe et par période, la part des exécutions ayant pris'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: d9396cdf44cccd21249594f22634da374f24eac6d92d145522d43c614e4d9f61
+  - number: 84
+    title: '[US-084] EP-020 — Validation au premier essai : calculer, par équipe et par période, le taux de validation'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 41c96d5c4f27cba250b84d66c38bfb1a286bd1a80a0660d6dbd64db402e510b2
+  - number: 83
+    title: '[US-083] EP-019 — un concepteur d''usine ou un opérateur plateforme de l''équipe demande la restauration'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 4ba20442a6906d1b80a0c1f8e1734279dd8c0a4f76d4674f34bc0d1703f06cb9
+  - number: 82
+    title: '[US-082] EP-019 — afficher, pour chaque commit d''une livraison, l''exécution, l''étape et l''agent inscrits au'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: f00a0a0e331fbf933f2f95dc05de64e0d34ae6445c47f63220572f53f4ad8afb
+  - number: 81
+    title: '[US-081] EP-019 — fil traceur : l''usine pousse un commit sur une branche dédiée, l''usine doit inscrire au'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: ba6f2ae7937c348d33f3f956999c9a9307bb6f47369bb63d2caa324bc49e3bed
+  - number: 80
+    title: '[US-080] EP-018 — Délai intention → mise en production : calculer, par équipe et par période, le délai'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 7f9bd8e754a9ccd8f6ed9c25a21e5475b21c508d1bd80255a9084d154f74bc9c
+  - number: 79
+    title: '[US-079] EP-018 — Datation de la mise en production : permettre au concepteur d''usine de déclarer, par'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 2533e431b2410f962e296fa87fe9d2547b8a3255ac6686750acee9c7455f9f7b
+  - number: 78
+    title: '[US-078] EP-018 — Référence de délai : afficher la mention « référence manquante » à la place de l''écart sur'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 54ba5a9f71700b6bce7b51bd453fa68f94fcd555f0a06c8e32043e193650ef84
+  - number: 77
+    title: '[US-077] EP-018 — fil traceur : l''enregistrer et l''afficher sur la page Indicateurs de l''équipe'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: a810d5f5345f945f2a0e14a075abca2b0db5436c55467d40de53f5d85d488ac8
+  - number: 76
+    title: '[US-076] EP-017 — l''enregistrer de façon durable avant d''en publier la confirmation ou d''en déclencher les'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 9f5e7f3c396997bcd8100ab4912355b8caf3709879a1b47dffd087858b6cf1da
+  - number: 75
+    title: '[US-075] EP-017 — appliquer le délai de relance déclaré dans la définition de l''usine de l''équipe ou du'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 53a583cdc95839e6d21ce2b3f35a1fb2596a98455e366814c7fc5a7512cc4f86
+  - number: 74
+    title: '[US-074] EP-017 — une nouvelle exécution démarre après un rejet, l''usine doit lui allouer une nouvelle'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 9d5881013264ba8f9837b57c0896f41b154eaf4972e7ee260ae3781cf014907f
+  - number: 73
+    title: '[US-073] EP-017 — une décision vise une révision qui n''est pas celle de la demande de validation ouverte'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 059e1a1bea281fd1460519bab9d59f0908b5c50ea13d29273610a036a38f0e72
+  - number: 72
+    title: '[US-072] EP-017 — le porteur ou un délégué désigné publie sur le canal d''origine, pendant qu''une demande de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: c8850fe40fedf8cd2269f28b21eda99dfe12c0c4c09bc466054d283f6afe5988
+  - number: 71
+    title: '[US-071] EP-017 — joindre au message « livraison prête à valider » publié dans le fil d''origine un bouton «'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 36b69dbb89fc7a6c7e71521ab1939f6f2953e427a8d76dafafd115a0e270ca44
+  - number: 70
+    title: '[US-070] EP-017 — fil traceur : ouvrir une demande de validation portant sur la révision Git présentée et'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - walking-skeleton
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 844e80aeceda44b209d4a9799c56cfda47f34e5abf70bd4fd1e8b030ad59e95c
+  - number: 69
+    title: '[US-069] EP-016 — espacer ses tentatives d''intervalles strictement croissants'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 58ccc1e4b32cb7fa99e57fcdd993dcbdb032fcd1422c89d6f6e70d61dfe7abb2
+  - number: 68
+    title: '[US-068] EP-016 — générer l''identifiant anonyme d''instance de façon aléatoire, sans le dériver d''aucune'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 00933d29b7a66fdae9321138bc6da9b66b61af1a7c59c2436beea56519d979d0
+  - number: 67
+    title: '[US-067] EP-016 — Pendant qu''un projet est déclaré comme relevant d''un domaine réglementé, l''usine doit'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: e9fa13f679914155a3b5985f82dd266c38834b5f832bc920f60a80a64af645cc
+  - number: 66
+    title: '[US-066] EP-016 — exiger qu''il indique explicitement si le projet relève d''un domaine réglementé et, le cas'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 4056e10d756404955c697fe4cfa0b996375dd729f8bc89051a1f6bf6fd0e7de1
+  - number: 65
+    title: '[US-065] EP-016 — fil traceur : maintenir le signal d''adoption désactivé à l''installation et après toute'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 289a5c23d0d0a03800fef1c146e7c751205b7646381d7e1e143a3c0f5e4d5f60
+  - number: 64
+    title: '[US-064] EP-015 — signaler au concepteur d''usine, à l''activation de la définition et avant chaque passage'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: f31599d116a8d77676150b8e99dfe17987602e458f44b8e442564f0fc712ad02
+  - number: 63
+    title: '[US-063] EP-015 — Là où le projet est en mode fusion par l''équipe, l''usine doit publier sur la demande de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 0a604756ffd92c68688ec1d59c73be8ffb1a8de17becfc18d3b82cca6f7a8d15
+  - number: 62
+    title: '[US-062] EP-014 — Fusion et intégrité de la révision : la révision fusionnable d''une livraison diffère de la'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: b47ce88dc1d7a9103d105bf5df5983c6d5cb928f83b0699217a7c8bc8a4ee694
+  - number: 61
+    title: '[US-061] EP-014 — Fusion et intégrité de la révision : permettre au concepteur d''usine de choisir, par'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 0d6a4cdc1e435503a95863e7c96d2dec8396f26b4745678f5242c25c5a2fef67
+  - number: 60
+    title: '[US-060] EP-014 — Intégration continue de l''équipe : un échec d''une vérification de l''équipe est classé dû à'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: a88c83044986948cc49e60807ace40ba51e95cd8c118fdb39d129db9cbf20f6b
+  - number: 59
+    title: '[US-059] EP-014 — Intégration continue de l''équipe : attendre la conclusion des vérifications d''intégration'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 99a43c162f3f22f334221a43716cbee8a18b70119945c199b60f3be27537d624
+  - number: 58
+    title: '[US-058] EP-014 — fil traceur : Là où le projet est en mode fusion par l''usine, lorsque l''acceptation du'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - walking-skeleton
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 1777d6d42fe5d9d9766fcaf5e26c58dd75734ea4efd66c10996b141b69c39228
+  - number: 57
+    title: '[US-057] EP-013 — Démonstration : rejouer les scénarios de validation sur l''environnement de démonstration'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: e4b7560f6110615453911125cd6dea23431f4ffebb6ce3e187abb76195509acd
+  - number: 56
+    title: '[US-056] EP-013 — Démonstration : la validation automatisée d''une livraison de code rend un verdict'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 582f114c1e14698222030912687ce037af67bb971475dbc2db2d22f6ebff1a71
+  - number: 55
+    title: '[US-055] EP-013 — Demande de fusion : une exécution est déclarée en échec, l''usine doit laisser sa demande'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: df93238e82170b1cdfb711f01fb505a240abed4191bac053010e439c7abe4533
+  - number: 54
+    title: '[US-054] EP-013 — Demande de fusion : maintenir dans la description de la demande de fusion le lien de la'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: d73c640edb6ba8a3f84811e2af9a687d68cd7073f4b4c7a74c79f503e488a367
+  - number: 53
+    title: '[US-053] EP-013 — fil traceur : l''usine pousse le premier commit d''une exécution de code, l''usine doit le'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - walking-skeleton
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: f81ee1fd5a10c3cfaa09b8b94011129812a903b12498bfcab9b88a11a77f0a1b
+  - number: 52
+    title: '[US-052] EP-012 — désigner comme porteur de chaque intention de correction créée automatiquement le'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 04514fecf872b316cc39f910370c1d6266d25f9d6e82a196ddd8136c0688fbe4
+  - number: 51
+    title: '[US-051] EP-012 — une pièce attendue du dossier de preuves manque, alors l''usine doit déclarer la livraison'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 1cb84f5e31c3c8128e0248ae16e79ae878e3cb4886a94368968a4f1165ef7328
+  - number: 50
+    title: '[US-050] EP-012 — un échec bloquant persiste à l''issue de la dernière boucle de correction autorisée, alors'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: e9c86bc1125b0d39fa2657a0708e18768443915c18e8f430b709bfff22a2d587
+  - number: 49
+    title: '[US-049] EP-012 — classer chaque échec de gate comme introduit par le changement, hérité ou dû à'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: f29a52b97f5832c6754407c075d3fb8f6536ed62005437b098a888cd694ce654
+  - number: 48
+    title: '[US-048] EP-012 — fil traceur : exécuter sur chaque livraison candidate tous les quality gates obligatoires'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - walking-skeleton
+      - activite:ACT-03
+    milestone: REL-MVP MVP
+    body_sha256: 2c671f93777d02dd41805bb60dfb077de62c80e5c7730d61391f9c3b58bab499
+  - number: 47
+    title: '[US-047] EP-011 — Reprise et notifications : une exécution démarre alors que le budget de son projet ou de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 9ad01540ba6662c4edb9d6f26cf3fa1bd87d524e86a2a6629dfd220a945cfb9b
+  - number: 46
+    title: '[US-046] EP-011 — Reprise et notifications : la reprise d''une exécution suspendue pour budget atteint ou'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 0b95105e5c39e48f62f1ab5a2d86771bb97272fe008ab35e6148be2e0fb7af19
+  - number: 45
+    title: '[US-045] EP-011 — Contrôle et suspension : le coût d''une étape agent ne peut être ni mesuré ni estimé au'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 9fe194252891a6d059783a7ab122c1d7f50f098ede4abe5b5816204e7cbaede0
+  - number: 44
+    title: '[US-044] EP-011 — Contrôle et suspension : Pendant qu''une étape agent est en cours, l''usine doit ajouter'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 18c60e170eee6ddd9f38c7138bd689a41e23482418278c79ffbfa4c97b76528b
+  - number: 43
+    title: '[US-043] EP-010 — Budgets : contrôler les budgets d''étape, d''exécution et de projet et estimer les coûts'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 8a0b6bfae94420b268390a0e34ee4771451e689c1fb4a93fd80dc46cedb24309
+  - number: 42
+    title: '[US-042] EP-010 — Budgets : permettre à l''opérateur plateforme de fixer, depuis l''interface web ou l''API, le'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: d1cc1de2ae17beda7ef5bd320d058b0189b186b04992a88c0cce63249f9dee8f
+  - number: 41
+    title: '[US-041] EP-010 — Coûts : une définition affecte une étape agent d''un processus actif à un modèle sans'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 8113c0aa92eeaf4a477c56f659751a7ce49256e90ab6f122878f715d71b09776
+  - number: 40
+    title: '[US-040] EP-010 — Coûts : calculer et afficher le coût d''IA de chaque étape agent et ses totaux par modèle'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 28283b0c0c6e086c2ee661e80a0a5f2ecefffc713b810758071b303432840c33
+  - number: 39
+    title: '[US-039] EP-009 — Journaux d''étape : enregistrer pour chaque étape un journal contenant, pour une étape'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: 4f023451eba9bd7a793f0379735bee29d07b0be61038742068cc1b80c6011a2e
+  - number: 38
+    title: '[US-038] EP-009 — Chronologie : afficher, sur la page de chaque exécution, une chronologie horodatée de ses'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-04
+    milestone: REL-MVP MVP
+    body_sha256: edf56ad1ed4f7d7b5a47a227378bc87a2c2883c9d62185c11c9e42a7bf2e6b3e
+  - number: 37
+    title: '[US-037] EP-008 — appliquer aux exécutions d''un projet le délai maximal d''attente d''un compte d''IA fixé'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 0f621da55821727e6be96126280463204ba32bc6a35a5874af1c7f6cf76a626e
+  - number: 36
+    title: '[US-036] EP-008 — consigner dans la chronologie de l''exécution, pour chaque étape agent, l''environnement'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: dde73bddd746849e5c5384fddbc83b34bfb4eee4fa1999bccafdf7ee13ac7098
+  - number: 35
+    title: '[US-035] EP-008 — Pendant qu''aucun compte d''IA éligible (FR-182) ne peut servir une étape agent, l''usine'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: fffcfca89b14354819b52bb94e4ee93af1645b72ccee7784cbbbb2ecb25aa3db
+  - number: 34
+    title: '[US-034] EP-008 — permettre de déclarer, pour chaque compte d''IA, pour un groupe de comptes qui partagent'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 935e6eb4ab60a1adfaac2661ca8d06e86bb4324d846ff122fcd2b81fe4c012c7
+  - number: 33
+    title: '[US-033] EP-008 — permettre de déclarer, pour un fournisseur, un ou plusieurs comptes d''IA de l''équipe ou'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 61c7815a7a6a5b8dfdce916660eacc052b131804944688e432ba4c7729d952e1
+  - number: 32
+    title: '[US-032] EP-008 — permettre de déclarer dans la définition de l''usine, au niveau de l''équipe ou d''un'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 789dc515f0c0130427bdeaeb59292df6f0ebec32b0385d5c88af88a91223eca5
+  - number: 31
+    title: '[US-031] EP-008 — fil traceur : pouvoir exécuter toute étape agent avec GitHub Copilot SDK ou avec Claude'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+      - walking-skeleton
+    milestone: REL-MVP MVP
+    body_sha256: 32b1a5c0f8193021752caa2d74de3b4cb2a00790daf47ce2dea9883f0c74a5b2
+  - number: 30
+    title: '[US-030] EP-007 — une exécution atteint un départ en parallèle, l''usine doit exécuter ses branches'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: f078c5e768a85b1cc438a94e6646b9cf0cc4740152b1c28b809dc81ca3167811
+  - number: 29
+    title: '[US-029] EP-007 — l''instance redémarre, l''usine doit reprendre automatiquement chaque exécution qui était'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: c8858ed92fd01ffaceffbd956077cf44fe5265d5f1e47d6b41ef956522ca43fe
+  - number: 28
+    title: '[US-028] EP-007 — afficher séparément le statut d''une exécution (en attente, en cours, suspendue, arrêtée'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 7c3b91887e36754518f5294b262be762675f3e835626b5a51c6db470e296f39b
+  - number: 27
+    title: '[US-027] EP-007 — fil traceur : la production d''une intention démarre, l''usine doit créer une exécution'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+      - walking-skeleton
+    milestone: REL-MVP MVP
+    body_sha256: 8f96ed4b2fae6bdfc4573e5ca19ed746879a4b8b2cef07d1e16c58ece1e10dc3
+  - number: 26
+    title: '[US-026] EP-006 — un critère d''acceptation ne peut être relié à aucun scénario de validation exécutable'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 3c615750986b8410c60951c81f85810995fd3a7a1351b48b964e487324435b9c
+  - number: 25
+    title: '[US-025] EP-006 — rattacher la réponse à l''intention et relancer la vérification de complétude de FR-038'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: cafa7e84516f42e6ad884028cb885c836f9f1769b91f3ef622068f12761078cd
+  - number: 24
+    title: '[US-024] EP-006 — fil traceur : une intention est reçue, l''usine doit vérifier, avant toute étape de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+      - walking-skeleton
+    milestone: REL-MVP MVP
+    body_sha256: 141b16617c9da71c2d427b460b37726362cab5f5969f1c28dabe4e676111cf5f
+  - number: 23
+    title: '[US-023] EP-005 — une exécution passe au statut terminée, arrêtée ou en échec, l''usine doit libérer son'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 5bd6d5bd4c78a33687867e178ded32b4bf8a9d8271751c31f9ca53cb8edffa55
+  - number: 22
+    title: '[US-022] EP-005 — exécuter chaque étape agent et chaque commande déterministe dans un environnement isolé'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 78ff979c2c5a417870159e8f9ca61dbddd326121cfba143c62f86d31da446e2c
+  - number: 21
+    title: '[US-021] EP-004 — consigner cet événement dans l''historique de l''intention sans modifier l''état de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 841b43701ee631b74f7c5659f17aa5bd23c3650e0ac309f6e40db4b75e1f9c57
+  - number: 20
+    title: '[US-020] EP-004 — maintenir au plus une intention active par demande source, y compris lorsque l''événement'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: d89afd6c2eea632665b647ca56ee3a8fb1a1710702f1905c7d93daed43602343
+  - number: 19
+    title: '[US-019] EP-004 — publier sur son canal d''origine un message indiquant le nouvel état et le lien de la page'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 7e9f2a2882c71b3b3e84819b39b2ad9fd62b57110367ea1864e5e08ad7ba2763
+  - number: 18
+    title: '[US-018] EP-004 — enregistrer une intention rattachée à ce projet et à ce message'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: b455129709c9cac0bd2cd26d3cf10b8c382d6cccbb8dc70bf4b42e3d3b37de63
+  - number: 17
+    title: '[US-017] EP-004 — fil traceur : enregistrer une intention rattachée à ce projet et à cette issue'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-02
+    milestone: REL-MVP MVP
+    body_sha256: 5a0d3d2cf0d4334f861c32d413f929270006e709423f27a2491eb4f5a7fd5672
+  - number: 16
+    title: '[US-016] EP-003 — sélectionner le processus d''une intention selon les règles de sélection déclarées dans la'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: ebe7c9cb167a18b82320186bf53e53fbe6543785a94114673c8c3daa5ac5238c
+  - number: 15
+    title: '[US-015] EP-003 — fournir un processus de référence d''évolution d''une base de code existante, applicable'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: cc82130ec620be8b6530631372ca8ee9ffb330b06fbec1b95bb7f5f15cf3d107
+  - number: 14
+    title: '[US-014] EP-002 — permettre de déclarer, pour chaque étape, le traitement de son échec : un nombre borné de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 15a94159475d5d1244cc84965262b014ce14d9ea64b15daf895c024be9e6d381
+  - number: 13
+    title: '[US-013] EP-002 — permettre de déclarer, pour chaque étape, la structure de son résultat (issue et champs'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: e626e59a8a3cb4f40e5826fdf119e2b7285e62642cfcdb63afe6c049bfefbb3d
+  - number: 12
+    title: '[US-012] EP-002 — publier la documentation de chaque type de fichier et de chaque champ de la définition de'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 0642a0a6a66550fd39184382f58354b41c660a9c9987b811b96c7c037a575169
+  - number: 11
+    title: '[US-011] EP-002 — une exécution démarre, l''usine doit figer pour toute sa durée la version active de la'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 07a53076be3bbbbce7efd2f8c2886939255020830aea323c2be28e5f30ebfea5
+  - number: 10
+    title: '[US-010] EP-002 — un changement intégré au dépôt d''usine n''a pas été approuvé par un utilisateur ayant le'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 1d66f580e9a599f599295a52ef4cf3a57d5dc948115eecee5124fcd444da77e0
+  - number: 9
+    title: '[US-009] EP-002 — assembler la définition applicable à un projet par niveaux successifs : valeurs fournies'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 63eaaa9c92ac6dda1119146766405df0c527c328ffa175bf88e60a6c1ba3d7d3
+  - number: 8
+    title: '[US-008] EP-002 — fil traceur : lire la définition de l''usine d''une équipe depuis un ou plusieurs fichiers'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: f46ef8b7f0297c2ea0097a853b7d605753835091ede14ed17381ec8f27b31c44
+  - number: 7
+    title: '[US-007] EP-001 — produire un fichier au format JSON Lines contenant toutes les entrées qui satisfont les'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 3b46a5ad7299c86453cdc5fbe8ab4fd0b1f43de525de0d1894f40ae6bf6dba1e
+  - number: 6
+    title: '[US-006] EP-001 — attribuer, dans l''entrée d''audit correspondante, chaque commit intégré à l''utilisateur'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 353e408556af522789847d90744fc0a79b3427a2cc784b936a9968b078147b4e
+  - number: 5
+    title: '[US-005] EP-001 — permettre à un utilisateur de dissocier ses propres comptes externes, et à l''opérateur'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: c6b411078109c51774992a79f93ce65a4c110d54034ea8e5a78c318db0d915f4
+  - number: 4
+    title: '[US-004] EP-001 — exiger la preuve de possession de ce compte par une autorisation OAuth GitHub et'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: ddd5a3e7099998cc3017fc05b1bc25748a12b94ff2fddbaf82c49e8e722871bf
+  - number: 3
+    title: '[US-003] EP-001 — conférer le rôle opérateur plateforme au niveau de l''instance, ce rôle valant pour toutes'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 3e4cb986a50ab3392b7d1dcc5fb6a1d7db066bc0abd8e041e9e1c719c3b0934b
+  - number: 2
+    title: '[US-002] EP-001 — permettre à l''opérateur plateforme de créer un compte local nominatif, dont le titulaire'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: f0a870c3f1268327ac633703efbc5d1bbc720a4736d0e66db60cb616fa0fd162
+  - number: 1
+    title: '[US-001] EP-001 — enregistrer l''équipe, sans membre ni projet, et lire sa définition de l''usine depuis ce'
+    state: open
+    labels:
+      - story
+      - taille:?
+      - activite:ACT-01
+    milestone: REL-MVP MVP
+    body_sha256: 1998cd6aa57210166239dd878118c252421f3b15ba176acb4efa884c3fb3ba25
