@@ -2,6 +2,8 @@
 # The design journal secret is reused as the delivery journal key; no new secret is required.
 
 name: skraft-deliver
+# A run launched by hand is titled by its issue, as the skraft conductor reads it to know a run is going.
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('skraft-deliver issue #{0}', inputs.issue) || 'skraft-deliver' }}"
 
 on:
   workflow_dispatch:
@@ -186,7 +188,7 @@ jobs:
         run: |
           node --input-type=module -e '
             import { readFile, writeFile } from "node:fs/promises";
-            const path = "skraft-deliver-config.local.json";
+            const path = "skraft-config.local.json";
             const config = JSON.parse(await readFile(path, "utf8"));
             if (config.publish === null || typeof config.publish !== "object" || Array.isArray(config.publish)) {
               throw new Error("La configuration de publication de la CI est invalide.");
